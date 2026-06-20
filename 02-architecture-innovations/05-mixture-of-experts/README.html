@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 02-architecture-innovations/05-mixture-of-experts/README.md</span>
+<h1 id="mixture-of-experts-sparse-moe-gshard-switch-transformer">Mixture of Experts — Sparse MoE, GShard, Switch Transformer</h1>
+<blockquote>
+<p><strong>Module 2.5 ⭐</strong> · The mechanism that lets you scale <em>parameters</em> (capacity) without scaling
+<em>FLOPs</em> (compute per token). Every 2024+ flagship — DeepSeek-V3, Qwen2.5-MoE, GLM-4.5,
+  Llama-4, Mixtral — is an MoE.</p>
+</blockquote>
+<p><strong>Papers (local in <code>./papers/</code>):</strong>
+- Shazeer, Mirhoseini, Dutkiewicz, Le, Davis, Chen, … — <em>Outrageously Large Neural Networks:
+  The Sparsely-Gated Mixture-of-Experts Layer</em>, ICLR 2017. ArXiv
+  <a href="https://arxiv.org/abs/1701.06538">1701.06538</a>  <em>(Sparse MoE, original)</em>
+- Lepikhin, Lee, Xu, Chen, Schuster, Qi, … — <em>GShard: Scaling Giant Models with Conditional
+  Computation and Automatic Sharding</em>, 2020. ArXiv <a href="https://arxiv.org/abs/2006.16668">2006.16668</a>
+- Fedus, Zoph, Shazeer — <em>Switch Transformers: Scaling to Trillion Parameter Models with Simple
+  and Efficient Sparsity</em>, JMLR 2022. ArXiv <a href="https://arxiv.org/abs/2101.03961">2101.03961</a></p>
+<p><img alt="diagram" src="../../assets/svg/mixture-of-experts.svg" /></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>A dense FFN applies the <em>same</em> matmuls to every token. A <strong>Mixture-of-Experts (MoE)</strong> layer
+replaces that single FFN with <code>N</code> parallel FFNs ("experts") and a <strong>router</strong> that sends each
+token to only the top-<code>k</code> of them (typically <code>k=1</code> or <code>2</code>). The model now has <code>N×</code> the parameters
+but only ~<code>k/N×</code> the FLOPs per token — you get more capacity per unit of compute, at the cost of
+memory (all experts must be resident) and the engineering of routing + load balancing. Switch
+Transformer (2021) proved this scales to a trillion parameters; DeepSeekMoE (2024) added the
+<strong>shared expert</strong> idea (one always-on expert for common knowledge, routed experts specialize),
+which is the modern recipe.</p>
+<h2 id="the-problem-before">The problem before</h2>
+<p>Scaling laws (4.1) say: more parameters + more data = better models, <em>but</em> the cost of a dense
+model scales with its parameter count — a 1T-parameter dense model does 1T-parameter-worth of
+FLOPs per token, which is unaffordable. The question: can you get the <em>capacity</em> of a 1T-parameter
+model at the <em>compute</em> of a 100B-parameter one?</p>
+<p><strong>Conditional computation</strong> is the answer: have many parameters, but only <em>use</em> a few per token.
+This had been proposed (Jacobs 1991, Bengio 2013) but never made to work well at scale. Shazeer
+2017 was the first clean, scalable formulation.</p>
+<h2 id="what-it-accomplished-each-paper">What it accomplished (each paper)</h2>
+<h3 id="sparse-moe-shazeer-2017">Sparse MoE (Shazeer 2017)</h3>
+<ul>
+<li>Defined the modern MoE layer: <code>N</code> experts, a router producing a softmax over experts, top-<code>k</code>
+  gating, <strong>noisy</strong> top-k for exploration.</li>
+<li>Introduced the <strong>load-balancing loss</strong> — an auxiliary term that penalizes uneven expert usage,
+  without which training collapses (a few experts get all the traffic, the rest atrophy).</li>
+<li>Scaled LSTMs to 137B parameters (huge at the time) with 6× training speedup vs dense.</li>
+</ul>
+<h3 id="gshard-2020">GShard (2020)</h3>
+<ul>
+<li>Brought MoE to Transformers and, crucially, to <strong>distributed training</strong>: showed how to shard
+  experts across devices (one expert per core, tokens all-to-all'd to their assigned expert) so
+  the model fits on a TPU pod.</li>
+<li>Established the recipe for trillion-scale <em>translation</em> models. The "GShard" topology
+  (expert-parallel sharding) is still how every MoE is trained today.</li>
+</ul>
+<h3 id="switch-transformer-2021">Switch Transformer (2021)</h3>
+<ul>
+<li>Simplified to <strong>top-1 routing</strong> (each token goes to exactly one expert). Counterintuitively,
+  this is <em>better</em> than top-2: simpler routing, less communication, and the saved FLOPs can go
+  into more experts.</li>
+<li>Scaled to 1T parameters, 4× faster pretraining than the T5 dense baseline at equal FLOPs.</li>
+<li>Made MoE <em>practical</em> for general language modeling, not just translation. Everything since is a
+  refinement.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="the-moe-layer-replacing-the-ffn">The MoE layer (replacing the FFN)</h3>
+<p>Given input <code>x ∈ ℝ^{T×d_model}</code> (the residual stream after the attention sublayer):</p>
+<div class="codehilite"><pre><span></span><code>router logits:  g = x · W_g        ∈ ℝ^{T×N}      (W_g ∈ ℝ^{d_model×N})
+router probs:   p = softmax(g)     ∈ ℝ^{T×N}
+select top-k:   for each token t, pick the k experts with highest p_t
+output:         y_t = Σ_{i ∈ top-k(t)}  p_t,i · FFN_i(x_t)
+</code></pre></div>
+
+<p>So each token is processed by <code>k</code> of the <code>N</code> experts, weighted by their router probability. The
+attention sublayer is <strong>unchanged</strong> — only the FFN is replaced.</p>
+<p><strong>Parameters vs FLOPs.</strong> With <code>N</code> experts each of width <code>d_ff</code>, the layer has <code>N ×</code> the FFN
+parameters, but each token only invokes <code>k</code> of them, so per-token FLOPs are <code>k/N ×</code> the dense
+equivalent. A typical config: <code>N=8, k=2</code> → 8× parameters, 1× FLOPs (roughly — plus the always-on
+shared expert, see below).</p>
+<h3 id="load-balancing-the-hard-part">Load balancing (the hard part)</h3>
+<p>The router is differentiable via softmax, but if expert 3 gets slightly more traffic early in
+training, it learns faster → gets even more traffic → a feedback loop leaves the other experts
+undertrained ("expert collapse"). Two fixes:</p>
+<ol>
+<li>
+<p><strong>Auxiliary loss</strong> (Shazeer 2017, Switch, GShard). Add a term that minimizes the variance of
+   per-expert traffic:
+   <code>L_aux = N · Σ_i  f_i · P_i</code>
+   where <code>f_i</code> = fraction of tokens routed to expert <code>i</code>, <code>P_i</code> = average router prob for expert
+   <code>i</code>. This pushes toward uniform usage. Weighted by a small coefficient (e.g. 0.01). It works,
+   but it's a gradient-interfering hack and the coefficient needs tuning.</p>
+</li>
+<li>
+<p><strong>Auxiliary-loss-free balancing</strong> (DeepSeek-V3, 3.1). Don't add a loss. Instead, <strong>bias each
+   expert's router score</strong> by a term proportional to its recent average usage: experts that have
+   been used a lot get a negative bias (so fewer tokens pick them), under-used experts get a
+   positive bias. The bias is a running statistic, not a gradient-trainable parameter. This
+   achieves balance <em>without</em> any loss-term gradient interference. It is the 2024+ default.</p>
+</li>
+</ol>
+<h3 id="the-shared-expert-idea-deepseekmoe-2024">The shared-expert idea (DeepSeekMoE 2024)</h3>
+<p>A subtle problem with vanilla MoE: the router will route similar tokens to the same expert, but
+<em>all</em> tokens need some "common" processing (basic syntax, frequent-word knowledge). With pure
+routing, this common knowledge gets duplicated across experts (wasting capacity) or unevenly
+distributed.</p>
+<p><strong>DeepSeekMoE's fix</strong>: keep one (or a few) experts <strong>always on</strong> — the "shared expert" — and
+route only the <em>specialized</em> computation:</p>
+<div class="codehilite"><pre><span></span><code>y_t = SharedFFN(x_t)  +  Σ_{i ∈ top-k(t)}  p_t,i · RoutedFFN_i(x_t)
+</code></pre></div>
+
+<p>The shared expert handles common patterns; routed experts genuinely specialize. Empirically this
+gives better quality per active FLOP and is the recipe in DeepSeek-V2/V3, Qwen2.5-MoE, GLM-4.5,
+and others.</p>
+<h3 id="fine-grained-experts-the-other-deepseekmoe-idea">Fine-grained experts (the other DeepSeekMoE idea)</h3>
+<p>Instead of <code>N=8</code> fat experts, use <code>N=64</code> small ones (each <code>1/8</code> the size) and route to <code>k=8</code> of
+them. Same total params and active params, but more combinations → finer-grained specialization.
+Often combined with shared experts.</p>
+<h2 id="architecture-diff">Architecture diff</h2>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Experts</th>
+<th>Per-token active</th>
+<th>Load balancing</th>
+<th>Quality per FLOP</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dense FFN</td>
+<td>1</td>
+<td>1</td>
+<td>n/a</td>
+<td>1.0× (baseline)</td>
+<td>small models, dense Llama/Qwen</td>
+</tr>
+<tr>
+<td>Sparse MoE (Shazeer / Switch)</td>
+<td>N (e.g. 64)</td>
+<td>top-1 or top-2</td>
+<td>aux loss</td>
+<td>~2–4× better</td>
+<td>Switch, GShard, Mixtral</td>
+</tr>
+<tr>
+<td><strong>Shared + fine-grained MoE</strong></td>
+<td>shared + N small routed</td>
+<td>shared + top-k</td>
+<td><strong>aux-loss-free (DeepSeek)</strong></td>
+<td><strong>best</strong></td>
+<td><strong>DeepSeek-V2/V3, Qwen2.5-MoE, GLM-4.5</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>MoE is how flagships hit 100B–1T+ parameters at affordable training/serve cost.</strong> DeepSeek-V3
+  is 671B total / 37B active; Qwen2.5-MoE is similar; GLM-4.5 is in this regime. Without MoE, a
+  671B dense model would be uneconomic to train or serve.</li>
+<li><strong>The "conditional computation" thesis is now mainstream.</strong> It's not just for FFNs — the
+  same idea (route to a subset of parameters) appears in long-context attention (sliding-window +
+  global experts in MiniMax-01, 3.5), in MoE <em>vision</em> models, and in routing for reasoning
+  ("which skill to invoke").</li>
+<li><strong>DeepSeek's two refinements</strong> — shared experts and aux-loss-free balancing — are the most
+  copied MoE ideas of 2024. They made MoE <em>reliable</em> enough to ship in open flagships. The
+  through-line from Switch (2021) to DeepSeek-V3 (2024) is "make the routing both smarter
+  (shared expert) and more stable (no aux loss)."</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>Switch Transformer's speedup-vs-dense-at-equal-FLOPs reproduces in open re-implementations.</li>
+<li>DeepSeekMoE's shared-expert improvement reproduces in small-scale ablations; the aux-loss-free
+  balancing's stability advantage is harder to verify without large-scale training, but the
+  published recipes (and the fact that everyone adopted them) are strong evidence.</li>
+<li>A persistent caveat: MoE models are <strong>harder to serve</strong> than dense ones (all experts must be
+  in memory; expert-parallelism adds communication). Some 2024 "we serve it dense" narratives
+  (e.g. reports that Mixtral was distilled to dense for some deployments) are real trade-offs,
+  not defeats of the MoE idea.</li>
+</ul>
+<h2 id="figures">Figures</h2>
+<ul>
+<li><a href="../../assets/svg/mixture-of-experts.svg"><code>mixture-of-experts.svg</code></a> — dense FFN vs sparse MoE
+  vs shared-expert MoE, plus the two load-balancing approaches.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The FFN being replaced: <a href="../../01-foundations/02-transformer-anatomy/README.html">Transformer anatomy (1.0)</a>,
+  <a href="../04-activation-functions/README.html">SwiGLU (2.2)</a>.</li>
+<li>MoE in flagship context: <a href="../../03-lab-architectures/02-deepseek/README.html">DeepSeek V2/V3 (3.1)</a>,
+  <a href="../../03-lab-architectures/04-qwen/README.html">Qwen (3.3)</a>, <a href="../../03-lab-architectures/06-glm/README.html">GLM-4.5 (3.6)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

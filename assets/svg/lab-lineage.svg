@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 880" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12">
+  <title>Lab model lineage &amp; innovation map (2017–2026)</title>
+  <desc>Evolution paths of the seven labs' flagship models, with each model's headline architectural innovation marked. Horizontal = time (2017→2026); vertical swimlanes = labs. Cross-lane arrows = idea adoption (e.g. MLA spreading from DeepSeek, hybrid attention converging across MiniMax/NVIDIA/GLM/Kimi, unified thinking-mode converging across Qwen/NVIDIA/GLM).</desc>
+
+  <defs>
+    <marker id="la" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#1f2937"/>
+    </marker>
+    <marker id="laRed" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="laBlue" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <text x="550" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Lab Model Lineage &amp; Innovation Map (2017–2026)
+  </text>
+  <text x="550" y="46" text-anchor="middle" font-size="12" fill="#475569">
+    Time → left to right. Labs in swimlanes. ★ = headline innovation. Red dashed arrows = idea adoption across labs.
+  </text>
+
+  <!-- time axis -->
+  <line x1="170" y1="820" x2="1080" y2="820" stroke="#94a3b8" stroke-width="1"/>
+  <g font-size="11" fill="#64748b" text-anchor="middle">
+    <text x="220" y="840">2017–19</text>
+    <text x="370" y="840">2020–21</text>
+    <text x="520" y="840">2022</text>
+    <text x="640" y="840">2023</text>
+    <text x="740" y="840">2024</text>
+    <text x="860" y="840">2025</text>
+    <text x="1000" y="840">2026</text>
+  </g>
+
+  <!-- swimlane labels -->
+  <g font-size="12" font-weight="700">
+    <text x="40" y="120" fill="#1e3a8a">Google</text>
+    <text x="40" y="230" fill="#7c2d12">DeepSeek</text>
+    <text x="40" y="340" fill="#14532d">Qwen</text>
+    <text x="40" y="450" fill="#4c1d95">NVIDIA</text>
+    <text x="40" y="560" fill="#9a3412">MiniMax</text>
+    <text x="40" y="670" fill="#0f172a">GLM</text>
+    <text x="40" y="780" fill="#be185d">Moonshot</text>
+  </g>
+
+  <!-- lane separators -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 3">
+    <line x1="170" y1="170" x2="1080" y2="170"/>
+    <line x1="170" y1="280" x2="1080" y2="280"/>
+    <line x1="170" y1="390" x2="1080" y2="390"/>
+    <line x1="170" y1="500" x2="1080" y2="500"/>
+    <line x1="170" y1="610" x2="1080" y2="610"/>
+    <line x1="170" y1="720" x2="1080" y2="720"/>
+  </g>
+
+  <!-- =========== GOOGLE lane =========== -->
+  <g>
+    <rect x="190" y="95" width="90" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="235" y="113" text-anchor="middle" font-weight="700">Transformer</text>
+    <text x="235" y="128" text-anchor="middle" font-size="10">2017 · ★attn</text>
+    <line x1="280" y1="115" x2="370" y2="115" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="370" y="95" width="90" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="415" y="113" text-anchor="middle" font-weight="700">T5 / BERT</text>
+    <text x="415" y="128" text-anchor="middle" font-size="10">2019/18</text>
+    <line x1="460" y1="115" x2="510" y2="115" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="510" y="95" width="90" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="555" y="113" text-anchor="middle" font-weight="700">PaLM</text>
+    <text x="555" y="128" text-anchor="middle" font-size="10">2022 · ★parallel FFN</text>
+    <line x1="600" y1="115" x2="640" y2="115" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="640" y="95" width="90" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="685" y="113" text-anchor="middle" font-weight="700">Chinchilla</text>
+    <text x="685" y="128" text-anchor="middle" font-size="10">2022 · ★20 tok/param</text>
+    <line x1="730" y1="115" x2="770" y2="115" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="770" y="95" width="110" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="825" y="113" text-anchor="middle" font-weight="700">Gemini 1.0/1.5</text>
+    <text x="825" y="128" text-anchor="middle" font-size="10">2023 · ★native MM, 1M ctx</text>
+  </g>
+
+  <!-- =========== DEEPSEEK lane =========== -->
+  <g>
+    <rect x="710" y="205" width="90" height="40" rx="6" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+    <text x="755" y="223" text-anchor="middle" font-weight="700">DeepSeek-V2</text>
+    <text x="755" y="238" text-anchor="middle" font-size="10">2024 · ★MLA</text>
+    <line x1="800" y1="225" x2="840" y2="225" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="840" y="205" width="90" height="40" rx="6" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+    <text x="885" y="223" text-anchor="middle" font-weight="700">DeepSeek-V3</text>
+    <text x="885" y="238" text-anchor="middle" font-size="10">2024 · ★aux-free MoE+MTP</text>
+    <line x1="930" y1="225" x2="970" y2="225" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="840" y="255" width="90" height="34" rx="6" fill="#fde68a" stroke="#b45309"/>
+    <text x="885" y="277" text-anchor="middle" font-weight="700">DeepSeek-R1</text>
+    <text x="975" y="272" font-size="10" fill="#b45309">2025 · ★GRPO RL→reasoning</text>
+    <line x1="885" y1="245" x2="885" y2="255" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="970" y="205" width="100" height="40" rx="6" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+    <text x="1020" y="223" text-anchor="middle" font-weight="700">DeepSeek-V3.2</text>
+    <text x="1020" y="238" text-anchor="middle" font-size="10">2025 · ★DSA sparse attn</text>
+    <line x1="1020" y1="245" x2="1020" y2="258" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="970" y="258" width="100" height="40" rx="6" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+    <text x="1020" y="276" text-anchor="middle" font-weight="700">DeepSeek-V4</text>
+    <text x="1020" y="291" text-anchor="middle" font-size="10">2026 · ★CSA+HCA, Muon, mHC</text>
+  </g>
+
+  <!-- =========== QWEN lane =========== -->
+  <g>
+    <rect x="640" y="315" width="90" height="40" rx="6" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="685" y="333" text-anchor="middle" font-weight="700">Qwen</text>
+    <text x="685" y="348" text-anchor="middle" font-size="10">2023</text>
+    <line x1="730" y1="335" x2="770" y2="335" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="770" y="315" width="90" height="40" rx="6" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="815" y="333" text-anchor="middle" font-weight="700">Qwen2/2.5</text>
+    <text x="815" y="348" text-anchor="middle" font-size="10">2024 · GQA+MoE</text>
+    <line x1="860" y1="335" x2="900" y2="335" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="900" y="315" width="100" height="40" rx="6" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+    <text x="950" y="333" text-anchor="middle" font-weight="700">Qwen3</text>
+    <text x="950" y="348" text-anchor="middle" font-size="10">2025 · ★unified think mode</text>
+  </g>
+
+  <!-- =========== NVIDIA lane =========== -->
+  <g>
+    <rect x="770" y="425" width="100" height="40" rx="6" fill="#ddd6fe" stroke="#6d28d9"/>
+    <text x="820" y="443" text-anchor="middle" font-weight="700">Nemotron-4</text>
+    <text x="820" y="458" text-anchor="middle" font-size="10">2024 · synth-data align</text>
+    <line x1="870" y1="445" x2="910" y2="445" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="910" y="415" width="95" height="34" rx="6" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="957" y="433" text-anchor="middle" font-weight="700">Nemotron-H</text>
+    <text x="957" y="447" text-anchor="middle" font-size="10">2025 · ★Mamba hybrid</text>
+
+    <rect x="910" y="455" width="95" height="34" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+    <text x="957" y="473" text-anchor="middle" font-weight="700">Llama-Nemotron</text>
+    <text x="957" y="487" text-anchor="middle" font-size="10">2025 · reasoning toggle</text>
+  </g>
+
+  <!-- =========== MINIMAX lane =========== -->
+  <g>
+    <rect x="860" y="535" width="120" height="40" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+    <text x="920" y="553" text-anchor="middle" font-weight="700">MiniMax-01</text>
+    <text x="920" y="568" text-anchor="middle" font-size="10">2025 · ★Lightning (linear) attn</text>
+    <line x1="980" y1="555" x2="1000" y2="555" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="1000" y="535" width="95" height="40" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
+    <text x="1047" y="553" text-anchor="middle" font-weight="700">MiniMax-M3</text>
+    <text x="1047" y="568" text-anchor="middle" font-size="10">2026 · ★MSA sparse attn</text>
+  </g>
+
+  <!-- =========== GLM lane =========== -->
+  <g>
+    <rect x="710" y="645" width="90" height="40" rx="6" fill="#e0e7ff" stroke="#4338ca"/>
+    <text x="755" y="663" text-anchor="middle" font-weight="700">ChatGLM</text>
+    <text x="755" y="678" text-anchor="middle" font-size="10">2023</text>
+    <line x1="800" y1="665" x2="840" y2="665" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="840" y="645" width="90" height="40" rx="6" fill="#e0e7ff" stroke="#4338ca"/>
+    <text x="885" y="663" text-anchor="middle" font-weight="700">GLM-4</text>
+    <text x="885" y="678" text-anchor="middle" font-size="10">2024</text>
+    <line x1="930" y1="665" x2="970" y2="665" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="970" y="645" width="90" height="40" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+    <text x="1015" y="663" text-anchor="middle" font-weight="700">GLM-4.5</text>
+    <text x="1015" y="678" text-anchor="middle" font-size="10">2025 · ★hybrid reasoning</text>
+    <line x1="1015" y1="685" x2="1015" y2="695" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="970" y="695" width="90" height="30" rx="6" fill="#c7d2fe" stroke="#4338ca"/>
+    <text x="1015" y="714" text-anchor="middle" font-weight="700">GLM-5</text>
+    <text x="1015" y="724" text-anchor="middle" font-size="9">2026 · ★adopts DSA, async RL</text>
+  </g>
+
+  <!-- =========== MOONSHOT lane =========== -->
+  <g>
+    <rect x="840" y="755" width="90" height="40" rx="6" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+    <text x="885" y="773" text-anchor="middle" font-weight="700">Kimi K1.5</text>
+    <text x="885" y="788" text-anchor="middle" font-size="10">2025 · ★RL scaling</text>
+    <line x1="930" y1="775" x2="970" y2="775" stroke="#1f2937" stroke-width="1.2" marker-end="url(#la)"/>
+
+    <rect x="970" y="745" width="90" height="34" rx="6" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+    <text x="1015" y="763" text-anchor="middle" font-weight="700">Kimi K2</text>
+    <text x="1015" y="777" text-anchor="middle" font-size="10">2025 · ★MuonClip</text>
+
+    <rect x="970" y="785" width="90" height="30" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+    <text x="1015" y="804" text-anchor="middle" font-weight="700">Kimi Linear</text>
+    <text x="1060" y="804" font-size="9" fill="#be185d">★KDA</text>
+  </g>
+
+  <!-- =========== CROSS-LANE IDEA ADOPTION ARROWS (red dashed) =========== -->
+  <!-- MLA spreading from DeepSeek-V2 to Kimi Linear -->
+  <path d="M 755 245 Q 600 400 700 785" fill="none" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#laRed)"/>
+  <text x="560" y="470" font-size="10" fill="#b91c1c" font-style="italic">MLA adopted by Kimi Linear</text>
+
+  <!-- hybrid attention converging: MiniMax-01 -> Nemotron-H, GLM, Kimi Linear -->
+  <path d="M 920 535 Q 935 490 957 449" fill="none" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#laRed)"/>
+  <text x="855" y="492" font-size="10" fill="#b91c1c" font-style="italic">hybrid-attn converges</text>
+
+  <!-- unified thinking mode: DeepSeek-R1 -> Qwen3, Llama-Nemotron, GLM-4.5 -->
+  <path d="M 930 272 Q 940 300 950 315" fill="none" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#laBlue)"/>
+  <text x="820" y="300" font-size="10" fill="#1d4ed8" font-style="italic">reasoning RL → unified think-mode</text>
+
+  <!-- agentic-data-synth + RL: DeepSeek-V3.2 -> Kimi K2, GLM-4.5 -->
+  <path d="M 1020 245 Q 1070 500 1015 645" fill="none" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#laRed)"/>
+  <text x="1040" y="440" font-size="10" fill="#b91c1c" font-style="italic" transform="rotate(90 1040 440)">agentic-RL post-train</text>
+
+  <!-- Chinchilla scaling law influence (everywhere) -->
+  <path d="M 685 135 Q 680 350 755 645" fill="none" stroke="#b91c1c" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#laRed)" opacity="0.6"/>
+  <text x="610" y="400" font-size="10" fill="#b91c1c" font-style="italic" opacity="0.7">Chinchilla 20 tok/param → overtraining</text>
+
+  <!-- NEW 2026 arrows -->
+  <!-- DSA: DeepSeek-V3.2 -> GLM-5 (explicit adoption per GLM-5 abstract) -->
+  <path d="M 1020 245 Q 1085 450 1015 695" fill="none" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#laBlue)"/>
+  <text x="1080" y="470" font-size="10" fill="#15803d" font-style="italic" transform="rotate(90 1080 470)">DSA adopted by GLM-5</text>
+
+  <!-- Muon optimizer: Kimi K2 -> DeepSeek-V4 -->
+  <path d="M 1015 745 Q 1015 500 1020 298" fill="none" stroke="#be185d" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#laRed)"/>
+  <text x="945" y="520" font-size="10" fill="#be185d" font-style="italic" transform="rotate(-90 945 520)">Muon optimizer (K2→V4)</text>
+
+  <!-- sparse attention for 1M ctx: DeepSeek-V4 <-> MiniMax-M3 convergence -->
+  <path d="M 1047 555 Q 1080 420 1047 298" fill="none" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#laBlue)"/>
+  <text x="1075" y="430" font-size="10" fill="#1d4ed8" font-style="italic" transform="rotate(90 1075 430)">sparse-attn 1M ctx converges</text>
+</svg>

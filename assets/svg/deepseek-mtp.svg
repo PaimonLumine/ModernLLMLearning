@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>DeepSeek Multi-Token Prediction (MTP)</title>
+  <desc>Standard next-token prediction trains one prediction per position. MTP adds extra 'lookahead' heads: at position t the model predicts tokens t+1, t+2, ..., t+k simultaneously using the same trunk plus k cheap sequential heads. This improves training signal (more loss per FLOP), data efficiency, and can be used at inference for speculative decoding. Each depth d head takes the previous depth's hidden state + the previous predicted token.</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Multi-Token Prediction (MTP) — DeepSeek-V3 / GLM-4.5
+  </text>
+  <text x="500" y="48" text-anchor="middle" font-size="12" fill="#475569">
+    Predict k tokens ahead per position, not just 1. Better training signal + speculative-decoding headroom.
+  </text>
+
+  <!-- Standard NTP -->
+  <g transform="translate(30,80)">
+    <rect x="0" y="0" width="440" height="320" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="220" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">Standard Next-Token Prediction (NTP)</text>
+
+    <rect x="20" y="50" width="400" height="40" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="220" y="75" text-anchor="middle">Transformer trunk → hidden h_t  (one per position)</text>
+
+    <rect x="20" y="110" width="400" height="40" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="220" y="135" text-anchor="middle">LM head:  p(x_{t+1} | x_{≤t})</text>
+
+    <text x="220" y="175" text-anchor="middle" font-size="12" fill="#475569">Loss = CE on token t+1, per position t.</text>
+    <text x="220" y="195" text-anchor="middle" font-size="12" fill="#475569">1 prediction per forward pass per position.</text>
+
+    <text x="20" y="235" font-size="11" fill="#b91c1c">• Lots of compute spent producing h_t</text>
+    <text x="20" y="253" font-size="11" fill="#b91c1c">• Only ONE token of supervision harvested</text>
+    <text x="20" y="271" font-size="11" fill="#b91c1c">• Inference: must re-run trunk per token (no spec)</text>
+    <text x="20" y="295" font-size="11" fill="#475569">Used by: every classic LM (GPT, Llama, …)</text>
+  </g>
+
+  <!-- MTP -->
+  <g transform="translate(530,80)">
+    <rect x="0" y="0" width="440" height="420" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="220" y="24" text-anchor="middle" font-weight="700" fill="#14532d">Multi-Token Prediction (MTP), depth D</text>
+
+    <rect x="20" y="50" width="400" height="40" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="220" y="75" text-anchor="middle">Shared Transformer trunk → h_t  (depth 0)</text>
+
+    <!-- depth 1 -->
+    <rect x="20" y="105" width="400" height="50" rx="5" fill="#86efac" stroke="#15803d"/>
+    <text x="220" y="125" text-anchor="middle" font-weight="700">MTP head depth 1:</text>
+    <text x="220" y="143" text-anchor="middle" font-size="11">h_t^{(1)} = MTPBlock( h_t, embed(x_{t+1}) )  → p(x_{t+2})</text>
+
+    <!-- depth 2 -->
+    <rect x="20" y="165" width="400" height="50" rx="5" fill="#86efac" stroke="#15803d"/>
+    <text x="220" y="185" text-anchor="middle" font-weight="700">MTP head depth 2:</text>
+    <text x="220" y="203" text-anchor="middle" font-size="11">h_t^{(2)} = MTPBlock( h_t^{(1)}, embed(x_{t+2}) )  → p(x_{t+3})</text>
+
+    <text x="220" y="240" text-anchor="middle" font-size="11" fill="#475569">… up to depth D (D=1 in DeepSeek-V3).</text>
+    <text x="220" y="258" text-anchor="middle" font-size="11" fill="#475569">Each depth is a SMALL block (1 layer) + shared LM head.</text>
+
+    <text x="20" y="290" font-size="12" fill="#0f172a" font-weight="700">Training:</text>
+    <text x="20" y="308" font-size="11" fill="#15803d">• D+1 predictions per position (deeper supervision)</text>
+    <text x="20" y="326" font-size="11" fill="#15803d">• More loss signal per trunk FLOP → better data efficiency</text>
+    <text x="20" y="344" font-size="11" fill="#15803d">• Forces the trunk to plan ahead (representation quality ↑)</text>
+
+    <text x="20" y="372" font-size="12" fill="#0f172a" font-weight="700">Inference:</text>
+    <text x="20" y="390" font-size="11" fill="#15803d">• MTP heads are a built-in speculative-decoding draft model</text>
+    <text x="20" y="408" font-size="11" fill="#15803d">• Or just drop them and use the depth-0 head (default serve)</text>
+  </g>
+
+  <!-- bottom -->
+  <g transform="translate(30,520)">
+    <rect x="0" y="0" width="940" height="30" rx="6" fill="#fff7ed" stroke="#c2410c"/>
+    <text x="470" y="20" text-anchor="middle" font-size="12" fill="#9a3412">
+      Origin: Gloeckle et al. 2024 ("Better &amp; Faster LLMs via Multi-token Prediction"). Adopted in DeepSeek-V3, GLM-4.5, and likely more 2025+ flagships.
+    </text>
+  </g>
+</svg>

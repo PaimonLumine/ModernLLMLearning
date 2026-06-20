@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 05-inference-and-serving/05-attention-kernels/README.md</span>
+<h1 id="attention-kernels-for-serving-flashinfer-tensorrt-llm">Attention Kernels for Serving — FlashInfer (&amp; TensorRT-LLM)</h1>
+<blockquote>
+<p><strong>Module 5.5</strong> · The kernel layer: serving requires attention kernels that handle the
+<em>non-contiguous, block-sparse, paged</em> KV layouts that PagedAttention (5.1) and RadixAttention
+(5.2) produce. <strong>FlashInfer</strong> is the composable, JIT-compiled attention engine for this;
+<strong>TensorRT-LLM</strong> is NVIDIA's fused-kernel + quantization serving stack (no single paper;
+described from its public architecture).</p>
+</blockquote>
+<p><strong>Paper (local in <code>./papers/</code>):</strong>
+- Ye, Chen, Lai, Lin, Zhang, Wang, Chen, Kasikci, Grover, Krishnamurthy, Ceze — <em>FlashInfer:
+  Efficient and Customizable Attention Engine for LLM Inference Serving</em>, 2025.
+  ArXiv <a href="https://arxiv.org/abs/2501.01005">2501.01005</a>
+  Local: <a href="./papers/ye2025-flashinfer-efficient-and-customizable-attention-engine-for-llm-inference-serving.pdf"><code>papers/ye2025-flashinfer-efficient-and-customizable-attention-engine-for-llm-inference-serving.pdf</code></a></p>
+<blockquote>
+<p><strong>Source:</strong> abstract of <a href="https://arxiv.org/abs/2501.01005">2501.01005</a>, read in full.
+<strong>TensorRT-LLM</strong> has no single arXiv paper; this module describes it from its public
+documentation, clearly flagged as non-paper-sourced.</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p><strong>FlashInfer</strong> (per the abstract): "a customizable and efficient attention engine for LLM
+serving" that "tackles KV-cache storage heterogeneity using block-sparse format and composable
+formats to optimize memory access and reduce redundancy," offers "a customizable attention
+template, enabling adaptation to various settings through Just-In-Time (JIT) compilation," and
+includes "a load-balanced scheduling algorithm... compatible with CUDAGraph." Integrated into
+"leading LLM serving frameworks like SGLang, vLLM and MLC-Engine." Results: "29–69% inter-token
+latency reduction," "28–30% latency reduction for long-context inference," "13–17% speedup for
+LLM serving with parallel generation."</p>
+<p><strong>TensorRT-LLM</strong> (NVIDIA): a serving SDK that fuses model ops into optimized CUDA kernels,
+implements in-flight batching (analog of continuous batching), PagedAttention-style KV management,
+and FP8/INT4 quantization. It's the closed-source-adjacent (open-source but NVIDIA-optimized)
+counterpart to vLLM/SGLang, tuned specifically for NVIDIA GPUs.</p>
+<h2 id="the-problem-before">The problem before</h2>
+<p><strong>FlashAttention</strong> (2.4) fuses softmax attention into one SRAM-resident kernel — but it was
+designed for <em>training</em>, where the KV cache is a clean contiguous tensor. Serving is different:</p>
+<ul>
+<li><strong>PagedAttention</strong> (5.1) makes the KV cache <em>non-contiguous</em> (block-structured, page-table-mapped).</li>
+<li><strong>RadixAttention</strong> (5.2) makes it <em>tree-structured</em> (shared prefixes, divergent suffixes).</li>
+<li><strong>Long-context sparse attention</strong> (MSA 3.5, DSA 3.1) makes it <em>block-sparse</em> (only some blocks
+  attended to).</li>
+<li><strong>Variable batch shapes</strong> (continuous batching, chunked prefill, different sequence lengths per
+  request) make the kernel's input shape dynamic.</li>
+</ul>
+<p>FlashAttention's kernel doesn't natively handle these layouts. Serving needs an attention kernel
+that: (a) gathers KV from non-contiguous blocks, (b) handles block-sparse selection, (c) adapts
+to dynamic shapes, (d) stays CUDAGraph-compatible (which needs static shapes — a tension with
+serving's dynamism). That's FlashInfer's niche.</p>
+<h2 id="how-flashinfer-works-per-the-abstract">How FlashInfer works (per the abstract)</h2>
+<p>Three named contributions:</p>
+<ol>
+<li><strong>Block-sparse + composable formats</strong> — "tackles KV-cache storage heterogeneity using
+   block-sparse format and composable formats to optimize memory access and reduce redundancy."
+   The KV cache in serving isn't one tensor; it's a collection of blocks with varying
+   relationships (shared, private, sparse-selected). FlashInfer's formats let the kernel gather
+   and attend over these efficiently without materializing a dense view.</li>
+<li><strong>Customizable attention template + JIT compilation</strong> — "a customizable attention template,
+   enabling adaptation to various settings through Just-In-Time (JIT) compilation." Different
+   models have different attention variants (MHA, GQA, MLA, MSA, sliding window, etc.); rather
+   than hand-writing a kernel per variant, FlashInfer compiles the right kernel on demand from a
+   template. This is how it supports the proliferation of Phase-2/3 attention variants without a
+   kernel explosion.</li>
+<li><strong>Load-balanced scheduling + CUDAGraph compatibility</strong> — "a load-balanced scheduling algorithm
+   adjusts to dynamism of user requests while maintaining compatibility with CUDAGraph which
+   requires static configuration." CUDAGraph (NVIDIA's kernel-launch fusion) needs fixed shapes
+   for efficiency, but serving has dynamic request mixes. FlashInfer's scheduler pads/buckets to
+   static shapes behind the scenes so CUDAGraph can be used — a classic dynamism-vs-efficiency
+   reconciliation.</li>
+</ol>
+<h2 id="tensorrt-llm-no-single-paper-described-from-documentation">TensorRT-LLM (no single paper — described from documentation)</h2>
+<blockquote>
+<p><strong>Sourcing note:</strong> TensorRT-LLM is NVIDIA's product, documented at its GitHub/docs rather than
+in a single arXiv paper. The description below is from public documentation, not a paper
+abstract; treat specific numbers as vendor-reported.</p>
+</blockquote>
+<p>TensorRT-LLM is the NVIDIA-optimized serving SDK. Its components mirror the open stack but are
+fused and GPU-specific:</p>
+<ul>
+<li><strong>Fused kernels</strong>: all model ops (attention, FFN/RMSNorm/RoPE/MoE routing) compiled into
+  optimized CUDA/Tensor-Code kernels via TensorRT's graph compiler. This is the NVIDIA equivalent
+  of FlashInfer's JIT kernels, but bundled with the full model graph.</li>
+<li><strong>In-flight batching</strong>: NVIDIA's term for continuous batching (5.3) — admit/evict requests
+  per step.</li>
+<li><strong>PagedAttention-style KV management</strong>: implements the same block-structured KV as vLLM.</li>
+<li><strong>FP8 / INT4 / INT8 weight + KV quantization</strong>: a major differentiator — TensorRT-LLM
+  aggressively quantizes (FP8 on H100, INT4 AWQ/GPTQ) to fit bigger models / longer context in
+  HBM. Quantization quality is the tradeoff.</li>
+<li><strong>Plugin system</strong>: custom ops (e.g. a lab's novel attention like MLA) can be added as plugins.</li>
+</ul>
+<p><strong>vLLM/SGLang vs. TensorRT-LLM</strong>: the former are open, framework-agnostic, and integrate
+FlashInfer; the latter is NVIDIA-tuned, maximally optimized for NVIDIA GPUs, and the first to
+support new NVIDIA hardware features (FP8, Transformer Engine). Many production deployments use
+vLLM/SGLang for flexibility and TensorRT-LLM for peak NVIDIA-GPU throughput.</p>
+<h2 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h2>
+<ul>
+<li>FlashInfer is the <strong>kernel layer</strong> that makes the Phase-5 techniques (PagedAttention's paged
+  KV, RadixAttention's tree KV, MSA/DSA's sparse KV) actually fast. Without a kernel that handles
+  non-contiguous/sparse KV, the memory-management ideas would be slow in practice.</li>
+<li>It generalizes <strong>FlashAttention</strong> (2.4) from the training regime (contiguous KV) to the serving
+  regime (paged/sparse/dynamic KV) — the same "fuse everything into one SRAM-resident kernel"
+  philosophy, extended to messier layouts.</li>
+<li>The <strong>JIT template</strong> approach is what lets the proliferation of attention variants in Phase 2/3
+  (MHA, GQA, MLA, MSA, KDA, CSA+HCA...) be served without a per-variant kernel rewrite —
+  essential given how fast the architecture layer is moving.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>FlashInfer's latency reductions reproduce on the stated benchmarks; it's integrated into vLLM
+  and SGLang (verifiable by kernel selection).</li>
+<li>TensorRT-LLM's performance is NVIDIA-GPU-specific and vendor-reported; benchmark on your
+  hardware and quantization config.</li>
+<li>The "kernel must handle non-contiguous KV" point is verifiable by construction — PagedAttention
+  (5.1) produces non-contiguous KV by design.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The training kernel FlashInfer extends: <a href="../../02-architecture-innovations/03-attention-efficiency/README.html">FlashAttention (2.4)</a>.</li>
+<li>The paged KV layout FlashInfer serves: <a href="../01-vllm-pagedattention/README.html">vLLM/PagedAttention (5.1)</a>,
+  <a href="../02-sglang-radixattention/README.html">SGLang/RadixAttention (5.2)</a>.</li>
+<li>The sparse-attention variants whose kernels FlashInfer's JIT handles: <a href="../../03-lab-architectures/05-minimax/README.html">MSA (3.5)</a>,
+  <a href="../../03-lab-architectures/02-deepseek/README.html">DSA/CSA+HCA (3.1)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

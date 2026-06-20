@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 02-architecture-innovations/03-attention-efficiency/README.md</span>
+<h1 id="attention-efficiency-flashattention-mqa-gqa">Attention Efficiency — FlashAttention, MQA, GQA</h1>
+<blockquote>
+<p><strong>Module 2.4 ⭐</strong> · Two independent lines of work that together made long-context LLMs feasible:
+<strong>MQA/GQA</strong> shrink the KV cache (memory), <strong>FlashAttention</strong> fuses the attention kernel
+(bandwidth). Every Phase-3 model uses both.</p>
+</blockquote>
+<p><strong>Papers (local in <code>./papers/</code>):</strong>
+- Shazeer — <em>Fast Transformer Decoding: One Write-Head is All You Need</em>, 2019. ArXiv
+  <a href="https://arxiv.org/abs/1911.02150">1911.02150</a>  <em>(MQA)</em>
+- Ainslie, Lee-Thorp, de Jong, Zemlyanskiy, Lebrón, Sanghai — <em>GQA: Training Generalized
+  Multi-Query Transformer Models from Multi-Head Checkpoints</em>, EMNLP 2023. ArXiv
+  <a href="https://arxiv.org/abs/2305.13245">2305.13245</a>
+- Dao, Fu, Ermon, Rudra, Ré — <em>FlashAttention: Fast and Memory-Efficient Exact Attention with
+  IO-Awareness</em>, NeurIPS 2022. ArXiv <a href="https://arxiv.org/abs/2205.14135">2205.14135</a>
+- Dao — <em>FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</em>, 2023.
+  ArXiv <a href="https://arxiv.org/abs/2307.08691">2307.08691</a></p>
+<p><img alt="diagram" src="../../assets/svg/attention-efficiency.svg" /></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>Two bottlenecks limit attention at long context, and they have different fixes:</p>
+<ol>
+<li>
+<p><strong>KV-cache memory</strong> (decode-time). At step <code>t</code>, you store <code>K_{1:t}, V_{1:t}</code> for every head.
+   This is <code>O(T · d_kv · n_heads)</code> and dominates GPU memory at long context. <strong>MQA</strong> (Shazeer
+   2019): all query heads share <em>one</em> K/V head → <code>n_heads</code>× memory cut, small quality loss.
+   <strong>GQA</strong> (Ainslie 2023): share K/V across <em>groups</em> of query heads → interpolates between MHA and
+   MQA, <strong>matches MHA quality at a fraction of the memory</strong>. GQA is the universal 2023+ default.</p>
+</li>
+<li>
+<p><strong>HBM bandwidth</strong> (training and decode). Naive attention writes the <code>T×T</code> score matrix to
+   GPU main memory (HBM) and reads it back for the softmax — at <code>T=128k</code>, that's tens of GB per
+   head. <strong>FlashAttention</strong> (Dao 2022) fuses the whole <code>softmax(QKᵀ)V</code> into one kernel that never
+   materializes <code>T×T</code> in HBM, using <strong>tiling</strong> and an <strong>online softmax</strong>. Same math, exact result,
+   5–10× faster. FA-2 (2023) and FA-3 (2024) refined it.</p>
+</li>
+</ol>
+<h2 id="the-problem-before">The problem before</h2>
+<p>By 2019–2022 two things were breaking:</p>
+<ul>
+<li><strong>Decode memory.</strong> GPT-2/3 used full MHA (<code>n_kv_heads = n_heads</code>). At 32 heads, <code>d_kv=128</code>,
+  <code>T=2048</code>, the KV cache is ~100 MB per layer — fine at 2k context, but it scales linearly with
+  <code>T</code>, so 128k context means 6+ GB per layer, hundreds of GB per model. The model fits; the cache
+  doesn't.</li>
+<li><strong>Training speed.</strong> The <code>T×T</code> attention matrix is <code>O(T²)</code> memory and <code>O(T²·d)</code> HBM traffic.
+  Doubling context quadruples the cost, mostly in <em>memory bandwidth</em> (reading/writing <code>T×T</code>),
+  not FLOPs. GPUs were increasingly FLOP-rich but bandwidth-poor, so attention was
+  bandwidth-bound and underutilizing the hardware.</li>
+</ul>
+<h2 id="what-it-accomplished">What it accomplished</h2>
+<h3 id="mqa-shazeer-2019">MQA (Shazeer 2019)</h3>
+<ul>
+<li>Showed you can share one K/V head across all query heads with "small" quality degradation, and
+  a ~<code>n_heads</code>× KV-cache reduction. Used in PaLM, Falcon, StarCoder.</li>
+<li>The catch: the quality drop is real, and at the time it wasn't clear how to <em>get</em> an MQA model
+  without training from scratch.</li>
+</ul>
+<h3 id="gqa-ainslie-2023">GQA (Ainslie 2023)</h3>
+<ul>
+<li>Generalized MQA: instead of 1 KV head, use <code>n_kv_heads</code> ∈ <code>[1, n_heads]</code>. At <code>n_kv_heads=1</code>
+  it's MQA; at <code>n_kv_heads=n_heads</code> it's MHA. <strong>In between, you get most of the memory savings
+  with essentially no quality loss.</strong></li>
+<li>Crucially: showed you can <strong>uptrain</strong> — take an existing MHA checkpoint, average its K/V heads
+  into groups, and continue pretraining for a small fraction of the original cost. This is how
+  Llama-2-70B became GQA cheaply, and why GQA spread instantly.</li>
+<li><strong>GQA is the default.</strong> Llama-2/3, Mistral, Qwen2, DeepSeek (the softmax-attention part),
+  Gemma, … all use it.</li>
+</ul>
+<h3 id="flashattention-dao-2022-2023">FlashAttention (Dao 2022, 2023)</h3>
+<ul>
+<li>Delivered <strong>exact</strong> attention (no approximation — same bit-for-bit result as naive, modulo
+  floating-point), 5–10× faster, with much lower memory.</li>
+<li>The enabler of the long-context era: training on 8k–32k+ context became affordable, and
+  decoding at 100k+ context became possible.</li>
+<li>FA-2 (2023): better GPU work partitioning, ~2× over FA-1. FA-3 (2024): FP8 and async
+  pipelining, another ~2×. Each generation roughly doubled real-world attention throughput.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="part-1-mqa-gqa-sharing-kv-heads">Part 1 — MQA / GQA: sharing K/V heads</h3>
+<p>Recall (1.0, 1.1) that MHA computes <code>n_heads</code> parallel attentions, each with its own
+<code>d_k</code>-wide <code>Q_h, K_h, V_h</code>. The K and V for all heads must be cached during decoding.</p>
+<p><strong>MQA</strong> sets <code>n_kv_heads = 1</code>. There is one <code>K, V</code> (still <code>d_k</code>-wide) shared by all query heads.
+The Q-projection is unchanged; you just reuse the same K/V in every head's <code>softmax(Q_h Kᵀ)V</code>.</p>
+<p><strong>GQA</strong> sets <code>n_kv_heads = G</code> for some <code>1 ≤ G ≤ n_heads</code>. The <code>n_heads</code> query heads are split
+into <code>G</code> groups; all heads in a group share one K/V. <code>G = n_heads</code> recovers MHA; <code>G = 1</code> recovers
+MQA.</p>
+<p><strong>Memory savings.</strong> KV-cache size during decoding is:</p>
+<div class="codehilite"><pre><span></span><code>MHA:  T · d_kv · n_heads
+MQA:  T · d_kv · 1          (n_heads× smaller)
+GQA:  T · d_kv · n_kv_heads (n_heads / n_kv_heads × smaller)
+</code></pre></div>
+
+<p>For a typical Llama-3 setup (<code>n_heads=32, n_kv_heads=8, d_kv=128, T=128k</code>), GQA cuts the cache
+4× vs MHA — from ~16 GB/layer to ~4 GB/layer. That's the difference between "doesn't fit" and
+"fits."</p>
+<p><strong>Why it works (quality-wise).</strong> Post-hoc analysis of MHA models shows many K/V heads are highly
+redundant — they attend to similar things. Sharing them across groups loses little because there
+was little unique information in the duplicates to begin with. This is the same empirical
+observation, at the head level, that motivates DeepSeek's MLA (3.1) at the <em>dimension</em> level.</p>
+<p><strong>Uptraining (the GQA trick).</strong> Take an MHA checkpoint. For each group of <code>n_heads/G</code> K/V heads,
+average them into one. The model is now GQA but slightly degraded. Continue pretraining for ~5%
+of the original token budget; quality recovers to ≈ MHA. This is how the ecosystem converted
+existing MHA models to GQA without retraining from scratch.</p>
+<h3 id="part-2-flashattention-tiling-online-softmax">Part 2 — FlashAttention: tiling + online softmax</h3>
+<p>The naive algorithm:</p>
+<div class="codehilite"><pre><span></span><code>S = Q @ K.T            # T×T, written to HBM
+P = softmax(S, mask)   # T×T, read S from HBM, write P to HBM
+O = P @ V              # read P from HBM
+</code></pre></div>
+
+<p>Three HBM round-trips of a <code>T×T</code> matrix. At <code>T=128k</code>, <code>d=128</code>, <code>S</code> is ~16 GB per head — you
+cannot even fit it, and the read/write traffic dominates wall-clock.</p>
+<p><strong>FlashAttention's two ideas:</strong></p>
+<ol>
+<li>
+<p><strong>Tiling.</strong> Load Q, K, V in blocks small enough to fit in SRAM (the GPU's on-chip cache, ~20
+   MB vs 80 GB HBM). Compute partial scores <code>S_block = Q_block @ K_blockᵀ</code> <em>in SRAM</em>.</p>
+</li>
+<li>
+<p><strong>Online softmax</strong> (the key trick). Softmax needs a row-wise max for numerical stability, but
+   in tiled form you only see part of the row at a time. The online softmax algorithm maintains a
+   <em>running max</em> <code>m</code> and <em>running sum</em> <code>ℓ</code> per row, and <em>rescales</em> the accumulated output when a
+   new block pushes the max higher:</p>
+</li>
+</ol>
+<p><code>for each K_block, V_block:
+       S_block = Q_block @ K_blockᵀ              # SRAM
+       m_new   = max(m_old, rowmax(S_block))
+       O       = O * exp(m_old - m_new)          # rescale old accumulator
+       P_block = exp(S_block - m_new)            # SRAM
+       O       = O + P_block @ V_block           # SRAM
+       ℓ       = exp(m_old - m_new)*ℓ + rowsum(P_block)
+       m       = m_new
+   O = O / ℓ                                     # final normalize, write to HBM</code></p>
+<p>The full <code>T×T</code> matrix <strong>never exists in HBM</strong> — only block-sized chunks live in SRAM. The final
+   output <code>O</code> is bit-identical (up to FP rounding) to the naive computation.</p>
+<p><strong>Why this is fast.</strong> GPUs have ~10× more FLOPs than memory bandwidth. Naive attention was
+bandwidth-bound (spending most time moving <code>T×T</code> around). FlashAttention is FLOP-bound (spending
+time computing in SRAM), which is what the hardware is good at. HBM traffic drops from
+<code>O(T²·d)</code> to <code>O(T·d²)</code>, a large constant-factor win.</p>
+<p><strong>FlashAttention-2 (2023):</strong> Same algorithm, better <em>work partitioning</em> — fewer warp-level idle
+cycles, better occupancy on A100/H100. ~2× over FA-1.</p>
+<p><strong>FlashAttention-3 (2024, H100):</strong> Uses FP8 (lower precision, 2× throughput) and <em>async</em>
+pipelining (overlap the softmax matmul with the <code>PV</code> matmul using the H100's async copy units).
+Another ~2× on H100.</p>
+<h2 id="architecture-diff">Architecture diff</h2>
+<table>
+<thead>
+<tr>
+<th>Attention variant</th>
+<th>KV-cache memory</th>
+<th>Quality</th>
+<th>Adoption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MHA (full)</td>
+<td>1.0×</td>
+<td>best</td>
+<td>legacy (GPT-2/3, BERT)</td>
+</tr>
+<tr>
+<td>MQA</td>
+<td>1/n_heads ×</td>
+<td>small loss</td>
+<td>PaLM, Falcon, StarCoder</td>
+</tr>
+<tr>
+<td><strong>GQA</strong></td>
+<td>n_kv/n_heads ×</td>
+<td>≈ MHA</td>
+<td><strong>Llama-2/3, Mistral, Qwen2, Gemma, …</strong></td>
+</tr>
+<tr>
+<td>(kernel) naive</td>
+<td>—</td>
+<td>—</td>
+<td>don't use</td>
+</tr>
+<tr>
+<td>(kernel) <strong>FlashAttention-2/3</strong></td>
+<td>—</td>
+<td>exact</td>
+<td><strong>universal</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Note GQA and FlashAttention are <strong>orthogonal</strong> — GQA changes the <em>math</em> (how many KV heads),
+FlashAttention changes the <em>kernel</em> (how the math is computed). A modern model uses GQA <em>and</em>
+runs it through FlashAttention. They compose.</p>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>GQA + FlashAttention is the baseline.</strong> Every Phase-3 model uses this combination. When a
+  model card says "GQA, n_kv_heads=8, FlashAttention-2," that's this module.</li>
+<li><strong>Long context became possible.</strong> Pre-FlashAttention, 8k context was painful; post, 128k is
+  routine. The 1M-context claims of 2024–2025 (Qwen, MiniMax, GLM-4.5) rest on this foundation
+  plus RoPE/YaRN (2.3) plus, for the most aggressive cases, MLA (3.1).</li>
+<li><strong>The "exact but IO-aware" philosophy.</strong> FlashAttention's bigger intellectual contribution is
+  the demonstration that you can get <em>large</em> speedups without <em>any</em> approximation, just by
+  respecting the memory hierarchy. This inspired a wave of "fused kernel" work (FlashDecoding,
+  FlashAttention-3, fused RMSNorm, fused RoPE, …) that is now standard practice.</li>
+<li><strong>The redundancy observation generalizes.</strong> MQA/GQA work because K/V heads are redundant. MLA
+  (3.1, DeepSeek-V2) takes this further: K/V <em>dimensions</em> are redundant too, so compress them
+  with a low-rank projection. The through-line from MHA → MQA → GQA → MLA is "the KV cache is
+  over-parameterized; find the redundancy and exploit it."</li>
+</ul>
+<h2 id="reproduction-notes">Reproduction notes</h2>
+<ul>
+<li>GQA's quality-matches-MHA result reproduces across Llama-scale ablations; the uptraining
+  protocol (avg K/V heads, continue pretrain ~5%) is the standard recipe and works reliably.</li>
+<li>FlashAttention's speedups reproduce on A100/H100; the <em>exactness</em> is verifiable (compare outputs
+  to naive attention, they match to FP rounding). FA-2/3 numbers are hardware-specific.</li>
+<li>MQA's "small quality loss" is task-dependent and larger than GQA's — this is why GQA displaced
+  it despite MQA being earlier.</li>
+</ul>
+<h2 id="figures">Figures</h2>
+<ul>
+<li><a href="../../assets/svg/attention-efficiency.svg"><code>attention-efficiency.svg</code></a> — MHA/MQA/GQA head
+  sharing + the FlashAttention tiling diagram.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The attention being optimized: <a href="../../01-foundations/01-attention-is-all-you-need/README.html">Attention Is All You Need (1.1)</a>.</li>
+<li>The KV-cache concept: <a href="../../01-foundations/02-transformer-anatomy/README.html">Transformer anatomy (1.0)</a>.</li>
+<li>Where this all leads — the next step in KV compression: <a href="../../03-lab-architectures/02-deepseek/README.html">DeepSeek MLA (3.1)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

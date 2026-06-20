@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 02-architecture-innovations/02-normalization/README.md</span>
+<h1 id="normalization-layernorm-pre-ln-rmsnorm-deepnorm">Normalization — LayerNorm, Pre-LN, RMSNorm, DeepNorm</h1>
+<blockquote>
+<p><strong>Module 2.1 ⭐</strong> · Four papers, one question: <em>where do you put the normalizer, and what
+statistic does it use?</em> The answer determines whether your model trains at depth.</p>
+</blockquote>
+<p><strong>Papers (all local in <code>./papers/</code>):</strong>
+- Ba, Kiros, Hinton — <em>Layer Normalization</em>, 2016. ArXiv <a href="https://arxiv.org/abs/1607.06450">1607.06450</a>
+- Zhang &amp; Sennrich — <em>Root Mean Square Layer Normalization</em>, NeurIPS 2019. ArXiv <a href="https://arxiv.org/abs/1910.07467">1910.07467</a>
+- Xiong et al. — <em>On Layer Normalization in the Transformer Architecture</em>, ICML 2020. ArXiv <a href="https://arxiv.org/abs/2002.04745">2002.04745</a>
+- Wang et al. — <em>DeepNet: Scaling Transformers to 1,000 Layers</em>, ICLR 2022. ArXiv <a href="https://arxiv.org/abs/2203.00555">2203.00555</a></p>
+<p><img alt="diagram" src="../../assets/svg/normalization.svg" /></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>The original Transformer normalized <strong>after</strong> the residual add (post-LN). This trains fine at
+6–12 layers but blows up beyond ~30 because gradients flowing down the residual path get
+modulated by the LayerNorm's variance term. <strong>Pre-LN</strong> (move the norm <em>before</em> the sublayer)
+restores a clean identity residual path and is stable at any depth — this is what every modern
+LLM uses. <strong>RMSNorm</strong> then drops the mean-subtraction from LayerNorm (keep only the RMS scaling),
+which is ~7–9% faster with no measurable quality loss — also universally adopted. <strong>DeepNorm</strong> is
+a clever post-LN variant that, via a single scalar <code>α</code> on the residual and a matched init scheme,
+makes post-LN stable at 1000+ layers; it's specialized and rare in flagships.</p>
+<h2 id="the-problem-before">The problem before</h2>
+<p>Batch normalization (Ioffe &amp; Szegedy 2015) had revolutionized CNNs but is awkward for
+sequence models: the "batch" statistic is meaningless when sequences have variable length and
+attention mixes positions. <strong>Layer Normalization</strong> (Ba 2016) was the adaptation — normalize over
+the <em>feature</em> dimension of each token independently, no batch dependence. The original
+Transformer adopted it in <strong>post-LN</strong> position (<code>LayerNorm(x + Sublayer(x))</code>) and that was the
+default until ~2019.</p>
+<p>Then people tried to stack Transformers deeper (for capacity) and training diverged. Xiong et al.
+(2020) pinned the cause on the post-LN placement.</p>
+<h2 id="what-it-accomplished-each-paper">What it accomplished (each paper)</h2>
+<h3 id="layernorm-ba-2016">LayerNorm (Ba 2016)</h3>
+<ul>
+<li>Defined the operation that all of the below modify. Made normalization practical for RNNs and
+  Transformers by being batch-independent and per-token.</li>
+</ul>
+<h3 id="pre-ln-xiong-et-al-2020">Pre-LN (Xiong et al. 2020)</h3>
+<ul>
+<li>Proved theoretically and empirically that <strong>pre-LN</strong> (<code>x + Sublayer(LN(x))</code>) has a cleaner
+  gradient flow: the residual path is a pure identity, so gradients to early layers aren't
+  attenuated by LN's variance. Showed pre-LN enables training <em>without</em> learning-rate warmup,
+  at greater depth.</li>
+<li>This single architectural change is arguably the most important "invisible" enabler of modern
+  deep LLMs (32–120 layers).</li>
+</ul>
+<h3 id="rmsnorm-zhang-sennrich-2019">RMSNorm (Zhang &amp; Sennrich 2019)</h3>
+<ul>
+<li>Observed that the <strong>mean-subtraction</strong> in LayerNorm is empirically unnecessary — the re-scaling
+  is what does the work. RMSNorm keeps only the RMS (root mean square) denominator.</li>
+<li>~7–9% faster than LayerNorm, identical or marginally better downstream. Adopted by Llama,
+  Qwen, DeepSeek, GLM, … — i.e. essentially <strong>every 2022+ LLM</strong>.</li>
+</ul>
+<h3 id="deepnorm-wang-et-al-2022">DeepNorm (Wang et al. 2022)</h3>
+<ul>
+<li>For <em>extreme</em> depth (they train 1000-layer Transformers), pre-LN's "weak final representation"
+  problem matters: because every sublayer sees a normalized (unit-variance) input, the residual
+  stream doesn't grow in magnitude with depth, capping expressivity.</li>
+<li>DeepNorm keeps <strong>post-LN</strong> but multiplies the residual by a constant <code>α &gt; 1</code> and downscales the
+  sublayer init by <code>β</code> so that <code>α·x + Sub(x) ≈ x</code> at init — the residual dominates, stability is
+  preserved, but post-LN's stronger gradient signal is retained. Trained 1000-layer models
+  stably, setting depth records.</li>
+</ul>
+<h2 id="how-it-works-the-math">How it works — the math</h2>
+<h3 id="layernorm">LayerNorm</h3>
+<p>$$\text{LN}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + b, \quad
+  \mu = \frac{1}{d}\sum_i x_i,\ \ \sigma^2 = \frac{1}{d}\sum_i (x_i - \mu)^2$$</p>
+<p><code>μ, σ²</code> are computed <strong>per token</strong> over the feature dimension <code>d</code>. <code>γ, b</code> are learned per-feature.</p>
+<h3 id="rmsnorm">RMSNorm</h3>
+<p>$$\text{RMSNorm}(x) = \gamma \odot \frac{x}{\sqrt{\frac{1}{d}\sum_i x_i^2 + \epsilon}}$$</p>
+<p>No mean, no bias. The justification (Zhang &amp; Sennrich §3): in LayerNorm the re-scaling by
+<code>1/√σ²</code> is the part that prevents magnitude explosion; the mean-centering is a side effect of
+borrowing the BatchNorm formula and contributes little. Empirically: ablate the mean, lose
+nothing, save a sum + subtract.</p>
+<h3 id="pre-ln-vs-post-ln-why-placement-matters">Pre-LN vs post-LN — why placement matters</h3>
+<p>Write one sublayer wrap as:</p>
+<div class="codehilite"><pre><span></span><code>post-LN:  y = LN(x + Sub(x))
+pre-LN:   y = x + Sub(LN(x))
+</code></pre></div>
+
+<p>Backprop through the residual in <strong>post-LN</strong> gives <code>∂y/∂x = LN'(·)·(I + Sub'(x))</code> — the
+<code>LN'</code> factor is data-dependent and can be small, so gradients to early layers are modulated by
+every downstream LN. In <strong>pre-LN</strong> the residual term is <code>∂y/∂x = I + Sub'(LN(x))·LN'(x)</code>, so
+the identity <code>I</code> flows straight through unattenuated. At depth, this is the difference between
+"trains" and "diverges."</p>
+<p>The cost of pre-LN: because every sublayer input is normalized to unit variance, the residual
+stream's magnitude doesn't grow with depth, which can cap expressivity. This is exactly what
+DeepNorm fixes for the extreme-depth regime.</p>
+<h3 id="deepnorm">DeepNorm</h3>
+<p>$$y = \text{LN}\big(\alpha \cdot x + \text{Sub}(x)\big), \quad W_{\text{Sub}} \sim \mathcal{N}(0, \beta^2)$$</p>
+<p>Pick <code>(α, β)</code> so that at initialization <code>α·x + Sub(x) ≈ x</code> — the residual dominates and the
+post-LN gradient is well-behaved. Concretely <code>α</code> is <code>O(depth)</code>-ish for the attention path and
+different for FFN. The init scaling <code>β</code> keeps <code>Sub(x)</code> small initially. Result: post-LN's
+training signal + pre-LN-like stability.</p>
+<h2 id="architecture-diff-the-whole-module-in-one-table">Architecture diff (the whole module in one table)</h2>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Position</th>
+<th>Statistic used</th>
+<th>Stable depth</th>
+<th>Used in 2025 LLMs?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post-LN (original)</td>
+<td>after add</td>
+<td>μ, σ²</td>
+<td>~12</td>
+<td>only in legacy models</td>
+</tr>
+<tr>
+<td><strong>Pre-LN</strong></td>
+<td>before sublayer</td>
+<td>μ, σ²</td>
+<td>100+</td>
+<td><strong>yes (with RMSNorm below)</strong></td>
+</tr>
+<tr>
+<td><strong>RMSNorm</strong></td>
+<td>(usually pre-LN)</td>
+<td>σ² only (no μ)</td>
+<td>100+</td>
+<td><strong>yes — universal</strong></td>
+</tr>
+<tr>
+<td>DeepNorm</td>
+<td>after add</td>
+<td>μ, σ² + α,β init</td>
+<td>1000+</td>
+<td>rare; extreme-depth experiments</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>Pre-LN + RMSNorm is the invisible default.</strong> Every model in Phase 3 uses it. When a model
+  card says "we use RMSNorm" with no further comment, it means pre-LN + RMSNorm.</li>
+<li>The deeper lesson — <strong>"keep the residual path clean"</strong> — recurs throughout modern LLM design.
+  It's the same principle that motivates the residual stream mental model (1.0), and the same
+  reason MTP heads (3.1) and MoE routers (2.5) are designed to add to, not replace, the residual.</li>
+<li>DeepNorm's <code>(α, β)</code> trick is a precursor idea to a broader 2022–2024 theme: <strong>fixing
+  initialization and residual scaling</strong> to stabilize extreme configurations (e.g. DeepSeek-V3's
+  auxiliary-loss-free MoE balancing, 3.1, has the same flavor — make the new mechanism
+  perturbative at init).</li>
+</ul>
+<h2 id="reproduction-notes">Reproduction notes</h2>
+<ul>
+<li>RMSNorm's "no quality loss vs LayerNorm" reproduces across Llama-scale ablations.</li>
+<li>Pre-LN's "stable without warmup" reproduces; in practice most modern training <em>still</em> uses
+  warmup for other reasons (optimizer state, MoE routing stability), so "no warmup needed" is a
+  theoretical claim more than a production one.</li>
+<li>DeepNorm's 1000-layer results reproduce but the recipe is finicky; few groups have reason to
+  go that deep, since width + MoE (2.5) is usually more compute-efficient than extreme depth.</li>
+</ul>
+<h2 id="figures">Figures</h2>
+<ul>
+<li><a href="../../assets/svg/normalization.svg"><code>normalization.svg</code></a> — the four layouts side-by-side with
+  the equation strip and the "what modern models use" verdict.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>Where the norm lives in the block: <a href="../../01-foundations/02-transformer-anatomy/README.html">Transformer anatomy (1.0)</a>.</li>
+<li>The other "swap-in" default component: <a href="../04-activation-functions/README.html">SwiGLU activations (2.2)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

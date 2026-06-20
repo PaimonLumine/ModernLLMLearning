@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>Three pretraining paradigms: BERT (MLM), GPT (CLM), T5 (span corruption)</title>
+  <desc>Side-by-side comparison of the masked-language-modeling objective (encoder, bidirectional), the causal language modeling objective (decoder, autoregressive), and T5's span-corruption text-to-text objective (encoder-decoder). This explains why GPT's paradigm won for LLMs.</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Three Pretraining Objectives (and why GPT's won)
+  </text>
+
+  <!-- BERT -->
+  <g transform="translate(30,60)">
+    <rect x="0" y="0" width="300" height="470" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="150" y="26" text-anchor="middle" font-weight="700" font-size="15" fill="#1e3a8a">BERT — Masked LM (MLM)</text>
+    <text x="150" y="46" text-anchor="middle" font-size="11" fill="#475569">encoder-only · bidirectional</text>
+
+    <text x="150" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13">the [MASK] sat on the [MASK]</text>
+    <text x="150" y="98" text-anchor="middle" font-size="11" fill="#1e3a8a">↓ 15% tokens masked, predict them</text>
+
+    <rect x="20" y="115" width="260" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="150" y="138" text-anchor="middle" font-size="12">Encoder stack (no causal mask)</text>
+    <text x="150" y="155" text-anchor="middle" font-size="11" fill="#475569">every token sees every token → deep context</text>
+
+    <text x="20" y="195" font-size="12" fill="#0f172a">Strengths:</text>
+    <text x="30" y="213" font-size="11" fill="#334155">• Great for understanding / classification</text>
+    <text x="30" y="231" font-size="11" fill="#334155">• Strong sentence embeddings</text>
+    <text x="30" y="249" font-size="11" fill="#334155">• Bidirectional context</text>
+
+    <text x="20" y="285" font-size="12" fill="#0f172a">Weakness for LLMs:</text>
+    <text x="30" y="303" font-size="11" fill="#b91c1c">• [MASK] is not at inference time</text>
+    <text x="30" y="321" font-size="11" fill="#b91c1c">• Not a generative model — hard to sample</text>
+    <text x="30" y="339" font-size="11" fill="#b91c1c">• Pretrain/fine-tune gap</text>
+
+    <text x="20" y="385" font-size="11" fill="#475569">Legacy:</text>
+    <text x="30" y="403" font-size="11" fill="#334155">encoder-only survives in</text>
+    <text x="30" y="421" font-size="11" fill="#334155">embedding/reranker models</text>
+    <text x="30" y="439" font-size="11" fill="#334155">(e.g. NV-Embed, 3.4)</text>
+  </g>
+
+  <!-- GPT -->
+  <g transform="translate(350,60)">
+    <rect x="0" y="0" width="300" height="470" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="150" y="26" text-anchor="middle" font-weight="700" font-size="15" fill="#7c2d12">GPT — Causal LM (CLM)</text>
+    <text x="150" y="46" text-anchor="middle" font-size="11" fill="#475569">decoder-only · autoregressive</text>
+
+    <text x="150" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13">the cat sat on the ___</text>
+    <text x="150" y="98" text-anchor="middle" font-size="11" fill="#7c2d12">↓ predict token t+1 from tokens ≤ t</text>
+
+    <rect x="20" y="115" width="260" height="50" rx="6" fill="#fde68a" stroke="#b45309"/>
+    <text x="150" y="138" text-anchor="middle" font-size="12">Decoder stack (causal mask)</text>
+    <text x="150" y="155" text-anchor="middle" font-size="11" fill="#475569">token t sees only ≤ t → must predict next</text>
+
+    <text x="20" y="195" font-size="12" fill="#0f172a">Strengths:</text>
+    <text x="30" y="213" font-size="11" fill="#334155">• Train &amp; inference objectives MATCH</text>
+    <text x="30" y="231" font-size="11" fill="#334155">• Naturally generative — just sample</text>
+    <text x="30" y="249" font-size="11" fill="#334155">• One objective, infinite data (any text)</text>
+    <text x="30" y="267" font-size="11" fill="#334155">• Scales (GPT-3 → in-context learning)</text>
+
+    <text x="20" y="303" font-size="12" fill="#0f172a">Weakness:</text>
+    <text x="30" y="321" font-size="11" fill="#b91c1c">• Left-to-right only (no right context)</text>
+    <text x="30" y="339" font-size="11" fill="#b91c1c">• Inference is sequential (KV cache, 1.0)</text>
+
+    <text x="20" y="385" font-size="11" fill="#475569">Legacy:</text>
+    <text x="30" y="403" font-size="11" fill="#334155">THIS is the paradigm every</text>
+    <text x="30" y="421" font-size="11" fill="#334155">modern LLM uses</text>
+    <text x="30" y="439" font-size="11" fill="#334155">(Llama/Qwen/DeepSeek/GLM…)</text>
+  </g>
+
+  <!-- T5 -->
+  <g transform="translate(670,60)">
+    <rect x="0" y="0" width="300" height="470" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="150" y="26" text-anchor="middle" font-weight="700" font-size="15" fill="#14532d">T5 — Span Corruption</text>
+    <text x="150" y="46" text-anchor="middle" font-size="11" fill="#475569">encoder–decoder · text-to-text</text>
+
+    <text x="150" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#14532d">in:  the cat ⟨X⟩ on the mat</text>
+    <text x="150" y="98" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#14532d">out: ⟨X⟩ = "sat"</text>
+    <text x="150" y="118" text-anchor="middle" font-size="11" fill="#14532d">↓ corrupt 15% as contiguous spans</text>
+
+    <rect x="20" y="135" width="260" height="50" rx="6" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="150" y="158" text-anchor="middle" font-size="12">Encoder (src) + Decoder (tgt)</text>
+    <text x="150" y="175" text-anchor="middle" font-size="11" fill="#475569">+ cross-attention (kept from 1.1)</text>
+
+    <text x="20" y="215" font-size="12" fill="#0f172a">Strengths:</text>
+    <text x="30" y="233" font-size="11" fill="#334155">• One task framing for everything</text>
+    <text x="30" y="251" font-size="11" fill="#334155">  ("translate X to English:" …)</text>
+    <text x="30" y="269" font-size="11" fill="#334155">• Bidirectional encoder + generative decoder</text>
+
+    <text x="20" y="305" font-size="12" fill="#0f172a">Weakness for LLMs:</text>
+    <text x="30" y="323" font-size="11" fill="#b91c1c">• 2× params for encoder+decoder</text>
+    <text x="30" y="341" font-size="11" fill="#b91c1c">• Span-corruption ≠ downstream gen</text>
+    <text x="30" y="359" font-size="11" fill="#b91c1c">• Decoder-only with CLM beat it at scale</text>
+
+    <text x="20" y="395" font-size="11" fill="#475569">Legacy:</text>
+    <text x="30" y="413" font-size="11" fill="#334155">Survives in translation &amp;</text>
+    <text x="30" y="431" font-size="11" fill="#334155">some MoE designs; "instruction</text>
+    <text x="30" y="449" font-size="11" fill="#334155">formatting" idea lives on</text>
+  </g>
+
+  <text x="500" y="548" text-anchor="middle" font-size="12" fill="#475569">
+    Verdict of history (2020+): decoder-only + CLM. Simpler objective, matches inference, scales cleanly. → Phase 3
+  </text>
+</svg>

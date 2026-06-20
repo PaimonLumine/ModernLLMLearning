@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>The LLM serving stack — how a model becomes a service</title>
+  <desc>Layered view of LLM inference. Bottom: the model weights (from Phase 3). On top: the attention kernel (FlashAttention/FlashInfer, 2.4). Then KV-cache memory management (PagedAttention/vLLM), scheduling (chunked prefill/SARATHI, prefill-decode disaggregation/DistServe), KV-cache reuse (RadixAttention/SGLang), and speculative decoding (Medusa/EAGLE). Each layer attacks a different bottleneck: memory waste, compute underutilization, redundant computation, or sequential latency.</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    The LLM Serving Stack — from model weights to high-throughput service
+  </text>
+  <text x="500" y="48" text-anchor="middle" font-size="12" fill="#475569">
+    Each layer attacks a different serving bottleneck. vLLM, SGLang, TensorRT-LLM compose several of these.
+  </text>
+
+  <!-- Layer 1: model weights -->
+  <g transform="translate(100,70)">
+    <rect x="0" y="0" width="800" height="56" rx="8" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+    <text x="400" y="24" text-anchor="middle" font-weight="700" fill="#831843">Model weights (from Phase 3: DeepSeek/Qwen/GLM/…)</text>
+    <text x="400" y="44" text-anchor="middle" font-size="11" fill="#9f1239">the thing being served — MoE, MLA, hybrid attention, etc. all live here</text>
+  </g>
+
+  <!-- Layer 2: attention kernel -->
+  <g transform="translate(100,140)">
+    <rect x="0" y="0" width="800" height="56" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="400" y="24" text-anchor="middle" font-weight="700" fill="#4c1d95">Attention kernel (FlashAttention 2.4 · FlashInfer 5.5)</text>
+    <text x="400" y="44" text-anchor="middle" font-size="11" fill="#5b21b6">fuses the softmax(QK^T)V into one SRAM-resident kernel; handles paged/block-sparse KV layouts</text>
+  </g>
+
+  <!-- Layer 3: KV cache memory mgmt -->
+  <g transform="translate(100,210)">
+    <rect x="0" y="0" width="800" height="70" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="400" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">KV-cache memory management — PagedAttention (vLLM, 5.1)</text>
+    <text x="400" y="44" text-anchor="middle" font-size="11" fill="#9a3412">OS-paging analogy: KV cache stored in non-contiguous blocks (pages), mapped per request via a page table.</text>
+    <text x="400" y="60" text-anchor="middle" font-size="11" fill="#9a3412">→ near-zero fragmentation + zero-copy sharing (parallel sampling, beam search). 2-4× throughput.</text>
+  </g>
+
+  <!-- Layer 4: scheduling -->
+  <g transform="translate(100,295)">
+    <rect x="0" y="0" width="800" height="80" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="400" y="24" text-anchor="middle" font-weight="700" fill="#1e3a8a">Request scheduling — chunked prefill + continuous batching (5.3)</text>
+    <text x="400" y="44" text-anchor="middle" font-size="11" fill="#1e3a8a">SARATHI: split prefill into chunks, piggyback decodes onto compute-saturated prefill batches.</text>
+    <text x="400" y="60" text-anchor="middle" font-size="11" fill="#1e3a8a">DistServe: disaggregate prefill &amp; decode onto different GPUs (no interference). TTFT &amp; TPOT co-optimized.</text>
+    <text x="400" y="74" text-anchor="middle" font-size="11" fill="#1e3a8a">Problem solved: decode is memory-bound (low GPU util); prefill is compute-bound. Mixing them wastes one or the other.</text>
+  </g>
+
+  <!-- Layer 5: KV reuse -->
+  <g transform="translate(100,390)">
+    <rect x="0" y="0" width="800" height="64" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="400" y="24" text-anchor="middle" font-weight="700" fill="#14532d">KV-cache reuse across requests — RadixAttention (SGLang, 5.2)</text>
+    <text x="400" y="44" text-anchor="middle" font-size="11" fill="#166534">organize the KV cache as a radix tree of shared prefixes; multi-turn / few-shot / RAG requests with common</text>
+    <text x="400" y="60" text-anchor="middle" font-size="11" fill="#166534">prompts reuse cached KV instead of recomputing. Up to 6.4× throughput on structured programs.</text>
+  </g>
+
+  <!-- Layer 6: speculative decoding -->
+  <g transform="translate(100,470)">
+    <rect x="0" y="0" width="800" height="70" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+    <text x="400" y="24" text-anchor="middle" font-weight="700" fill="#7f1d1d">Speculative decoding (5.4) — break the sequential bottleneck</text>
+    <text x="400" y="44" text-anchor="middle" font-size="11" fill="#991b1b">Medusa: extra heads predict k future tokens; tree-attention verifies them in one forward pass. 2.2-3.6× speedup.</text>
+    <text x="400" y="60" text-anchor="middle" font-size="11" fill="#991b1b">EAGLE: draft at the feature (second-to-top-layer) level; resolves uncertainty → 2.7-3.5× speedup, lossless.</text>
+  </g>
+
+  <!-- Layer 7: framework -->
+  <g transform="translate(100,555)">
+    <rect x="0" y="0" width="800" height="70" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+    <text x="400" y="24" text-anchor="middle" font-weight="700" fill="#0f172a">Serving frameworks compose the above</text>
+    <text x="400" y="44" text-anchor="middle" font-size="11" fill="#334155">vLLM = PagedAttention + continuous batching + FlashAttention. SGLang = RadixAttention + frontend DSL + FlashInfer.</text>
+    <text x="400" y="60" text-anchor="middle" font-size="11" fill="#334155">TensorRT-LLM = NVIDIA's fused kernels + in-flight batching + FP8. TGI = HuggingFace's stack. All open-source.</text>
+  </g>
+
+  <!-- bottlenecks legend -->
+  <g transform="translate(100,645)">
+    <rect x="0" y="0" width="800" height="100" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+    <text x="14" y="22" font-weight="700" fill="#9a3412">What each layer attacks (the four serving bottlenecks)</text>
+    <text x="14" y="44" font-size="11" fill="#334155">① <tspan font-weight="700">Memory waste</tspan> (fragmentation, duplication) → PagedAttention.  ② <tspan font-weight="700">Compute underutilization</tspan> (decode is memory-bound) → chunked prefill, disaggregation.</text>
+    <text x="14" y="62" font-size="11" fill="#334155">③ <tspan font-weight="700">Redundant computation</tspan> (same prefix recomputed per request) → RadixAttention.  ④ <tspan font-weight="700">Sequential latency</tspan> (one token per forward pass) → speculative decoding.</text>
+    <text x="14" y="84" font-size="11" fill="#475569">The Phase-2 architecture choices (GQA 2.4, MLA 3.1, MSA 3.5) reduce the KV-cache SIZE; this phase reduces the COST of using it.</text>
+  </g>
+</svg>

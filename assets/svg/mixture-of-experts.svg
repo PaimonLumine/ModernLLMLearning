@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>Mixture of Experts: dense FFN vs sparse MoE vs shared-expert MoE</title>
+  <desc>Three FFN designs. Dense: one FFN, all tokens use it. Sparse MoE (Shazeer 2017, Switch 2021): router picks top-k of N experts per token; total params large, active params small. Shared-expert MoE (DeepSeekMoE 2024): one always-on shared expert captures common knowledge, routed experts specialize.</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Mixture-of-Experts — scale parameters without scaling FLOPs
+  </text>
+  <text x="500" y="48" text-anchor="middle" font-size="12" fill="#475569">
+    Replace the single FFN with N experts; a router sends each token to top-k of them.
+  </text>
+
+  <!-- Dense FFN -->
+  <g transform="translate(30,80)">
+    <rect x="0" y="0" width="280" height="320" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="140" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">Dense FFN</text>
+    <text x="140" y="42" text-anchor="middle" font-size="11" fill="#7c2d12">(the default, 1.0)</text>
+
+    <rect x="40" y="60" width="200" height="30" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="140" y="80" text-anchor="middle">x  (token)</text>
+
+    <rect x="40" y="120" width="200" height="80" rx="5" fill="#fecaca" stroke="#b91c1c" stroke-width="1.6"/>
+    <text x="140" y="150" text-anchor="middle" font-weight="700">FFN (one)</text>
+    <text x="140" y="170" text-anchor="middle" font-size="11">SwiGLU, d_ff ≈ 2.67·d</text>
+
+    <rect x="40" y="230" width="200" height="30" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="140" y="250" text-anchor="middle">y</text>
+
+    <text x="140" y="290" text-anchor="middle" font-size="11" fill="#475569">params = active params</text>
+    <text x="140" y="308" text-anchor="middle" font-size="11" fill="#b91c1c">Scaling params ⟹ scaling FLOPs</text>
+  </g>
+
+  <!-- Sparse MoE -->
+  <g transform="translate(360,80)">
+    <rect x="0" y="0" width="280" height="500" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="140" y="24" text-anchor="middle" font-weight="700" fill="#4c1d95">Sparse MoE</text>
+    <text x="140" y="42" text-anchor="middle" font-size="11" fill="#4c1d95">Shazeer 2017 · Switch 2021 · GShard</text>
+
+    <rect x="40" y="60" width="200" height="30" rx="5" fill="#ddd6fe" stroke="#6d28d9"/>
+    <text x="140" y="80" text-anchor="middle">x  (token)</text>
+
+    <rect x="40" y="105" width="200" height="34" rx="5" fill="#fbcfe8" stroke="#be185d"/>
+    <text x="140" y="127" text-anchor="middle">Router:  g = softmax(x·W_g)</text>
+    <text x="140" y="158" text-anchor="middle" font-size="11" fill="#475569">pick top-k experts (k=1 or 2)</text>
+
+    <!-- 4 experts, 1 highlighted -->
+    <g>
+      <rect x="40" y="175" width="200" height="34" rx="5" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2.5"/>
+      <text x="140" y="197" text-anchor="middle" font-weight="700">Expert 1  ✓ (selected)</text>
+      <rect x="40" y="215" width="200" height="30" rx="5" fill="#f3f4f6" stroke="#9ca3af"/>
+      <text x="140" y="235" text-anchor="middle" font-size="11" fill="#6b7280">Expert 2</text>
+      <rect x="40" y="250" width="200" height="30" rx="5" fill="#f3f4f6" stroke="#9ca3af"/>
+      <text x="140" y="270" text-anchor="middle" font-size="11" fill="#6b7280">Expert 3</text>
+      <rect x="40" y="285" width="200" height="30" rx="5" fill="#f3f4f6" stroke="#9ca3af"/>
+      <text x="140" y="305" text-anchor="middle" font-size="11" fill="#6b7280">… Expert N</text>
+    </g>
+
+    <rect x="40" y="330" width="200" height="30" rx="5" fill="#ddd6fe" stroke="#6d28d9"/>
+    <text x="140" y="350" text-anchor="middle">y = g_1 · FFN_1(x)</text>
+
+    <text x="140" y="384" text-anchor="middle" font-size="11" fill="#475569">N experts total · k active per token</text>
+    <text x="140" y="402" text-anchor="middle" font-size="11" fill="#6d28d9" font-weight="700">total params ≫ active params</text>
+    <text x="140" y="420" text-anchor="middle" font-size="11" fill="#475569">e.g. 8 experts, top-2:</text>
+    <text x="140" y="436" text-anchor="middle" font-size="11" fill="#475569">4× params, ~1× FLOPs</text>
+    <text x="140" y="462" text-anchor="middle" font-size="11" fill="#b91c1c">Challenge: load balancing —</text>
+    <text x="140" y="478" text-anchor="middle" font-size="11" fill="#b91c1c">experts collapse without it</text>
+    <text x="140" y="494" text-anchor="middle" font-size="11" fill="#b91c1c">(see DeepSeek aux-loss-free, 3.1)</text>
+  </g>
+
+  <!-- Shared-expert MoE -->
+  <g transform="translate(690,80)">
+    <rect x="0" y="0" width="280" height="500" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="140" y="24" text-anchor="middle" font-weight="700" fill="#14532d">Shared-Expert MoE</text>
+    <text x="140" y="42" text-anchor="middle" font-size="11" fill="#14532d">DeepSeekMoE 2024 · Qwen-MoE</text>
+
+    <rect x="40" y="60" width="200" height="30" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="140" y="80" text-anchor="middle">x  (token)</text>
+
+    <rect x="40" y="105" width="200" height="34" rx="5" fill="#fbcfe8" stroke="#be185d"/>
+    <text x="140" y="127" text-anchor="middle">Router (top-k of routed experts)</text>
+
+    <!-- shared expert always on -->
+    <rect x="40" y="150" width="200" height="50" rx="5" fill="#86efac" stroke="#15803d" stroke-width="2.5"/>
+    <text x="140" y="172" text-anchor="middle" font-weight="700">SHARED expert (always on)</text>
+    <text x="140" y="190" text-anchor="middle" font-size="11" fill="#14532d">captures common knowledge</text>
+
+    <rect x="40" y="210" width="200" height="34" rx="5" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5"/>
+    <text x="140" y="232" text-anchor="middle" font-weight="700">Routed Expert 1 ✓</text>
+    <rect x="40" y="248" width="200" height="26" rx="5" fill="#f3f4f6" stroke="#9ca3af"/>
+    <text x="140" y="266" text-anchor="middle" font-size="11" fill="#6b7280">Routed Expert 2</text>
+    <rect x="40" y="278" width="200" height="26" rx="5" fill="#f3f4f6" stroke="#9ca3af"/>
+    <text x="140" y="296" text-anchor="middle" font-size="11" fill="#6b7280">…</text>
+
+    <rect x="40" y="320" width="200" height="30" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="140" y="340" text-anchor="middle">y = Shared(x) + Σ g_i·E_i(x)</text>
+
+    <text x="140" y="378" text-anchor="middle" font-size="11" fill="#475569">Shared always runs → no redundancy</text>
+    <text x="140" y="396" text-anchor="middle" font-size="11" fill="#475569">across experts for common patterns.</text>
+    <text x="140" y="414" text-anchor="middle" font-size="11" fill="#475569">Routed experts genuinely specialize.</text>
+
+    <text x="140" y="446" text-anchor="middle" font-size="11" fill="#15803d" font-weight="700">Better quality per active FLOP</text>
+    <text x="140" y="464" text-anchor="middle" font-size="11" fill="#15803d" font-weight="700">than vanilla sparse MoE.</text>
+    <text x="140" y="486" text-anchor="middle" font-size="11" fill="#475569">Used by: DeepSeek-V2/V3,</text>
+    <text x="140" y="500" text-anchor="middle" font-size="11" fill="#475569">Qwen2.5-MoE, GLM-4.5</text>
+  </g>
+
+  <!-- bottom strip -->
+  <g transform="translate(30,600)">
+    <rect x="0" y="0" width="940" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="14" y="24" font-weight="700" fill="#0f172a">The two load-balancing approaches (the hard part of MoE)</text>
+    <text x="14" y="46" font-size="12" fill="#334155">Switch / GShard:  <tspan font-weight="700">auxiliary loss</tspan> — penalize uneven expert usage, add to training loss. Works but wastes capacity fighting the loss.</text>
+    <text x="14" y="68" font-size="12" fill="#334155">DeepSeek-V3 (3.1):  <tspan font-weight="700">auxiliary-loss-free</tspan> — bias each expert's router score by a running average of its usage; no loss term, no gradient interference. Now the default.</text>
+  </g>
+</svg>

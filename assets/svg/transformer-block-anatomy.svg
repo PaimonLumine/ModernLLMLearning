@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 720" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>Anatomy of a decoder-only Transformer block</title>
+  <desc>A single residual block of a decoder-only Transformer: input goes through pre-LayerNorm, then Multi-Head (Self) Attention, residual add; then pre-LayerNorm again, then a SwiGLU/RMSNorm feed-forward network, residual add. Also annotated: the KV cache, the hidden dimension d_model, and the projection dimensions d_kv, d_ff.</desc>
+
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <text x="490" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    One Decoder-Only Transformer Block (the unit modern LLMs stack ×N)
+  </text>
+  <text x="490" y="48" text-anchor="middle" font-size="12" fill="#475569">
+    Pre-LN layout · multi-head self-attention · SwiGLU FFN · residual stream
+  </text>
+
+  <!-- Input -->
+  <rect x="380" y="70" width="220" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="490" y="92" text-anchor="middle" fill="#1e293b">hidden state  x  ∈ ℝ^{B×T×d_model}</text>
+
+  <!-- residual 1 in -->
+  <line x1="160" y1="87" x2="380" y2="87" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="170" y="80" font-size="11" fill="#475569">residual stream (carries x forward)</text>
+
+  <!-- LN1 -->
+  <rect x="380" y="120" width="220" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="490" y="142" text-anchor="middle" fill="#1e293b">LayerNorm  (or RMSNorm)</text>
+  <text x="610" y="142" font-size="11" fill="#475569">← Pre-LN: norm BEFORE the sublayer</text>
+
+  <!-- Attention box -->
+  <rect x="320" y="180" width="340" height="120" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="490" y="202" text-anchor="middle" font-weight="700" fill="#1e3a8a">Multi-Head Self-Attention</text>
+
+  <!-- Q K V -->
+  <rect x="338" y="214" width="86" height="26" rx="4" fill="#fff" stroke="#1d4ed8"/>
+  <text x="381" y="231" text-anchor="middle" font-size="11">W_Q → Q</text>
+  <rect x="447" y="214" width="86" height="26" rx="4" fill="#fff" stroke="#1d4ed8"/>
+  <text x="490" y="231" text-anchor="middle" font-size="11">W_K → K</text>
+  <rect x="556" y="214" width="86" height="26" rx="4" fill="#fff" stroke="#1d4ed8"/>
+  <text x="599" y="231" text-anchor="middle" font-size="11">W_V → V</text>
+
+  <!-- softmax(QK^T/sqrt(d_k))V -->
+  <rect x="350" y="252" width="280" height="34" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+  <text x="490" y="274" text-anchor="middle" font-size="12">softmax( Q Kᵀ / √d_k ) · V   →  W_O</text>
+
+  <!-- causal mask note -->
+  <text x="490" y="316" text-anchor="middle" font-size="11" fill="#b91c1c">
+    + causal mask (lower-triangular) so token i can only attend to ≤ i
+  </text>
+
+  <!-- add back -->
+  <circle cx="160" cy="240" r="9" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="160" y="244" text-anchor="middle" font-size="11" font-weight="700">+</text>
+  <line x1="160" y1="249" x2="160" y2="350" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="490" y1="300" x2="490" y2="330" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="490" y1="330" x2="169" y2="330" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="160" y1="330" x2="160" y2="240" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- LN2 -->
+  <rect x="380" y="350" width="220" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="490" y="372" text-anchor="middle" fill="#1e293b">LayerNorm  (or RMSNorm)</text>
+
+  <!-- FFN box -->
+  <rect x="320" y="410" width="340" height="110" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="490" y="432" text-anchor="middle" font-weight="700" fill="#14532d">Feed-Forward Network (FFN)</text>
+  <rect x="345" y="448" width="290" height="58" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+  <text x="490" y="470" text-anchor="middle" font-size="12">classic:  FFN(x) = max(0, xW₁) W₂</text>
+  <text x="490" y="490" text-anchor="middle" font-size="12">modern:  SwiGLU(x) = (silu(xW₁) ⊙ xW_gate) W₂  ← see 2.4</text>
+
+  <!-- add back 2 -->
+  <circle cx="160" cy="465" r="9" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="160" y="469" text-anchor="middle" font-size="11" font-weight="700">+</text>
+  <line x1="160" y1="474" x2="160" y2="560" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="490" y1="520" x2="490" y2="550" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="490" y1="550" x2="169" y2="550" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="160" y1="550" x2="160" y2="465" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Output -->
+  <rect x="380" y="560" width="220" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="490" y="582" text-anchor="middle" fill="#1e293b">next hidden state  x'  ∈ ℝ^{B×T×d_model}</text>
+  <line x1="380" y1="577" x2="200" y2="577" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- KV cache callout -->
+  <g transform="translate(700,180)">
+    <rect x="0" y="0" width="250" height="150" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="125" y="22" text-anchor="middle" font-weight="700" fill="#9a3412">KV cache (decoding)</text>
+    <text x="12" y="46" font-size="11" fill="#7c2d12">At decode step t, only Q is new.</text>
+    <text x="12" y="64" font-size="11" fill="#7c2d12">K and V for tokens 0..t-1 are</text>
+    <text x="12" y="82" font-size="11" fill="#7c2d12">reused from the previous step.</text>
+    <text x="12" y="102" font-size="11" fill="#7c2d12">→ Memory grows O(T·d_kv·n_kv).</text>
+    <text x="12" y="120" font-size="11" fill="#b91c1c">This is what MLA / GQA shrink.</text>
+    <text x="12" y="138" font-size="11" fill="#b91c1c">(see modules 2.4 &amp; 3.1)</text>
+  </g>
+  <line x1="700" y1="255" x2="660" y2="255" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+
+  <!-- dims legend -->
+  <g transform="translate(40,620)">
+    <rect x="0" y="0" width="900" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="14" y="22" font-weight="700" fill="#0f172a">Dimension cheat-sheet (typical modern model)</text>
+    <text x="14" y="44" font-size="12" fill="#334155">d_model = 4096   ·   d_kv = 128   ·   n_heads = 32   ·   n_kv_heads = 8 (GQA)</text>
+    <text x="14" y="64" font-size="12" fill="#334155">d_ff ≈ 3·d_model (classic) or ⅔·d_model·8 (SwiGLU, see 2.4)   ·   n_layers ≈ 32–120</text>
+    <text x="14" y="80" font-size="12" fill="#334155">Vocab ≈ 128k   ·   context T up to 10⁵–10⁶ (long-context tricks in 2.3)</text>
+  </g>
+</svg>

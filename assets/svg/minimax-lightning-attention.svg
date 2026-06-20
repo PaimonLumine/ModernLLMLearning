@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>MiniMax-01: Lightning Attention (linear attention) hybrid</title>
+  <desc>Softmax attention forms an explicit T x T matrix. Linear attention rewrites attention as a kernel feature product: softmax(QK^T)V becomes phi(Q)(phi(K)^T V), and because matrix multiplication is associative you can compute (phi(K)^T V) once as a running recurrent state of fixed size, then multiply by phi(Q). This gives O(T) compute and O(1) decode memory. Lightning Attention is MiniMax's hardware-efficient implementation. MiniMax-01 interleaves linear-attention layers with periodic softmax-attention layers for exact recall.</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    MiniMax-01 — Lightning Attention (linear attention, O(T))
+  </text>
+  <text x="500" y="48" text-anchor="middle" font-size="12" fill="#475569">
+    Rewrite softmax attention so the T×T matrix never forms. Then hybridize with periodic softmax attention.
+  </text>
+
+  <!-- Softmax attention -->
+  <g transform="translate(30,80)">
+    <rect x="0" y="0" width="450" height="320" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="225" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">Softmax attention (1.1)</text>
+
+    <rect x="20" y="50" width="410" height="34" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="225" y="72" text-anchor="middle">O = softmax( Q Kᵀ / √d ) · V</text>
+
+    <text x="20" y="110" font-size="11" fill="#475569">Compute order (forces T×T materialization):</text>
+    <rect x="20" y="120" width="410" height="30" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="225" y="140" text-anchor="middle">S = Q · Kᵀ      ← ℝ^{T×T}  (must form)</text>
+    <rect x="20" y="158" width="410" height="30" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="225" y="178" text-anchor="middle">P = softmax(S)</text>
+    <rect x="20" y="196" width="410" height="30" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="225" y="216" text-anchor="middle">O = P · V</text>
+
+    <text x="20" y="252" font-size="12" fill="#b91c1c" font-weight="700">Compute: O(T² · d)</text>
+    <text x="20" y="272" font-size="12" fill="#b91c1c" font-weight="700">Decode memory: O(T) KV cache</text>
+    <text x="20" y="296" font-size="11" fill="#475569">Exact, great retrieval, quadratic wall.</text>
+    <text x="20" y="312" font-size="11" fill="#475569">(FlashAttention makes this fast but still T²)</text>
+  </g>
+
+  <!-- Linear attention -->
+  <g transform="translate(520,80)">
+    <rect x="0" y="0" width="450" height="500" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="225" y="24" text-anchor="middle" font-weight="700" fill="#14532d">Linear / Lightning Attention</text>
+
+    <rect x="20" y="50" width="410" height="34" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="225" y="72" text-anchor="middle">O = φ(Q) · ( φ(K)ᵀ · V )</text>
+
+    <text x="20" y="110" font-size="11" fill="#475569">Key: matrix mult is ASSOCIATIVE.</text>
+    <text x="20" y="126" font-size="11" fill="#475569">Compute the INNER product FIRST:</text>
+
+    <rect x="20" y="138" width="410" height="50" rx="5" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+    <text x="225" y="160" text-anchor="middle" font-weight="700">S_t = S_{t-1} + φ(k_t) · v_tᵀ</text>
+    <text x="225" y="178" text-anchor="middle" font-size="11" fill="#14532d">a RUNNING recurrent state, fixed size d×d</text>
+
+    <text x="20" y="212" font-size="11" fill="#475569">Then per query token:</text>
+    <rect x="20" y="222" width="410" height="30" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="225" y="242" text-anchor="middle">o_t = φ(q_t) · S_t      (no T×T matrix!)</text>
+
+    <text x="20" y="280" font-size="12" fill="#15803d" font-weight="700">Compute: O(T · d²)  (linear in T)</text>
+    <text x="20" y="300" font-size="12" fill="#15803d" font-weight="700">Decode memory: O(d²)  (fixed!)</text>
+
+    <text x="20" y="334" font-size="12" fill="#0f172a" font-weight="700">The φ kernel</text>
+    <text x="20" y="354" font-size="11" fill="#475569">softmax = exp(·); "linear" replaces it with</text>
+    <text x="20" y="370" font-size="11" fill="#475569">a cheap feature map φ (e.g. elu+1, or a</text>
+    <text x="20" y="386" font-size="11" fill="#475569">learned per-head map). Loses softmax's</text>
+    <text x="20" y="402" font-size="11" fill="#475569">sharpness → slightly weaker per-layer.</text>
+
+    <text x="20" y="432" font-size="12" fill="#0f172a" font-weight="700">Lightning Attention (MiniMax)</text>
+    <text x="20" y="452" font-size="11" fill="#475569">Hardware-efficient tiled kernel for the</text>
+    <text x="20" y="468" font-size="11" fill="#475569">above, keeping the state in SRAM.</text>
+    <text x="20" y="486" font-size="11" fill="#475569">Trains ~comparably to FlashAttention.</text>
+  </g>
+
+  <!-- hybrid -->
+  <g transform="translate(30,600)">
+    <rect x="0" y="0" width="940" height="30" rx="6" fill="#fff7ed" stroke="#c2410c"/>
+    <text x="470" y="20" text-anchor="middle" font-size="12" fill="#9a3412">
+      MiniMax-01 stack:  [Linear attn ×7] [Softmax attn ×1]  repeated  ×32  →  mostly O(T), exact recall every 8th layer. 456B total / 45.9B active MoE.
+    </text>
+  </g>
+</svg>

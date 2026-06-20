@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 05-inference-and-serving/03-scheduling-chunked-prefill/README.md</span>
+<h1 id="scheduling-chunked-prefill-sarathi-prefill-decode-disaggregation-distserve">Scheduling — Chunked Prefill (SARATHI) &amp; Prefill-Decode Disaggregation (DistServe)</h1>
+<blockquote>
+<p><strong>Module 5.3</strong> · Two scheduling innovations that fix the prefill/decode mismatch: prefill is
+<strong>compute-bound</strong> (processes the whole prompt at once, saturates the GPU), decode is
+<strong>memory-bound</strong> (one token per step, underutilizes compute). Naively batching them together
+wastes one or the other. SARATHI <em>interleaves</em> them (chunked prefill + decode piggybacking);
+DistServe <em>separates</em> them onto different GPUs.</p>
+</blockquote>
+<p><strong>Papers (local in <code>./papers/</code>):</strong>
+- Agrawal, Panwar, Mohan, Kwatra, Gulavani, Ramjee — <em>SARATHI: Efficient LLM Inference by
+  Piggybacking Decodes with Chunked Prefills</em>, 2023. ArXiv
+  <a href="https://arxiv.org/abs/2308.16369">2308.16369</a>
+- Zhong, Liu, Chen, Hu, Zhu, Liu, Jin, Zhang — <em>DistServe: Disaggregating Prefill and Decoding
+  for Goodput-optimized Large Language Model Serving</em>, 2024. ArXiv
+  <a href="https://arxiv.org/abs/2401.09670">2401.09670</a></p>
+<blockquote>
+<p><strong>Source:</strong> abstracts of <a href="https://arxiv.org/abs/2308.16369">2308.16369</a> and
+<a href="https://arxiv.org/abs/2401.09670">2401.09670</a>, read in full.</p>
+</blockquote>
+<hr />
+<h2 id="tldr-from-the-abstracts">TL;DR (from the abstracts)</h2>
+<p>LLM inference has two phases with opposite compute profiles:
+- <strong>Prefill</strong> (process the prompt): "effectively saturates GPU compute at small batch sizes."
+- <strong>Decode</strong> (generate tokens): "results in low compute utilization as it generates one token at a
+  time per request."</p>
+<p><strong>SARATHI</strong> (same-GPU interleaving): "employs chunked-prefills, which splits a prefill request
+into equal sized chunks, and decode-maximal batching, which constructs a batch using a single
+prefill chunk and populates the remaining slots with decodes." The prefill chunk saturates compute;
+the decodes "piggyback" at near-zero marginal cost. Result: "up to <strong>10× decode throughput</strong>" and
+"up to <strong>1.33× end-to-end throughput</strong>" (LLaMA-13B).</p>
+<p><strong>DistServe</strong> (cross-GPU disaggregation): "assigns prefill and decoding computation to different
+GPUs, hence eliminating prefill-decoding interferences," and "co-optimizes the resource allocation
+and parallelism strategy tailored for each phase." Result: "<strong>7.4× more requests</strong> or <strong>12.6×
+tighter SLO</strong>" vs. SOTA, "while staying within latency constraints for &gt;90% of requests."</p>
+<h2 id="the-problem-before">The problem before</h2>
+<p>The two phases have conflicting resource needs:</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Compute profile</th>
+<th>Latency metric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefill</td>
+<td>compute-bound (big matmul over the whole prompt)</td>
+<td>TTFT (time to first token)</td>
+</tr>
+<tr>
+<td>Decode</td>
+<td>memory-bound (1 token, but reads all weights + KV)</td>
+<td>TPOT (time per output token)</td>
+</tr>
+</tbody>
+</table>
+<p>Existing systems (Orca, vLLM's continuous batching) <strong>colocate</strong> them in one batch. This causes
+"strong prefill-decoding interferences" (DistServe abstract): a big prefill in the batch stalls
+the decodes (hurting TPOT), and many small decodes prevent a big prefill from saturating compute
+(hurting TTFT). The system "has to prioritize one latency over the other, or over-provision
+compute resources to meet both." Two papers, two solutions.</p>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="sarathi-chunked-prefill-decode-piggybacking-same-gpu">SARATHI — chunked prefill + decode piggybacking (same GPU)</h3>
+<p>Two ideas, per the abstract:</p>
+<ol>
+<li><strong>Chunked prefills</strong>: "splits a prefill request into equal sized chunks." Instead of processing
+   a 4k-token prompt in one giant matmul, split it into, say, 512-token chunks. This makes prefill
+   <em>chunkable</em> — you can interleave a chunk with other work rather than blocking on the whole prompt.</li>
+<li><strong>Decode-maximal batching</strong>: "constructs a batch using a single prefill chunk and populates the
+   remaining slots with decodes." One prefill chunk (which saturates compute) + many decode
+   requests (which are nearly free once compute is saturated) in the same batch. The decodes
+   "<strong>piggyback</strong>" — "cost up to an order of magnitude less compared to a decode-only batch."</li>
+</ol>
+<p>The key insight: decode is memory-bound, so once a prefill chunk has saturated the <em>compute</em>
+units, the memory bandwidth still has headroom to do decode work for "free." Chunked prefill lets
+you construct many such piggyback batches from one prefill request, "maximizing coverage of decodes
+that can piggyback."</p>
+<p>Bonus: "the uniform compute design of these batches ameliorates the imbalance between
+micro-batches" in pipeline parallelism, "significantly reducing pipeline bubbles" — 6.29× bubble
+reduction on GPT-3.</p>
+<h3 id="distserve-disaggregation-different-gpus">DistServe — disaggregation (different GPUs)</h3>
+<p>SARATHI <em>interleaves</em> on one GPU; DistServe <em>separates</em> onto different GPUs:</p>
+<ul>
+<li>Prefill and decode run on <strong>separate GPU pools</strong>, so a big prefill can't stall decodes (no
+  interference).</li>
+<li>Given the app's TTFT and TPOT requirements, DistServe "<strong>co-optimizes the resource allocation
+  and parallelism strategy tailored for each phase</strong>" — e.g. prefill (compute-bound) gets more
+  tensor-parallel GPUs; decode (memory-bound) gets a different config.</li>
+<li>"Places the two phases according to the serving cluster's bandwidth to minimize the
+  communication caused by disaggregation" — the KV cache must transfer from the prefill GPU to
+  the decode GPU, so placement respects network topology.</li>
+</ul>
+<p>The result is "goodput" optimization: the max request rate servable <em>within both</em> TTFT and TPOT
+constraints. By not coupling the two phases, each can be sized for its own latency target.</p>
+<h2 id="sarathi-vs-distserve-when-to-use-which">SARATHI vs. DistServe — when to use which</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>SARATHI (interleave)</th>
+<th>DistServe (disaggregate)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU usage</td>
+<td>same GPU</td>
+<td>different GPU pools</td>
+</tr>
+<tr>
+<td>KV transfer</td>
+<td>none (same GPU)</td>
+<td>prefill→decode KV transfer over network</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>moderate scale, network-constrained</td>
+<td>large scale, latency-critical, can afford extra GPUs</td>
+</tr>
+<tr>
+<td>SLO flexibility</td>
+<td>interleaved tradeoff</td>
+<td>per-phase optimized</td>
+</tr>
+</tbody>
+</table>
+<p>In practice, modern frameworks (vLLM, SGLang, TensorRT-LLM) implement <strong>chunked prefill</strong>
+(SARATHI's idea) as the default same-GPU scheduler; DistServe-style disaggregation is used at
+large deployment scales where the extra GPU cost is justified by SLO requirements. The two are
+complementary points on the same design axis.</p>
+<h2 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h2>
+<ul>
+<li>This is the <strong>scheduling layer</strong> above PagedAttention (5.1, memory layout) and below the
+  application. vLLM/SGLang compose all three: PagedAttention manages the cache, continuous
+  batching + chunked prefill (SARATHI) schedules the requests, RadixAttention (5.2) shares
+  prefixes.</li>
+<li>The prefill/decode distinction is intrinsic to autoregressive decoding (1.0); these techniques
+  are the systems-level answer to the asymmetry the architecture creates.</li>
+<li>The "decode is memory-bound" fact is <em>why</em> the Phase-2 KV-cache compression (GQA, MLA, MSA)
+  matters for serving: a smaller cache means decode reads less memory, closing the
+  compute/bandwidth gap.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>SARATHI's throughput gains reproduce across models/hardware; chunked prefill is now a standard
+  feature in vLLM/SGLang (verifiable by toggling it).</li>
+<li>DistServe's goodput gains are architecture-dependent (need a cluster with the prefill/decode
+  split); the interference it eliminates is well-documented.</li>
+<li>The "decode is memory-bound" characterization is a robust empirical fact across GPU
+  generations.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The cache the scheduler manages: <a href="../01-vllm-pagedattention/README.html">vLLM/PagedAttention (5.1)</a>.</li>
+<li>The memory-layout sharing layer: <a href="../02-sglang-radixattention/README.html">SGLang/RadixAttention (5.2)</a>.</li>
+<li>Why decode is memory-bound (the KV cache): <a href="../../01-foundations/02-transformer-anatomy/README.html">Transformer anatomy (1.0)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>Chinchilla scaling laws: compute-optimal training</title>
+  <desc>Kaplan 2020 found loss scales smoothly with params, data, and compute, with a recipe favoring large models. Chinchilla 2022 re-ran the study with adjusted learning-rate schedules and FLOP estimation, finding the compute-optimal point trains on ~20 tokens per parameter — much more data than the field was using. GPT-3 was heavily undertrained; Chinchilla 70B beats GPT-3 175B using less compute. By 2024+ labs overtrain deliberately (Llama-3 trained on ~15T tokens for 70B/405B) to buy cheaper inference.</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Scaling Laws — Kaplan (2020) vs Chinchilla (2022), and the 2024 "overtraining" turn
+  </text>
+
+  <!-- Kaplan -->
+  <g transform="translate(30,70)">
+    <rect x="0" y="0" width="300" height="360" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">Kaplan et al. 2020</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#7c2d12">"Scaling Laws for Neural LMs"</text>
+
+    <text x="20" y="72" font-size="12" fill="#0f172a" font-weight="700">Finding:</text>
+    <text x="20" y="92" font-size="11" fill="#334155">Loss L(N, D, C) is a smooth</text>
+    <text x="20" y="108" font-size="11" fill="#334155">power law in params N, data</text>
+    <text x="20" y="124" font-size="11" fill="#334155">D, compute C.</text>
+
+    <text x="20" y="156" font-size="12" fill="#0f172a" font-weight="700">Recipe (their reading):</text>
+    <text x="20" y="176" font-size="11" fill="#334155">Fix compute C. To minimize</text>
+    <text x="20" y="192" font-size="11" fill="#334155">loss, scale N faster than D.</text>
+    <text x="20" y="208" font-size="11" fill="#334155">→ "make models bigger, not</text>
+    <text x="20" y="224" font-size="11" fill="#334155">  longer."</text>
+
+    <text x="20" y="256" font-size="12" fill="#0f172a" font-weight="700">Influence:</text>
+    <text x="20" y="276" font-size="11" fill="#b91c1c">Motivated GPT-3 (175B params,</text>
+    <text x="20" y="292" font-size="11" fill="#b91c1c">~300B tokens → ~1.7 tok/param)</text>
+
+    <text x="20" y="324" font-size="11" fill="#475569">Caveat (later found): LR</text>
+    <text x="20" y="340" font-size="11" fill="#475569">schedule wasn't matched to</text>
+    <text x="20" y="356" font-size="11" fill="#475569">each (N,D) — biased result.</text>
+  </g>
+
+  <!-- Chinchilla -->
+  <g transform="translate(350,70)">
+    <rect x="0" y="0" width="300" height="360" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#14532d">Hoffmann et al. 2022 (Chinchilla)</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#14532d">"Training Compute-Optimal LLMs"</text>
+
+    <text x="20" y="72" font-size="12" fill="#0f172a" font-weight="700">Correction:</text>
+    <text x="20" y="92" font-size="11" fill="#334155">Re-ran Kaplan with per-(N,D)</text>
+    <text x="20" y="108" font-size="11" fill="#334155">learning-rate schedules.</text>
+
+    <text x="20" y="140" font-size="12" fill="#0f172a" font-weight="700">Finding:</text>
+    <text x="20" y="160" font-size="11" fill="#14532d" font-weight="700">Compute-optimal point:</text>
+    <rect x="20" y="170" width="260" height="34" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="150" y="192" text-anchor="middle" font-weight="700">N and D scale EQUALLY</text>
+    <text x="20" y="222" font-size="11" fill="#334155">→ ~20 tokens per parameter.</text>
+
+    <text x="20" y="252" font-size="12" fill="#0f172a" font-weight="700">Consequence:</text>
+    <text x="20" y="272" font-size="11" fill="#b91c1c">GPT-3 was heavily</text>
+    <text x="20" y="288" font-size="11" fill="#b91c1c">UNDERTRAINED.</text>
+    <text x="20" y="312" font-size="11" fill="#15803d">Chinchilla 70B (trained on</text>
+    <text x="20" y="328" font-size="11" fill="#15803d">1.4T tokens) beats GPT-3 175B</text>
+    <text x="20" y="344" font-size="11" fill="#15803d">at LESS compute.</text>
+  </g>
+
+  <!-- 2024 overtrain -->
+  <g transform="translate(670,70)">
+    <rect x="0" y="0" width="300" height="360" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#4c1d95">2024+ — deliberate overtraining</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#4c1d95">Llama-3, Qwen2.5, …</text>
+
+    <text x="20" y="72" font-size="12" fill="#0f172a" font-weight="700">The twist:</text>
+    <text x="20" y="92" font-size="11" fill="#334155">Chinchilla optimizes</text>
+    <text x="20" y="108" font-size="11" fill="#334155">TRAINING compute. But you</text>
+    <text x="20" y="124" font-size="11" fill="#334155">serve the model billions of</text>
+    <text x="20" y="140" font-size="11" fill="#334155">times → inference dominates $.</text>
+
+    <text x="20" y="172" font-size="12" fill="#0f172a" font-weight="700">Strategy:</text>
+    <text x="20" y="192" font-size="11" fill="#6d28d9" font-weight="700">Overtrain a SMALLER model</text>
+    <text x="20" y="208" font-size="11" fill="#6d28d9" font-weight="700">on WAY more tokens.</text>
+    <text x="20" y="232" font-size="11" fill="#334155">Llama-3 70B: 15T tokens</text>
+    <text x="20" y="248" font-size="11" fill="#334155">  (~214 tok/param, ~10×</text>
+    <text x="20" y="264" font-size="11" fill="#334155">  Chinchilla)</text>
+    <text x="20" y="288" font-size="11" fill="#334155">Llama-3 8B: 15T tokens</text>
+    <text x="20" y="304" font-size="11" fill="#334155">  (~1875 tok/param!)</text>
+
+    <text x="20" y="336" font-size="11" fill="#475569">Cheap to serve, near-frontier</text>
+    <text x="20" y="352" font-size="11" fill="#475569">quality. Chinchilla is now a</text>
+    <text x="20" y="368" font-size="11" fill="#475569">lower bound, not the target.</text>
+  </g>
+
+  <!-- bottom -->
+  <g transform="translate(30,450)">
+    <rect x="0" y="0" width="940" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="14" y="24" font-weight="700" fill="#0f172a">The through-line</text>
+    <text x="14" y="46" font-size="12" fill="#334155">Kaplan: "loss is predictable in (N, D, C)." → Chinchilla: "and the optimum is ~20 tokens/param, so GPT-3 was undertrained."</text>
+    <text x="14" y="66" font-size="12" fill="#334155">→ 2024: "but inference cost dominates, so overtrain small models far past Chinchilla." The law didn't break; the objective shifted from train-optimal to serve-optimal.</text>
+  </g>
+</svg>

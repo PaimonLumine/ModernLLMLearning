@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>FFN activations: ReLU vs GeLU vs SwiGLU</title>
+<desc>Three feed-forward network designs. Classic ReLU FFN (2 matmuls). GeLU variant (smooth ReLU). SwiGLU: 3 matmuls with a learned gate; same FLOPs as a 2-matmul FFN with d_ff scaled to 2/3, universally adopted in 2022+ LLMs.</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Feed-Forward Activations — from ReLU to SwiGLU
+  </text>
+  <text x="500" y="48" text-anchor="middle" font-size="12" fill="#475569">
+    The FFN is the only per-position compute; the activation choice matters more than it looks.
+  </text>
+
+  <!-- ReLU FFN -->
+  <g transform="translate(30,80)">
+    <rect x="0" y="0" width="300" height="380" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">ReLU FFN (original, 2017)</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#7c2d12">d_model → d_ff(=4d) → d_model</text>
+
+    <rect x="20" y="60" width="260" height="34" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="150" y="82" text-anchor="middle">x  ∈ ℝ^{d_model}</text>
+
+    <rect x="20" y="110" width="260" height="34" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="150" y="132" text-anchor="middle">h = x · W_up   (W_up ∈ ℝ^{d_model×4d})</text>
+
+    <rect x="20" y="160" width="260" height="34" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="150" y="182" text-anchor="middle">h' = ReLU(h) = max(0, h)</text>
+
+    <rect x="20" y="210" width="260" height="34" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="150" y="232" text-anchor="middle">y = h' · W_down</text>
+
+    <text x="150" y="276" text-anchor="middle" font-size="11" fill="#475569">2 matmuls · params ≈ 8·d²</text>
+    <text x="150" y="298" text-anchor="middle" font-size="11" fill="#475569">Hard zeroing at ReLU: ~50% units dead</text>
+    <text x="150" y="320" text-anchor="middle" font-size="11" fill="#b91c1c">Used by: Transformer, BERT, GPT-1/2</text>
+    <text x="150" y="344" text-anchor="middle" font-size="11" fill="#b91c1c">(no flagship 2024+ LLM uses this)</text>
+  </g>
+
+  <!-- GeLU FFN -->
+  <g transform="translate(350,80)">
+    <rect x="0" y="0" width="300" height="380" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#1e3a8a">GeLU FFN</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#1e3a8a">smooth ReLU (GPT-2, BERT-large)</text>
+
+    <rect x="20" y="60" width="260" height="34" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="150" y="82" text-anchor="middle">x</text>
+
+    <rect x="20" y="110" width="260" height="34" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="150" y="132" text-anchor="middle">h = x · W_up</text>
+
+    <rect x="20" y="160" width="260" height="34" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="150" y="182" text-anchor="middle">h' = GeLU(h) = h·Φ(h)</text>
+
+    <rect x="20" y="210" width="260" height="34" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="150" y="232" text-anchor="middle">y = h' · W_down</text>
+
+    <text x="150" y="276" text-anchor="middle" font-size="11" fill="#475569">2 matmuls · params ≈ 8·d²</text>
+    <text x="150" y="298" text-anchor="middle" font-size="11" fill="#475569">Smooth everywhere → no dead units</text>
+    <text x="150" y="320" text-anchor="middle" font-size="11" fill="#1e3a8a">Used by: GPT-2, GPT-3, BERT-large</text>
+    <text x="150" y="344" text-anchor="middle" font-size="11" fill="#b91c1c">Replaced by SwiGLU from 2022</text>
+  </g>
+
+  <!-- SwiGLU -->
+  <g transform="translate(670,80)">
+    <rect x="0" y="0" width="300" height="380" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#14532d">SwiGLU FFN (Shazeer 2020)</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#14532d">d_model → ⅔·8d (split gate/value) → d_model</text>
+
+    <rect x="20" y="60" width="260" height="34" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="150" y="82" text-anchor="middle">x</text>
+
+    <rect x="20" y="110" width="260" height="34" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="150" y="132" text-anchor="middle">a = x·W_up,  b = x·W_gate</text>
+
+    <rect x="20" y="160" width="260" height="34" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="150" y="182" text-anchor="middle">h' = silu(a) ⊙ b  =  (a·σ(a)) ⊙ b</text>
+
+    <rect x="20" y="210" width="260" height="34" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="150" y="232" text-anchor="middle">y = h' · W_down</text>
+
+    <text x="150" y="276" text-anchor="middle" font-size="11" fill="#475569">3 matmuls · d_ff scaled to ⅔·4d for FLOP parity</text>
+    <text x="150" y="298" text-anchor="middle" font-size="11" fill="#475569">+0.3–0.5% better loss at same FLOPs</text>
+    <text x="150" y="320" text-anchor="middle" font-size="11" fill="#15803d">Used by: Llama, Qwen, DeepSeek,</text>
+    <text x="150" y="344" text-anchor="middle" font-size="11" fill="#15803d">GLM, MiniMax, PaLM, Gemma…</text>
+    <text x="150" y="366" text-anchor="middle" font-size="11" fill="#15803d" font-weight="700">= universal default</text>
+  </g>
+
+  <!-- bottom note -->
+  <g transform="translate(30,480)">
+    <rect x="0" y="0" width="940" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="14" y="24" font-weight="700" fill="#0f172a">The GLU insight (Shazeer 2020)</text>
+    <text x="14" y="46" font-size="12" fill="#334155">Replace the fixed nonlinearity with  (a ⊙ b)  where b = x·W_gate is a <tspan font-weight="700">learned, data-dependent gate</tspan>. Same FLOPs budget (after d_ff rescale), strictly better — the gate learns which features to pass through per-token.</text>
+  </g>
+</svg>

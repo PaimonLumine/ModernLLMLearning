@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>paper_index</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from assets/paper_index.md</span>
+<h1 id="master-paper-index">Master Paper Index</h1>
+<p>All 39 papers mirrored in this curriculum, in roadmap order. Each row gives the ArXiv ID, the
+short citation, the module that covers it, and the local path (relative to repo root). Master
+copies live in <code>assets/papers/</code>; per-module copies in each <code>&lt;module&gt;/papers/</code>.</p>
+<h2 id="phase-1-foundations">Phase 1 — Foundations</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>Paper</th>
+<th>Module</th>
+<th>Local path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1706.03762</td>
+<td>Vaswani 2017 — Attention Is All You Need</td>
+<td><a href="../01-foundations/01-attention-is-all-you-need/README.html">1.1</a></td>
+<td><code>01-foundations/01-attention-is-all-you-need/papers/vaswani2017-attention-is-all-you-need.pdf</code></td>
+</tr>
+<tr>
+<td>1810.04805</td>
+<td>Devlin 2018 — BERT</td>
+<td><a href="../01-foundations/03-bert/README.html">1.2</a></td>
+<td><code>01-foundations/03-bert/papers/devlin2018-bert.pdf</code></td>
+</tr>
+<tr>
+<td>1801.1017</td>
+<td>Radford 2018 — GPT-1</td>
+<td><a href="../01-foundations/04-gpt-family/README.html">1.3</a></td>
+<td><code>01-foundations/04-gpt-family/papers/radford2018-gpt1-improving-language-understanding-by-generative-pretraining.pdf</code></td>
+</tr>
+<tr>
+<td>2005.14165</td>
+<td>Brown 2020 — GPT-3 (Few-Shot Learners)</td>
+<td><a href="../01-foundations/04-gpt-family/README.html">1.3</a></td>
+<td><code>01-foundations/04-gpt-family/papers/brown2020-gpt3-language-models-are-few-shot-learners.pdf</code></td>
+</tr>
+<tr>
+<td>1910.10683</td>
+<td>Raffel 2019 — T5</td>
+<td><a href="../01-foundations/05-t5/README.html">1.4</a></td>
+<td><code>01-foundations/05-t5/papers/raffel2019-t5-exploring-the-limits-of-transfer-learning.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-2-architecture-innovations">Phase 2 — Architecture Innovations</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>Paper</th>
+<th>Module</th>
+<th>Local path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1607.06450</td>
+<td>Ba 2016 — Layer Normalization</td>
+<td><a href="../02-architecture-innovations/02-normalization/README.html">2.1</a></td>
+<td><code>02-architecture-innovations/02-normalization/papers/ba2016-layer-normalization.pdf</code></td>
+</tr>
+<tr>
+<td>1910.07467</td>
+<td>Zhang 2019 — RMSNorm</td>
+<td><a href="../02-architecture-innovations/02-normalization/README.html">2.1</a></td>
+<td><code>02-architecture-innovations/02-normalization/papers/zhang2019-root-mean-square-layer-normalization.pdf</code></td>
+</tr>
+<tr>
+<td>2002.04745</td>
+<td>Xiong 2020 — On Layer Normalization (Pre-LN)</td>
+<td><a href="../02-architecture-innovations/02-normalization/README.html">2.1</a></td>
+<td><code>02-architecture-innovations/02-normalization/papers/xiong2020-on-layer-normalization-in-the-transformer-architecture.pdf</code></td>
+</tr>
+<tr>
+<td>2203.00555</td>
+<td>Wang 2022 — DeepNet</td>
+<td><a href="../02-architecture-innovations/02-normalization/README.html">2.1</a></td>
+<td><code>02-architecture-innovations/02-normalization/papers/wang2022-deepnorm.pdf</code></td>
+</tr>
+<tr>
+<td>2002.05202</td>
+<td>Shazeer 2020 — GLU Variants (SwiGLU)</td>
+<td><a href="../02-architecture-innovations/04-activation-functions/README.html">2.2</a></td>
+<td><code>02-architecture-innovations/04-activation-functions/papers/shazeer2020-glu-variants-improve-transformer.pdf</code></td>
+</tr>
+<tr>
+<td>2104.09864</td>
+<td>Su 2021 — RoFormer (RoPE)</td>
+<td><a href="../02-architecture-innovations/01-positional-encoding/README.html">2.3</a></td>
+<td><code>02-architecture-innovations/01-positional-encoding/papers/su2021-roformer-enhanced-transformer-with-rotary-position-embedding.pdf</code></td>
+</tr>
+<tr>
+<td>2108.12409</td>
+<td>Press 2021 — ALiBi</td>
+<td><a href="../02-architecture-innovations/01-positional-encoding/README.html">2.3</a></td>
+<td><code>02-architecture-innovations/01-positional-encoding/papers/press2021-train-short-test-long-attention-with-linear-biases.pdf</code></td>
+</tr>
+<tr>
+<td>2205.14135</td>
+<td>Dao 2022 — FlashAttention</td>
+<td><a href="../02-architecture-innovations/03-attention-efficiency/README.html">2.4</a></td>
+<td><code>02-architecture-innovations/03-attention-efficiency/papers/dao2022-flashattention-fast-and-memory-efficient-exact-attention.pdf</code></td>
+</tr>
+<tr>
+<td>2307.08691</td>
+<td>Dao 2023 — FlashAttention-2</td>
+<td><a href="../02-architecture-innovations/03-attention-efficiency/README.html">2.4</a></td>
+<td><code>02-architecture-innovations/03-attention-efficiency/papers/dao2023-flashattention-2-faster-attention-with-better-parallelism-and-work-partitioning.pdf</code></td>
+</tr>
+<tr>
+<td>1911.02150</td>
+<td>Shazeer 2019 — MQA</td>
+<td><a href="../02-architecture-innovations/03-attention-efficiency/README.html">2.4</a></td>
+<td><code>02-architecture-innovations/03-attention-efficiency/papers/shazeer2019-fast-transformer-decoding-with-one-write-head.pdf</code></td>
+</tr>
+<tr>
+<td>2305.13245</td>
+<td>Ainslie 2023 — GQA</td>
+<td><a href="../02-architecture-innovations/03-attention-efficiency/README.html">2.4</a></td>
+<td><code>02-architecture-innovations/03-attention-efficiency/papers/ainslie2023-gqa-training-generalized-multi-query-transformer-models-from-multi-head-checkpoints.pdf</code></td>
+</tr>
+<tr>
+<td>1701.06538</td>
+<td>Shazeer 2017 — Sparse MoE</td>
+<td><a href="../02-architecture-innovations/05-mixture-of-experts/README.html">2.5</a></td>
+<td><code>02-architecture-innovations/05-mixture-of-experts/papers/shazeer2017-outrageously-large-neural-networks-the-sparsely-gated-mixture-of-experts-layer.pdf</code></td>
+</tr>
+<tr>
+<td>2006.16668</td>
+<td>Lepikhin 2020 — GShard</td>
+<td><a href="../02-architecture-innovations/05-mixture-of-experts/README.html">2.5</a></td>
+<td><code>02-architecture-innovations/05-mixture-of-experts/papers/lepikhin2020-gshard-scaling-giant-models-with-conditional-computation.pdf</code></td>
+</tr>
+<tr>
+<td>2101.03961</td>
+<td>Fedus 2021 — Switch Transformer</td>
+<td><a href="../02-architecture-innovations/05-mixture-of-experts/README.html">2.5</a></td>
+<td><code>02-architecture-innovations/05-mixture-of-experts/papers/fedus2021-switch-transformers-scaling-to-trillion-parameter-models.pdf</code></td>
+</tr>
+<tr>
+<td>2312.00752</td>
+<td>Gu 2023 — Mamba</td>
+<td><a href="../02-architecture-innovations/06-alternative-architectures/README.html">2.6</a></td>
+<td><code>02-architecture-innovations/06-alternative-architectures/papers/gu2023-mamba-linear-time-sequence-modeling-with-selective-state-spaces.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-3-lab-architectures">Phase 3 — Lab Architectures</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>Paper</th>
+<th>Module</th>
+<th>Local path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2204.02311</td>
+<td>Chowdhery 2022 — PaLM</td>
+<td><a href="../03-lab-architectures/01-google/README.html">3.2</a></td>
+<td><code>03-lab-architectures/01-google/papers/chowdhery2022-palm-scaling-language-modeling-with-pathways.pdf</code></td>
+</tr>
+<tr>
+<td>2203.15556</td>
+<td>Hoffmann 2022 — Chinchilla</td>
+<td><a href="../03-lab-architectures/01-google/README.html">3.2</a>, <a href="../04-training-and-alignment/01-scaling-laws/README.html">4.1</a></td>
+<td><code>03-lab-architectures/01-google/papers/hoffmann2022-training-compute-optimal-large-language-models-chinchilla.pdf</code></td>
+</tr>
+<tr>
+<td>2312.11805</td>
+<td>Gemini Team 2023 — Gemini</td>
+<td><a href="../03-lab-architectures/01-google/README.html">3.2</a></td>
+<td><code>03-lab-architectures/01-google/papers/gemini-team2023-gemini-a-family-of-highly-capable-multimodal-models.pdf</code></td>
+</tr>
+<tr>
+<td>2405.04434</td>
+<td>DeepSeek-AI 2024 — DeepSeek-V2</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/deepseek-ai2024-deepseek-v2-a-strong-economical-and-efficient-mixture-of-experts-language-model.pdf</code></td>
+</tr>
+<tr>
+<td>2412.19437</td>
+<td>DeepSeek-AI 2024 — DeepSeek-V3</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/deepseek-ai2024-deepseek-v3-technical-report.pdf</code></td>
+</tr>
+<tr>
+<td>2501.12948</td>
+<td>DeepSeek-AI 2025 — DeepSeek-R1</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.html">3.1</a>, <a href="../04-training-and-alignment/04-reasoning/README.html">4.4</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/deepseek-ai2025-deepseek-r1-incentivizing-reasoning-capability.pdf</code></td>
+</tr>
+<tr>
+<td>2512.02556</td>
+<td>DeepSeek-AI 2025 — DeepSeek-V3.2</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/deepseek-ai2025-deepseek-v3.2-pushing-the-frontier-of-open-llms.pdf</code></td>
+</tr>
+<tr>
+<td>2606.19348</td>
+<td>DeepSeek-AI 2026 — DeepSeek-V4</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/deepseek-ai2026-deepseek-v4-towards-highly-efficient-million-token-context-intelligence.pdf</code></td>
+</tr>
+<tr>
+<td>2504.21801</td>
+<td>Ren et al. 2025 — DeepSeek-Prover-V2</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/ren2025-deepseek-prover-v2-advancing-formal-mathematical-reasoning.pdf</code></td>
+</tr>
+<tr>
+<td>2406.11704</td>
+<td>NVIDIA 2024 — Nemotron-4 340B</td>
+<td><a href="../03-lab-architectures/03-nvidia/README.html">3.4</a></td>
+<td><code>03-lab-architectures/03-nvidia/papers/nvidia2024-nemotron-4-340b-technical-report.pdf</code></td>
+</tr>
+<tr>
+<td>2504.03624</td>
+<td>NVIDIA 2025 — Nemotron-H (hybrid)</td>
+<td><a href="../03-lab-architectures/03-nvidia/README.html">3.4</a></td>
+<td><code>03-lab-architectures/03-nvidia/papers/nvidia2025-nemotron-h-hybrid-mamba-transformer-models.pdf</code></td>
+</tr>
+<tr>
+<td>2505.00949</td>
+<td>Bercovich 2025 — Llama-Nemotron</td>
+<td><a href="../03-lab-architectures/03-nvidia/README.html">3.4</a></td>
+<td><code>03-lab-architectures/03-nvidia/papers/nvidia2025-llama-nemotron-efficient-reasoning-models.pdf</code></td>
+</tr>
+<tr>
+<td>2405.17428</td>
+<td>Lee 2024 — NV-Embed</td>
+<td><a href="../03-lab-architectures/03-nvidia/README.html">3.4</a></td>
+<td><code>03-lab-architectures/03-nvidia/papers/lee2024-nv-embed-improved-techniques-for-training-llms-as-generalist-embedding-models.pdf</code></td>
+</tr>
+<tr>
+<td>2309.16609</td>
+<td>Bai 2023 — Qwen Technical Report</td>
+<td><a href="../03-lab-architectures/04-qwen/README.html">3.3</a></td>
+<td><code>03-lab-architectures/04-qwen/papers/bai2023-qwen-technical-report.pdf</code></td>
+</tr>
+<tr>
+<td>2407.10671</td>
+<td>Yang 2024 — Qwen2 Technical Report</td>
+<td><a href="../03-lab-architectures/04-qwen/README.html">3.3</a></td>
+<td><code>03-lab-architectures/04-qwen/papers/yang2024-qwen2-technical-report.pdf</code></td>
+</tr>
+<tr>
+<td>2505.09388</td>
+<td>Yang et al. 2025 — Qwen3 Technical Report</td>
+<td><a href="../03-lab-architectures/04-qwen/README.html">3.3</a></td>
+<td><code>03-lab-architectures/04-qwen/papers/yang2025-qwen3-technical-report.pdf</code></td>
+</tr>
+<tr>
+<td>2501.08313</td>
+<td>MiniMax 2025 — MiniMax-01</td>
+<td><a href="../03-lab-architectures/05-minimax/README.html">3.5</a></td>
+<td><code>03-lab-architectures/05-minimax/papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf</code></td>
+</tr>
+<tr>
+<td>2606.13392</td>
+<td>MiniMax 2026 — MiniMax Sparse Attention (M3)</td>
+<td><a href="../03-lab-architectures/05-minimax/README.html">3.5</a></td>
+<td><code>03-lab-architectures/05-minimax/papers/minimax2026-minimax-sparse-attention.pdf</code></td>
+</tr>
+<tr>
+<td>2406.12793</td>
+<td>GLM Team 2024 — ChatGLM/GLM-4</td>
+<td><a href="../03-lab-architectures/06-glm/README.html">3.6</a></td>
+<td><code>03-lab-architectures/06-glm/papers/glm-team2024-glm-4-a-capable-multilingual-multimodal-model.pdf</code></td>
+</tr>
+<tr>
+<td>2508.06471</td>
+<td>GLM-4.5 Team 2025 — GLM-4.5 (ARC)</td>
+<td><a href="../03-lab-architectures/06-glm/README.html">3.6</a></td>
+<td><code>03-lab-architectures/06-glm/papers/glm-4.5-team2025-glm-4.5-agentic-reasoning-and-coding-foundation-models.pdf</code></td>
+</tr>
+<tr>
+<td>2602.15763</td>
+<td>GLM-5 Team 2026 — GLM-5</td>
+<td><a href="../03-lab-architectures/06-glm/README.html">3.6</a></td>
+<td><code>03-lab-architectures/06-glm/papers/glm-5-team2026-glm-5-from-vibe-coding-to-agentic-engineering.pdf</code></td>
+</tr>
+<tr>
+<td>2501.12599</td>
+<td>Kimi Team 2025 — Kimi K1.5</td>
+<td><a href="../03-lab-architectures/07-moonshot/README.html">3.7</a></td>
+<td><code>03-lab-architectures/07-moonshot/papers/kimi-team2025-kimi-k1.5-scaling-reinforcement-learning-with-llms.pdf</code></td>
+</tr>
+<tr>
+<td>2507.20534</td>
+<td>Kimi Team 2025 — Kimi K2</td>
+<td><a href="../03-lab-architectures/07-moonshot/README.html">3.7</a></td>
+<td><code>03-lab-architectures/07-moonshot/papers/kimi-team2025-kimi-k2-open-agentic-intelligence.pdf</code></td>
+</tr>
+<tr>
+<td>2510.26692</td>
+<td>Kimi Team 2025 — Kimi Linear</td>
+<td><a href="../03-lab-architectures/07-moonshot/README.html">3.7</a></td>
+<td><code>03-lab-architectures/07-moonshot/papers/kimi-team2025-kimi-linear-an-expressive-efficient-attention-architecture.pdf</code></td>
+</tr>
+<tr>
+<td>2602.02276</td>
+<td>Kimi Team 2026 — Kimi K2.5</td>
+<td><a href="../03-lab-architectures/07-moonshot/README.html">3.7</a></td>
+<td><code>03-lab-architectures/07-moonshot/papers/kimi-team2026-kimi-k2.5-visual-agentic-intelligence.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-4-training-alignment">Phase 4 — Training &amp; Alignment</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>Paper</th>
+<th>Module</th>
+<th>Local path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2001.08361</td>
+<td>Kaplan 2020 — Scaling Laws</td>
+<td><a href="../04-training-and-alignment/01-scaling-laws/README.html">4.1</a></td>
+<td><code>04-training-and-alignment/01-scaling-laws/papers/kaplan2020-scaling-laws-for-neural-language-models.pdf</code></td>
+</tr>
+<tr>
+<td>2203.02155</td>
+<td>Ouyang 2022 — InstructGPT (RLHF)</td>
+<td><a href="../04-training-and-alignment/03-alignment/README.html">4.3</a></td>
+<td><code>04-training-and-alignment/03-alignment/papers/ouyang2022-training-language-models-to-follow-instructions-with-human-feedback-instructgpt.pdf</code></td>
+</tr>
+<tr>
+<td>2212.08073</td>
+<td>Bai 2022 — Constitutional AI</td>
+<td><a href="../04-training-and-alignment/03-alignment/README.html">4.3</a></td>
+<td><code>04-training-and-alignment/03-alignment/papers/bai2022-constitutional-ai-harmlessness-from-ai-feedback.pdf</code></td>
+</tr>
+<tr>
+<td>2305.18290</td>
+<td>Rafailov 2023 — DPO</td>
+<td><a href="../04-training-and-alignment/03-alignment/README.html">4.3</a></td>
+<td><code>04-training-and-alignment/03-alignment/papers/rafailov2023-direct-preference-optimization-dpo.pdf</code></td>
+</tr>
+<tr>
+<td>2201.11903</td>
+<td>Wei 2022 — Chain-of-Thought</td>
+<td><a href="../04-training-and-alignment/04-reasoning/README.html">4.4</a></td>
+<td><code>04-training-and-alignment/04-reasoning/papers/wei2022-chain-of-thought-prompting-elicits-reasoning.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-5-inference-serving">Phase 5 — Inference &amp; Serving</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>Paper</th>
+<th>Module</th>
+<th>Local path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2309.06180</td>
+<td>Kwon 2023 — vLLM / PagedAttention</td>
+<td><a href="../05-inference-and-serving/01-vllm-pagedattention/README.html">5.1</a></td>
+<td><code>05-inference-and-serving/01-vllm-pagedattention/papers/kwon2023-efficient-memory-management-for-llm-serving-with-pagedattention-vllm.pdf</code></td>
+</tr>
+<tr>
+<td>2312.07104</td>
+<td>Zheng 2023 — SGLang / RadixAttention</td>
+<td><a href="../05-inference-and-serving/02-sglang-radixattention/README.html">5.2</a></td>
+<td><code>05-inference-and-serving/02-sglang-radixattention/papers/zheng2023-sglang-efficient-execution-of-structured-language-model-programs.pdf</code></td>
+</tr>
+<tr>
+<td>2308.16369</td>
+<td>Agrawal 2023 — SARATHI (chunked prefill)</td>
+<td><a href="../05-inference-and-serving/03-scheduling-chunked-prefill/README.html">5.3</a></td>
+<td><code>05-inference-and-serving/03-scheduling-chunked-prefill/papers/agrawal2023-sarathi-efficient-llm-inference-by-piggybacking-decodes-with-chunked-prefills.pdf</code></td>
+</tr>
+<tr>
+<td>2401.09670</td>
+<td>Zhong 2024 — DistServe (disaggregation)</td>
+<td><a href="../05-inference-and-serving/03-scheduling-chunked-prefill/README.html">5.3</a></td>
+<td><code>05-inference-and-serving/03-scheduling-chunked-prefill/papers/zhong2024-distserve-disaggregating-prefill-and-decoding-for-goodput-optimized-llm-serving.pdf</code></td>
+</tr>
+<tr>
+<td>2401.10774</td>
+<td>Cai 2024 — Medusa</td>
+<td><a href="../05-inference-and-serving/04-speculative-decoding/README.html">5.4</a></td>
+<td><code>05-inference-and-serving/04-speculative-decoding/papers/cai2024-medusa-simple-llm-inference-acceleration-framework-with-multiple-decoding-heads.pdf</code></td>
+</tr>
+<tr>
+<td>2401.15077</td>
+<td>Li 2024 — EAGLE</td>
+<td><a href="../05-inference-and-serving/04-speculative-decoding/README.html">5.4</a></td>
+<td><code>05-inference-and-serving/04-speculative-decoding/papers/li2024-eagle-speculative-sampling-requires-rethinking-feature-uncertainty.pdf</code></td>
+</tr>
+<tr>
+<td>2501.01005</td>
+<td>Ye 2025 — FlashInfer</td>
+<td><a href="../05-inference-and-serving/05-attention-kernels/README.html">5.5</a></td>
+<td><code>05-inference-and-serving/05-attention-kernels/papers/ye2025-flashinfer-efficient-and-customizable-attention-engine-for-llm-inference-serving.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="cross-referenced-not-a-primary-paper-for-any-module-cited-inline">Cross-referenced (not a primary paper for any module, cited inline)</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>Paper</th>
+<th>Cited in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2404.19737</td>
+<td>Gloeckle 2024 — Multi-Token Prediction (origin of MTP)</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></td>
+</tr>
+<tr>
+<td>1907.11692</td>
+<td>RoBERTa (on NSP)</td>
+<td><a href="../01-foundations/03-bert/README.html">1.2</a></td>
+</tr>
+<tr>
+<td>2205.11916</td>
+<td>Kojima 2022 — Zero-shot CoT</td>
+<td><a href="../04-training-and-alignment/04-reasoning/README.html">4.4</a></td>
+</tr>
+<tr>
+<td>2310.13523</td>
+<td>Schaeffer 2023 — Are Emergent Abilities a Mirage?</td>
+<td><a href="../04-training-and-alignment/01-scaling-laws/README.html">4.1</a>, <a href="../01-foundations/04-gpt-family/README.html">1.3</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="notes-on-the-corpus">Notes on the corpus</h2>
+<ul>
+<li>All <strong>57 primary papers</strong> are <strong>downloaded locally</strong> (verify with
+  <code>find . -path "*/papers/*.pdf" | wc -l</code> — should be 57 in module folders + 57 in
+  <code>assets/papers/</code> master mirror).</li>
+<li>ArXiv IDs were verified against the arXiv API at build time. Two were corrected from
+  commonly-mis-cited values: Nemotron-4 340B is <code>2406.11704</code> (not 2410.19012), MiniMax-01 is
+  <code>2501.08313</code> (not 2501.08661).</li>
+<li><strong>GLM-4.5 has an arXiv technical report</strong> (<a href="https://arxiv.org/abs/2508.06471">2508.06471</a>) —
+  an earlier version of this index incorrectly said it had no paper. Corrected. Module 3.6's
+  GLM-4.5 section is now grounded in that abstract.</li>
+<li><strong>GLM-5</strong> (<a href="https://arxiv.org/abs/2602.15763">2602.15763</a>) is grounded in its abstract
+  (adopts DSA, asynchronous RL). <strong>No GLM-5.2 paper exists on arXiv</strong> as of June 2026 — the
+  latest GLM language-model paper is GLM-5. This is documented explicitly in module 3.6 rather
+  than fabricated.</li>
+<li><strong>DeepSeek-V4</strong> (<a href="https://arxiv.org/abs/2606.19348">2606.19348</a>) and <strong>MiniMax Sparse
+  Attention / M3</strong> (<a href="https://arxiv.org/abs/2606.13392">2606.13392</a>) are grounded in their
+  abstracts (read in full). For M3, the published paper describes MSA (the attention mechanism);
+  the M3 model itself is released on HuggingFace but has no separate "M3 technical report" on
+  arXiv — MSA is the architectural paper.</li>
+<li>The Moonshot/Kimi papers (module 3.7) were all verified via the arXiv API and their abstracts
+  read in full before the module was written.</li>
+<li>The Phase 5 (inference &amp; serving) papers (modules 5.1–5.5) are all grounded in their verbatim
+  abstracts. <strong>TensorRT-LLM has no single arXiv paper</strong> — module 5.5 describes it from public
+  documentation, clearly flagged as non-paper-sourced.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

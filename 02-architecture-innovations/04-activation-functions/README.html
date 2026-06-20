@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 02-architecture-innovations/04-activation-functions/README.md</span>
+<h1 id="activation-functions-glu-variants-improve-transformer-swiglu">Activation Functions — GLU Variants Improve Transformer (SwiGLU)</h1>
+<blockquote>
+<p><strong>Module 2.2 ⭐</strong> · A single short paper by Noam Shazeer that quietly became the universal FFN
+default. Every flagship LLM since PaLM (2022) uses <strong>SwiGLU</strong>.</p>
+</blockquote>
+<p><strong>Paper:</strong> Shazeer — <em>GLU Variants Improve Transformer</em>, 2020.
+<strong>ArXiv:</strong> <a href="https://arxiv.org/abs/2002.05202">2002.05202</a>
+<strong>Local:</strong> <a href="./papers/shazeer2020-glu-variants-improve-transformer.pdf"><code>papers/shazeer2020-glu-variants-improve-transformer.pdf</code></a></p>
+<p><img alt="diagram" src="../../assets/svg/activations.svg" /></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>The classic Transformer FFN is <code>FFN(x) = max(0, x·W_up)·W_down</code> — a fixed nonlinearity (ReLU)
+sandwiched between two matmuls. Shazeer's idea: replace the fixed nonlinearity with a <strong>learned,
+data-dependent gate</strong> — <code>FFN(x) = (act(x·W_up) ⊙ x·W_gate)·W_down</code>, where <code>⊙</code> is element-wise
+product and <code>W_gate</code> is a third learned matrix. This is the <strong>Gated Linear Unit (GLU)</strong> family,
+and the variant with <code>silu</code> (a.k.a. Swish) as the activation — <strong>SwiGLU</strong> — is the one that won.
+At matched FLOPs, it improves loss by ~0.3–0.5% over ReLU/GeLU FFNs, which is a lot for a
+one-line change.</p>
+<h2 id="the-problem-before">The problem before</h2>
+<p>The FFN is where most of a Transformer's parameters live (it's the <code>4·d_model</code>-wide MLP), so its
+design has outsized impact. By 2020 the activations in use were:</p>
+<ul>
+<li><strong>ReLU</strong> (original Transformer, 1.1): <code>max(0, x)</code>. Hard zeroing → ~50% of units can be "dead"
+  (never activate), wasting capacity.</li>
+<li><strong>GeLU</strong> (GPT-2, BERT-large): <code>x·Φ(x)</code>, a smooth ReLU. Better gradients, no dead units, but
+  still a <em>fixed</em> function applied element-wise.</li>
+</ul>
+<p>The question: is there a better use of the same FLOPs?</p>
+<h2 id="what-it-accomplished">What it accomplished</h2>
+<p>Shazeer ran a clean ablation: same Transformer, same FLOPs, only the FFN activation varies. The
+GLU family (especially SwiGLU and GeGLU) beat ReLU and GeLU baselines on every configuration
+tested. The improvement is small in loss terms (~0.3–0.5%) but <strong>free</strong> at inference (same
+architecture family) and <strong>reproduces everywhere</strong> — which is why it became universal.</p>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="gated-linear-units-the-general-form">Gated Linear Units (the general form)</h3>
+<p>$$\text{GLU}(x) = (xW_1 \odot \sigma(xW_2)), \quad \sigma = \text{some activation}$$</p>
+<p>The output is the <strong>element-wise product</strong> of two linear projections of <code>x</code>. One projection is
+the "value" path; the other, passed through <code>σ</code>, is the "gate" that decides per-feature whether
+the value passes through. The gate is <strong>data-dependent</strong> (it depends on <code>x</code>), unlike ReLU/GeLU
+whose gate is a fixed function of the pre-activation.</p>
+<h3 id="the-variants-shazeer-tested">The variants Shazeer tested</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Formula</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReGLU</td>
+<td><code>(xW_1) ⊙ ReLU(xW_2)</code></td>
+<td>GLU with ReLU gate</td>
+</tr>
+<tr>
+<td>GeGLU</td>
+<td><code>(xW_1) ⊙ GeLU(xW_2)</code></td>
+<td>GLU with GeLU gate</td>
+</tr>
+<tr>
+<td><strong>SwiGLU</strong></td>
+<td><code>(xW_1) ⊙ Swish(xW_2)</code> = <code>(xW_1) ⊙ (silu(xW_2))</code></td>
+<td><strong>the winner</strong></td>
+</tr>
+</tbody>
+</table>
+<p>where <code>silu(x) = x·σ(x)</code> (sigmoid linear unit, a.k.a. Swish).</p>
+<h3 id="the-flops-parity-trick-important-and-easy-to-get-wrong">The FLOPs-parity trick (important and easy to get wrong)</h3>
+<p>A naive GLU FFN has <strong>three</strong> matmuls (<code>W_up, W_gate, W_down</code>) vs. the classic FFN's <strong>two</strong>, so
+it's 50% more FLOPs at the same <code>d_ff</code>. To make the comparison fair, Shazeer <strong>scales <code>d_ff</code> down
+by a factor of 2/3</strong>, so the parameter count and FLOPs match the baseline. The standard
+convention that emerged:</p>
+<div class="codehilite"><pre><span></span><code>classic:  d_ff = 4 · d_model                          (2 matmuls)
+SwiGLU:   d_ff = (2/3) · 4 · d_model  ≈  2.67 · d_model   (3 matmuls, ~same FLOPs)
+</code></pre></div>
+
+<p>This is why you'll see <code>d_ff ≈ 2.67·d_model</code> (or rounded) in every SwiGLU model config — it is
+the FLOPs-matched equivalent of the classic <code>4·d_model</code>.</p>
+<h3 id="why-the-gate-helps">Why the gate helps</h3>
+<p>A fixed activation like ReLU applies the <em>same</em> threshold (zero) to every feature on every input.
+A learned gate <code>x·W_gate</code> can produce a <em>different</em> gating pattern per input — for "code" tokens
+it might gate up the syntax features, for "French" tokens the language features, etc. This is a
+small per-token routing decision, conceptually a tiny cousin of Mixture-of-Experts (2.5) — and the
+empirical win is consistent with "more data-dependent routing = better."</p>
+<h2 id="architecture-diff">Architecture diff</h2>
+<table>
+<thead>
+<tr>
+<th>FFN variant</th>
+<th>Matmuls</th>
+<th>d_ff (FLOP-matched)</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReLU</td>
+<td>2</td>
+<td>4·d</td>
+<td>Transformer 2017, BERT, GPT-1/2</td>
+</tr>
+<tr>
+<td>GeLU</td>
+<td>2</td>
+<td>4·d</td>
+<td>GPT-2/3, BERT-large</td>
+</tr>
+<tr>
+<td><strong>SwiGLU</strong></td>
+<td>3</td>
+<td><strong>(2/3)·4·d ≈ 2.67·d</strong></td>
+<td><strong>Llama, Qwen, DeepSeek, GLM, MiniMax, PaLM, Gemma, Mistral</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>Universal adoption.</strong> Find a 2022+ flagship LLM that <em>doesn't</em> use SwiGLU — it's a short
+  list. The cost (one extra matmul) is trivial; the benefit (consistent loss improvement)
+  reproduces across labs. This is the cleanest "free win" in modern LLM architecture.</li>
+<li><strong>The "data-dependent gating" idea generalizes.</strong> SwiGLU's gate is a per-token, per-feature
+  routing decision. The same philosophy — <em>let the data decide which path to activate</em> — shows up
+  at a larger scale in MoE routing (2.5) and at attention scale in DeepSeek's MLA (3.1). Once you
+  see SwiGLU as "the smallest possible learned gate," the rest of the 2022–2024 architecture
+  literature reads more coherently.</li>
+<li><strong>silu became the default activation generally.</strong> Even outside FFNs (e.g. some attention
+  gating, some SSM blocks like Mamba's selective gate, 2.6), <code>silu</code> is now the go-to smooth
+  nonlinearity.</li>
+</ul>
+<h2 id="reproduction-notes">Reproduction notes</h2>
+<p>The ablation is small and clean — reproduces trivially. The ~0.3–0.5% loss improvement is modest
+but <strong>extremely consistent</strong>, which is the only reason it became universal: any single lab might
+have written it off as noise, but every lab that tried it saw the same direction.</p>
+<h2 id="figures">Figures</h2>
+<ul>
+<li><a href="../../assets/svg/activations.svg"><code>activations.svg</code></a> — ReLU vs GeLU vs SwiGLU FFN structures
+  side-by-side with the FLOPs-parity note.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The block this sits inside: <a href="../../01-foundations/02-transformer-anatomy/README.html">Transformer anatomy (1.0)</a>.</li>
+<li>The bigger-scale version of "learned gating": <a href="../05-mixture-of-experts/README.html">Mixture of Experts (2.5)</a>.</li>
+<li>Where Shazeer's name shows up again: <a href="../03-attention-efficiency/README.html">MQA (2.4)</a>, <a href="../05-mixture-of-experts/README.html">Sparse MoE (2.5)</a> — he wrote three of the most-cited "swap-in" papers single-handedly.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

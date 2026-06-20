@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 03-lab-architectures/07-moonshot/README.md</span>
+<h1 id="moonshot-kimi-k15-k2-kimi-linear-k25">Moonshot / Kimi — K1.5, K2, Kimi Linear, K2.5</h1>
+<blockquote>
+<p><strong>Module 3.7</strong> · Moonshot AI's Kimi family. Added to the curriculum in response to the
+request to cover this lab. <strong>Every claim below is sourced to the paper abstracts (read in
+full before writing); citations are inline.</strong> The Kimi lineage is notable for three distinct
+contributions: (1) <strong>RL scaling for reasoning</strong> (K1.5, concurrent with DeepSeek-R1), (2) the
+<strong>MuonClip optimizer with QK-clip</strong> for stable large-MoE training (K2), and (3) <strong>Kimi Delta
+Attention (KDA)</strong>, a new linear-attention module that the paper reports <em>outperforms full
+attention</em> under fair comparison (Kimi Linear).</p>
+</blockquote>
+<p><strong>Papers (local in <code>./papers/</code>):</strong>
+- Kimi Team — <em>Kimi k1.5: Scaling Reinforcement Learning with LLMs</em>, 2025. ArXiv
+  <a href="https://arxiv.org/abs/2501.12599">2501.12599</a>
+- Kimi Team — <em>Kimi K2: Open Agentic Intelligence</em>, 2025. ArXiv
+  <a href="https://arxiv.org/abs/2507.20534">2507.20534</a>
+- Kimi Team — <em>Kimi Linear: An Expressive, Efficient Attention Architecture</em>, 2025. ArXiv
+  <a href="https://arxiv.org/abs/2510.26692">2510.26692</a>
+- Kimi Team — <em>Kimi K2.5: Visual Agentic Intelligence</em>, 2026. ArXiv
+  <a href="https://arxiv.org/abs/2602.02276">2602.02276</a></p>
+<blockquote>
+<p><strong>Sourcing note.</strong> The explanations below are derived from the verbatim abstracts of these four
+papers (fetched from the arXiv API). Where the abstract is silent on a detail, this module says
+so explicitly rather than inferring. For full architectural detail (layer counts, exact
+hyperparameters), consult the downloaded PDFs.</p>
+</blockquote>
+<hr />
+<h2 id="tldr-from-the-abstracts">TL;DR (from the abstracts)</h2>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Headline (as stated by the authors)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K1.5</strong> (Jan 2025)</td>
+<td>An RL-trained multimodal LLM for reasoning; "long context scaling and improved policy optimization methods are key ingredients"; explicitly <em>does not</em> rely on MCTS, value functions, or process reward models. Reports matching OpenAI o1 (e.g. 77.5 AIME, 96.2 MATH-500). Also introduces <strong>long2short</strong> methods that distill long-CoT capability into short-CoT models.</td>
+</tr>
+<tr>
+<td><strong>K2</strong> (Jul 2025)</td>
+<td>A <strong>1T-total / 32B-active MoE</strong>. Proposes the <strong>MuonClip optimizer</strong> (Muon + a "QK-clip" technique) to address training instability; pretrained on <strong>15.5T tokens with zero loss spike</strong>. Post-training includes a large-scale agentic data synthesis pipeline + joint RL. Strong on agentic/SWE benchmarks (65.8 SWE-Bench Verified).</td>
+</tr>
+<tr>
+<td><strong>Kimi Linear</strong> (Oct 2025)</td>
+<td>A hybrid linear-attention architecture whose core is <strong>Kimi Delta Attention (KDA)</strong> — extends Gated DeltaNet with finer-grained gating. The paper reports KDA+MLA hybrid <em>outperforms full MLA</em> under identical training recipe, with <strong>75% KV-cache reduction</strong> and <strong>up to 6× decoding throughput at 1M context</strong>. 3B active / 48B total.</td>
+</tr>
+<tr>
+<td><strong>K2.5</strong> (Feb 2026)</td>
+<td>A multimodal agentic model emphasizing <strong>joint text-vision optimization</strong> (joint pretraining, "zero-vision SFT", joint text-vision RL). Introduces <strong>Agent Swarm</strong>, a self-directed parallel agent orchestration framework; reports up to 4.5× latency reduction over single-agent baselines.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-kimi-lineage-evolution-path">The Kimi lineage / evolution path</h2>
+<div class="codehilite"><pre><span></span><code>K1.5 (Jan 2025) ── RL scaling for reasoning (no MCTS/value/PRM), long2short
+   │
+   ├── K2 (Jul 2025) ── 1T MoE, MuonClip+QK-clip optimizer, agentic data synth + joint RL
+   │      │
+   │      └── K2.5 (Feb 2026) ── joint text-vision, Agent Swarm orchestration
+   │
+   └── Kimi Linear (Oct 2025) ── KDA linear attention + MLA hybrid (efficiency track)
+</code></pre></div>
+
+<p>Two tracks diverge from the K1.5 reasoning foundation: a <strong>scale/agentic track</strong> (K2 → K2.5) and
+an <strong>efficiency/attention track</strong> (Kimi Linear). The attention track is the architecturally
+distinctive one and connects directly to the hybrid-attention theme of modules 2.6, 3.4, 3.5.</p>
+<hr />
+<h2 id="kimi-k15-rl-scaling-for-reasoning">Kimi K1.5 — RL scaling for reasoning</h2>
+<blockquote>
+<p>Source: abstract of <a href="https://arxiv.org/abs/2501.12599">2501.12599</a>.</p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-abstract">What it accomplished (per the abstract)</h3>
+<ul>
+<li>A multimodal LLM trained with RL, achieving "state-of-the-art reasoning performance across
+  multiple benchmarks and modalities," reported as <strong>77.5 on AIME, 96.2 on MATH 500, 94th
+  percentile on Codeforces, 74.9 on MathVista</strong> — stated to match OpenAI's o1.</li>
+<li>The paper frames its contribution as evidence that "scaling reinforcement learning unlocks a
+  new axis for the continued improvement of artificial intelligence," because RL lets LLMs "scale
+  their training data by learning to explore with rewards" (where pretraining is limited by
+  available text data).</li>
+<li><strong>long2short methods</strong>: "use long-CoT techniques to improve short-CoT models," reported to
+  yield SOTA short-CoT results (60.8 AIME, 94.6 MATH500, 47.3 LiveCodeBench), "outperforming
+  existing short-CoT models such as GPT-4o and Claude Sonnet 3.5 by a large margin (up to +550%)."</li>
+</ul>
+<h3 id="how-it-works-per-the-abstract">How it works (per the abstract)</h3>
+<p>The abstract is explicit about what K1.5 does <em>not</em> use and what it does:</p>
+<ul>
+<li><strong>Key ingredients stated</strong>: "long context scaling and improved policy optimization methods."</li>
+<li><strong>Explicitly not used</strong>: "more complex techniques such as Monte Carlo tree search, value
+  functions, and process reward models." This is the same minimalist-RL philosophy as
+  DeepSeek-R1's GRPO (4.4 / 3.1) — avoid the heavy machinery of earlier reasoning-RL work
+  (AlphaCode-style MCTS, process reward models). The paper calls this "a simplistic, effective
+  RL framework."</li>
+<li><strong>long2short</strong>: the abstract describes using long-CoT techniques to improve short-CoT models —
+  i.e., distilling the capability of a long-reasoning model back into a faster short-reasoning
+  one. (The abstract does not give the exact mechanism; this is the one place where the
+  high-level description is all the abstract provides.)</li>
+</ul>
+<h3 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h3>
+<p>K1.5 is <strong>concurrent with DeepSeek-R1</strong> (both Jan 2025) and makes the same conceptual point:
+reasoning can be elicited by RL with verifiable rewards, <em>without</em> MCTS/value
+functions/process-reward-models. The two papers independently arrived at the minimalist-RL
+thesis, which is strong evidence for it. See <a href="../../04-training-and-alignment/04-reasoning/README.html">Reasoning (4.4)</a>
+and <a href="../02-deepseek/README.html">DeepSeek-R1 (3.1)</a> for the parallel story.</p>
+<hr />
+<h2 id="kimi-k2-muonclip-optimizer-agentic-moe">Kimi K2 — MuonClip optimizer + agentic MoE</h2>
+<blockquote>
+<p>Source: abstract of <a href="https://arxiv.org/abs/2507.20534">2507.20534</a>.</p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-abstract_1">What it accomplished (per the abstract)</h3>
+<ul>
+<li>A <strong>Mixture-of-Experts LLM with 32 billion activated parameters and 1 trillion total
+  parameters</strong> — i.e. ~3% active, an aggressively sparse MoE.</li>
+<li>Pretrained on <strong>15.5 trillion tokens "with zero loss spike"</strong> — the abstract emphasizes
+  training stability as a headline result.</li>
+<li>"State-of-the-art performance among open-source non-thinking models, with strengths in agentic
+  capabilities." Reported numbers: 66.1 Tau2-Bench, 76.5 ACEBench (En), 65.8 SWE-Bench Verified,
+  47.3 SWE-Bench Multilingual, 53.7 LiveCodeBench v6, 49.5 AIME 2025, 75.1 GPQA-Diamond, 27.1
+  OJBench — "all without extended thinking."</li>
+<li>Checkpoints (base + post-trained) released.</li>
+</ul>
+<h3 id="how-it-works-per-the-abstract_1">How it works (per the abstract)</h3>
+<p>Two named technical contributions:</p>
+<ol>
+<li><strong>MuonClip optimizer</strong>. The abstract states K2 "propose[s] the MuonClip optimizer, which
+   improves upon Muon with a novel QK-clip technique to address training instability while
+   enjoying the advanced token efficiency of Muon." So: MuonClip = Muon (a recent optimizer
+   gaining traction for LLM training) <strong>+ a "QK-clip" technique</strong> that targets training
+   instability. The name "QK-clip" suggests it clips or constrains something in the Q/K
+   (query/key) path of attention to prevent the attention logits from diverging — a known
+   failure mode in large-model training (attention entropy collapse / explosion). The abstract
+   credits this combination for the "zero loss spike" result at 15.5T tokens. <em>(The abstract
+   does not give the exact clipping rule; consult the PDF for the precise mechanism.)</em></li>
+<li><strong>Post-training pipeline</strong>: "a multi-stage post-training process, highlighted by a large-scale
+   agentic data synthesis pipeline and a joint reinforcement learning (RL) stage, where the model
+   improves its capabilities through interactions with real and synthetic environments." So K2's
+   post-training is agentic-data-synthesis + joint RL — distinct from pure preference-based
+   alignment (DPO/RLHF, 4.3) and oriented toward tool-use / agent capability.</li>
+</ol>
+<h3 id="architecture-diff-vs-the-consensus-stack">Architecture diff (vs. the consensus stack)</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Consensus (Qwen2.5/Llama-3)</th>
+<th><strong>Kimi K2</strong> (per abstract)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FFN</td>
+<td>dense or MoE</td>
+<td><strong>1T-total / 32B-active MoE</strong> (~3% active — very sparse)</td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td>AdamW</td>
+<td><strong>MuonClip (Muon + QK-clip)</strong></td>
+</tr>
+<tr>
+<td>Training stability claim</td>
+<td>(varies)</td>
+<td><strong>"zero loss spike" on 15.5T tokens</strong></td>
+</tr>
+<tr>
+<td>Post-training</td>
+<td>SFT + DPO/RLHF</td>
+<td><strong>agentic data synthesis + joint RL</strong></td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>general/chat</td>
+<td><strong>agentic / SWE</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>optimizer</strong> is K2's most novel architectural-adjacent contribution — most labs use AdamW,
+and Muon-variant optimizers for frontier-scale training are new. The QK-clip idea (stabilizing
+attention specifically) connects to the broader theme that attention-logit instability is a key
+deep-training failure mode.</p>
+<h3 id="where-it-sits-in-the-curriculum_1">Where it sits in the curriculum</h3>
+<p>K2 extends the MoE story (2.5) to extreme sparsity (3% active) and adds an optimizer-level
+innovation. The agentic-data-synthesis + joint-RL post-training is a 2025 pattern also seen in
+DeepSeek-V3.2 (below) and GLM-4.5 — "agentic capability via RL with environment interaction"
+is replacing "instruction-following via preference RL" as the post-training frontier.</p>
+<hr />
+<h2 id="kimi-linear-kimi-delta-attention-kda">Kimi Linear — Kimi Delta Attention (KDA)</h2>
+<blockquote>
+<p>Source: abstract of <a href="https://arxiv.org/abs/2510.26692">2510.26692</a>. <strong>This is the
+architecturally most distinctive Kimi paper.</strong></p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-abstract_2">What it accomplished (per the abstract)</h3>
+<ul>
+<li>A "hybrid linear attention architecture that, for the first time, outperforms full attention
+  under fair comparisons across various scenarios — including short-context, long-context, and
+  reinforcement learning (RL) scaling regimes." The "for the first time" / "under fair
+  comparisons" framing is the paper's headline claim: prior linear-attention work (2.6, 3.5)
+  traded quality for efficiency; KDA claims to <em>not</em>.</li>
+<li>Concrete efficiency wins stated: "reducing KV cache usage by up to 75% and achieving up to 6
+  times decoding throughput for a 1M context," vs. full MLA.</li>
+<li>Model size: "3B activated parameters and 48B total parameters," using "a layerwise hybrid of
+  KDA and Multi-Head Latent Attention (MLA)."</li>
+<li>Open-sourced: KDA kernel, vLLM implementation, pretrained + instruction-tuned checkpoints.</li>
+</ul>
+<h3 id="how-it-works-per-the-abstract_2">How it works (per the abstract)</h3>
+<p>The core module is <strong>Kimi Delta Attention (KDA)</strong>, described as:</p>
+<blockquote>
+<p>"an expressive linear attention module that extends Gated DeltaNet with a finer-grained gating
+mechanism, enabling more effective use of limited finite-state RNN memory."</p>
+</blockquote>
+<p>So KDA's lineage is: <strong>DeltaNet → Gated DeltaNet → KDA</strong>. DeltaNet and Gated DeltaNet are
+recent linear-RNN / linear-attention variants (the delta-rule family — a learned, gated update
+to a fixed-size recurrent state, conceptually adjacent to Mamba's selective SSM, 2.6). KDA's
+contribution over Gated DeltaNet is the <strong>"finer-grained gating mechanism"</strong> that lets the
+fixed-size state store more useful information ("more effective use of limited finite-state RNN
+memory").</p>
+<p>The abstract also describes a <strong>bespoke chunkwise algorithm</strong> for hardware efficiency, based on
+"a specialized variant of the Diagonal-Plus-Low-Rank (DPLR) transition matrices, which
+substantially reduces computation compared to the general DPLR formulation while remaining more
+consistent with the classical delta rule." This is the kernel-level contribution: a tailored
+parallel-scan formulation that makes the recurrence trainable at scale (analogous to how
+FlashAttention's tiling made softmax-attention trainable at scale, 2.4, and Mamba's
+prefix-scan did for SSMs, 2.6).</p>
+<p><strong>Hybrid with MLA.</strong> The architecture is "a layerwise hybrid of KDA and Multi-Head Latent
+Attention (MLA)" — i.e. some layers use KDA (linear, fixed-state), some use MLA (DeepSeek-V2's
+low-rank attention, 3.1). This places Kimi Linear squarely in the hybrid family (2.6, 3.4, 3.5,
+3.6): mostly-linear layers for <code>O(T)</code> compute and fixed decode memory, with softmax-attention
+layers (here MLA, not vanilla GQA) for exact recall.</p>
+<h3 id="architecture-diff">Architecture diff</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Full MLA (DeepSeek, 3.1)</th>
+<th><strong>Kimi Linear (KDA + MLA hybrid)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attention per layer</td>
+<td>MLA everywhere</td>
+<td><strong>KDA (linear) on most layers + MLA on some</strong></td>
+</tr>
+<tr>
+<td>Compute (linear layers)</td>
+<td><code>O(T²)</code></td>
+<td><code>O(T)</code></td>
+</tr>
+<tr>
+<td>KV cache</td>
+<td>already small (MLA)</td>
+<td><strong>75% smaller than full MLA</strong></td>
+</tr>
+<tr>
+<td>1M-context decode throughput</td>
+<td>baseline</td>
+<td><strong>up to 6× faster</strong></td>
+</tr>
+<tr>
+<td>Quality vs full attention</td>
+<td>(MLA ≈ MHA)</td>
+<td><strong>abstract claims <em>outperforms</em> full MLA</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-it-sits-in-the-curriculum_2">Where it sits in the curriculum</h3>
+<p>Kimi Linear is the <strong>third major entry in the 2025 hybrid-attention wave</strong> (after MiniMax-01's
+Lightning Attention, 3.5, and NVIDIA's Nemotron-H Mamba hybrid, 3.4), and it's the first to
+<em>claim</em> a quality <em>win</em> (not just parity) over full attention under fair comparison. Its use of
+MLA (not vanilla attention) for the softmax path is notable — it combines the two big
+attention-efficiency ideas of 2024–2025 (MLA's low-rank compression, 3.1, <em>and</em> linear attention's
+fixed-state recurrence, 2.6) in one model.</p>
+<hr />
+<h2 id="kimi-k25-multimodal-agentic-agent-swarm">Kimi K2.5 — multimodal agentic + Agent Swarm</h2>
+<blockquote>
+<p>Source: abstract of <a href="https://arxiv.org/abs/2602.02276">2602.02276</a>.</p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-abstract_3">What it accomplished (per the abstract)</h3>
+<ul>
+<li>An "open-source multimodal agentic model" with "state-of-the-art results across various
+  domains including coding, vision, reasoning, and agentic tasks."</li>
+<li><strong>Agent Swarm</strong>: "a self-directed parallel agent orchestration framework that dynamically
+  decomposes complex tasks into heterogeneous sub-problems and executes them concurrently."
+  Reports "up to 4.5× latency reduction over single-agent baselines."</li>
+<li>Post-trained checkpoint released.</li>
+</ul>
+<h3 id="how-it-works-per-the-abstract_3">How it works (per the abstract)</h3>
+<p>The emphasis is <strong>joint text-vision optimization</strong> so "two modalities enhance each other,"
+comprising three named techniques:</p>
+<ol>
+<li><strong>joint text-vision pre-training</strong>,</li>
+<li><strong>zero-vision SFT</strong> (the abstract does not define this term; likely an SFT stage that
+   initializes vision capability without prior vision supervision — but this is inference; the
+   abstract only names it),</li>
+<li><strong>joint text-vision reinforcement learning</strong>.</li>
+</ol>
+<p>This is the <strong>native-multimodal-from-scratch</strong> philosophy (cf. Gemini, 3.2) extended to RL: not
+bolting a vision encoder onto a text LLM, but training text and vision jointly through
+pretraining <em>and</em> RL. The Agent Swarm contribution is at the <em>inference/orchestration</em> layer
+rather than the model architecture — a reminder that "agentic intelligence" is increasingly a
+systems property, not just a weights property.</p>
+<h3 id="where-it-sits-in-the-curriculum_3">Where it sits in the curriculum</h3>
+<p>K2.5 connects module 3.7 to the multimodal (3.2 Gemini) and agentic-RL (DeepSeek-V3.2, GLM-4.5)
+themes. Architecturally it's an evolution of K2; the distinctive contributions are the
+joint-modal training and the Agent Swarm orchestration.</p>
+<hr />
+<h2 id="why-moonshot-kimi-matters-for-this-curriculum">Why Moonshot / Kimi matters for this curriculum</h2>
+<ul>
+<li><strong>K1.5</strong> is the <em>second</em> independent existence proof (with DeepSeek-R1) that minimalist RL
+  (no MCTS/value/PRM) elicits reasoning — strengthens the 4.4 thesis.</li>
+<li><strong>K2's MuonClip / QK-clip</strong> is a genuinely new <em>optimizer-level</em> contribution (most
+  architectural innovation is at the layer level; this is at the training-algorithm level) and
+  directly addresses the attention-instability failure mode.</li>
+<li><strong>Kimi Linear's KDA</strong> is the strongest claim yet in the hybrid-attention line — <em>outperforms</em>
+  full attention rather than just matching it at lower cost. It also uniquely combines KDA
+  (linear) <em>with MLA</em> (DeepSeek's low-rank softmax attention), bridging the two efficiency ideas.</li>
+<li>The Kimi lineage shows the 2025 bifurcation: a <strong>scale+agentic track</strong> (K2→K2.5) and an
+  <strong>efficiency+attention track</strong> (Kimi Linear), both descending from the K1.5 reasoning
+  foundation.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>All four papers are <strong>open-access on arXiv</strong> and three ship <strong>open weights</strong> (K2 base+post-
+  trained, Kimi Linear checkpoints, K2.5 post-trained). Capabilities are verifiable.</li>
+<li>The Kimi Linear "outperforms full attention under fair comparisons" claim is the strongest and
+  most worth scrutinizing — verify on your own workload, as "fair comparison" definitions vary.
+  The 75% KV-cache and 6× throughput claims are mechanical and more directly verifiable.</li>
+<li>K2's "zero loss spike" is a training-dynamics claim; not independently reproducible without
+  the full run, but the released base checkpoint is consistent with stable training.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The parallel reasoning-RL story: <a href="../02-deepseek/README.html">DeepSeek-R1 (3.1)</a>, <a href="../../04-training-and-alignment/04-reasoning/README.html">Reasoning (4.4)</a>.</li>
+<li>The hybrid-attention family KDA joins: <a href="../../02-architecture-innovations/06-alternative-architectures/README.html">Mamba (2.6)</a>,
+  <a href="../05-minimax/README.html">MiniMax-01 (3.5)</a>, <a href="../03-nvidia/README.html">Nemotron-H (3.4)</a>.</li>
+<li>MLA (which Kimi Linear hybridizes with): <a href="../02-deepseek/README.html">DeepSeek-V2 (3.1)</a>.</li>
+<li>The MoE + agentic-RL post-training pattern: <a href="../02-deepseek/README.html">DeepSeek-V3.2 (3.1)</a>, <a href="../06-glm/README.html">GLM-4.5 (3.6)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

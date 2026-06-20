@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>Positional encoding: sinusoidal → RoPE → ALiBi</title>
+  <desc>Three approaches to injecting position into attention. Sinusoidal (additive absolute). RoPE (rotary, multiplicative on Q and K, relative position emerges from inner product of rotations). ALiBi (additive distance-dependent bias to attention scores, enables length extrapolation).</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Positional Encoding — sinusoidal → RoPE → ALiBi
+  </text>
+  <text x="500" y="48" text-anchor="middle" font-size="12" fill="#475569">
+    Attention is permutation-equivariant; position must be injected somewhere. Where and how is the whole game.
+  </text>
+
+  <!-- ============ SINUSOIDAL ============ -->
+  <g transform="translate(30,80)">
+    <rect x="0" y="0" width="300" height="320" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">Sinusoidal (additive, absolute)</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#7c2d12">Vaswani 2017</text>
+
+    <rect x="20" y="60" width="260" height="34" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="150" y="82" text-anchor="middle">x̃ = x + PE(pos)</text>
+
+    <text x="20" y="116" font-size="12" fill="#334155">PE(pos, 2i)   = sin(pos / 10000^{2i/d})</text>
+    <text x="20" y="134" font-size="12" fill="#334155">PE(pos, 2i+1) = cos(pos / 10000^{2i/d})</text>
+
+    <text x="20" y="168" font-size="11" fill="#475569">Added to input embedding. Fixed</text>
+    <text x="20" y="184" font-size="11" fill="#475569">(not learned) in original; often</text>
+    <text x="20" y="200" font-size="11" fill="#475569">learned-absolute in BERT/GPT-1/2.</text>
+
+    <text x="20" y="234" font-size="11" fill="#b91c1c">Absolute pos → weak extrapolation</text>
+    <text x="20" y="250" font-size="11" fill="#b91c1c">beyond training length.</text>
+    <text x="20" y="276" font-size="11" fill="#b91c1c">No longer used in flagship LLMs.</text>
+  </g>
+
+  <!-- ============ RoPE ============ -->
+  <g transform="translate(350,80)">
+    <rect x="0" y="0" width="300" height="560" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#14532d">RoPE — Rotary Position Embedding</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#14532d">Su et al. 2021 · UNIVERSAL default</text>
+
+    <text x="20" y="68" font-size="12" fill="#0f172a" font-weight="700">Idea:</text>
+    <text x="20" y="86" font-size="12" fill="#334155">Rotate Q and K by an angle θ·pos,</text>
+    <text x="20" y="102" font-size="12" fill="#334155">per 2-D sub-plane of the head.</text>
+
+    <rect x="20" y="116" width="260" height="34" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="150" y="138" text-anchor="middle">q̃ = R_pos · q,   k̃ = R_pos' · k</text>
+
+    <text x="20" y="172" font-size="12" fill="#0f172a" font-weight="700">Key property:</text>
+    <rect x="20" y="180" width="260" height="34" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="150" y="202" text-anchor="middle">q̃·k̃ = qᵀ R_{pos'-pos} k</text>
+    <text x="20" y="232" font-size="11" fill="#475569">→ attention depends only on</text>
+    <text x="20" y="248" font-size="11" fill="#475569">  RELATIVE position (pos' − pos)!</text>
+
+    <text x="20" y="278" font-size="12" fill="#0f172a" font-weight="700">R_pos = block-diag of 2×2 rotations:</text>
+    <g transform="translate(40,290)">
+      <rect x="0" y="0" width="220" height="60" rx="4" fill="#fff" stroke="#15803d"/>
+      <text x="110" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11">[ cos θpos  −sin θpos ]</text>
+      <text x="110" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11">[ sin θpos   cos θpos ]</text>
+      <text x="110" y="58" text-anchor="middle" font-size="10" fill="#475569">× … repeated for each 2-D plane, θ_i = base^(-2i/d)</text>
+    </g>
+
+    <text x="20" y="376" font-size="12" fill="#0f172a" font-weight="700">Long-context extension (YaRN):</text>
+    <text x="20" y="394" font-size="11" fill="#475569">Interpolate θ at inference → train on</text>
+    <text x="20" y="410" font-size="11" fill="#475569">4k, extend to 32k–1M context.</text>
+
+    <text x="20" y="444" font-size="12" fill="#0f172a" font-weight="700">Why it won:</text>
+    <text x="20" y="462" font-size="11" fill="#15803d">• Relative position "for free"</text>
+    <text x="20" y="478" font-size="11" fill="#15803d">• Multiplicative → decays with distance</text>
+    <text x="20" y="494" font-size="11" fill="#15803d">• No extra params; cheap kernel</text>
+    <text x="20" y="510" font-size="11" fill="#15803d">• Extensible (YaRN, NTK, longrope)</text>
+
+    <text x="20" y="540" font-size="11" fill="#15803d" font-weight="700">Used by: Llama, Qwen, DeepSeek,</text>
+    <text x="20" y="554" font-size="11" fill="#15803d" font-weight="700">GLM, Mistral, Gemma…</text>
+  </g>
+
+  <!-- ============ ALiBi ============ -->
+  <g transform="translate(670,80)">
+    <rect x="0" y="0" width="300" height="320" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#1e3a8a">ALiBi — Attention with Linear Biases</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#1e3a8a">Press et al. 2021</text>
+
+    <text x="20" y="68" font-size="12" fill="#0f172a" font-weight="700">Idea:</text>
+    <text x="20" y="86" font-size="12" fill="#334155">No PE at all. Instead ADD a</text>
+    <text x="20" y="102" font-size="12" fill="#334155">distance penalty to attention scores:</text>
+
+    <rect x="20" y="116" width="260" height="34" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="150" y="138" text-anchor="middle">softmax( QKᵀ − m·|i − j| )</text>
+
+    <text x="20" y="172" font-size="11" fill="#475569">m = head-specific slope (geometric,</text>
+    <text x="20" y="188" font-size="11" fill="#475569">e.g. 1/2^h). Penalizes FAR positions.</text>
+
+    <text x="20" y="220" font-size="12" fill="#0f172a" font-weight="700">Strength:</text>
+    <text x="20" y="238" font-size="11" fill="#1d4ed8">Trains on 1024, extrapolates to</text>
+    <text x="20" y="254" font-size="11" fill="#1d4ed8">2048+ with NO quality drop.</text>
+
+    <text x="20" y="284" font-size="12" fill="#0f172a" font-weight="700">Status:</text>
+    <text x="20" y="302" font-size="11" fill="#b91c1c">Lost to RoPE+YaRN in adoption.</text>
+  </g>
+
+  <!-- bottom comparison -->
+  <g transform="translate(30,420)">
+    <rect x="0" y="0" width="640" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="14" y="24" font-weight="700" fill="#0f172a">Where position enters the block (the real difference)</text>
+
+    <text x="14" y="50" font-size="12" fill="#334155">Sinusoidal:  PE added to <tspan font-weight="700">input embeddings</tspan> (once, at the bottom). Position info must survive the whole stack.</text>
+    <text x="14" y="74" font-size="12" fill="#334155">RoPE:  rotation applied to <tspan font-weight="700">Q and K in every attention layer</tspan>. Position is injected at the point of use, per layer.</text>
+    <text x="14" y="98" font-size="12" fill="#334155">ALiBi:  bias added to <tspan font-weight="700">attention scores</tspan> directly. No embedding modification at all.</text>
+
+    <text x="14" y="132" font-weight="700" fill="#0f172a">Length extrapolation, ranked (empirically, 2022–2024)</text>
+    <text x="14" y="156" font-size="12" fill="#334155">1. RoPE + YaRN / NTK-aware scaling  ←  what everyone actually uses for 100k+ context</text>
+    <text x="14" y="176" font-size="12" fill="#334155">2. ALiBi  (clean extrapolation but slightly weaker base quality; rare in 2024+ flagships)</text>
+    <text x="14" y="196" font-size="12" fill="#334155">3. Sinusoidal / learned-absolute  (no extrapolation; abandoned for long context)</text>
+  </g>
+</svg>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 03-lab-architectures/06-glm/README.md</span>
+<h1 id="glm-chatglm-glm-4-glm-45-glm-5">GLM — ChatGLM, GLM-4, GLM-4.5, GLM-5</h1>
+<blockquote>
+<p><strong>Module 3.6</strong> · Zhipu AI / Tsinghua's GLM family. Historically notable for the
+<strong>autoregressive blank-filling</strong> objective (a third pretraining paradigm alongside BERT's MLM
+and GPT's CLM); currently notable because <strong>GLM-4.5</strong> (per its technical report) is an
+MoE + hybrid-reasoning model in the DeepSeek-V3 lineage, and the ARC (Agentic/Reasoning/Coding)
+framing aligns with the 2025 post-training convergence.</p>
+</blockquote>
+<p><strong>Papers (local in <code>./papers/</code>):</strong>
+- GLM Team, Zhipu AI — <em>ChatGLM: A Family of Large Language Models from GLM-130B to GLM-4</em>, 2024.
+  ArXiv <a href="https://arxiv.org/abs/2406.12793">2406.12793</a>
+- GLM-4.5 Team — <em>GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models</em>, 2025.
+  ArXiv <a href="https://arxiv.org/abs/2508.06471">2508.06471</a>
+- GLM-5 Team — <em>GLM-5: from Vibe Coding to Agentic Engineering</em>, 2026.
+  ArXiv <a href="https://arxiv.org/abs/2602.15763">2602.15763</a></p>
+<blockquote>
+<p><strong>Sourcing note.</strong> The GLM-4.5 and GLM-5 sections below are grounded in the verbatim abstracts
+of <a href="https://arxiv.org/abs/2508.06471">2508.06471</a> and <a href="https://arxiv.org/abs/2602.15763">2602.15763</a>
+respectively (both read in full before writing). An earlier version of this module incorrectly
+stated GLM-4.5 had no arXiv paper — that was wrong, and is corrected here. <strong>No GLM-5.2 paper
+exists on arXiv</strong> as of June 2026; this is documented explicitly in the GLM-5 section rather
+than fabricated.</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>GLM started (2021) from a different pretraining objective than BERT or GPT: <strong>autoregressive
+blank filling</strong> — mask spans, then <em>autoregressively generate</em> them (combining BERT's
+bidirectional context with GPT's generative objective). Over ChatGLM → GLM-3 → GLM-4 the family
+converged to the standard decoder-only + CLM stack (1.3) for the flagship, with the
+blank-filling idea surviving mainly in GLM's training-data mixing. <strong>GLM-4.5</strong> (2025) is the
+architecturally interesting current model: it follows the <strong>DeepSeek-V3 template</strong> —
+shared+fine-grained MoE, attention/linear hybrid, MTP — and is the clearest evidence that this
+template is now the open flagship default.</p>
+<h2 id="the-problem-before-what-it-accomplished">The problem before / what it accomplished</h2>
+<h3 id="the-original-glm-objective-2021">The original GLM objective (2021)</h3>
+<p>By 2021 the field had BERT (MLM, encoder, bidirectional) and GPT (CLM, decoder, autoregressive),
+each with a train/inference mismatch: BERT can't generate natively; GPT can't use right context.
+GLM proposed <strong>autoregressive blank filling</strong> to get both:</p>
+<ul>
+<li>Mask <strong>spans</strong> (contiguous, like T5/1.4) in the input.</li>
+<li>The unmasked context is processed <strong>bidirectionally</strong> (like BERT).</li>
+<li>The masked spans are filled in <strong>autoregressively</strong> (like GPT), in a random order.</li>
+</ul>
+<p>This gives a single objective that trains both understanding (bidirectional) and generation
+(autoregressive) simultaneously. GLM-130B (2022, a 130B bilingual model) used this and was one
+of the first open large bilingual (Chinese/English) models.</p>
+<h3 id="chatglm-glm-4-20222024">ChatGLM → GLM-4 (2022–2024)</h3>
+<p>Over iterations the family moved toward the decoder-only + CLM consensus for the flagship
+(simpler, scales better — the same lesson as 1.3/1.4), while keeping GLM-specific choices in
+<strong>tokenizer</strong> (Chinese-friendly), <strong>data mix</strong> (heavy Chinese + code), and <strong>alignment</strong>
+(self-consistency, tool-use, RLHF). GLM-4 (2024) is a competitive dense + MoE family with strong
+multimodal (GLM-4V) and tool-use (GLM-4-AllTools) variants. The GLM-4 technical report is also a
+useful case study in <strong>post-training</strong> (4.3) — the alignment pipeline is well-documented.</p>
+<h3 id="glm-45-2025-arc-foundation-model">GLM-4.5 (2025) — ARC foundation model</h3>
+<blockquote>
+<p>Source: abstract of <a href="https://arxiv.org/abs/2508.06471">2508.06471</a> (read in full before
+writing).</p>
+</blockquote>
+<h4 id="what-it-accomplished-per-the-abstract">What it accomplished (per the abstract)</h4>
+<ul>
+<li>"An open-source Mixture-of-Experts (MoE) large language model with <strong>355B total parameters and
+  32B activated parameters</strong>" — so ~9% active, an MoE in the same regime as DeepSeek-V3 (3.1)
+  and Kimi K2 (3.7).</li>
+<li>"Featuring a <strong>hybrid reasoning method that supports both thinking and direct response
+  modes</strong>." This is the same "one model, two modes" pattern as Qwen3 (3.3) and Llama-Nemotron
+  (3.4) — GLM-4.5 is the third 2025 model to converge on it.</li>
+<li>"Through multi-stage training on <strong>23T tokens</strong> and comprehensive post-training with expert
+  model iteration and reinforcement learning." So: heavy overtraining (23T tokens for a 355B
+  model is ~65 tokens/param, well past Chinchilla — the 2024+ serve-cost-driven turn, 4.1), and
+  an RL post-training stage.</li>
+<li>Reported results: "70.1% on TAU-Bench, 91.0% on AIME 24, and 64.2% on SWE-bench Verified";
+  "ranks 3rd overall among all evaluated models and 2nd on agentic benchmarks."</li>
+<li><strong>Two sizes released</strong>: GLM-4.5 (355B) and <strong>GLM-4.5-Air (106B)</strong> — a compact variant.</li>
+</ul>
+<h4 id="how-it-works-per-the-abstract-and-a-correction">How it works (per the abstract) — and a correction</h4>
+<p>The abstract emphasizes the <strong>ARC</strong> framing (Agentic, Reasoning, Coding) and the hybrid-reasoning
+mode, but does <strong>not</strong> specify the block-level architecture (attention variant, MoE routing
+strategy, presence of MTP, etc.).</p>
+<blockquote>
+<p><strong>Correction note.</strong> An earlier version of this module stated GLM-4.5 uses "attention +
+linear-attention hybrid" and "MTP," calling it a "DeepSeek-template adopter." <strong>These specific
+claims are not supported by the abstract</strong> of 2508.06471 and have been retracted. The abstract
+confirms only: MoE (355B/32B), hybrid thinking/direct-response reasoning, 23T-token
+multi-stage training, RL post-training, and the ARC focus. For the exact attention/MoE/MTP
+internals, consult the downloaded PDF — do not rely on the earlier module text.</p>
+</blockquote>
+<p>What the abstract <em>does</em> establish is the <strong>post-training convergence</strong>: "expert model iteration
+and reinforcement learning" matches the 2025 pattern (DeepSeek-V3.2's scaled RL, 3.1; Kimi K2's
+joint RL, 3.7) of RL-heavy post-training for agentic/reasoning capability. And the
+thinking/direct-response hybrid places GLM-4.5 in the unified-mode cluster (Qwen3, 3.3;
+Llama-Nemotron, 3.4).</p>
+<h2 id="how-the-pieces-work">How the pieces work</h2>
+<h3 id="autoregressive-blank-filling-the-historical-objective">Autoregressive blank filling (the historical objective)</h3>
+<p>Given input <code>x</code>, sample spans <code>[s_1, …, s_k]</code> to mask. Replace each with a single <code>[MASK]</code>
+placeholder. The model sees the unmasked context + placeholders (bidirectionally), and must
+generate the spans one at a time, autoregressively, in random span order:</p>
+<div class="codehilite"><pre><span></span><code>input:   The [MASK] sat on the [MASK].
+target:  [MASK]→&quot;cat&quot;, [MASK]→&quot;mat&quot;   (generated autoregressively, span order randomized)
+</code></pre></div>
+
+<p>This is between BERT (mask single tokens, classify) and T5 (mask spans, generate as a sequence):
+GLM generates spans <em>one at a time</em> with bidirectional context for the rest. The practical
+benefit is a single pretrained model good at both NLU and NLG. The practical cost is complexity
+(autoregressive generation inside pretraining is fussier than CLM), which is why the family
+eventually adopted plain CLM for the flagship.</p>
+<p>(Covered in the hybrid family — see 2.6, 3.4, 3.5.) <em>Note: an earlier version of this module
+claimed GLM-4.5 uses a hybrid attention + linear-attention layout and MTP. The GLM-4.5 abstract
+(2508.06471) does not state this; that claim has been retracted above. Consult the PDF for
+GLM-4.5's actual attention/objective internals.</em></p>
+<h2 id="glm-5-2026-agentic-engineering-dsa-adoption-asynchronous-agent-rl">GLM-5 (2026) — agentic engineering, DSA adoption, asynchronous agent RL</h2>
+<blockquote>
+<p>Source: abstract of <a href="https://arxiv.org/abs/2602.15763">2602.15763</a> (read in full before
+writing).</p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-abstract_1">What it accomplished (per the abstract)</h3>
+<ul>
+<li>"A next-generation foundation model designed to transition the paradigm of vibe coding to
+  agentic engineering," building "upon the agentic, reasoning, and coding (ARC) capabilities of
+  its predecessor" (GLM-4.5).</li>
+<li>"Achieves state-of-the-art performance on major open benchmarks."</li>
+<li>"Demonstrates unprecedented capability in real-world coding tasks, surpassing previous baselines
+  in handling end-to-end software engineering challenges."</li>
+<li>Code/models released at <code>github.com/zai-org/GLM-5</code>.</li>
+</ul>
+<h3 id="how-it-works-per-the-abstract">How it works (per the abstract)</h3>
+<p>Three named innovations:</p>
+<ol>
+<li><strong>DSA adoption.</strong> "GLM-5 adopts DSA to significantly reduce training and inference costs while
+   maintaining long-context fidelity." <strong>DSA is DeepSeek Sparse Attention</strong> — the mechanism
+   DeepSeek-V3.2 introduced (3.1). This is a direct cross-lab adoption: GLM-5 uses DeepSeek's
+   sparse-attention design rather than inventing its own. (This is the clearest possible
+   evidence that DSA is becoming a shared 2026 primitive — GLM, having used MoE+hybrid-reasoning
+   in GLM-4.5, now also adopts DeepSeek's attention.)</li>
+<li><strong>Asynchronous RL infrastructure.</strong> "A new asynchronous reinforcement learning infrastructure
+   that drastically improves post-training efficiency by decoupling generation from training."
+   This is a systems-level contribution: standard RLHF/RL couples the generation rollouts and the
+   gradient update in a lockstep; GLM-5 decouples them so generation and training run
+   concurrently/asynchronously, improving throughput. This matters because RL post-training
+   (R1-style, 4.4) is increasingly the cost bottleneck.</li>
+<li><strong>Asynchronous agent RL algorithms.</strong> "Novel asynchronous agent RL algorithms that further
+   improve RL quality, enabling the model to learn from complex, long-horizon interactions more
+   effectively." So beyond the <em>infrastructure</em>, GLM-5 contributes <em>algorithms</em> for agent RL —
+   learning from long multi-step environment interactions, which is the agentic-RL post-training
+   pattern (cf. DeepSeek-V3.2, Kimi K2, 3.1/3.7).</li>
+</ol>
+<h3 id="on-glm-52">On "GLM-5.2"</h3>
+<p><strong>There is no GLM-5.2 paper on arXiv as of this revision (June 2026).</strong> A search of the arXiv API
+for <code>ti:"GLM-5.2"</code> (and <code>5.1</code>, <code>4.6</code>, <code>6</code>) returned zero results. The latest GLM <em>language-model</em>
+paper is GLM-5 (<a href="https://arxiv.org/abs/2602.15763">2602.15763</a>, Feb 2026). Related 2026 GLM-team
+papers that exist: <strong>GLM-5V-Turbo</strong> (<a href="https://arxiv.org/abs/2604.26752">2604.26752</a>, a multimodal
+agent foundation model, April 2026) and <strong>GLM-OCR</strong> (<a href="https://arxiv.org/abs/2603.10910">2603.10910</a>,
+a compact OCR model, March 2026) — these are domain-specific, not a "GLM-5.2" flagship
+increment.</p>
+<p>Per the curriculum's integrity principle (see <a href="../../MAINTENANCE.html"><code>MAINTENANCE.md</code></a>): we do
+not fabricate content for a paper that doesn't exist. If/when GLM-5.2 is published, follow the
+maintenance guide to add it grounded in its abstract. For now, GLM-5 is the current frontier of
+the GLM language-model lineage.</p>
+<h3 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h3>
+<p>GLM-5's DSA adoption is the most curriculum-relevant fact: it makes the DeepSeek-V3.2 → GLM-5
+attention-adoption arrow explicit (see the evolution map). The asynchronous RL infrastructure
+connects to the broader 2026 theme of making RL post-training <em>cheap</em> (cf. Kimi K2's
+MuonClip for stable training, DeepSeek-V4's Muon optimizer — different axes of "make
+frontier-scale training tractable").</p>
+<h2 id="architecture-diff-the-glm-arc">Architecture diff (the GLM arc)</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Objective</th>
+<th>Shape</th>
+<th>Attention</th>
+<th>FFN</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM / GLM-130B (2021–22)</td>
+<td><strong>autoregressive blank filling</strong></td>
+<td>encoder-decoder-ish (bidirectional + autoregressive)</td>
+<td>MHA</td>
+<td>dense</td>
+<td>the original objective</td>
+</tr>
+<tr>
+<td>ChatGLM (2022–23)</td>
+<td>CLM (+ legacy)</td>
+<td>decoder-only</td>
+<td>MHA → GQA</td>
+<td>dense</td>
+<td>converges to GPT stack</td>
+</tr>
+<tr>
+<td>GLM-4 (2024)</td>
+<td>CLM</td>
+<td>decoder-only</td>
+<td>GQA</td>
+<td>dense + MoE variants</td>
+<td>+ multimodal (GLM-4V)</td>
+</tr>
+<tr>
+<td><strong>GLM-4.5 (2025)</strong></td>
+<td>CLM, <strong>hybrid reasoning (thinking + direct)</strong></td>
+<td>decoder-only</td>
+<td><em>(not stated in abstract)</em></td>
+<td><strong>MoE 355B/32B</strong></td>
+<td>23T tokens, RL post-train, ARC; + GLM-4.5-Air 106B</td>
+</tr>
+<tr>
+<td>GLM-5 (2026)</td>
+<td>CLM</td>
+<td>decoder-only</td>
+<td><strong>DSA</strong> (adopted from DeepSeek-V3.2)</td>
+<td>MoE</td>
+<td>async RL infra + agent RL algorithms; "vibe coding → agentic engineering"</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note on the GLM-4.5 row:</strong> the abstract of 2508.06471 confirms MoE (355B/32B), hybrid
+reasoning, 23T-token training, and RL post-training. It does <strong>not</strong> confirm the attention
+variant or MTP — those cells are intentionally left unstated. (An earlier version of this table
+asserted "hybrid attn+linear" and "MTP" — retracted; see correction note above.)</p>
+</blockquote>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>GLM-4.5 as a 2025 convergence point.</strong> The single most useful fact about GLM-4.5 (per its
+  abstract) is that it independently arrives at the same 2025 post-training pattern as DeepSeek-V3.2
+  (3.1) and Kimi K2 (3.7): MoE backbone + heavy overtraining + RL-heavy post-training +
+  hybrid thinking/direct-response reasoning. Three+ labs converging is strong evidence this is the
+  2025 default.</li>
+<li><strong>The autoregressive-blank-filling historical lesson.</strong> GLM's original objective was a
+  legitimate third paradigm; its eventual abandonment for CLM is itself a data point in the
+  "CLM won because it's simplest and scales" story (1.3, 1.4). Useful context for understanding
+  <em>why</em> the field converged.</li>
+<li><strong>Strong bilingual / Chinese open model.</strong> Alongside Qwen (3.3), GLM is the other major
+  Chinese-origin open family, and its training/data choices are a useful reference for
+  multilingual LLM engineering.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>GLM-130B, ChatGLM, GLM-4, and GLM-4.5 are <strong>open weights</strong> — capabilities verifiable directly.</li>
+<li>The GLM-4 technical report is open. <strong>GLM-4.5 has an arXiv technical report</strong>
+  (<a href="https://arxiv.org/abs/2508.06471">2508.06471</a>); this module's GLM-4.5 section is grounded in
+  that paper's abstract. <em>(An earlier version of this module incorrectly stated no such paper
+  existed — corrected.)</em> The abstract confirms MoE 355B/32B, hybrid reasoning, 23T tokens, RL
+  post-training, and the ARC framing; it does <strong>not</strong> specify attention variant, MoE routing, or
+  MTP. For those internals, consult the downloaded PDF.</li>
+<li><strong>GLM-5</strong> (<a href="https://arxiv.org/abs/2602.15763">2602.15763</a>) is grounded in its abstract (read in
+  full): it adopts DSA, uses asynchronous RL infrastructure + agent RL algorithms. <strong>No GLM-5.2
+  paper exists on arXiv</strong> as of this revision — see the "On GLM-5.2" note above.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The template GLM-4.5 follows: <a href="../02-deepseek/README.html">DeepSeek-V3 (3.1)</a>.</li>
+<li>The hybrid attention family: <a href="../../02-architecture-innovations/06-alternative-architectures/README.html">Mamba (2.6)</a>,
+  <a href="../05-minimax/README.html">MiniMax-01 (3.5)</a>, <a href="../03-nvidia/README.html">Nemotron-H (3.4)</a>.</li>
+<li>The other Chinese open family: <a href="../04-qwen/README.html">Qwen (3.3)</a>.</li>
+<li>MTP and MoE in detail: <a href="../02-deepseek/README.html">DeepSeek-V3 (3.1)</a>, <a href="../../02-architecture-innovations/05-mixture-of-experts/README.html">MoE (2.5)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

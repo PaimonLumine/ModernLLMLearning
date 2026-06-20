@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>Attention efficiency: MHA → MQA → GQA, and FlashAttention tiling</title>
+  <desc>Top: how K/V heads are shared across query heads (MHA = none, MQA = all share one, GQA = groups share). Bottom: FlashAttention's tiling — compute softmax in blocks, never materialize the full T×T attention matrix in HBM.</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Attention Efficiency — sharing K/V heads &amp; tiling the kernel
+  </text>
+
+  <!-- ===== MHA / MQA / GQA ===== -->
+  <text x="500" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">
+    Part 1 — KV-head sharing (cuts KV-cache memory, the long-context bottleneck)
+  </text>
+
+  <!-- MHA -->
+  <g transform="translate(30,80)">
+    <rect x="0" y="0" width="300" height="260" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">MHA — Multi-Head Attention</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#7c2d12">Vaswani 2017 · n_kv_heads = n_heads</text>
+
+    <!-- 8 Q heads -->
+    <g transform="translate(20,60)">
+      <text x="0" y="12" font-size="11" fill="#475569">Q heads (8):</text>
+      <g fill="#fde68a" stroke="#b45309">
+        <rect x="70" y="0" width="22" height="18"/><rect x="94" y="0" width="22" height="18"/>
+        <rect x="118" y="0" width="22" height="18"/><rect x="142" y="0" width="22" height="18"/>
+        <rect x="166" y="0" width="22" height="18"/><rect x="190" y="0" width="22" height="18"/>
+        <rect x="214" y="0" width="22" height="18"/><rect x="238" y="0" width="22" height="18"/>
+      </g>
+    </g>
+    <!-- 8 KV heads -->
+    <g transform="translate(20,100)">
+      <text x="0" y="12" font-size="11" fill="#475569">KV heads (8):</text>
+      <g fill="#fecaca" stroke="#b91c1c">
+        <rect x="70" y="0" width="22" height="18"/><rect x="94" y="0" width="22" height="18"/>
+        <rect x="118" y="0" width="22" height="18"/><rect x="142" y="0" width="22" height="18"/>
+        <rect x="166" y="0" width="22" height="18"/><rect x="190" y="0" width="22" height="18"/>
+        <rect x="214" y="0" width="22" height="18"/><rect x="238" y="0" width="22" height="18"/>
+      </g>
+    </g>
+
+    <text x="20" y="160" font-size="11" fill="#475569">Each Q head has its own K, V.</text>
+    <text x="20" y="178" font-size="11" fill="#475569">KV-cache size ∝ n_heads · d_kv · T</text>
+
+    <text x="20" y="212" font-size="11" fill="#b91c1c">Memory: 1.0× (reference)</text>
+    <text x="20" y="230" font-size="11" fill="#b91c1c">Quality: best</text>
+    <text x="20" y="248" font-size="11" fill="#b91c1c">Used by: GPT-2/3, BERT (legacy)</text>
+  </g>
+
+  <!-- MQA -->
+  <g transform="translate(350,80)">
+    <rect x="0" y="0" width="300" height="260" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#4c1d95">MQA — Multi-Query Attention</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#4c1d95">Shazeer 2019 · n_kv_heads = 1</text>
+
+    <g transform="translate(20,60)">
+      <text x="0" y="12" font-size="11" fill="#475569">Q heads (8):</text>
+      <g fill="#ddd6fe" stroke="#6d28d9">
+        <rect x="70" y="0" width="22" height="18"/><rect x="94" y="0" width="22" height="18"/>
+        <rect x="118" y="0" width="22" height="18"/><rect x="142" y="0" width="22" height="18"/>
+        <rect x="166" y="0" width="22" height="18"/><rect x="190" y="0" width="22" height="18"/>
+        <rect x="214" y="0" width="22" height="18"/><rect x="238" y="0" width="22" height="18"/>
+      </g>
+    </g>
+    <g transform="translate(20,100)">
+      <text x="0" y="12" font-size="11" fill="#475569">KV heads (1):</text>
+      <rect x="150" y="0" width="22" height="18" fill="#fbcfe8" stroke="#be185d"/>
+    </g>
+    <!-- arrows from all Q to one KV -->
+    <g stroke="#be185d" stroke-width="1" fill="none">
+      <line x1="100" y1="78" x2="160" y2="100"/><line x1="124" y1="78" x2="160" y2="100"/>
+      <line x1="148" y1="78" x2="160" y2="100"/><line x1="172" y1="78" x2="160" y2="100"/>
+      <line x1="196" y1="78" x2="160" y2="100"/><line x1="220" y1="78" x2="160" y2="100"/>
+      <line x1="244" y1="78" x2="160" y2="100"/><line x1="268" y1="78" x2="160" y2="100"/>
+    </g>
+
+    <text x="20" y="160" font-size="11" fill="#475569">All Q heads share ONE K, V.</text>
+    <text x="20" y="178" font-size="11" fill="#475569">KV-cache ∝ 1 · d_kv · T  (8× smaller!)</text>
+
+    <text x="20" y="212" font-size="11" fill="#15803d">Memory: 1/n_heads × (e.g. 0.125×)</text>
+    <text x="20" y="230" font-size="11" fill="#b91c1c">Quality: small degradation</text>
+    <text x="20" y="248" font-size="11" fill="#b91c1c">Used by: PaLM, Falcon, StarCoder</text>
+  </g>
+
+  <!-- GQA -->
+  <g transform="translate(670,80)">
+    <rect x="0" y="0" width="300" height="260" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#14532d">GQA — Grouped-Query Attention</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#14532d">Ainslie 2023 · 1 &lt; n_kv_heads &lt; n_heads</text>
+
+    <g transform="translate(20,60)">
+      <text x="0" y="12" font-size="11" fill="#475569">Q heads (8):</text>
+      <g fill="#bbf7d0" stroke="#15803d">
+        <rect x="70" y="0" width="22" height="18"/><rect x="94" y="0" width="22" height="18"/>
+        <rect x="118" y="0" width="22" height="18"/><rect x="142" y="0" width="22" height="18"/>
+        <rect x="166" y="0" width="22" height="18"/><rect x="190" y="0" width="22" height="18"/>
+        <rect x="214" y="0" width="22" height="18"/><rect x="238" y="0" width="22" height="18"/>
+      </g>
+    </g>
+    <g transform="translate(20,100)">
+      <text x="0" y="12" font-size="11" fill="#475569">KV heads (2):</text>
+      <rect x="100" y="0" width="22" height="18" fill="#86efac" stroke="#15803d"/>
+      <rect x="200" y="0" width="22" height="18" fill="#86efac" stroke="#15803d"/>
+    </g>
+    <g stroke="#15803d" stroke-width="1" fill="none">
+      <line x1="100" y1="78" x2="110" y2="100"/><line x1="124" y1="78" x2="110" y2="100"/>
+      <line x1="148" y1="78" x2="110" y2="100"/><line x1="172" y1="78" x2="110" y2="100"/>
+      <line x1="196" y1="78" x2="210" y2="100"/><line x1="220" y1="78" x2="210" y2="100"/>
+      <line x1="244" y1="78" x2="210" y2="100"/><line x1="268" y1="78" x2="210" y2="100"/>
+    </g>
+
+    <text x="20" y="160" font-size="11" fill="#475569">Q heads split into G groups;</text>
+    <text x="20" y="178" font-size="11" fill="#475569">each group shares one K, V.</text>
+
+    <text x="20" y="212" font-size="11" fill="#15803d">Memory: n_kv/n_heads × (tunable)</text>
+    <text x="20" y="230" font-size="11" fill="#15803d">Quality: ≈ MHA (interpolates MQA↔MHA)</text>
+    <text x="20" y="248" font-size="11" fill="#15803d" font-weight="700">Used by: Llama-2/3, Mistral, Qwen2, …</text>
+  </g>
+
+  <!-- ===== FlashAttention tiling ===== -->
+  <text x="500" y="378" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">
+    Part 2 — FlashAttention: don't materialize the T×T matrix
+  </text>
+
+  <g transform="translate(30,400)">
+    <rect x="0" y="0" width="460" height="320" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="230" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">Naive attention (the problem)</text>
+
+    <text x="14" y="50" font-size="12" fill="#334155">Step 1: S = Q Kᵀ   ∈ ℝ^{T×T}        ← write to HBM (T² floats)</text>
+    <text x="14" y="74" font-size="12" fill="#334155">Step 2: P = softmax(S, mask)        ← read S, write P (T² floats)</text>
+    <text x="14" y="98" font-size="12" fill="#334155">Step 3: O = P V                       ← read P, write O</text>
+
+    <!-- T x T matrix sketch -->
+    <g transform="translate(120,120)">
+      <rect x="0" y="0" width="220" height="160" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+      <text x="110" y="80" text-anchor="middle" font-size="12" fill="#7c2d12">T × T attention matrix S</text>
+      <text x="110" y="100" text-anchor="middle" font-size="11" fill="#7c2d12">(materialized in HBM)</text>
+      <text x="110" y="130" text-anchor="middle" font-size="11" fill="#b91c1c">at T=128k, d=128: 64 GB per head!</text>
+    </g>
+
+    <text x="14" y="300" font-size="11" fill="#b91c1c">HBM traffic = O(T² · d) — the real bottleneck, not FLOPs.</text>
+  </g>
+
+  <g transform="translate(510,400)">
+    <rect x="0" y="0" width="460" height="320" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="230" y="24" text-anchor="middle" font-weight="700" fill="#14532d">FlashAttention (Dao 2022 / Dao 2023)</text>
+
+    <text x="14" y="50" font-size="12" fill="#334155">Tile Q, K, V into blocks. For each Q-block:</text>
+    <text x="14" y="74" font-size="12" fill="#334155">  • load K-block, V-block to SRAM (fast on-chip)</text>
+    <text x="14" y="98" font-size="12" fill="#334155">  • compute partial S = Q_block · K_blockᵀ  (in SRAM)</text>
+    <text x="14" y="122" font-size="12" fill="#334155">  • online-softmax:  update running max &amp; sum</text>
+    <text x="14" y="146" font-size="12" fill="#334155">  • accumulate O  ←  corrected weighted sum (in SRAM)</text>
+    <text x="14" y="170" font-size="12" fill="#334155">  • write ONLY final O to HBM</text>
+
+    <rect x="14" y="186" width="432" height="56" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="230" y="208" text-anchor="middle" font-size="12" fill="#14532d">Full T×T matrix NEVER exists in HBM.</text>
+    <text x="230" y="228" text-anchor="middle" font-size="12" fill="#14532d">HBM traffic drops O(T²·d) → O(T·d²) ≈ 5–10× faster.</text>
+
+    <text x="14" y="266" font-size="11" fill="#15803d">FA-1 (2022): exact attention, IO-aware tiling.</text>
+    <text x="14" y="284" font-size="11" fill="#15803d">FA-2 (2023): better work partitioning, ~2× over FA-1.</text>
+    <text x="14" y="302" font-size="11" fill="#15803d">FA-3 (2024): FP8 + async, another ~2×.</text>
+  </g>
+
+  <!-- bottom verdict -->
+  <text x="500" y="744" text-anchor="middle" font-size="12" fill="#475569">
+    GQA/MQA cut KV-cache MEMORY; FlashAttention cuts HBM BANDWIDTH. Together they make 100k+ context feasible. → DeepSeek MLA (3.1) goes further.
+  </text>
+</svg>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>Attention Is All You Need — the original Transformer</title>
+  <desc>Left: the encoder stack. Right: the decoder stack. Between them: cross-attention. Annotated with the four ideas that mattered: scaled dot-product attention, multi-head attention, sinusoidal positional encoding, and the encoder-decoder + cross-attention shape that modern decoder-only models later abandoned.</desc>
+
+  <defs>
+    <marker id="arrA" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    "Attention Is All You Need" (Vaswani et al., 2017) — the original encoder–decoder Transformer
+  </text>
+
+  <!-- ============== ENCODER (left) ============== -->
+  <g transform="translate(60,70)">
+    <rect x="0" y="0" width="260" height="540" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="130" y="24" text-anchor="middle" font-weight="700" fill="#1e3a8a" font-size="15">ENCODER  ×N  (N=6)</text>
+
+    <rect x="20" y="40" width="220" height="34" rx="5" fill="#e0e7ff" stroke="#4338ca"/>
+    <text x="130" y="62" text-anchor="middle">Input Embedding  +  Positional Encoding</text>
+    <text x="130" y="92" text-anchor="middle" font-size="11" fill="#475569">sinusoidal (abs / freq-decreasing)</text>
+
+    <!-- post-LN block 1 -->
+    <rect x="20" y="110" width="220" height="180" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="130" y="132" text-anchor="middle" font-weight="700">Multi-Head Self-Attention</text>
+    <text x="130" y="150" text-anchor="middle" font-size="11">(bidirectional — no causal mask)</text>
+    <rect x="40" y="165" width="180" height="30" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="130" y="185" text-anchor="middle" font-size="11">Add &amp; LayerNorm  (POST-LN)</text>
+    <text x="130" y="222" text-anchor="middle" font-weight="700">Feed-Forward (ReLU)</text>
+    <rect x="40" y="240" width="180" height="30" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="130" y="260" text-anchor="middle" font-size="11">Add &amp; LayerNorm</text>
+
+    <text x="130" y="320" text-anchor="middle" font-size="11" fill="#475569">… stacked 6 times …</text>
+    <text x="130" y="345" text-anchor="middle" font-weight="700" fill="#1e3a8a">→ encoded representation</text>
+    <text x="130" y="365" text-anchor="middle" font-size="11" fill="#475569">fed to decoder cross-attn</text>
+
+    <text x="130" y="430" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">
+      Note: POST-LN here trains
+    </text>
+    <text x="130" y="446" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">
+      unstably at depth → every
+    </text>
+    <text x="130" y="462" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">
+      modern model uses PRE-LN (2.1)
+    </text>
+    <text x="130" y="488" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">
+      ReLU FFN → SwiGLU (2.2)
+    </text>
+    <text x="130" y="504" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">
+      sinusoidal PE → RoPE (2.3)
+    </text>
+  </g>
+
+  <!-- ============== DECODER (right) ============== -->
+  <g transform="translate(680,70)">
+    <rect x="0" y="0" width="260" height="540" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="130" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12" font-size="15">DECODER  ×N  (N=6)</text>
+
+    <rect x="20" y="40" width="220" height="34" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="130" y="62" text-anchor="middle">Output Embedding + PE (shifted right)</text>
+
+    <!-- masked self attn -->
+    <rect x="20" y="95" width="220" height="60" rx="6" fill="#fde68a" stroke="#b45309"/>
+    <text x="130" y="115" text-anchor="middle" font-weight="700">Masked Multi-Head Self-Attention</text>
+    <text x="130" y="133" text-anchor="middle" font-size="11">causal mask — only see past</text>
+    <rect x="40" y="158" width="180" height="24" rx="4" fill="#fef9c3" stroke="#b45309"/>
+    <text x="130" y="175" text-anchor="middle" font-size="11">Add &amp; LayerNorm</text>
+
+    <!-- cross attention -->
+    <rect x="20" y="195" width="220" height="60" rx="6" fill="#fecaca" stroke="#b91c1c" stroke-width="1.6"/>
+    <text x="130" y="215" text-anchor="middle" font-weight="700">Encoder–Decoder Cross-Attention</text>
+    <text x="130" y="233" text-anchor="middle" font-size="11">Q from decoder · K,V from encoder</text>
+    <rect x="40" y="258" width="180" height="24" rx="4" fill="#fef9c3" stroke="#b45309"/>
+    <text x="130" y="275" text-anchor="middle" font-size="11">Add &amp; LayerNorm</text>
+
+    <!-- FFN -->
+    <rect x="20" y="295" width="220" height="55" rx="6" fill="#fde68a" stroke="#b45309"/>
+    <text x="130" y="318" text-anchor="middle" font-weight="700">Feed-Forward (ReLU)</text>
+    <rect x="40" y="328" width="180" height="20" rx="4" fill="#fef9c3" stroke="#b45309"/>
+    <text x="130" y="343" text-anchor="middle" font-size="11">Add &amp; LayerNorm</text>
+
+    <text x="130" y="378" text-anchor="middle" font-weight="700" fill="#7c2d12">Linear + Softmax → next token</text>
+    <text x="130" y="398" text-anchor="middle" font-size="11" fill="#7c2d12">(autoregressive decode, KV cache lives here)</text>
+
+    <text x="130" y="450" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">
+      Cross-attention is the only piece
+    </text>
+    <text x="130" y="466" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">
+      decoder-only models DELETE.
+    </text>
+    <text x="130" y="486" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">
+      Everything else survives in GPT/
+    </text>
+    <text x="130" y="502" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">
+      Llama/Qwen/DeepSeek/GLM…
+    </text>
+  </g>
+
+  <!-- arrow encoder -> decoder cross attn -->
+  <line x1="320" y1="415" x2="680" y2="225" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrA)"/>
+  <text x="500" y="318" text-anchor="middle" font-size="11" fill="#1f2937">encoder outputs → K, V of cross-attention</text>
+
+  <!-- ============== Scaled dot-product attention inset ============== -->
+  <g transform="translate(360,420)">
+    <rect x="0" y="0" width="280" height="180" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="140" y="22" text-anchor="middle" font-weight="700" fill="#0f172a">Scaled Dot-Product Attention</text>
+    <text x="140" y="48" text-anchor="middle" font-size="12">Attention(Q,K,V) = softmax( Q Kᵀ / √d_k ) V</text>
+
+    <rect x="20" y="65" width="60" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="50" y="83" text-anchor="middle" font-size="11">MatMul</text>
+    <rect x="90" y="65" width="60" height="26" rx="4" fill="#fef3c7" stroke="#b45309"/>
+    <text x="120" y="83" text-anchor="middle" font-size="11">Scale</text>
+    <rect x="160" y="65" width="55" height="26" rx="4" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="187" y="83" text-anchor="middle" font-size="11">Mask</text>
+    <rect x="225" y="65" width="40" height="26" rx="4" fill="#dcfce7" stroke="#15803d"/>
+    <text x="245" y="83" text-anchor="middle" font-size="11">Soft</text>
+
+    <rect x="60" y="110" width="160" height="28" rx="4" fill="#e0e7ff" stroke="#4338ca"/>
+    <text x="140" y="128" text-anchor="middle" font-size="11">MatMul  (· V)</text>
+
+    <text x="140" y="160" text-anchor="middle" font-size="11" fill="#475569">FlashAttention (2.4) fuses all 4 into one kernel</text>
+  </g>
+
+  <!-- footer -->
+  <text x="500" y="700" text-anchor="middle" font-size="12" fill="#475569">
+    ArXiv 1706.03762 · base model trained on WMT En→De (4.5M sentence pairs) · 65M params, "big" variant 213M
+  </text>
+  <text x="500" y="720" text-anchor="middle" font-size="11" fill="#94a3b8">
+    Every red note = a component that Phase 2 of this curriculum replaces. The skeleton (residual + attn + FFN) survives.
+  </text>
+</svg>

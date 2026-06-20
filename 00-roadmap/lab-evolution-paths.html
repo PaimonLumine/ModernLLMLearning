@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lab-evolution-paths</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 00-roadmap/lab-evolution-paths.md</span>
+<h1 id="lab-evolution-paths-innovation-map">Lab Evolution Paths &amp; Innovation Map</h1>
+<blockquote>
+<p>Companion to <a href="../assets/svg/lab-lineage.svg"><code>lab-lineage.svg</code></a>. This document traces each
+lab's model lineage (which model begat which), marks the <strong>headline innovation ★</strong> each
+introduced, and — most importantly — draws the <strong>cross-lab adoption arrows</strong>: which ideas
+spread from one lab to the others. The latter is the real story of 2024–2026.</p>
+</blockquote>
+<p>Open the SVG in a browser for the visual map; this document is the annotated legend.</p>
+<p><img alt="lineage map" src="../assets/svg/lab-lineage.svg" /></p>
+<hr />
+<h2 id="per-lab-evolution-paths-with-innovations-marked">Per-lab evolution paths (with innovations marked ★)</h2>
+<h3 id="google">Google</h3>
+<div class="codehilite"><pre><span></span><code>Transformer (2017, ★scaled dot-product + multi-head attention)
+  → T5 (2019, span-corruption text-to-text) / BERT lineage (2018, ★MLM)
+  → PaLM (2022, ★parallel FFN computation, 540B via Pathways)
+  → Chinchilla (2022, ★compute-optimal ~20 tokens/param law)
+  → Gemini 1.0/1.5 (2023, ★native multimodality, 1M context)
+</code></pre></div>
+
+<p>Google's role is mostly <strong>foundational</strong> (Transformer, Chinchilla) and <strong>systems-level</strong>
+(Pathways, long-context infra). Its architectural innovations are early; its 2024+ contributions
+are more about multimodality and scale than block-level novelty.</p>
+<h3 id="deepseek">DeepSeek</h3>
+<div class="codehilite"><pre><span></span><code>DeepSeek-V2 (2024, ★MLA — low-rank KV compression)
+  → DeepSeek-V3 (2024, ★aux-loss-free MoE balancing + MTP)
+  → DeepSeek-R1 (2025, ★GRPO RL → emergent reasoning, no human CoT)
+  → DeepSeek-V3.2 (2025, ★DSA sparse attention + scaled RL to GPT-5 level)
+  → DeepSeek-V4 (2026, ★hybrid CSA+HCA attention + mHC + Muon; 1M ctx at 10% of V3.2 KV cache)
+</code></pre></div>
+
+<p>DeepSeek is the <strong>most-copied lab of 2024–2026</strong>. Three of its innovations (MLA, aux-loss-free
+MoE, MTP) define the open-flagship template; R1 reset the reasoning-training field; DSA (V3.2)
+is its own next attention step beyond MLA and is <strong>adopted by GLM-5</strong> (see cross-lab arrows);
+V4 extends the attention line to CSA+HCA (hybrid sparse/compressed) and adopts the Muon optimizer.</p>
+<h3 id="qwen-alibaba">Qwen (Alibaba)</h3>
+<div class="codehilite"><pre><span></span><code>Qwen (2023, dense decoder-only, multilingual)
+  → Qwen2 / 2.5 (2024, GQA + MoE variant, YaRN long context)
+  → Qwen3 (2025, ★unified thinking/non-thinking mode + ★thinking budget)
+</code></pre></div>
+
+<p>Qwen is the <strong>consensus-stack reference</strong> (it uses the off-the-shelf Phase-2 components). Its
+distinctive 2025 contribution is the <em>unified-mode</em> reasoning serving pattern and the explicit
+thinking-budget control.</p>
+<h3 id="nvidia">NVIDIA</h3>
+<div class="codehilite"><pre><span></span><code>Nemotron-4 340B (2024, ★synthetic-data alignment pipeline)
+  → Nemotron-H (2025, ★Mamba-Transformer hybrid + depth-up-scaling)
+  → Llama-Nemotron (2025, reasoning-mode toggle, distilled)
+NV-Embed (2024, decoder-as-encoder for embeddings)
+</code></pre></div>
+
+<p>NVIDIA's architectural bet is the <strong>hybrid</strong> (Nemotron-H, Mamba+attention); its alignment bet is
+<strong>fully-open synthetic data</strong> (Nemotron-4's reward/SFT models are also released).</p>
+<h3 id="minimax">MiniMax</h3>
+<div class="codehilite"><pre><span></span><code>MiniMax-01 (2025, ★Lightning Attention — linear-attention + softmax hybrid, 1M+ ctx)
+  → MiniMax-M3 (2026, ★MSA — blockwise sparse softmax attention; pivot from linear→sparse)
+</code></pre></div>
+
+<p>Two flagship generations, <strong>two different efficient-attention mechanisms</strong>. MiniMax-01 bet on
+linear attention; M3 pivoted to blockwise sparse softmax (MSA: an Index Branch selects top-k KV
+blocks per GQA group, a Main Branch attends exactly to them). The within-lab pivot from linear
+to sparse is the clearest evidence of the 2026 shift.</p>
+<h3 id="glm-zhipu-ai-tsinghua">GLM (Zhipu AI / Tsinghua)</h3>
+<div class="codehilite"><pre><span></span><code>GLM / GLM-130B (2021–22, ★autoregressive blank-filling objective)
+  → ChatGLM (2022–23, converges to decoder-only + CLM)
+  → GLM-4 (2024, dense + MoE, multimodal)
+  → GLM-4.5 (2025, ★hybrid reasoning thinking/direct, MoE 355B/32B, 23T tokens, RL post-train)
+  → GLM-5 (2026, ★adopts DSA from DeepSeek + ★asynchronous RL infrastructure + agent RL algorithms)
+</code></pre></div>
+
+<p>GLM's early distinctive contribution (blank-filling) was abandoned for CLM; its 2025 contribution
+is the <strong>hybrid-reasoning + ARC</strong> post-training convergence; GLM-5's most notable architectural
+fact is <strong>adopting DeepSeek's DSA</strong> (a direct cross-lab attention adoption) plus asynchronous
+agent-RL infrastructure. <strong>No GLM-5.2 paper exists on arXiv</strong> as of June 2026 (documented in
+module 3.6).</p>
+<h3 id="moonshot-kimi-new-in-this-revision">Moonshot / Kimi (NEW in this revision)</h3>
+<div class="codehilite"><pre><span></span><code>Kimi K1.5 (2025, ★RL scaling for reasoning, no MCTS/value/PRM, long2short)
+  ├─ scale/agentic track ─→ Kimi K2 (2025, ★MuonClip optimizer + QK-clip, 1T/32B MoE, agentic RL)
+  │                            └→ Kimi K2.5 (2026, ★joint text-vision + Agent Swarm)
+  └─ efficiency track ────→ Kimi Linear (2025, ★KDA linear attention + MLA hybrid)
+</code></pre></div>
+
+<p>Two tracks from the K1.5 reasoning foundation: scale+agentic (K2→K2.5) and efficiency (Kimi
+Linear). K2's <strong>MuonClip</strong> is the only optimizer-level innovation in the curriculum; Kimi
+Linear's <strong>KDA</strong> is the strongest "linear attention beats full attention" claim.</p>
+<hr />
+<h2 id="cross-lab-idea-adoption-arrows-the-real-story">Cross-lab idea-adoption arrows (the real story)</h2>
+<p>The SVG's red/blue dashed arrows trace where an idea originated and which labs adopted it. These
+are the <em>through-lines</em> that make the curriculum interconnected rather than seven isolated
+histories:</p>
+<h3 id="1-mla-everyone-attention-efficiency">1. MLA → everyone (attention efficiency)</h3>
+<ul>
+<li><strong>Origin:</strong> DeepSeek-V2 (2024).</li>
+<li><strong>Adopted by:</strong> Kimi Linear (2025) explicitly hybrids KDA <em>with MLA</em>. The broader
+  low-rank-KV-compression idea influenced 2025 long-context designs across labs.</li>
+<li><strong>See:</strong> <a href="../03-lab-architectures/02-deepseek/README.html">3.1</a>, <a href="../03-lab-architectures/07-moonshot/README.html">3.7</a>.</li>
+</ul>
+<h3 id="2-hybrid-attention-linearssm-softmax-converges-across-4-labs">2. Hybrid attention (linear/SSM + softmax) converges across 4 labs</h3>
+<ul>
+<li><strong>Origin:</strong> Mamba (2023, <a href="../02-architecture-innovations/06-alternative-architectures/README.html">2.6</a>)
+  established selective SSMs; Jamba (2024) first hybridized.</li>
+<li><strong>Converged on independently by:</strong> MiniMax-01 (Lightning Attention, <a href="../03-lab-architectures/05-minimax/README.html">3.5</a>),
+  Nemotron-H (Mamba+Transformer, <a href="../03-lab-architectures/03-nvidia/README.html">3.4</a>),
+  Kimi Linear (KDA+MLA, <a href="../03-lab-architectures/07-moonshot/README.html">3.7</a>),
+  and (partially) GLM-4.5.</li>
+<li><strong>Pattern:</strong> "mostly-linear layers for O(T) compute + periodic softmax attention for exact
+  recall." Four labs arriving here independently is the strongest signal it's the 2025
+  long-context default.</li>
+</ul>
+<h3 id="3-reasoning-rl-unified-thinking-mode-3-labs">3. Reasoning RL → unified thinking-mode (3 labs)</h3>
+<ul>
+<li><strong>Origin:</strong> DeepSeek-R1 (2025, GRPO) + Kimi K1.5 (2025, RL scaling) — concurrent.</li>
+<li><strong>Adopted/refined by:</strong> Qwen3 (★unified thinking/non-thinking + thinking budget,
+  <a href="../03-lab-architectures/04-qwen/README.html">3.3</a>), Llama-Nemotron (reasoning toggle,
+  <a href="../03-lab-architectures/03-nvidia/README.html">3.4</a>), GLM-4.5 (hybrid reasoning,
+  <a href="../03-lab-architectures/06-glm/README.html">3.6</a>).</li>
+<li><strong>Pattern:</strong> the realization that maintaining <em>separate</em> chat and reasoning models is wasteful
+  → one model with switchable reasoning depth. Three+ labs converging = 2025 default.</li>
+</ul>
+<h3 id="4-agentic-data-synthesis-environment-rl-post-training-convergence">4. Agentic-data-synthesis + environment RL (post-training convergence)</h3>
+<ul>
+<li><strong>Origin:</strong> DeepSeek-V3.2 (2025, "large-scale agentic task synthesis pipeline").</li>
+<li><strong>Concurrent in:</strong> Kimi K2 (2025, "large-scale agentic data synthesis pipeline and joint RL"),
+  GLM-4.5 (2025, "RL post-training" + ARC focus).</li>
+<li><strong>Pattern:</strong> post-training is moving from <em>preference-based alignment</em> (RLHF/DPO, <a href="../04-training-and-alignment/03-alignment/README.html">4.3</a>)
+  toward <em>environment-interaction RL</em> for agentic/tool-use capability.</li>
+</ul>
+<h3 id="5-chinchilla-overtraining-training-law-through-line">5. Chinchilla → overtraining (training-law through-line)</h3>
+<ul>
+<li><strong>Origin:</strong> Chinchilla (2022, ~20 tok/param).</li>
+<li><strong>Adopted/extended by:</strong> essentially every 2024+ lab (Llama-3 ~214 tok/param, GLM-4.5 ~65
+  tok/param on 23T tokens, etc.) — the "overtrain small models for cheaper inference" turn.</li>
+<li><strong>See:</strong> <a href="../04-training-and-alignment/01-scaling-laws/README.html">4.1</a>.</li>
+</ul>
+<h3 id="6-moe-as-the-flagship-ffn">6. MoE as the flagship FFN</h3>
+<ul>
+<li><strong>Origin:</strong> Sparse MoE (Shazeer 2017) → Switch (2021) → DeepSeekMoE (shared+fine-grained, 2024).</li>
+<li><strong>Adopted by:</strong> DeepSeek-V3/V3.2/V4, Qwen2.5-MoE/Qwen3, GLM-4.5/5, Kimi K2, (Llama-4). By 2025
+  essentially every flagship is MoE.</li>
+<li><strong>See:</strong> <a href="../02-architecture-innovations/05-mixture-of-experts/README.html">2.5</a>.</li>
+</ul>
+<h3 id="7-dsa-deepseek-sparse-attention-glm-5-2026-new">7. DSA (DeepSeek Sparse Attention) → GLM-5 (2026, NEW)</h3>
+<ul>
+<li><strong>Origin:</strong> DeepSeek-V3.2 (2025, ★DSA).</li>
+<li><strong>Adopted by:</strong> <strong>GLM-5</strong> (2026) — per the GLM-5 abstract, it "adopts DSA to significantly
+  reduce training and inference costs." This is an explicit, named cross-lab attention adoption:
+  GLM uses DeepSeek's sparse-attention design rather than inventing its own.</li>
+<li><strong>See:</strong> <a href="../03-lab-architectures/02-deepseek/README.html">3.1</a>, <a href="../03-lab-architectures/06-glm/README.html">3.6</a>.</li>
+</ul>
+<h3 id="8-muon-optimizer-2026-new">8. Muon optimizer (2026, NEW)</h3>
+<ul>
+<li><strong>Origin:</strong> Kimi K2 (2025, ★MuonClip = Muon + QK-clip).</li>
+<li><strong>Adopted by:</strong> <strong>DeepSeek-V4</strong> (2026) — per its abstract, V4 uses "the Muon optimizer for
+  faster convergence and greater training stability." Two independent labs (Moonshot, DeepSeek)
+  now using Muon-variant optimizers at flagship scale = strong evidence Muon is displacing AdamW
+  for frontier training in 2026.</li>
+<li><strong>See:</strong> <a href="../03-lab-architectures/07-moonshot/README.html">3.7</a>, <a href="../03-lab-architectures/02-deepseek/README.html">3.1</a>.</li>
+</ul>
+<h3 id="9-blockwise-sparse-softmax-attention-for-1m-context-2026-new">9. Blockwise sparse softmax attention for 1M context (2026, NEW)</h3>
+<ul>
+<li><strong>Origin:</strong> DeepSeek-V3.2 (DSA, 2025) opened the sparse-attention line; DeepSeek-V4 (CSA+HCA,
+  2026) and MiniMax-M3 (MSA, 2026) extend it.</li>
+<li><strong>Converged on by:</strong> <strong>DeepSeek-V4</strong> (CSA+HCA hybrid), <strong>MiniMax-M3</strong> (MSA — Index Branch
+  selects top-k KV blocks, Main Branch attends exactly), both for routine 1M-token serving.
+  Notably, MiniMax <em>pivoted</em> here from the linear-attention bet (M-01) to sparse softmax (M3).</li>
+<li><strong>Pattern:</strong> the 2025 "linear/hybrid attention" wave (MiniMax-01, Nemotron-H, Kimi Linear) is,
+  for at least some labs, giving way to a 2026 "blockwise sparse softmax" wave — keep exact
+  attention where it matters, skip blocks that don't. Both approaches coexist.</li>
+<li><strong>See:</strong> <a href="../03-lab-architectures/02-deepseek/README.html">3.1</a>, <a href="../03-lab-architectures/05-minimax/README.html">3.5</a>.</li>
+</ul>
+<hr />
+<h2 id="how-to-use-this-map">How to use this map</h2>
+<ol>
+<li><strong>Pick an innovation</strong> (a ★) and follow its adoption arrows to see how it spread.</li>
+<li><strong>Pick a lab</strong> and read its vertical lineage to see how its own ideas evolved.</li>
+<li><strong>Notice the convergences</strong> (arrows landing on multiple labs in the same year) — those are the
+   ideas that became defaults. The four convergences above (hybrid attention, unified
+   thinking-mode, agentic-RL post-training, MoE) are the 2025 consensus.</li>
+<li><strong>Cross-reference</strong> each box to its module (3.1–3.7) for the paper-grounded detail.</li>
+</ol>
+<h2 id="sourcing">Sourcing</h2>
+<p>Innovation labels (★) are taken from the <strong>paper abstracts</strong> (read in full) for: DeepSeek-V2/V3/
+R1/V3.2, Qwen3, Nemotron-4/H, MiniMax-01, GLM-4.5, Kimi K1.5/K2/Linear/K2.5. For PaLM,
+Chinchilla, Gemini, and the Phase-2 component papers, the labels are from the abstracts/PDFs as
+cited in each module. Cross-lab adoption arrows are inferred from explicit cross-references in
+the papers (e.g. Kimi Linear's abstract states it hybrids "KDA and Multi-Head Latent Attention
+(MLA)") — where an adoption is inferred rather than stated, the module text says so.</p>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

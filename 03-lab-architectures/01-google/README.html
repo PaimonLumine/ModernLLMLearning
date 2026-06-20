@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 03-lab-architectures/01-google/README.md</span>
+<h1 id="google-palm-chinchilla-gemini">Google — PaLM, Chinchilla, Gemini</h1>
+<blockquote>
+<p><strong>Module 3.2 ⭐</strong> · Google's architectural contributions are less "a single new component" and
+more <em>the scaling-law framework that told everyone how to train</em> (Chinchilla) plus
+<em>parallelism tricks in the FFN</em> (PaLM) plus <em>native multimodality &amp; long context</em> (Gemini).
+Chinchilla in particular is the most influential <em>training</em> result of the era.</p>
+</blockquote>
+<p><strong>Papers (local in <code>./papers/</code>):</strong>
+- Chowdhery, Narang, Devlin, … — <em>PaLM: Scaling Language Modeling with Pathways</em>, 2022/2023.
+  ArXiv <a href="https://arxiv.org/abs/2204.02311">2204.02311</a>
+- Hoffmann, Borgeaud, Mensch, … — <em>Training Compute-Optimal Large Language Models</em>
+  (Chinchilla), 2022. ArXiv <a href="https://arxiv.org/abs/2203.15556">2203.15556</a>
+- Gemini Team, Google — <em>Gemini: A Family of Highly Capable Multimodal Models</em>, 2023.
+  ArXiv <a href="https://arxiv.org/abs/2312.11805">2312.11805</a></p>
+<p><strong>Diagram:</strong> <a href="../../assets/svg/chinchilla-scaling.svg"><code>chinchilla-scaling.svg</code></a></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>PaLM</strong> (540B, 2022): scaled the decoder-only Transformer with <strong>Pathways</strong> (Google's
+  model-parallel training system) and a small twist — <strong>parallel computation in the FFN</strong>
+  (<code>FFN(x) = FFN(LN(x)) + x</code>, attention and FFN in parallel rather than sequential). Mostly a
+  "we can scale" demo, but the parallel-FFN trick survives in some later designs.</li>
+<li><strong>Chinchilla</strong> (70B, 2022): the <em>real</em> contribution is the <strong>compute-optimal scaling law</strong> —
+  showing that for fixed compute you should scale parameters and data <em>equally</em> (~20 tokens per
+  parameter). GPT-3 was heavily undertrained; Chinchilla 70B beat GPT-3 175B using less compute.
+  This single result reshaped every lab's training budget. <em>(Scaling laws are covered in full in
+  module 4.1; this module focuses on the architectural side.)</em></li>
+<li><strong>Gemini</strong> (2023): Google's flagship family — <strong>native multimodality</strong> (text, image, audio,
+  video trained jointly from the start, not bolted on) and very long context. The architecture
+  is not fully public, but the <em>design philosophy</em> (multimodal-from-scratch, long context via
+  efficient attention, dense + MoE variants across sizes) is influential.</li>
+</ul>
+<h2 id="the-problem-before-what-each-accomplished">The problem before / what each accomplished</h2>
+<h3 id="palm-2022">PaLM (2022)</h3>
+<ul>
+<li>Demonstrated training a 540B dense model on 6144 TPU v4 chips via <strong>Pathways</strong> — at the time,
+  one of the largest efficient training runs. Established that the decoder-only recipe (1.3)
+  scales smoothly to 540B.</li>
+<li>Showed <strong>few-shot / chain-of-thought capabilities</strong> emerging at scale (a 540B model does much
+  better at multi-step reasoning than 8B/62B variants — early evidence of "emergence," later
+  complicated by Schaeffer et al. 2023 but directionally real).</li>
+<li>The parallel-FFN tweak: <code>y = x + FFN(LN(x))</code> <em>and</em> <code>y = y + Attn(LN(x))</code> combined so the FFN
+  and attention run in parallel rather than sequentially. Saves a residual+LN round-trip;
+  marginal quality impact, small efficiency gain. Adopted by some (GPT-J, some PaLM descendants)
+  but not universal.</li>
+</ul>
+<h3 id="chinchilla-2022-the-training-law-paper">Chinchilla (2022) — the training-law paper</h3>
+<ul>
+<li><strong>The headline result</strong>: re-ran Kaplan's scaling-law study (4.1) with proper per-<code>(N, D)</code>
+  learning-rate schedules and corrected FLOP estimation. Found the compute-optimal point scales
+  <code>N</code> and <code>D</code> <em>equally</em> — about <strong>20 tokens per parameter</strong>. Kaplan's earlier reading ("scale
+  params faster than data") was biased by an unmatched LR schedule.</li>
+<li><strong>Consequence</strong>: GPT-3 (175B params, ~300B tokens, ~1.7 tok/param) was <em>heavily undertrained</em>.
+  Chinchilla (70B params, 1.4T tokens, ~20 tok/param) beats GPT-3 175B on most benchmarks using
+  <em>less</em> compute.</li>
+<li>Reshaped every lab's training budget: the field pivoted from "build the biggest model you can"
+  to "build the biggest <em>data set</em> you can, for a given compute budget." Llama-2 (2023) and
+  especially Llama-3 (2024) follow the Chinchilla prescription (and then overtrain beyond it).</li>
+</ul>
+<h3 id="gemini-2023">Gemini (2023)</h3>
+<ul>
+<li><strong>Native multimodality</strong>: trained from the start on text + image + audio + video interleaved in
+  the same sequence, with a single Transformer over tokenized multimodal input. Earlier
+  "multimodal" models (LLaVA, Flamingo) bolted a vision encoder onto a text LLM; Gemini trains
+  them jointly. This is the design choice most copied by 2024+ multimodal flagships.</li>
+<li><strong>Long context</strong>: Gemini 1.5 Pro shipped <strong>1M-token context</strong> (and 2M experimentally) — the
+  first widely-available model at that scale. The mechanism (per Google's 1.5 report) is a
+  combination of efficient attention, ring-attention-style distributed context, and heavy
+  infrastructure; the <em>architectural</em> details are not fully public.</li>
+<li><strong>Dense + MoE variants</strong> across the Nano/Flash/Pro/Ultra sizes — the family demonstrates that
+  the same training recipe scales from on-device to flagship via the MoE/dense toggle (2.5).</li>
+</ul>
+<h2 id="how-the-architectural-pieces-work">How the architectural pieces work</h2>
+<h3 id="palms-parallel-ffn">PaLM's parallel FFN</h3>
+<p>Standard block (1.0): <code>x → LN → Attn → +x → LN → FFN → +x</code>. Two sequential sublayers.
+PaLM: <code>x → LN → (Attn, FFN in parallel) → +x</code>. One fused sublayer.</p>
+<div class="codehilite"><pre><span></span><code>classic:    h = x + Attn(LN(x));    h = h + FFN(LN(h))
+PaLM:       h = x + Attn(LN(x)) + FFN(LN(x))     ← single shared LN, parallel branches
+</code></pre></div>
+
+<p>Trade-off: the FFN doesn't see the attention output (and vice versa) within the same layer, so
+information flow is slightly different. Empirically ~neutral on quality, slightly faster. Not a
+load-bearing innovation — most subsequent models stayed sequential — but a useful reminder that
+the "two sublayers" structure is a convention, not a requirement.</p>
+<h3 id="chinchillas-law-brief-full-treatment-in-41">Chinchilla's law (brief; full treatment in 4.1)</h3>
+<p>$$L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}, \quad \text{with } \alpha/\beta \approx 1$$</p>
+<p>The optimal allocation for compute <code>C = 6·N·D</code> is <code>N* ∝ C^{0.5}</code>, <code>D* ∝ C^{0.5}</code> — i.e. scale
+equally, ~20 tokens/param. See <a href="../../04-training-and-alignment/01-scaling-laws/README.html">module 4.1</a>
+for the full derivation and the 2024 "overtraining" refinement.</p>
+<h3 id="geminis-multimodal-from-scratch">Gemini's multimodal-from-scratch</h3>
+<p>The architectural detail Google has disclosed: all modalities are tokenized into a common
+sequence (images via a vision tokenizer, audio via a similar encoder), and a single Transformer
+processes the interleaved stream. The key contrast with bolt-on multimodality:</p>
+<ul>
+<li><strong>Bolt-on</strong> (LLaVA-style): freeze a vision encoder (CLIP/SigLIP), project its embeddings into
+  the LLM's space, fine-tune the LLM on image-text pairs. Cheap, but the LLM doesn't "see" images
+  natively — it sees a projection.</li>
+<li><strong>Native</strong> (Gemini-style): train the vision tokenizer <em>with</em> the LLM from the start, on
+  interleaved multimodal sequences. The model learns cross-modal attention from scratch.</li>
+</ul>
+<p>Native is more expensive but gives better cross-modal grounding; it's the direction most 2024+
+frontier multimodal models moved.</p>
+<h2 id="architecture-diff-googles-lineage">Architecture diff (Google's lineage)</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Shape</th>
+<th>Attention</th>
+<th>FFN</th>
+<th>Multimodal</th>
+<th>Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PaLM (2022)</td>
+<td>decoder-only</td>
+<td>MHA (later MQA in PaLM-2)</td>
+<td>SwiGLU, parallel</td>
+<td>text only</td>
+<td>2k</td>
+</tr>
+<tr>
+<td>Chinchilla (2022)</td>
+<td>decoder-only</td>
+<td>MHA</td>
+<td>dense</td>
+<td>text only</td>
+<td>standard</td>
+</tr>
+<tr>
+<td>Gemini 1.0 (2023)</td>
+<td>decoder-only (some variants enc-dec)</td>
+<td>efficient attention (details N/A)</td>
+<td>dense/MoE per size</td>
+<td><strong>native</strong></td>
+<td>long</td>
+</tr>
+<tr>
+<td>Gemini 1.5 (2024)</td>
+<td>same</td>
+<td><strong>ring attention</strong> + efficient</td>
+<td>dense/MoE</td>
+<td>native</td>
+<td><strong>1M–2M</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>Chinchilla is the most-cited training result of the era.</strong> Every model trained after
+  mid-2022 used ~20 tok/param as the baseline (and many now overtrain far beyond it). The
+  Kaplan→Chinchilla→overtraining arc is the spine of module 4.1.</li>
+<li><strong>Native multimodality</strong> set the template: by 2024, "train text + vision + audio jointly from
+  scratch" became the default for frontier multimodal models (GPT-4o, Gemini, Qwen-VL, GLM-4V).</li>
+<li><strong>Pathways + long-context infrastructure</strong> underpins the 1M+ context era; even where the
+  <em>architecture</em> is standard, the <em>systems</em> work (ring attention, distributed KV cache, expert
+  parallelism) is what makes it deployable. Google's contribution here is as much systems as
+  architecture.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>Chinchilla's law reproduces in published re-fits; the ~20 tok/param prescription is robust. The
+  2024 "overtraining" refinement (train small models far past Chinchilla for cheaper inference)
+  is also well-reproduced (Llama-3, Qwen2.5).</li>
+<li>PaLM and Gemini are <strong>not open-weights</strong>, so their capabilities are reported, not independently
+  verified at the weights level. Chinchilla's <em>recipe</em> is reproducible (and was, by Llama-2 etc.).</li>
+<li>Gemini's architectural details are partially undisclosed; treat specifics ("ring attention",
+  "MoE in Pro") as Google-reported. The <em>design philosophy</em> (native multimodal, long context) is
+  the verifiable contribution.</li>
+</ul>
+<h2 id="figures">Figures</h2>
+<ul>
+<li><a href="../../assets/svg/chinchilla-scaling.svg"><code>chinchilla-scaling.svg</code></a> — Kaplan vs Chinchilla vs
+  the 2024 overtraining turn.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>Scaling laws in full: <a href="../../04-training-and-alignment/01-scaling-laws/README.html">Scaling laws (4.1)</a>.</li>
+<li>The MoE dimension toggle: <a href="../../02-architecture-innovations/05-mixture-of-experts/README.html">MoE (2.5)</a>.</li>
+<li>The DeepSeek template that crystallized the post-Chinchilla open recipe: <a href="../02-deepseek/README.html">DeepSeek (3.1)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

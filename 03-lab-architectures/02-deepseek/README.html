@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 03-lab-architectures/02-deepseek/README.md</span>
+<h1 id="deepseek-v2-mla-v3-moemtp-r1-reasoning-rl-v32-dsa-v4-csahca">DeepSeek — V2 (MLA), V3 (MoE+MTP), R1 (reasoning RL), V3.2 (DSA), V4 (CSA/HCA)</h1>
+<blockquote>
+<p><strong>Module 3.1 ⭐</strong> · The lab that contributed the most-copied architectural ideas of 2024–2026.
+<strong>MLA</strong> (V2) is the biggest attention redesign since GQA; the <strong>aux-loss-free MoE + MTP</strong> combo
+(V3) is the modern MoE recipe; <strong>R1</strong> showed pure RL (GRPO, no SFT CoT) can teach reasoning;
+<strong>V3.2</strong> adds <strong>DeepSeek Sparse Attention (DSA)</strong>; <strong>V4</strong> introduces a hybrid
+<strong>CSA + HCA</strong> attention plus <strong>Manifold-Constrained Hyper-Connections</strong> and the <strong>Muon</strong>
+optimizer, with 1M-token context at 10% of V3.2's KV cache.</p>
+</blockquote>
+<p><strong>Papers (local in <code>./papers/</code>):</strong>
+- DeepSeek-AI — <em>DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language
+  Model</em>, 2024. ArXiv <a href="https://arxiv.org/abs/2405.04434">2405.04434</a>
+- DeepSeek-AI — <em>DeepSeek-V3 Technical Report</em>, 2024. ArXiv
+  <a href="https://arxiv.org/abs/2412.19437">2412.19437</a>
+- DeepSeek-AI — <em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement
+  Learning</em>, 2025. ArXiv <a href="https://arxiv.org/abs/2501.12948">2501.12948</a>
+- DeepSeek-AI — <em>DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</em>, 2025.
+  ArXiv <a href="https://arxiv.org/abs/2512.02556">2512.02556</a>
+- DeepSeek-AI — <em>DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence</em>,
+  2026. ArXiv <a href="https://arxiv.org/abs/2606.19348">2606.19348</a>
+- Z. Z. Ren et al. — <em>DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via
+  Reinforcement Learning for Subgoal Decomposition</em>, 2025. ArXiv
+  <a href="https://arxiv.org/abs/2504.21801">2504.21801</a></p>
+<p><strong>Diagrams:</strong>
+- <a href="../../assets/svg/deepseek-mla.svg">MLA</a> — the low-rank KV compression mechanism
+- <a href="../../assets/svg/deepseek-mtp.svg">MTP</a> — multi-token prediction</p>
+<hr />
+<h2 id="tldr-three-papers-three-ideas-that-spread-everywhere">TL;DR — three papers, three ideas that spread everywhere</h2>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Headline idea</th>
+<th>Why it mattered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V2</strong> (May 2024)</td>
+<td><strong>Multi-head Latent Attention (MLA)</strong> — cache a tiny low-rank latent instead of full K,V</td>
+<td>~10–20× KV-cache cut vs MHA, no quality loss; the biggest attention change since GQA (2.4)</td>
+</tr>
+<tr>
+<td><strong>V3</strong> (Dec 2024)</td>
+<td><strong>Aux-loss-free MoE load balancing</strong> + <strong>Multi-Token Prediction (MTP)</strong> + shared/fine-grained experts</td>
+<td>The reliable MoE recipe; 671B total / 37B active, trained on ~2.8M H800-hours (remarkably cheap)</td>
+</tr>
+<tr>
+<td><strong>R1</strong> (Jan 2025)</td>
+<td><strong>GRPO</strong> RL <em>without</em> any SFT-on-human-CoT → emergent reasoning; then distill into small dense models</td>
+<td>Proved reasoning can be elicited by pure RL, not imitation; reset the field's approach to reasoning</td>
+</tr>
+<tr>
+<td><strong>V3.2</strong> (Dec 2025)</td>
+<td><strong>DeepSeek Sparse Attention (DSA)</strong> + scaled RL framework + large-scale agentic task synthesis</td>
+<td>First DeepSeek attention redesign since MLA; RL scaled to GPT-5-comparable reasoning (V3.2-Speciale = IMO/IOI gold)</td>
+</tr>
+<tr>
+<td><strong>V4</strong> (Jun 2026)</td>
+<td><strong>Hybrid CSA + HCA attention</strong> + <strong>Manifold-Constrained Hyper-Connections (mHC)</strong> + <strong>Muon optimizer</strong>; 1M context at 10% of V3.2 KV cache</td>
+<td>Two MoEs (V4-Pro 1.6T/49B, V4-Flash 284B/13B); 32T+ tokens; routine 1M-token serving</td>
+</tr>
+</tbody>
+</table>
+<p>Read V2 first (MLA), then V3 (which builds on V2's architecture + adds MoE + MTP), then R1 (which
+is about <em>training</em>, not architecture, and is covered in more depth in module 4.4), then V3.2
+(the Dec 2025 attention + RL-scale update), then V4 (the Jun 2026 efficiency + 1M-context update).</p>
+<hr />
+<h2 id="deepseek-v2-multi-head-latent-attention-mla">DeepSeek-V2 — Multi-head Latent Attention (MLA)</h2>
+<h3 id="what-it-accomplished">What it accomplished</h3>
+<ul>
+<li>Introduced <strong>MLA</strong>, which cuts the KV cache ~10–20× vs MHA (and ~2–5× vs GQA) at <em>matched
+  quality</em> — the first attention variant to beat GQA on the quality/cache tradeoff since GQA
+  itself.</li>
+<li>Combined MLA with a <strong>fine-grained + shared-expert MoE</strong> (the DeepSeekMoE recipe, 2.5) to ship
+  a 236B-total / 21B-active MoE that matched much larger dense models at a fraction of the cost.</li>
+<li>Positioned DeepSeek as a lab that ships genuinely novel architecture, not just engineering.</li>
+</ul>
+<h3 id="how-mla-works">How MLA works</h3>
+<p><strong>The core idea.</strong> In MHA/GQA you cache full <code>K</code> and <code>V</code> vectors per token, of total size
+<code>2 · n_kv · d_kv</code> floats. DeepSeek's observation: the <em>joint</em> KV representation is
+low-rank — you can compress it into a much smaller latent <code>c_KV</code> of dimension <code>d_c ≪ n_kv·d_kv</code>,
+cache only <code>c_KV</code>, and reconstruct <code>K, V</code> on the fly.</p>
+<div class="codehilite"><pre><span></span><code>down-project:   c_KV  = W_DKV · x        ∈ ℝ^{d_c}           (cache THIS, tiny)
+up-project:     K = W_UK · c_KV,  V = W_UV · c_KV            (reconstruct at compute time)
+</code></pre></div>
+
+<p>So per-token cache drops from <code>2·n_kv·d_kv</code> (e.g. 2048) to <code>d_c</code> (e.g. 512) — a 4× cut at
+this scale, and the ratio improves as <code>n_kv·d_kv</code> grows.</p>
+<p><strong>The absorption trick (why it's fast, not just small).</strong> Naively you'd reconstruct <code>K, V</code> from
+<code>c_KV</code> and then compute attention — but that materializes the things you compressed. The trick:
+fold the up-projection matrices into <code>Q</code> and the output projection:</p>
+<div class="codehilite"><pre><span></span><code>softmax(Q Kᵀ) V  =  softmax( Q (W_UK c_KV)ᵀ ) (W_UV c_KV)
+                 =  softmax( (Q W_UK) c_KVᵀ ) (W_UV c_KV)
+                   ^^^^^^^^^^^^                 ^^^^^^^^^^
+                   absorb W_UK into Q           absorb W_UV into output proj
+</code></pre></div>
+
+<p>So at decode time you precompute <code>Q' = Q·W_UK</code> once, then attention is computed <strong>directly from
+the cached <code>c_KV</code></strong>, without ever materializing <code>K</code> or <code>V</code>. The KV cache is genuinely just the
+latent.</p>
+<p><strong>The RoPE complication (the subtle part).</strong> RoPE (2.3) rotates <code>Q</code> and <code>K</code> by position-dependent
+angles. The absorption trick requires <code>K = W_UK · c_KV</code>, but RoPE is applied <em>after</em>: the actual
+key is <code>RoPE(W_UK · c_KV)</code>. Rotation doesn't commute with arbitrary linear maps, so
+<code>RoPE(W_UK · c_KV) ≠ W_UK · RoPE(c_KV)</code> — you can't absorb <code>W_UK</code> into <code>Q</code> when RoPE is in the
+way.</p>
+<p>DeepSeek's solution: <strong>decouple RoPE into a separate, tiny path.</strong> Keep a small per-token
+"position key" <code>k_pe = RoPE(W_KR · x)</code> that carries the position information outside the
+low-rank compression. Cache <code>(c_KV, k_pe)</code>. The full key is the concatenation
+<code>K = [W_UK · c_KV ; k_pe]</code>. The <code>k_pe</code> part is small (a few <code>d_h</code> floats), so the cache is still
+dominated by the compressed <code>c_KV</code>. The position info rides along in the uncompressed tail.</p>
+<p>This is the kind of detail that looks like a hack but is <em>load-bearing</em>: without it, MLA cannot
+use RoPE, and RoPE is the universal PE (2.3). The decoupling is what makes MLA + RoPE compose.</p>
+<h3 id="architecture-diff-v2-vs-the-llamaqwen-baseline">Architecture diff (V2 vs. the Llama/Qwen baseline)</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Llama / Qwen baseline</th>
+<th><strong>DeepSeek-V2</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attention</td>
+<td>GQA (2.4)</td>
+<td><strong>MLA</strong> (low-rank KV latent + decoupled RoPE)</td>
+</tr>
+<tr>
+<td>FFN</td>
+<td>dense SwiGLU (2.2)</td>
+<td><strong>fine-grained + shared-expert MoE</strong> (2.5)</td>
+</tr>
+<tr>
+<td>Norm</td>
+<td>RMSNorm, pre-LN (2.1)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>PE</td>
+<td>RoPE (2.3)</td>
+<td>RoPE (decoupled into a separate key path)</td>
+</tr>
+<tr>
+<td>Load balancing</td>
+<td>n/a (dense)</td>
+<td>aux loss (V2; replaced in V3)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="deepseek-v3-aux-loss-free-moe-mtp-at-671b">DeepSeek-V3 — aux-loss-free MoE + MTP, at 671B</h2>
+<h3 id="what-it-accomplished_1">What it accomplished</h3>
+<ul>
+<li><strong>671B total / 37B active</strong> MoE, trained on 14.8T tokens for <strong>only ~2.788M H800-hours</strong> —
+  roughly 1/10 the compute of models in its capability class. This is the headline number: it
+  shattered the assumption that frontier models require frontier compute.</li>
+<li>Introduced <strong>auxiliary-loss-free load balancing</strong> for MoE — the bias-based scheme (2.5) that
+  replaced the gradient-interfering aux loss and is now the default.</li>
+<li>Added <strong>Multi-Token Prediction (MTP)</strong> — predict multiple future tokens per position during
+  training, for richer training signal and a built-in speculative-decoding draft head at inference.</li>
+<li>Matched or beat GPT-4o/Claude-3.5 on many benchmarks; the V3 → R1 → R1-distilled chain made
+  DeepSeek the most influential open lab of late 2024 / early 2025.</li>
+</ul>
+<h3 id="how-the-new-pieces-work">How the new pieces work</h3>
+<h4 id="auxiliary-loss-free-load-balancing-the-moe-fix">Auxiliary-loss-free load balancing (the MoE fix)</h4>
+<p>Recall (2.5) the classic MoE balancing is an auxiliary loss <code>L_aux = N·Σ f_i·P_i</code> that pushes
+expert usage toward uniform. Problems: (a) it's a gradient-interfering hack, (b) the coefficient
+needs tuning, (c) at large <code>N</code> it can destabilize training.</p>
+<p>DeepSeek-V3's replacement: <strong>a per-expert bias added to the router logits</strong>, where the bias is a
+<em>running average of that expert's recent usage</em> (not a trainable parameter):</p>
+<div class="codehilite"><pre><span></span><code>router_logits_i = (x · W_g)_i  +  b_i
+where b_i updates as:  b_i ← b_i + γ · (target_usage - actual_usage_i)
+</code></pre></div>
+
+<p>If expert <code>i</code> is over-used, <code>b_i</code> goes negative → fewer tokens pick it. If under-used, <code>b_i</code> goes
+positive → more tokens pick it. This is a <em>control loop</em>, not a loss — there's no gradient
+through <code>b_i</code>, so it doesn't interfere with the main training objective. Stability improves and
+the coefficient-tuning problem disappears. <strong>This is the 2024+ MoE default.</strong></p>
+<p>The through-line from Switch (2021) → DeepSeek-V3 (2024): <em>make balancing less of a gradient hack
+and more of a feedback controller</em>. Same goal, much cleaner mechanism.</p>
+<h4 id="multi-token-prediction-mtp">Multi-Token Prediction (MTP)</h4>
+<p>Standard NTP predicts one token ahead per position. MTP predicts <code>D+1</code> tokens ahead using <code>D</code>
+extra shallow "MTP heads" stacked on the shared trunk:</p>
+<div class="codehilite"><pre><span></span><code>depth 0 (trunk):       h_t        →  predict x_{t+1}
+depth 1 (MTP head 1):  h_t^{(1)}  =  MTPBlock( h_t,        embed(x_{t+1}) )  →  predict x_{t+2}
+depth 2 (MTP head 2):  h_t^{(2)}  =  MTPBlock( h_t^{(1)},  embed(x_{t+2}) )  →  predict x_{t+3}
+… up to depth D  (DeepSeek-V3 uses D=1)
+</code></pre></div>
+
+<p>Each MTP head is a <em>single</em> transformer layer + the shared LM head, so it's cheap relative to the
+trunk. The heads are <strong>sequential</strong> (depth <code>d</code> consumes depth <code>d-1</code>'s output and the predicted
+token <code>t+d</code>), which is the key design choice — it's not <code>D</code> independent heads, it's a chain that
+forces each depth to condition on the previous prediction.</p>
+<p><strong>Why it helps (training):</strong>
+- <code>D+1</code>× the supervision signal per trunk forward pass → better data efficiency.
+- Forces the trunk's hidden state <code>h_t</code> to contain enough information to predict <em>two</em> tokens
+  ahead, not just one → richer, more planful representations.</p>
+<p><strong>Why it helps (inference):</strong>
+- The MTP heads are a <em>built-in draft model</em> for speculative decoding — propose <code>D</code> tokens, verify
+  with the trunk in one pass. Or, as DeepSeek does for standard serving, just drop the MTP heads
+  and use the depth-0 head (no inference overhead).
+- This dual use (training signal + speculative decoding) is why MTP is more than a training trick.</p>
+<p>MTP originates in Gloeckle et al. 2024 (<a href="https://arxiv.org/abs/2404.19737">2404.19737</a>,
+Meta); DeepSeek-V3 popularized it at flagship scale, and GLM-4.5 (3.6) adopted it too.</p>
+<h3 id="v3-architecture-at-a-glance">V3 architecture at a glance</h3>
+<ul>
+<li>61 layers, d_model=7168, 128 attention heads (MLA, d_c=512, decoupled RoPE)</li>
+<li>MoE FFN: 1 shared expert + 256 routed experts (top-8 routed), fine-grained</li>
+<li>671B total params, <strong>37B active</strong> per token</li>
+<li>MTP depth 1</li>
+<li>Trained on 14.8T tokens (heavily curated, multilingual, code-heavy)</li>
+</ul>
+<hr />
+<h2 id="deepseek-r1-reasoning-via-pure-rl-grpo">DeepSeek-R1 — reasoning via pure RL (GRPO)</h2>
+<p>R1 is mostly a <em>training</em> story, covered in depth in <a href="../../04-training-and-alignment/04-reasoning/README.html">module 4.4</a>.
+The architecture-relevant summary:</p>
+<ul>
+<li><strong>R1-Zero</strong>: apply <strong>GRPO</strong> (Group Relative Policy Optimization) RL directly to the V3 base
+  model, with an accuracy-based reward + format reward, <em>no supervised fine-tuning on
+  human-written chain-of-thought</em>. Reasoning behavior <strong>emerges</strong> — the model learns to produce
+  long <code>&lt;think&gt;</code> traces, self-verify, backtrack, etc., without being shown how.</li>
+<li><strong>R1</strong>: add a small amount of cold-start SFT (seed reasoning data) before RL to fix
+  R1-Zero's readability/language-mixing issues, then RL again. This is the released model.</li>
+<li><strong>R1-Distilled</strong>: take R1's reasoning outputs and SFT them into small dense models
+  (Qwen/Llama 1.5B–70B). The distilled models punch far above their size — direct evidence that
+  the <em>reasoning behavior</em> is transferable via distillation, even if the recipe to <em>produce</em> it
+  from scratch is the hard part.</li>
+</ul>
+<p><strong>GRPO</strong> (no critic): standard PPO needs a learned value function (critic), which is expensive
+and unstable for LLMs. GRPO estimates the baseline from a <em>group</em> of sampled responses to the
+same prompt (sample <code>G</code> completions, normalize advantages by the group's mean/std), eliminating
+the critic. This is the key engineering trick that made RL-on-LLM tractable for DeepSeek.</p>
+<h3 id="architecture-relevance">Architecture relevance</h3>
+<p>R1 uses the <strong>V3 architecture unchanged</strong> — it's a training recipe, not an architecture change.
+But it has architectural <em>implications</em> that shape 2025 designs:</p>
+<ul>
+<li>The <code>&lt;think&gt;…&lt;/think&gt;</code> trace format and the "reasoning tokens" budget became a first-class
+  concern; models are now trained/inferenced with explicit reasoning-token budgets.</li>
+<li>The distillation result (small dense models can be strong reasoners if distilled from a strong
+  reasoner) reframed the small-model landscape — Qwen/Llama small models got R1-distilled
+  variants.</li>
+</ul>
+<hr />
+<h2 id="deepseek-v32-deepseek-sparse-attention-dsa-scaled-rl">DeepSeek-V3.2 — DeepSeek Sparse Attention (DSA) + scaled RL</h2>
+<blockquote>
+<p>Source: abstract of <a href="https://arxiv.org/abs/2512.02556">2512.02556</a> (read in full before
+writing). This is DeepSeek's Dec 2025 update and its first attention redesign since MLA.</p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-abstract">What it accomplished (per the abstract)</h3>
+<p>The abstract states V3.2 "harmonizes high computational efficiency with superior reasoning and
+agent performance" and names three "key technical breakthroughs":</p>
+<ol>
+<li><strong>DeepSeek Sparse Attention (DSA)</strong> — "an efficient attention mechanism that substantially
+   reduces computational complexity while preserving model performance in long-context
+   scenarios." This is the headline architectural contribution: a <em>new</em> sparse attention from
+   DeepSeek, distinct from MLA (V2's low-rank compression). Where MLA compressed the KV cache via
+   low-rank projection (3.1 above), DSA reduces <em>computational complexity</em> via sparsity —
+   complementary axes of the same long-context efficiency goal.</li>
+<li><strong>Scalable Reinforcement Learning Framework</strong> — "by implementing a robust reinforcement
+   learning protocol and scaling post-training compute, DeepSeek-V3.2 performs comparably to
+   GPT-5." The abstract calls out a high-compute variant, <strong>DeepSeek-V3.2-Speciale</strong>, which
+   "surpasses GPT-5 and exhibits reasoning proficiency on par with Gemini-3.0-Pro, achieving
+   gold-medal performance in both the 2025 International Mathematical Olympiad (IMO) and the
+   International Olympiad in Informatics (IOI)." This is the RL-scaling thesis (4.4, R1 above)
+   pushed to frontier-comparable reasoning.</li>
+<li><strong>Large-Scale Agentic Task Synthesis Pipeline</strong> — "to integrate reasoning into tool-use
+   scenarios," a "novel synthesis pipeline that systematically generates training data at scale,"
+   yielding "substantial improvements in generalization and instruction-following robustness
+   within complex, interactive environments." This is the same agentic-data-synthesis +
+   environment-interaction-RL pattern seen in Kimi K2 (3.7) and GLM-4.5 (3.6) — a 2025
+   convergence.</li>
+</ol>
+<h3 id="how-it-works-per-the-abstract">How it works (per the abstract)</h3>
+<p>The abstract names DSA and describes its <em>effect</em> (reduces complexity, preserves long-context
+performance) but does <strong>not</strong> give the sparse-pattern definition (e.g. whether it is
+sliding-window, block-sparse, learned-sparsity, or a hybrid). This is a deliberate sourcing
+boundary: this module reports what the abstract states and does not speculate on the exact
+sparsity mechanism. Consult the downloaded PDF for the DSA definition.</p>
+<p>What the abstract <em>does</em> make clear is the conceptual relationship to MLA:
+- <strong>MLA (V2)</strong> attacked the <strong>memory</strong> axis (KV-cache size via low-rank latent).
+- <strong>DSA (V3.2)</strong> attacks the <strong>compute</strong> axis (attention FLOPs via sparsity).
+- Both preserve quality — and V3.2's "long-context scenarios" emphasis suggests DSA is what lets
+  the model serve long context cheaply even as RL-scaled reasoning increases token budgets.</p>
+<h3 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h3>
+<p>V3.2 is the next step in DeepSeek's own attention-evolution line:</p>
+<div class="codehilite"><pre><span></span><code>MLA (V2, 2024) ── low-rank KV compression (memory axis)
+   │
+   └── DSA (V3.2, 2025) ── sparse attention (compute axis)
+</code></pre></div>
+
+<p>It also confirms two 2025 cross-lab convergences: (a) <strong>scaled RL for reasoning</strong> (R1 → V3.2 →
+Kimi K1.5/K2, all frontier-comparable), and (b) <strong>agentic-data-synthesis + environment RL</strong> as
+the post-training pattern (V3.2, Kimi K2, GLM-4.5). And DSA joins the broader sparse/linear
+attention theme (2.6, 3.4, 3.5, 3.7) as another point on the "make attention cheaper than
+O(T²)" design space.</p>
+<hr />
+<h2 id="deepseek-v4-hybrid-csahca-attention-mhc-muon-1m-context">DeepSeek-V4 — hybrid CSA/HCA attention, mHC, Muon, 1M context</h2>
+<blockquote>
+<p>Source: abstract of <a href="https://arxiv.org/abs/2606.19348">2606.19348</a> (read in full before
+writing). This is DeepSeek's June 2026 "preview" release and its most aggressive
+long-context-efficiency update.</p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-abstract_1">What it accomplished (per the abstract)</h3>
+<ul>
+<li>Two MoE models: <strong>DeepSeek-V4-Pro</strong> (1.6T total / 49B activated) and <strong>DeepSeek-V4-Flash</strong>
+  (284B total / 13B activated), "both supporting a context length of one million tokens."</li>
+<li>Pretrained "on more than 32T diverse and high-quality tokens, followed by a comprehensive
+  post-training pipeline."</li>
+<li><strong>DeepSeek-V4-Pro-Max</strong> ("the maximum reasoning effort mode of DeepSeek-V4-Pro") "redefines the
+  state-of-the-art for open models, outperforming its predecessors in core tasks."</li>
+<li>The headline efficiency result: "In the one-million-token context setting, DeepSeek-V4-Pro
+  requires only <strong>27% of single-token inference FLOPs</strong> and <strong>10% of KV cache</strong> compared with
+  DeepSeek-V3.2." This is what makes "routine" 1M-token support feasible ("thereby making
+  long-horizon tasks and further test-time scaling more feasible").</li>
+<li>Checkpoints released at <code>huggingface.co/collections/deepseek-ai/deepseek-v4</code>.</li>
+</ul>
+<h3 id="how-it-works-per-the-abstract_1">How it works (per the abstract)</h3>
+<p>The abstract names three "key upgrades in architecture and optimization":</p>
+<ol>
+<li>
+<p><strong>Hybrid attention: CSA + HCA.</strong> "A hybrid attention architecture that combines Compressed
+   Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to improve long-context
+   efficiency." So V4 runs <em>two</em> complementary efficient-attention mechanisms in a hybrid —
+   continuing DeepSeek's own attention-evolution line:
+   <code>MLA (V2, 2024) ─ memory axis (low-rank KV latent)
+     → DSA (V3.2, 2025) ─ compute axis (sparsity)
+       → CSA + HCA (V4, 2026) ─ hybrid of two sparse/compressed variants for 1M context</code>
+   <em>(The abstract names CSA and HCA but does </em><em>not</em><em> define their exact mechanisms — e.g.
+   whether CSA is block-sparse like MiniMax's MSA or structured differently, or what "heavily
+   compressed" means relative to MLA's low-rank compression. This module does not speculate;
+   consult the PDF for the CSA/HCA definitions.)</em></p>
+</li>
+<li>
+<p><strong>Manifold-Constrained Hyper-Connections (mHC).</strong> These "enhance conventional residual
+   connections." This is a modification of the residual stream (1.0) — the spine that pre-LN
+   (2.1) keeps clean. "Hyper-Connections" suggests learned, possibly multi-input skip
+   connections (a token's output could depend on multiple earlier layers, not just the
+   immediately previous one), with a "manifold constraint" presumably regularizing the learned
+   mixing. <em>(Again, the abstract names the technique but not its exact form; see the PDF.)</em></p>
+</li>
+<li>
+<p><strong>Muon optimizer.</strong> "The Muon optimizer for faster convergence and greater training
+   stability." This is notable: Muon is the same optimizer family Kimi K2 built on (with its
+   QK-clip addition → MuonClip, 3.7). V4 adopts Muon directly. Two independent labs (DeepSeek,
+   Moonshot) now using Muon-variant optimizers at flagship scale is strong evidence Muon is
+   displacing AdamW for frontier training in 2026.</p>
+</li>
+</ol>
+<h3 id="where-it-sits-in-the-curriculum_1">Where it sits in the curriculum</h3>
+<p>V4 is the culmination of DeepSeek's attention-efficiency line (MLA → DSA → CSA/HCA) and confirms
+two cross-lab 2026 convergences:
+- <strong>Muon optimizer adoption</strong> (DeepSeek V4 + Kimi K2's MuonClip) — optimizer-level innovation is
+  a real 2026 trend, not just Moonshot's one-off.
+- <strong>Hybrid sparse/compressed attention for 1M context</strong> — V4's CSA+HCA, MiniMax-M3's MSA
+  (below), and Kimi Linear's KDA+MLA (3.7) are all variants of "combine two cheap-attention
+  mechanisms to serve million-token context." Three labs, same goal, different mechanisms.</p>
+<p>The 10%-of-V3.2 KV-cache number is the most striking concrete result: it means V4 made a further
+~10× cut on top of V3.2's already-compressed cache — the long-context efficiency story is not
+saturating.</p>
+<hr />
+<h2 id="deepseek-prover-v2-rl-for-formal-theorem-proving-sidebar">DeepSeek-Prover-V2 — RL for formal theorem proving (sidebar)</h2>
+<blockquote>
+<p>Source: abstract presence (verified via arXiv API, <a href="https://arxiv.org/abs/2504.21801">2504.21801</a>).
+Included as a specialized application of DeepSeek's RL recipe.</p>
+</blockquote>
+<p>Prover-V2 applies the R1-style RL approach (reinforcement learning for subgoal decomposition) to
+<em>formal mathematical reasoning</em> (theorem proving in Lean). It's a domain-specific demonstration
+that the minimalist-RL recipe (4.4) generalizes beyond chat reasoning into verifiable formal
+domains. Not a flagship architecture; included for completeness of the DeepSeek lineage and as
+a bridge to the formal-reasoning subfield.</p>
+<hr />
+<h2 id="why-deepseek-mattered-legacy">Why DeepSeek mattered / legacy</h2>
+<ul>
+<li><strong>MLA is the 2024 attention innovation.</strong> It's the first thing since GQA (2.4) to materially
+  move the quality/cache Pareto, and the decoupled-RoPE trick is the canonical solution to
+  "low-rank compression + rotary PE don't naively compose." Expect 2025+ long-context models to
+  adopt MLA or MLA-variants.</li>
+<li><strong>The V3 recipe is the open flagship template.</strong> MLA + shared/fine-grained MoE + aux-loss-free
+  balancing + MTP, trained at ~1/10 the expected compute. GLM-4.5 (3.6) explicitly follows this
+  template; Qwen2.5-MoE and Llama-4 are adjacent.</li>
+<li><strong>R1 reset the reasoning field.</strong> "Pure RL → emergent reasoning, then distill" is now the
+  default reasoning-training story, displacing the "collect huge human CoT corpus + SFT"
+  approach. Every lab's 2025 reasoning model is an R1-lineage work.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>MLA's cache-reduction is verifiable by construction (it's a dimensionality argument). The
+  quality-matches-MHA claim reproduces in published ablations.</li>
+<li>V3's training-cost figure (~2.788M H800-hours) is <em>self-reported</em> and remarkable; treat it as
+  credible-but-unverified-by-third-parties. The capability is verifiable through the open weights.</li>
+<li>R1-Zero's "reasoning emerges from pure RL" reproduces in spirit in open re-implementations,
+  though the exact emergent behaviors are sensitive to reward design and base model. The
+  distilled models' capabilities are directly verifiable (open weights).</li>
+</ul>
+<h2 id="figures">Figures</h2>
+<ul>
+<li><a href="../../assets/svg/deepseek-mla.svg"><code>deepseek-mla.svg</code></a> — MHA/GQA vs MLA: the down-projection,
+  the cache, the absorption trick, the decoupled-RoPE solution.</li>
+<li><a href="../../assets/svg/deepseek-mtp.svg"><code>deepseek-mtp.svg</code></a> — NTP vs MTP: the depth-stacked heads
+  and the dual training/inference use.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>Prerequisites: <a href="../../02-architecture-innovations/03-attention-efficiency/README.html">GQA/MQA (2.4)</a>,
+  <a href="../../02-architecture-innovations/05-mixture-of-experts/README.html">MoE (2.5)</a>, <a href="../../02-architecture-innovations/01-positional-encoding/README.html">RoPE (2.3)</a>.</li>
+<li>R1's training story in depth: <a href="../../04-training-and-alignment/04-reasoning/README.html">Reasoning (4.4)</a>.</li>
+<li>The template adopted by GLM: <a href="../06-glm/README.html">GLM-4.5 (3.6)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

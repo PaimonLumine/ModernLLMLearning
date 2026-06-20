@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 01-foundations/02-transformer-anatomy/README.md</span>
+<h1 id="transformer-anatomy-the-reference-block">Transformer Anatomy — The Reference Block</h1>
+<blockquote>
+<p><strong>Module 1.0</strong> · No single paper — this is <em>our</em> assembly of the vocabulary every later module
+assumes. Read this once, then come back whenever a later module says "the usual Transformer block".</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>A modern LLM is a stack of <strong>identical residual blocks</strong>. Each block does two things to the
+hidden state <code>x ∈ ℝ^{B×T×d_model}</code>:</p>
+<ol>
+<li><strong>Mix information across positions</strong> — <em>self-attention</em>.</li>
+<li><strong>Mix information across channels</strong> (within each position) — <em>feed-forward network</em>.</li>
+</ol>
+<p>Each sublayer is wrapped by a residual connection and a normalization. The exact placement of the
+normalization (pre- vs. post-LN) and the choice of normalizer / activation / attention variant is
+what the rest of Phase 2 is about. Here we nail down the <em>skeleton</em>.</p>
+<p><img alt="decoder-only block" src="../../assets/svg/transformer-block-anatomy.svg" /></p>
+<hr />
+<h2 id="the-residual-stream-as-the-spine">The residual stream as the spine</h2>
+<p>The single most useful mental model (popularized by Anthropic's <em>A Mathematical Framework</em>) is:</p>
+<blockquote>
+<p>The <strong>residual stream</strong> is a sequence of vectors <code>x_1, …, x_T</code>, one per token position. Every
+sublayer (attention, FFN, later: MoE, MTP head) is a <strong>read → compute → write</strong> operation that
+adds its output back into the stream.</p>
+</blockquote>
+<p>Concretely, for layer <code>ℓ</code>:</p>
+<div class="codehilite"><pre><span></span><code>x^ℓ  →  Attention  →  +x^ℓ  =  x^{ℓ, mid}
+x^{ℓ, mid}  →  FFN  →  +x^{ℓ, mid}  =  x^{ℓ+1}
+</code></pre></div>
+
+<p>This is why you can stack 100+ layers without the gradient blowing up — information needed late can
+flow straight down the residual stream from the embedding, bypassing every transformation. It is
+also why <strong>attention and FFN are the only two "real" compute ops</strong>: everything else is routing,
+normalizing, or saving.</p>
+<h2 id="sublayer-1-multi-head-self-attention-mha">Sublayer 1 — Multi-Head Self-Attention (MHA)</h2>
+<p>Given <code>x ∈ ℝ^{T×d_model}</code>, project into queries, keys, values:</p>
+<div class="codehilite"><pre><span></span><code>Q = x W_Q ∈ ℝ^{T×d_model}      (split into n_heads heads of dimension d_k = d_model / n_heads)
+K = x W_K ∈ ℝ^{T×d_model}      (same)
+V = x W_V ∈ ℝ^{T×d_model}      (same)
+</code></pre></div>
+
+<p>For each head <code>h</code>, compute:</p>
+<div class="codehilite"><pre><span></span><code>head_h = softmax( Q_h K_hᵀ / √d_k + M ) · V_h
+</code></pre></div>
+
+<p>where <code>M</code> is the causal mask (<code>M_ij = 0 if j ≤ i else -∞</code>). Concatenate heads and project:</p>
+<div class="codehilite"><pre><span></span><code>MHA(x) = concat(head_1, …, head_{n_heads}) · W_O
+</code></pre></div>
+
+<p><strong>Why √d_k?</strong> The dot product of two random vectors of dimension <code>d_k</code> has variance ~<code>d_k</code>.
+Without scaling, larger <code>d_k</code> pushes softmax into saturated regions where gradients vanish.
+Scaling by <code>1/√d_k</code> keeps the argument at unit variance regardless of head width.</p>
+<p><strong>Why multiple heads?</strong> A single attention is a weighted average — it can only mix along one
+"direction" of similarity at a time. Multiple heads let the model attend by <em>different</em> similarity
+criteria in parallel (syntax, coreference, position, …) and combine them. This is the empirical
+justification; it is <em>not</em> rigorously necessary, and indeed GQA/MQA (module 2.4) reduce the head
+count on the K/V side specifically because many heads end up redundant.</p>
+<h3 id="the-kv-cache-the-thing-every-efficiency-paper-targets">The KV cache (the thing every efficiency paper targets)</h3>
+<p>During <strong>training</strong> the whole sequence is known, so <code>Q, K, V</code> are all <code>T</code>-long and computed once.</p>
+<p>During <strong>autoregressive decoding</strong>, at step <code>t</code> the model needs <code>Q_t</code> (new) but also <code>K_{1:t}</code>,
+<code>V_{1:t}</code> (old). Recomputing the old ones every step is <code>O(T²)</code> total; <strong>caching</strong> them turns each
+step into <code>O(T)</code> compute but <code>O(T · d_kv · n_kv_heads)</code> <strong>memory</strong>. The cache is the dominant
+memory cost at long context — which is exactly what <strong>MQA / GQA (2.4)</strong> and <strong>MLA (3.1, DeepSeek)</strong>
+attack.</p>
+<h2 id="sublayer-2-the-feed-forward-network-ffn">Sublayer 2 — The Feed-Forward Network (FFN)</h2>
+<p>The FFN is applied <strong>per-position</strong> (no mixing across <code>T</code>):</p>
+<div class="codehilite"><pre><span></span><code>classic:   FFN(x) = max(0, x W_up) W_down        # 2 matmuls, ReLU, d_model → d_ff → d_model
+modern:    FFN(x) = ( silu(x W_up) ⊙ x W_gate ) W_down   # SwiGLU, 3 matmuls (see 2.4)
+</code></pre></div>
+
+<p>with <code>d_ff ≈ 4·d_model</code> (classic) or <code>≈ (8/3)·d_model</code> (SwiGLU, to keep FLOPs parity). The FFN is
+where the model stores <strong>knowledge</strong>: a classic result is that FFN neurons correspond to
+interpretable features (e.g. "French", "code", "折射). It is also where most of the parameters
+live, which is why <strong>Mixture-of-Experts (2.5)</strong> multiplicatively expands <em>this</em> sublayer rather
+than attention.</p>
+<h2 id="normalization-pre-ln-vs-post-ln">Normalization: pre-LN vs. post-LN</h2>
+<p>The original Transformer used <strong>post-LN</strong>: <code>LayerNorm(x + Sublayer(x))</code>. This trains unstably at
+depth because gradients through the residual path are modulated by the LN's variance, leading to
+exploding/vanishing signals early in training.</p>
+<p><strong>Pre-LN</strong> (Xiong et al. 2020, module 2.1): <code>x + Sublayer(LayerNorm(x))</code>. The residual path is now
+a clean identity, so gradients flow straight through. This is what <strong>every modern LLM uses</strong>.
+Module 2.1 covers the further swap to <strong>RMSNorm</strong> (drop the mean-subtraction, keep the scaling),
+which removes one statistic and is slightly faster at no quality cost.</p>
+<h2 id="the-vocabulary-head-loss">The vocabulary head &amp; loss</h2>
+<p>After <code>n_layers</code> blocks, the final hidden state <code>x^{L} ∈ ℝ^{T×d_model}</code> is projected to vocabulary
+logits by <code>W_unembed ∈ ℝ^{d_model × V}</code> (often tied to the input embedding matrix) and a softmax +
+cross-entropy against the <strong>next token</strong> is the pretraining loss:</p>
+<div class="codehilite"><pre><span></span><code>L = -Σ_t  log p(x_{t+1} | x_{≤t})
+</code></pre></div>
+
+<p>That is the entire training objective of a base LLM. Everything in Phase 4 is about <em>what</em> you put
+in <code>x</code> and <em>how</em> you weight the loss.</p>
+<h2 id="the-three-shapes-of-transformer">The three "shapes" of Transformer</h2>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Stack</th>
+<th>Example</th>
+<th>Descendant still in use?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Encoder-only</strong></td>
+<td>n × encoder block; bidirectional; MLM</td>
+<td>BERT</td>
+<td>Embedding models, rerankers (incl. NV-Embed, 3.3)</td>
+</tr>
+<tr>
+<td><strong>Decoder-only</strong></td>
+<td>n × decoder block; causal; next-token</td>
+<td>GPT, Llama, Qwen, DeepSeek, GLM…</td>
+<td><strong>Yes — this is ~all modern LLMs</strong></td>
+</tr>
+<tr>
+<td><strong>Encoder–decoder</strong></td>
+<td>encoder + cross-attention + decoder</td>
+<td>T5, original Transformer</td>
+<td>Mostly abandoned for LLMs; survives in translation / some MoE designs</td>
+</tr>
+</tbody>
+</table>
+<p>The rest of this curriculum almost exclusively discusses the <strong>decoder-only</strong> shape, because that
+is what every lab in Phase 3 builds. The reason is empirical, not theoretical: by 2020 it became
+clear that the simplicity of "predict the next token" + scale + the residual stream's flexibility
+dominated the alternatives.</p>
+<hr />
+<h2 id="architecture-diff-table-this-module-the-default">Architecture diff table (this module = "the default")</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Default (this module)</th>
+<th>What Phase 2 swaps in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position info</td>
+<td>none defined here (depends on PE)</td>
+<td>RoPE / ALiBi / NoPE (2.3)</td>
+</tr>
+<tr>
+<td>Normalizer</td>
+<td>LayerNorm, pre-LN</td>
+<td>RMSNorm (2.1)</td>
+</tr>
+<tr>
+<td>Attention</td>
+<td>full MHA, <code>n_kv_heads = n_heads</code></td>
+<td>MQA / GQA (2.4), FlashAttention kernel (2.4), MLA (3.1)</td>
+</tr>
+<tr>
+<td>FFN</td>
+<td>ReLU, <code>d_ff = 4·d_model</code></td>
+<td>SwiGLU (2.2); MoE (2.5)</td>
+</tr>
+<tr>
+<td>Causal mask</td>
+<td>full lower-triangular</td>
+<td>sliding window + global (3.5)</td>
+</tr>
+<tr>
+<td>Head</td>
+<td>linear <code>W_unembed</code>, next-token CE</td>
+<td>+ MTP head (3.1, 3.6)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="figures">Figures</h2>
+<ul>
+<li><a href="../../assets/svg/transformer-block-anatomy.svg"><code>transformer-block-anatomy.svg</code></a> — the diagram
+  above. Open in a browser.</li>
+</ul>
+<h2 id="what-to-remember">What to remember</h2>
+<ul>
+<li><strong>Two compute ops</strong>: attention (across positions) and FFN (across channels).</li>
+<li><strong>One spine</strong>: the residual stream. Pre-LN keeps it clean.</li>
+<li><strong>Two costs at decode time</strong>: FLOPs (small, per new token) and <strong>KV-cache memory</strong> (grows with
+  context). The second is the lever the entire 2024–2025 efficiency wave pulls on.</li>
+</ul>
+<p>Next: the paper that defined all of the above → <a href="../01-attention-is-all-you-need/README.html">Attention Is All You Need</a>.</p>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

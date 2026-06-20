@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 05-inference-and-serving/README.md</span>
+<h1 id="phase-5-inference-serving-frameworks">Phase 5 — Inference &amp; Serving Frameworks</h1>
+<blockquote>
+<p>How the models built in Phases 1–4 are actually <em>deployed</em> as high-throughput, low-latency
+services. This phase is the complement to the architecture story: Phase 2 reduces the KV-cache
+<em>size</em> (GQA, MLA, MSA); Phase 5 reduces the <em>cost of using it</em> (PagedAttention, chunked
+prefill, RadixAttention, speculative decoding). The frameworks (vLLM, SGLang, TensorRT-LLM)
+compose these techniques.</p>
+</blockquote>
+<p><img alt="serving stack" src="../assets/svg/llm-serving-stack.svg" /></p>
+<hr />
+<h2 id="why-this-phase-exists">Why this phase exists</h2>
+<p>A trained LLM is just weights. To serve it to users you must: load the weights onto GPUs, process
+incoming prompts (<strong>prefill</strong>), generate tokens one-at-a-time (<strong>decode</strong>), and manage the
+per-request <strong>KV cache</strong> (1.0) that grows with context. Each of these has a bottleneck:</p>
+<table>
+<thead>
+<tr>
+<th>Bottleneck</th>
+<th>Symptom</th>
+<th>Fix (this phase)</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Memory waste</strong></td>
+<td>KV cache fragmented/duplicated → small batch size</td>
+<td>PagedAttention (OS paging analogy)</td>
+<td><a href="./01-vllm-pagedattention/README.html">5.1</a></td>
+</tr>
+<tr>
+<td><strong>Compute underutilization</strong></td>
+<td>decode is memory-bound (1 token/step, low GPU util)</td>
+<td>chunked prefill + continuous batching; prefill/decode disaggregation</td>
+<td><a href="./03-scheduling-chunked-prefill/README.html">5.3</a></td>
+</tr>
+<tr>
+<td><strong>Redundant computation</strong></td>
+<td>same shared prefix recomputed per request</td>
+<td>RadixAttention (KV cache as a shared prefix tree)</td>
+<td><a href="./02-sglang-radixattention/README.html">5.2</a></td>
+</tr>
+<tr>
+<td><strong>Sequential latency</strong></td>
+<td>one token per forward pass — can't parallelize</td>
+<td>speculative decoding (predict k tokens, verify in one pass)</td>
+<td><a href="./04-speculative-decoding/README.html">5.4</a></td>
+</tr>
+<tr>
+<td><strong>Kernel inefficiency</strong></td>
+<td>attention kernel doesn't handle paged/sparse KV</td>
+<td>FlashInfer (composable block-sparse attention kernels)</td>
+<td><a href="./05-attention-kernels/README.html">5.5</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-frameworks-which-techniques-each-composes">The frameworks (which techniques each composes)</h2>
+<table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Origin</th>
+<th>Key techniques</th>
+<th>Open-source?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vLLM</strong></td>
+<td>UC Berkeley (2023)</td>
+<td>PagedAttention + continuous batching + FlashAttention</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>SGLang</strong></td>
+<td>UC Berkeley (2023)</td>
+<td>RadixAttention + frontend DSL + FlashInfer</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>TensorRT-LLM</strong></td>
+<td>NVIDIA</td>
+<td>fused kernels + in-flight batching + FP8 quantization</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>TGI</strong></td>
+<td>HuggingFace</td>
+<td>continuous batching + FlashAttention</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>FlashInfer</strong></td>
+<td>U Washington/OSDI (2025)</td>
+<td>composable attention kernel engine (integrated into vLLM/SGLang)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>These are <em>not</em> mutually exclusive — FlashInfer is a kernel engine <em>used by</em> vLLM and SGLang;
+TensorRT-LLM implements its own analog of PagedAttention and chunked prefill. The techniques are
+the substance; the frameworks are packaging + engineering.</p>
+<h2 id="how-this-connects-to-the-rest-of-the-curriculum">How this connects to the rest of the curriculum</h2>
+<ul>
+<li>The <strong>KV cache</strong> (1.0) whose <em>size</em> Phase 2 shrinks is the same cache whose <em>management</em> this
+  phase optimizes. PagedAttention is the OS-memory-management answer to the cache that GQA/MLA
+  already compressed.</li>
+<li><strong>Speculative decoding</strong> (5.4) is the inference-time use of the <strong>MTP</strong> heads (3.1, DeepSeek-V3)
+  that were trained during pretraining — a direct architecture→serving link.</li>
+<li><strong>FlashInfer</strong> (5.5) extends <strong>FlashAttention</strong> (2.4) to the paged/block-sparse KV layouts that
+  serving requires.</li>
+<li>The long-context models of Phase 3 (MiniMax-M3's MSA, DeepSeek-V4's CSA+HCA) are <em>designed</em> to
+  be served efficiently by this stack — the architecture and serving layers co-evolved.</li>
+</ul>
+<h2 id="modules">Modules</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>Paper(s)</th>
+<th>ArXiv</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1 ⭐</td>
+<td><a href="./01-vllm-pagedattention/README.html">vLLM / PagedAttention</a></td>
+<td>Kwon et al. 2023</td>
+<td><a href="https://arxiv.org/abs/2309.06180">2309.06180</a></td>
+</tr>
+<tr>
+<td>5.2 ⭐</td>
+<td><a href="./02-sglang-radixattention/README.html">SGLang / RadixAttention</a></td>
+<td>Zheng et al. 2023</td>
+<td><a href="https://arxiv.org/abs/2312.07104">2312.07104</a></td>
+</tr>
+<tr>
+<td>5.3</td>
+<td><a href="./03-scheduling-chunked-prefill/README.html">Scheduling: chunked prefill &amp; disaggregation</a></td>
+<td>SARATHI (Agrawal 2023), DistServe (Zhong 2024)</td>
+<td><a href="https://arxiv.org/abs/2308.16369">2308.16369</a>, <a href="https://arxiv.org/abs/2401.09670">2401.09670</a></td>
+</tr>
+<tr>
+<td>5.4</td>
+<td><a href="./04-speculative-decoding/README.html">Speculative decoding</a></td>
+<td>Medusa (Cai 2024), EAGLE (Li 2024)</td>
+<td><a href="https://arxiv.org/abs/2401.10774">2401.10774</a>, <a href="https://arxiv.org/abs/2401.15077">2401.15077</a></td>
+</tr>
+<tr>
+<td>5.5</td>
+<td><a href="./05-attention-kernels/README.html">Attention kernels for serving</a></td>
+<td>FlashInfer (Ye 2025)</td>
+<td><a href="https://arxiv.org/abs/2501.01005">2501.01005</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Sourcing.</strong> Every module in this phase is grounded in the verbatim abstracts of its papers
+(read in full before writing). TensorRT-LLM has no single arXiv paper; it is described from its
+public documentation and cross-referenced against the techniques the papers formalize.</p>
+</blockquote>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

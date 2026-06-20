@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>glossary</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from assets/glossary.md</span>
+<h1 id="glossary-cross-cutting-terms">Glossary &amp; Cross-Cutting Terms</h1>
+<p>Quick reference for the abbreviations and jargon used across modules. Each entry points to the
+module where the term is defined in depth.</p>
+<h2 id="a">A</h2>
+<ul>
+<li><strong>Agent Swarm</strong> — Kimi K2.5's self-directed parallel agent orchestration framework; decomposes
+  tasks into heterogeneous sub-problems run concurrently. → <a href="../03-lab-architectures/07-moonshot/README.html">3.7</a></li>
+<li><strong>ALiBi</strong> — Attention with Linear Biases. Position encoding via a distance-proportional bias
+  added to attention logits; clean length extrapolation. Lost adoption to RoPE+YaRN. → <a href="../02-architecture-innovations/01-positional-encoding/README.html">2.3</a></li>
+<li><strong>Alignment</strong> — post-training to make a base model follow instructions / refuse harm.
+  Methods: RLHF, Constitutional AI, DPO. → <a href="../04-training-and-alignment/03-alignment/README.html">4.3</a></li>
+<li><strong>ARC</strong> — Agentic, Reasoning, Coding. GLM-4.5's framing of its three focus capabilities. → <a href="../03-lab-architectures/06-glm/README.html">3.6</a></li>
+<li><strong>Autoregressive blank filling</strong> — GLM's original pretraining objective (mask spans, generate
+  them autoregressively with bidirectional context). Historical; GLM flagship now uses CLM. → <a href="../03-lab-architectures/06-glm/README.html">3.6</a></li>
+</ul>
+<h2 id="b">B</h2>
+<ul>
+<li><strong>BPE</strong> — Byte-Pair Encoding. The standard subword tokenization (iteratively merge most
+  frequent byte pairs). → <a href="../04-training-and-alignment/02-pretraining/README.html">4.2</a></li>
+<li><strong>BERT</strong> — encoder-only / bidirectional / MLM branch. → <a href="../01-foundations/03-bert/README.html">1.2</a></li>
+</ul>
+<h2 id="c">C</h2>
+<ul>
+<li><strong>Chinchilla</strong> — (1) the 70B model; (2) the compute-optimal scaling law (~20 tokens/param). → <a href="../03-lab-architectures/01-google/README.html">3.2</a>, <a href="../04-training-and-alignment/01-scaling-laws/README.html">4.1</a></li>
+<li><strong>CLM</strong> — Causal Language Modeling. Predict next token; the GPT/decoder-only objective. → <a href="../01-foundations/04-gpt-family/README.html">1.3</a></li>
+<li><strong>CoT</strong> — Chain-of-Thought. Prompting with step-by-step reasoning examples. → <a href="../04-training-and-alignment/04-reasoning/README.html">4.4</a></li>
+<li><strong>Constitutional AI</strong> — alignment via AI feedback against a written constitution. → <a href="../04-training-and-alignment/03-alignment/README.html">4.3</a></li>
+<li><strong>Continuous batching</strong> — (a.k.a. iteration-level / in-flight batching) admit/evict requests
+  every decode step rather than waiting for a batch to finish; keeps the GPU saturated. → <a href="../05-inference-and-serving/01-vllm-pagedattention/README.html">5.1</a>, <a href="../05-inference-and-serving/03-scheduling-chunked-prefill/README.html">5.3</a></li>
+<li><strong>CSA / HCA</strong> — Compressed Sparse Attention / Heavily Compressed Attention. The two
+  efficient-attention mechanisms DeepSeek-V4 combines in a hybrid for 1M-token context. Per the
+  abstract, the exact mechanisms are not defined there. → <a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></li>
+<li><strong>Chunked prefill</strong> — split a prefill request into equal-sized chunks so decodes can
+  "piggyback" on the compute-saturated prefill batch (SARATHI). → <a href="../05-inference-and-serving/03-scheduling-chunked-prefill/README.html">5.3</a></li>
+</ul>
+<h2 id="d">D</h2>
+<ul>
+<li><strong>DeepNorm</strong> — post-LN variant with residual scaling α + matched init; stable at 1000+ layers. → <a href="../02-architecture-innovations/02-normalization/README.html">2.1</a></li>
+<li><strong>DSA</strong> — DeepSeek Sparse Attention (DeepSeek-V3.2). A sparse attention that reduces
+  <em>computational</em> complexity in long-context scenarios (complementary to MLA's <em>memory</em>-axis
+  compression). Per the abstract, the exact sparsity pattern is not specified there. → <a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></li>
+<li><strong>DPO</strong> — Direct Preference Optimization. Train policy directly on preferences via closed-form
+  RLHF solution; no reward model, no PPO. → <a href="../04-training-and-alignment/03-alignment/README.html">4.3</a></li>
+<li><strong>DUS</strong> — Depth-Up-Scaling. Insert new layers into a pretrained model, continue pretraining. → <a href="../03-lab-architectures/03-nvidia/README.html">3.4</a></li>
+</ul>
+<h2 id="f">F</h2>
+<ul>
+<li><strong>FFN</strong> — Feed-Forward Network. The per-position MLP sublayer (where params/knowledge live). → <a href="../01-foundations/02-transformer-anatomy/README.html">1.0</a></li>
+<li><strong>FlashAttention</strong> — IO-aware fused attention kernel; never materializes T×T in HBM. → <a href="../02-architecture-innovations/03-attention-efficiency/README.html">2.4</a></li>
+</ul>
+<h2 id="g">G</h2>
+<ul>
+<li><strong>GLU</strong> — Gated Linear Unit. <code>(xW₁ ⊙ σ(xW₂))</code> — learned data-dependent gate. SwiGLU = GLU
+  with silu. → <a href="../02-architecture-innovations/04-activation-functions/README.html">2.2</a></li>
+<li><strong>GQA</strong> — Grouped-Query Attention. K/V heads shared across groups of Q heads; interpolates
+  MHA↔MQA. Universal 2023+ default. → <a href="../02-architecture-innovations/03-attention-efficiency/README.html">2.4</a></li>
+<li><strong>GRPO</strong> — Group Relative Policy Optimization. PPO without a critic (group-relative baseline);
+  the R1 RL method. → <a href="../04-training-and-alignment/04-reasoning/README.html">4.4</a></li>
+</ul>
+<h2 id="k">K</h2>
+<ul>
+<li><strong>KDA</strong> — Kimi Delta Attention. A linear-attention module extending Gated DeltaNet with
+  finer-grained gating; hybridized with MLA in Kimi Linear. Per the abstract, claims to
+  <em>outperform</em> full attention under fair comparison. → <a href="../03-lab-architectures/07-moonshot/README.html">3.7</a></li>
+<li><strong>KV cache</strong> — decode-time cache of K, V for all past tokens; the long-context memory cost. → <a href="../01-foundations/02-transformer-anatomy/README.html">1.0</a>, <a href="../02-architecture-innovations/03-attention-efficiency/README.html">2.4</a></li>
+</ul>
+<h2 id="l">L</h2>
+<ul>
+<li><strong>LayerNorm</strong> — normalize per-token over feature dim using μ and σ². → <a href="../02-architecture-innovations/02-normalization/README.html">2.1</a></li>
+<li><strong>Lightning Attention</strong> — MiniMax's hardware-efficient linear-attention kernel. → <a href="../03-lab-architectures/05-minimax/README.html">3.5</a></li>
+</ul>
+<h2 id="m">M</h2>
+<ul>
+<li><strong>Mamba</strong> — selective state-space model; input-dependent recurrence, O(T) compute. → <a href="../02-architecture-innovations/06-alternative-architectures/README.html">2.6</a></li>
+<li><strong>MLA</strong> — Multi-head Latent Attention (DeepSeek-V2). Cache a tiny low-rank KV latent; ~10–20×
+  KV-cache cut. The biggest 2024 attention change. → <a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></li>
+<li><strong>MLM</strong> — Masked Language Modeling. BERT's objective. → <a href="../01-foundations/03-bert/README.html">1.2</a></li>
+<li><strong>mHC</strong> — Manifold-Constrained Hyper-Connections (DeepSeek-V4). Enhances conventional residual
+  connections; per the abstract, a learned multi-layer skip-connection variant with a manifold
+  constraint. → <a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></li>
+<li><strong>MoE</strong> — Mixture of Experts. Router sends each token to top-k of N FFN experts; scale params
+  without scaling FLOPs. → <a href="../02-architecture-innovations/05-mixture-of-experts/README.html">2.5</a></li>
+<li><strong>MQA</strong> — Multi-Query Attention. All Q heads share ONE K/V head. → <a href="../02-architecture-innovations/03-attention-efficiency/README.html">2.4</a></li>
+<li><strong>MSA</strong> — MiniMax Sparse Attention (MiniMax-M3). Blockwise sparse attention on top of GQA: an
+  Index Branch scores/selects top-k KV blocks per GQA group; a Main Branch attends exactly to
+  the selected blocks. 28.4× compute reduction at 1M context. → <a href="../03-lab-architectures/05-minimax/README.html">3.5</a></li>
+<li><strong>MTP</strong> — Multi-Token Prediction. Predict D+1 tokens ahead per position; richer training signal</li>
+<li>speculative-decoding head. → <a href="../03-lab-architectures/02-deepseek/README.html">3.1</a></li>
+<li><strong>Muon</strong> — an optimizer (beyond AdamW) adopted by DeepSeek-V4 (and, as MuonClip, by Kimi K2)
+  for faster convergence and training stability at frontier scale. → <a href="../03-lab-architectures/02-deepseek/README.html">3.1</a>, <a href="../03-lab-architectures/07-moonshot/README.html">3.7</a></li>
+<li><strong>MuonClip</strong> — Kimi K2's optimizer: Muon + "QK-clip" technique to address training instability
+  (attention-logit divergence). Per the abstract, K2 trained 15.5T tokens with "zero loss spike." → <a href="../03-lab-architectures/07-moonshot/README.html">3.7</a></li>
+</ul>
+<h2 id="n">N</h2>
+<ul>
+<li><strong>NTP</strong> — Next-Token Prediction. = CLM. → <a href="../01-foundations/04-gpt-family/README.html">1.3</a></li>
+</ul>
+<h2 id="p">P</h2>
+<ul>
+<li><strong>PagedAttention</strong> — vLLM's KV-cache memory management: store the cache in non-contiguous
+  fixed-size blocks (pages) mapped per request via a page table (OS paging analogy). Eliminates
+  fragmentation + enables zero-copy prefix sharing. → <a href="../05-inference-and-serving/01-vllm-pagedattention/README.html">5.1</a></li>
+<li><strong>PPO</strong> — Proximal Policy Optimization. The RL method in RLHF; needs a critic. → <a href="../04-training-and-alignment/03-alignment/README.html">4.3</a></li>
+<li><strong>Pre-LN</strong> — normalize BEFORE the sublayer; clean residual path; stable at depth. Universal. → <a href="../02-architecture-innovations/02-normalization/README.html">2.1</a></li>
+<li><strong>Prefill / Decode</strong> — the two LLM inference phases. Prefill processes the whole prompt
+  (compute-bound); decode generates one token per step (memory-bound). The asymmetry drives the
+  scheduling techniques in 5.3. → <a href="../05-inference-and-serving/03-scheduling-chunked-prefill/README.html">5.3</a></li>
+</ul>
+<h2 id="r">R</h2>
+<ul>
+<li><strong>RadixAttention</strong> — SGLang's KV-cache reuse: organize the cache as a radix tree of shared
+  prefixes; requests with common prefixes reuse cached KV instead of recomputing. → <a href="../05-inference-and-serving/02-sglang-radixattention/README.html">5.2</a></li>
+<li><strong>RLAIF</strong> — RL from AI Feedback (Constitutional AI's preference-data source). → <a href="../04-training-and-alignment/03-alignment/README.html">4.3</a></li>
+<li><strong>RLHF</strong> — RL from Human Feedback. SFT → reward model → PPO. The ChatGPT recipe. → <a href="../04-training-and-alignment/03-alignment/README.html">4.3</a></li>
+<li><strong>RMSNorm</strong> — LayerNorm without the mean-subtraction; faster, same quality. Universal. → <a href="../02-architecture-innovations/02-normalization/README.html">2.1</a></li>
+<li><strong>RoPE</strong> — Rotary Position Embedding. Rotate Q, K by position; relative position emerges from
+  inner product. Universal PE. → <a href="../02-architecture-innovations/01-positional-encoding/README.html">2.3</a></li>
+</ul>
+<h2 id="s">S</h2>
+<ul>
+<li><strong>Shared expert</strong> — always-on MoE expert for common knowledge; routed experts specialize. → <a href="../02-architecture-innovations/05-mixture-of-experts/README.html">2.5</a></li>
+<li><strong>silu / Swish</strong> — <code>x·σ(x)</code>; the activation in SwiGLU. → <a href="../02-architecture-innovations/04-activation-functions/README.html">2.2</a></li>
+<li><strong>Speculative decoding</strong> — predict k future tokens with a cheap draft (separate model, extra
+  heads like Medusa, or feature-level like EAGLE), verify all k in one forward pass of the full
+  model; accept the longest correct prefix. Lossless if done via rejection sampling. 2.2–3.6×
+  speedup. → <a href="../05-inference-and-serving/04-speculative-decoding/README.html">5.4</a></li>
+<li><strong>SSM</strong> — State-Space Model. Recurrent <code>h_t = A·h_{t-1} + B·x_t</code>; Mamba makes A, B
+  input-dependent (selective). → <a href="../02-architecture-innovations/06-alternative-architectures/README.html">2.6</a></li>
+<li><strong>SwiGLU</strong> — <code>(silu(xW_up) ⊙ xW_gate)·W_down</code>; the universal 2022+ FFN activation. → <a href="../02-architecture-innovations/04-activation-functions/README.html">2.2</a></li>
+</ul>
+<h2 id="t">T</h2>
+<ul>
+<li><strong>TensorRT-LLM</strong> — NVIDIA's serving SDK: fused kernels + in-flight batching + FP8/INT4
+  quantization. No single arXiv paper (described from documentation). → <a href="../05-inference-and-serving/05-attention-kernels/README.html">5.5</a></li>
+<li><strong>Thinking mode / Thinking budget</strong> — Qwen3's unified design: one model supports both a
+  "thinking" mode (long multi-step reasoning trace) and a "non-thinking" mode (direct response),
+  switchable per query; the <strong>thinking budget</strong> lets the user allocate reasoning compute
+  adaptively. Same pattern (hybrid reasoning) in GLM-4.5 and Llama-Nemotron. → <a href="../03-lab-architectures/04-qwen/README.html">3.3</a></li>
+<li>
+<p><strong>TTFT / TPOT</strong> — Time To First Token (prefill latency) / Time Per Output Token (decode
+  latency). The two serving SLO metrics; disaggregation (DistServe) co-optimizes them separately. → <a href="../05-inference-and-serving/03-scheduling-chunked-prefill/README.html">5.3</a></p>
+</li>
+<li>
+<p><strong>Thinking mode / Thinking budget</strong> — Qwen3's unified design: one model supports both a
+  "thinking" mode (long multi-step reasoning trace) and a "non-thinking" mode (direct response),
+  switchable per query; the <strong>thinking budget</strong> lets the user allocate reasoning compute
+  adaptively. Same pattern (hybrid reasoning) in GLM-4.5 and Llama-Nemotron. → <a href="../03-lab-architectures/04-qwen/README.html">3.3</a></p>
+</li>
+</ul>
+<h2 id="y">Y</h2>
+<ul>
+<li><strong>YaRN</strong> — RoPE frequency-interpolation extension for long context. → <a href="../02-architecture-innovations/01-positional-encoding/README.html">2.3</a></li>
+</ul>
+<h2 id="numbers-sizes-typical-modern-model">Numbers / sizes (typical modern model)</h2>
+<ul>
+<li><code>d_model</code> = hidden dim (e.g. 4096–12288)</li>
+<li><code>d_kv</code> = per-head key/value dim (e.g. 128)</li>
+<li><code>d_ff</code> = FFN inner dim (≈ 2.67·d_model for SwiGLU, 4·d_model for ReLU)</li>
+<li><code>n_heads</code> = query attention heads; <code>n_kv_heads</code> = K/V heads (= n_heads for MHA, &lt; for GQA, 1 for MQA)</li>
+<li><code>n_layers</code> = transformer blocks (32–120)</li>
+<li><code>d_c</code> = MLA's compressed KV latent dim (≪ n_kv·d_kv)</li>
+<li><code>N</code> = total params; <code>D</code> = training tokens; <code>C = 6·N·D</code> = training FLOPs</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 01-foundations/03-bert/README.md</span>
+<h1 id="bert-devlin-et-al-2018">BERT — Devlin et al. (2018)</h1>
+<blockquote>
+<p><strong>Module 1.2</strong> · Establishes the <strong>encoder-only / bidirectional / MLM</strong> branch and the
+pretrain-then-finetune paradigm. Read this to understand (a) what was tried instead of GPT and
+(b) why the encoder-only shape still matters for embeddings/reranking.</p>
+</blockquote>
+<p><strong>Paper:</strong> Devlin, Chang, Lee, Toutanova — <em>BERT: Pre-training of Deep Bidirectional Transformers
+for Language Understanding</em>, NAACL 2019.
+<strong>ArXiv:</strong> <a href="https://arxiv.org/abs/1810.04805">1810.04805</a>
+<strong>Local:</strong> <a href="./papers/devlin2018-bert.pdf"><code>papers/devlin2018-bert.pdf</code></a></p>
+<p>See the comparison diagram: <a href="../../assets/svg/pretraining-paradigms.svg"><code>pretraining-paradigms.svg</code></a></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>BERT took the Transformer <strong>encoder</strong> (no causal mask — every token attends to every token),
+invented the <strong>Masked Language Model (MLM)</strong> objective to make pretraining compatible with
+bidirectionality, added a <strong>Next Sentence Prediction (NSP)</strong> auxiliary, and showed that a single
+pretrained model fine-tuned with one extra layer beats task-specific architectures on 11 NLP
+benchmarks at once. It defined the "pretrain once, fine-tune cheaply" workflow that dominated NLP
+until GPT-3's in-context learning displaced it.</p>
+<h2 id="the-problem-before">The problem before</h2>
+<p>Pre-2018 NLP transfer learning was a mess: ELMo gave frozen contextual embeddings you stitched
+into task architectures; ULMFiT fine-tuned an LSTM LM downstream but was still RNN-based. There
+was no single pretrained backbone you could plug any task into. Meanwhile the Transformer (1.1)
+had just landed, but only for translation.</p>
+<p>The specific obstacle to using it for general pretraining: the encoder is bidirectional, but
+standard "predict next token" (CLM) only works causally — predicting token <code>t</code> after seeing <code>t</code>
+itself is trivial. <strong>MLM is BERT's answer.</strong></p>
+<h2 id="what-it-accomplished">What it accomplished</h2>
+<ul>
+<li>11 GLUE tasks, SQuAD v1.1/v2.0, SWAG — SOTA on all of them with the <em>same</em> base model, just
+  swapping the output head. This was unprecedented (every prior SOTA was task-specific).</li>
+<li>Made "fine-tune a pretrained Transformer" the default NLP workflow for 4+ years.</li>
+<li><strong>BERT-base</strong> (110M, 12L, d=768) and <strong>BERT-large</strong> (340M, 24L, d=1024) became the reference
+  sizes that everything was measured against.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="masked-language-modeling-mlm">Masked Language Modeling (MLM)</h3>
+<p>Mask 15% of tokens. Of those: 80% replaced with <code>[MASK]</code>, 10% with a random token, 10% left alone.
+Train cross-entropy only on the masked positions.</p>
+<div class="codehilite"><pre><span></span><code>input:   the  cat  [MASK]  on  the  mat          (original: &quot;sat&quot;)
+target:  sat   (at the masked position only)
+</code></pre></div>
+
+<p>The 80/10/10 split isn't random: pure <code>[MASK]</code> creates a train/test mismatch (no <code>[MASK]</code> at
+inference); the 10% random + 10% keep force the model to keep a distributional representation for
+every token.</p>
+<h3 id="next-sentence-prediction-nsp">Next Sentence Prediction (NSP)</h3>
+<p>Binary head: given sentence A and B, is B the actual next sentence or a random one? Designed to
+help tasks like NLI that need sentence-pair reasoning. <strong>Later ablations (RoBERTa, 2019) showed
+NSP is useless and removing it helps</strong> — a useful cautionary tale about auxiliary objectives.</p>
+<h3 id="why-bidirectional-matters">Why bidirectional matters</h3>
+<p>A causal LM (GPT) at position <code>t</code> can't look right. For <em>understanding</em> tasks (classify a
+sentence, extract an answer span) the right context is informative. BERT's encoder sees the whole
+sequence, so its <code>[CLS]</code> token (a learned "summary" position) accumulates genuinely bidirectional
+context — better representations for classification, at the cost of not being natively generative.</p>
+<h2 id="architecture-diff-vs-transformer-11">Architecture diff vs. Transformer (1.1)</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Transformer encoder (2017)</th>
+<th><strong>BERT (2018)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objective</td>
+<td>none defined (was a component)</td>
+<td><strong>MLM + NSP</strong></td>
+</tr>
+<tr>
+<td>Pretraining corpus</td>
+<td>WMT translation pairs</td>
+<td><strong>BooksCorpus + English Wikipedia</strong> (~3.3B words)</td>
+</tr>
+<tr>
+<td>Tokenization</td>
+<td>BPE / wordpiece ad hoc</td>
+<td><strong>WordPiece</strong>, 30k vocab</td>
+</tr>
+<tr>
+<td>Position embedding</td>
+<td>sinusoidal (fixed)</td>
+<td><strong>learned absolute</strong> (max 512)</td>
+</tr>
+<tr>
+<td>Fine-tuning protocol</td>
+<td>task-specific heads, from scratch</td>
+<td><strong>same backbone + one linear head per task</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>The pretrain→finetune paradigm</strong> — even though GPT-3's in-context learning later reduced the
+  need for per-task fine-tuning, the <em>idea</em> that you pretrain a general backbone and adapt it is
+  the entire premise of modern LLM engineering.</li>
+<li><strong>The encoder-only shape survives</strong> in 2024–2026 for <strong>embedding and reranking models</strong> —
+  NV-Embed (3.4) is a bidirectional encoder fine-tuned for retrieval, and most "text embedding"
+  APIs (bge, gte, e5) are encoder-style transformers. The bidirectional context genuinely helps
+  for <em>representing</em> a passage even if it hurts for <em>generating</em> one.</li>
+<li><strong>MLM's lesson</strong>: matching the pretraining objective to the model's <em>architectural inductive
+  bias</em> matters. Causal models get CLM; bidirectional models need a denoising-style objective.</li>
+</ul>
+<h2 id="what-bert-did-not-become">What BERT did <em>not</em> become</h2>
+<p>The flagship LLM. By 2020 it was clear that (a) generative ability is too useful to give up,
+(b) the train/inference mismatch of MLM is a real cost, and (c) decoder-only + CLM scales better.
+BERT's branch became the <em>embeddings</em> branch; GPT's branch became the <em>LLM</em> branch. Both still
+exist; only one of them runs your chatbot.</p>
+<h2 id="reproduction-notes">Reproduction notes</h2>
+<p>GLUE/SQuAD numbers reproduce cleanly from the official code. The NSP-uselessness finding
+(RoBERTa, <a href="https://arxiv.org/abs/1907.11692">1907.11692</a>) is also reproduced across many
+follow-ups — treat NSP as a historical artifact, not a recommendation.</p>
+<h2 id="figures">Figures</h2>
+<ul>
+<li><a href="../../assets/svg/pretraining-paradigms.svg"><code>pretraining-paradigms.svg</code></a> — BERT vs GPT vs T5
+  objectives side-by-side.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>Why the decoder branch won: <a href="../04-gpt-family/README.html">GPT family (1.3)</a>.</li>
+<li>The encoder-only shape's modern life: <a href="../../03-lab-architectures/03-nvidia/README.html">NV-Embed (3.4)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

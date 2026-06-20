@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 05-inference-and-serving/02-sglang-radixattention/README.md</span>
+<h1 id="sglang-radixattention-structured-lm-programs">SGLang — RadixAttention &amp; Structured LM Programs</h1>
+<blockquote>
+<p><strong>Module 5.2 ⭐</strong> · SGLang attacks <em>redundant computation</em>: when many requests share a prefix
+(few-shot examples, system prompts, multi-turn chat history, RAG context), the KV cache for
+that prefix is recomputed for each. <strong>RadixAttention</strong> organizes the cache as a shared prefix
+tree (radix tree) so prefixes are computed once and reused. SGLang pairs this with a frontend
+DSL for structured multi-call LM programs.</p>
+</blockquote>
+<p><strong>Paper:</strong> Zheng, Yin, Xie, Sun, Huang, Yu, Cao, Kozyrakis, Stoica, Gonzalez, Barrett, Sheng —
+<em>SGLang: Efficient Execution of Structured Language Model Programs</em>, 2023 (revised 2024).
+<strong>ArXiv:</strong> <a href="https://arxiv.org/abs/2312.07104">2312.07104</a>
+<strong>Local:</strong> <a href="./papers/zheng2023-sglang-efficient-execution-of-structured-language-model-programs.pdf"><code>papers/zheng2023-sglang-efficient-execution-of-structured-language-model-programs.pdf</code></a></p>
+<blockquote>
+<p><strong>Source:</strong> abstract of <a href="https://arxiv.org/abs/2312.07104">2312.07104</a>, read in full.</p>
+</blockquote>
+<hr />
+<h2 id="tldr-from-the-abstract">TL;DR (from the abstract)</h2>
+<p>LLMs are "increasingly used for complex tasks that require multiple generation calls, advanced
+prompting techniques, control flow, and structured inputs/outputs," but "efficient systems are
+lacking for programming and executing these applications." SGLang is "a system for efficient
+execution of complex language model programs," with a frontend language (primitives for generation
+and parallelism) and a runtime whose "novel optimizations" include <strong>RadixAttention</strong> "for KV
+cache reuse and compressed finite state machines for faster structured output decoding." Result:
+"up to <strong>6.4× higher throughput</strong> compared to state-of-the-art inference systems" on agent
+control, reasoning, few-shot, JSON decoding, RAG, and multi-turn chat.</p>
+<h2 id="the-problem-before">The problem before</h2>
+<p>A modern LLM <em>application</em> (an agent, a RAG pipeline, a multi-turn chatbot) is not a single
+<code>generate(prompt)</code> call — it's a <em>program</em> of many calls with shared context:</p>
+<ul>
+<li>A few-shot prompt with 5 examples shares the same example prefix across all queries.</li>
+<li>Multi-turn chat shares all prior turns' KV cache when the user sends a new message.</li>
+<li>RAG shares the retrieved-context prefix across multiple questions on the same documents.</li>
+<li>Agent workflows share the system prompt + tool descriptions across many tool calls.</li>
+</ul>
+<p>Naively, each call recomputes the shared prefix's KV cache from scratch — pure waste. The prefix
+is identical, but the system doesn't know that. SGLang's observation: the KV cache for shared
+prefixes should be <strong>reused, not recomputed</strong>.</p>
+<h2 id="how-it-works-per-the-abstract">How it works (per the abstract)</h2>
+<h3 id="radixattention-the-kv-cache-as-a-radix-tree">RadixAttention — the KV cache as a radix tree</h3>
+<p>A <strong>radix tree</strong> (a.k.a. compressed trie) stores strings by their shared prefixes: the common
+prefix is stored once, and branches diverge only where strings differ. SGLang applies this to KV
+caches:</p>
+<ul>
+<li>Each request's KV cache is a path in a <strong>radix tree of token sequences</strong>.</li>
+<li>When a new request arrives, SGLang walks the tree to find the longest matching prefix already
+  cached; that prefix's KV is <strong>reused</strong> (zero recomputation).</li>
+<li>Only the divergent suffix needs new prefill computation.</li>
+<li>The tree is managed with LRU eviction — old branches are freed when memory is needed.</li>
+</ul>
+<p>So if 100 requests share a 4k-token system prompt, that prompt's KV cache is computed <em>once</em> and
+reused 100 times — a 100× reduction in prefix-prefill FLOPs for that prompt. The abstract frames
+this as "KV cache reuse," the core runtime optimization.</p>
+<h3 id="the-frontend-dsl">The frontend DSL</h3>
+<p>SGLang also provides a <strong>frontend language</strong> with "primitives for generation and parallelism
+control." This lets you write a multi-call LM program (e.g. "generate 5 reasoning branches in
+parallel, pick the best") declaratively, and the runtime can optimize across calls — e.g.
+scheduling the parallel branches to share prefix KV, or fusing their attention. This is the
+"structured language model programs" part: the program structure is visible to the runtime, so it
+can optimize globally rather than per-call.</p>
+<h3 id="compressed-finite-state-machines-for-structured-output">Compressed finite state machines for structured output</h3>
+<p>For <strong>structured output</strong> (JSON, regex-constrained generation), SGLang uses "compressed finite
+state machines" — it compiles the output grammar into a FSM and compresses it so the per-token
+masking (force valid tokens only) is cheaper. This accelerates constrained decoding, which is
+otherwise slow because each step must intersect the model's logits with the grammar's allowed
+tokens.</p>
+<h2 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h2>
+<ul>
+<li>RadixAttention is <strong>complementary to PagedAttention</strong> (5.1): PagedAttention manages <em>memory
+  layout</em> (no waste within a request's cache); RadixAttention manages <em>content sharing</em> (no
+  recompute across requests with shared prefixes). A production system uses both — SGLang's
+  runtime builds on paged-KV primitives and adds the radix-tree sharing layer.</li>
+<li>The <strong>shared-prefix</strong> scenario is exactly what long-context + few-shot + RAG workloads produce,
+  so RadixAttention's gains compound with the long-context architectures of Phase 3.</li>
+<li>SGLang uses <strong>FlashInfer</strong> (5.5) as its attention kernel backend — the composable block-sparse
+  format FlashInfer provides is what makes the radix-tree's non-contiguous KV layout efficient to
+  attend over.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>The 6.4× throughput figure is task-dependent (largest gains on workloads with heavy prefix
+  sharing, like few-shot and multi-turn); reproduce on your own workload.</li>
+<li>RadixAttention's reuse benefit is verifiable by construction (it's a cache-hit argument).</li>
+<li>SGLang is open-source and widely deployed; the radix-tree KV management is the core differentiator vs. vanilla vLLM.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The memory-layout layer RadixAttention builds on: <a href="../01-vllm-pagedattention/README.html">vLLM/PagedAttention (5.1)</a>.</li>
+<li>The kernel for non-contiguous KV: <a href="../05-attention-kernels/README.html">FlashInfer (5.5)</a>.</li>
+<li>The workloads that produce shared prefixes: <a href="../../01-foundations/04-gpt-family/README.html">RAG/in-context learning (1.3)</a>,
+  long-context models (Phase 3).</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 04-training-and-alignment/01-scaling-laws/README.md</span>
+<h1 id="scaling-laws-kaplan-2020-and-chinchilla-2022">Scaling Laws — Kaplan (2020) and Chinchilla (2022)</h1>
+<blockquote>
+<p><strong>Module 4.1 ⭐</strong> · The empirical framework that tells you <em>how</em> to spend a fixed compute
+budget: how big a model, how much data, for how long. Kaplan founded the field; Chinchilla
+corrected it; the 2024+ "overtraining" turn reframed it from train-optimal to serve-optimal.</p>
+</blockquote>
+<p><strong>Papers (local in <code>./papers/</code>):</strong>
+- Kaplan, McCandlish, Henighan, … — <em>Scaling Laws for Neural Language Models</em>, 2020.
+  ArXiv <a href="https://arxiv.org/abs/2001.08361">2001.08361</a>
+- Hoffmann, Borgeaud, Mensch, … — <em>Training Compute-Optimal Large Language Models</em>
+  (Chinchilla), 2022. ArXiv <a href="https://arxiv.org/abs/2203.15556">2203.15556</a></p>
+<p><strong>Diagram:</strong> <a href="../../assets/svg/chinchilla-scaling.svg"><code>chinchilla-scaling.svg</code></a></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>Training a Transformer incurs a compute cost <code>C ≈ 6·N·D</code> (FLOPs, where <code>N</code> = parameter count,
+<code>D</code> = tokens trained). The central question of scaling laws: for fixed <code>C</code>, how should you split
+it between <code>N</code> (bigger model) and <code>D</code> (more data)?</p>
+<ul>
+<li><strong>Kaplan (2020)</strong>: loss is a smooth power law <code>L(N, D)</code>. Their reading: scale <code>N</code> faster than
+  <code>D</code>. This motivated GPT-3 (175B params, only ~1.7 tokens/param).</li>
+<li><strong>Chinchilla (2022)</strong>: re-ran with proper per-<code>(N,D)</code> learning-rate schedules and corrected
+  FLOP accounting. Finding: <strong><code>N</code> and <code>D</code> should scale equally</strong> — about <strong>20 tokens per
+  parameter</strong> at the compute-optimal point. GPT-3 was heavily undertrained; Chinchilla 70B beats
+  GPT-3 175B at less compute.</li>
+<li><strong>2024+ (the overtraining turn)</strong>: Chinchilla optimizes <em>training</em> compute, but deployed models
+  are <em>served</em> billions of times → inference dominates cost. So labs now <strong>overtrain smaller
+  models far past Chinchilla</strong> (Llama-3-8B trained on ~1875 tokens/param!) to get cheaper
+  inference at near-frontier quality. The law didn't break; the optimization target shifted.</li>
+</ul>
+<h2 id="the-problem-before">The problem before</h2>
+<p>Pre-2020, "how big should my model be / how much data" was answered by intuition and small
+studies. Kaplan's contribution was to show loss is <em>predictable</em> as a function of <code>(N, D, C)</code> —
+you could plan a training run from small-scale extrapolation. This is what made the
+GPT-3→Chinchilla→Llama-3 progression rational rather than guesswork.</p>
+<h2 id="what-it-accomplished">What it accomplished</h2>
+<h3 id="kaplan-2020">Kaplan (2020)</h3>
+<ul>
+<li>Established that test loss <code>L</code> decays as a power law in <code>N</code>, <code>D</code>, and <code>C</code> over many orders of
+  magnitude, with no sign of saturation. This was the green light for "just scale."</li>
+<li>Provided a recipe (under their reading): for fixed compute, allocate more to <code>N</code> than <code>D</code>.
+  Directly motivated GPT-3's 175B-parameter / ~300B-token config.</li>
+</ul>
+<h3 id="chinchilla-2022">Chinchilla (2022)</h3>
+<ul>
+<li>Trained ~400 models from 70M to 16B parameters on 5B to 400B tokens, <strong>with a learning-rate
+  schedule tuned for each (N, D) target</strong> (Kaplan used a single schedule, which biased the
+  result).</li>
+<li>Found the compute-optimal allocation: <code>N* ∝ C^{0.5}</code>, <code>D* ∝ C^{0.5}</code> — i.e. <strong>scale equally</strong>,
+  ~20 tokens/param.</li>
+<li>Trained <strong>Chinchilla</strong> (70B params, 1.4T tokens, ~20 tok/param) to validate: it beats GPT-3
+  (175B, ~1.7 tok/param) on most benchmarks using less compute. The existence proof that GPT-3
+  was undertrained and a smaller, well-trained model wins.</li>
+</ul>
+<h2 id="how-it-works-the-equations">How it works — the equations</h2>
+<h3 id="kaplans-joint-scaling-law">Kaplan's joint scaling law</h3>
+<p>$$L(N, D) = \left(\frac{N_c}{N}\right)^{\alpha_N} + \left(\frac{D_c}{D}\right)^{\alpha_D} + L_\infty$$</p>
+<p>where <code>L_∞</code> is irreducible loss (entropy of natural text), <code>N_c, D_c</code> are constants, and the
+exponents <code>α_N ≈ 0.076</code>, <code>α_D ≈ 0.095</code> (Kaplan's fit). Loss decomposes into a "parameter-limited"
+term and a "data-limited" term.</p>
+<p>The compute budget is <code>C = 6·N·D</code> (the 6 = 2 for forward + 4 for backward, per token per
+parameter). Minimizing <code>L</code> subject to fixed <code>C</code> gives the optimal <code>N*(C), D*(C)</code> — Kaplan's fit
+said <code>N*</code> grows faster than <code>D*</code>.</p>
+<h3 id="chinchillas-corrected-law">Chinchilla's corrected law</h3>
+<p>$$L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}, \quad \alpha \approx 0.34,\ \beta \approx 0.28,\ \alpha/\beta \approx 1.22$$</p>
+<p>Minimizing subject to <code>C = 6·N·D</code>:</p>
+<p>$$N^<em>(C) \propto C^{0.5}, \quad D^</em>(C) \propto C^{0.5}, \quad \Rightarrow \quad D^<em>/N^</em> \approx 20$$</p>
+<p>The difference from Kaplan comes from (a) the per-<code>(N,D)</code> LR schedule (Kaplan's single schedule
+penalized the data-limited regime, making <code>D</code> look less valuable than it is), and (b) corrected
+FLOP accounting. The methodological lesson — <em>match your LR schedule to your (N, D) target when
+fitting a scaling law</em> — is as important as the numerical result.</p>
+<h3 id="the-2024-overtraining-turn">The 2024 overtraining turn</h3>
+<p>Chinchilla minimizes <em>training</em> compute for a target loss. But the total cost of a deployed model
+is:</p>
+<p>$$\text{TotalCost} \approx \underbrace{C_\text{train}}<em>{\text{once}} + \underbrace{N \cdot D</em>\text{serve}}_{\text{per-query, summed over billions of queries}}$$</p>
+<p>When <code>D_serve</code> (total tokens generated across the model's life) is huge, the second term
+dominates, and it's <em>proportional to <code>N</code></em>. So you want <strong>small <code>N</code></strong> for cheap serving, even at
+the cost of more training. The strategy:</p>
+<ul>
+<li>Pick a smaller <code>N</code> than Chinchilla-optimal.</li>
+<li>Train it on <em>far</em> more than 20 tokens/param (overtrain) to recover the lost quality.</li>
+<li>Result: a small, cheap-to-serve model with near-frontier quality.</li>
+</ul>
+<p>Examples (from open model cards):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Params</th>
+<th>Training tokens</th>
+<th>Tokens/param</th>
+<th>vs Chinchilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-3</td>
+<td>175B</td>
+<td>~300B</td>
+<td>~1.7</td>
+<td>undertrained (Kaplan-era)</td>
+</tr>
+<tr>
+<td>Chinchilla</td>
+<td>70B</td>
+<td>1.4T</td>
+<td>~20</td>
+<td>compute-optimal</td>
+</tr>
+<tr>
+<td>Llama-2-70B</td>
+<td>70B</td>
+<td>2T</td>
+<td>~29</td>
+<td>slightly over</td>
+</tr>
+<tr>
+<td>Llama-3-70B</td>
+<td>70B</td>
+<td>15T</td>
+<td>~214</td>
+<td>~10× overtrained</td>
+</tr>
+<tr>
+<td>Llama-3-8B</td>
+<td>8B</td>
+<td>15T</td>
+<td>~1875</td>
+<td>~90× overtrained</td>
+</tr>
+</tbody>
+</table>
+<p>The 8B number is the striking one: training a 8B model on 15T tokens is wildly past Chinchilla,
+but the resulting model is cheap to serve and competitive with much larger compute-optimal
+models. This is the 2024 default for "small efficient flagship" models.</p>
+<h3 id="compute-optimal-vs-chinchilla-vs-overtraining-the-decision">Compute-optimal vs. Chinchilla-vs-overtraining — the decision</h3>
+<table>
+<thead>
+<tr>
+<th>Regime</th>
+<th>When to use</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute-optimal (Chinchilla)</td>
+<td>One-off training, no serving, research</td>
+<td>minimizes training cost for target loss</td>
+</tr>
+<tr>
+<td>Overtrain small model</td>
+<td>Deployed models with high query volume</td>
+<td>serving cost dominates; small <code>N</code> wins</td>
+</tr>
+<tr>
+<td>Undertrain big model (GPT-3-style)</td>
+<td>never, in 2024+</td>
+<td>strictly dominated by Chinchilla</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>Scaling laws made LLM training rational.</strong> Every training-budget decision since 2020 invokes
+  these curves. Without Kaplan, nobody would have bet on GPT-3's scale; without Chinchilla,
+  nobody would have pivoted to data-heavy training.</li>
+<li><strong>The "20 tokens/param" rule of thumb</strong> is the single most-cited training heuristic of the era,
+  even after overtraining displaced it as the <em>target</em> (it remains the <em>lower bound</em> — you
+  wouldn't train on <em>less</em> than 20/param in 2024+).</li>
+<li><strong>The methodology generalizes.</strong> "Fit a smooth law on small runs, extrapolate to plan the big
+  run" is now standard for compute, data mixing, context length, MoE sizing, etc. — not just
+  <code>(N, D)</code>.</li>
+<li><strong>The overtraining turn reframed "optimal."</strong> A recurring lesson: the optimization target
+  matters as much as the law. Chinchilla is optimal for <em>training</em>; Llama-3 is "optimal" for
+  <em>serving</em>. Both are correct under their objective.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>Both laws reproduce in open re-fits; the Chinchilla prescription (~20 tok/param) is robust
+  across many studies. The exact exponents vary with the model family and data, but the
+  <em>qualitative</em> findings (smooth power law; equal scaling; overtraining helps serving) are solid.</li>
+<li>The "emergent abilities scale with <code>N</code>" framing (often tied to scaling laws) was later
+  complicated by Schaeffer et al. 2023 (<a href="https://arxiv.org/abs/2310.13523">2310.13523</a>), who
+  showed some "emergence" is an artifact of discontinuous metrics. Treat "capability emerges
+  smoothly with scale" as approximate, not exact.</li>
+<li>Llama-3's token counts are from the open model card and verifiable indirectly (the released
+  models match the claimed capability).</li>
+</ul>
+<h2 id="figures">Figures</h2>
+<ul>
+<li><a href="../../assets/svg/chinchilla-scaling.svg"><code>chinchilla-scaling.svg</code></a> — Kaplan vs Chinchilla vs
+  the 2024 overtraining turn, with the tokens/param numbers.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>What Chinchilla tells you to do with the budget: <a href="../02-pretraining/README.html">Pretraining (4.2)</a>.</li>
+<li>The architectural side of Google's contribution: <a href="../../03-lab-architectures/01-google/README.html">Google (3.2)</a>.</li>
+<li>GPT-3, the undertrained baseline: <a href="../../01-foundations/04-gpt-family/README.html">GPT family (1.3)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

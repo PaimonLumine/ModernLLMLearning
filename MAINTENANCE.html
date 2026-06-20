@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAINTENANCE</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from MAINTENANCE.md</span>
+<h1 id="maintenance-update-guide">Maintenance &amp; Update Guide</h1>
+<blockquote>
+<p>This curriculum tracks a fast-moving field. New models and papers appear monthly. This guide
+tells a future maintainer (human or AI) <strong>exactly how to add a new paper or model</strong> while
+preserving the curriculum's key property: <strong>every explanation is grounded in the actual paper,
+not inferred.</strong> Follow it when a new model/paper is published.</p>
+</blockquote>
+<hr />
+<h2 id="the-one-rule-that-matters-most">The one rule that matters most</h2>
+<blockquote>
+<p><strong>Read the paper first. Then write. Never the reverse.</strong></p>
+</blockquote>
+<p>Every module's explanation must be traceable to the paper's text (abstract at minimum; key
+sections for architectural detail). Where the paper is silent on a detail, the module must <em>say
+so</em> ("the abstract does not specify X; consult the PDF") rather than infer. The GLM-4.5
+correction in this revision — where an earlier version claimed "hybrid attention + MTP" that the
+abstract does not support — is the cautionary tale. <strong>Inference presented as fact is the failure
+mode this curriculum exists to avoid.</strong></p>
+<h2 id="when-to-update">When to update</h2>
+<p>Update when any of these happen:</p>
+<ol>
+<li><strong>A covered lab releases a new flagship</strong> (e.g. DeepSeek-V4, Qwen4, GLM-6, Kimi K3).</li>
+<li><strong>A new lab with a distinct architectural contribution emerges</strong> (the bar for a new
+   <code>03-lab-architectures/0X-&lt;lab&gt;/</code> module is: a genuinely novel component or training recipe, not
+   just "another good model").</li>
+<li><strong>A Phase-2 component paper</strong> introduces a new default (e.g. a successor to FlashAttention, a
+   new PE, a new normalizer).</li>
+<li><strong>A Phase-4 training/alignment result</strong> reshapes practice (e.g. a DPO successor, a new
+   reasoning-RL method).</li>
+<li><strong>A claimed innovation is later verified or refuted</strong> by independent reproduction — update the
+   "Reproduction / verification notes" section.</li>
+</ol>
+<h2 id="how-to-add-a-new-paper-step-by-step">How to add a new paper (step-by-step)</h2>
+<h3 id="1-verify-the-paper-exists-and-get-the-right-arxiv-id">1. Verify the paper exists and get the right ArXiv ID</h3>
+<ul>
+<li><strong>Always query the arXiv API</strong> (<code>https://export.arxiv.org/api/query?id_list=&lt;ID&gt;</code> or
+  <code>?search_query=ti:"&lt;title&gt;"</code>) to confirm the ID, title, and authors. Do not trust memory or
+  blog posts — IDs are frequently mis-cited (this revision corrected two: Nemotron-4 340B is
+  <code>2406.11704</code> not <code>2410.19012</code>; MiniMax-01 is <code>2501.08313</code> not <code>2501.08661</code>).</li>
+<li>For HuggingFace-only releases (no arXiv), note this explicitly and treat the model card as the
+  primary source, flagging claims as "lab-reported, not paper-verified."</li>
+</ul>
+<h3 id="2-read-the-abstract-in-full">2. Read the abstract in full</h3>
+<ul>
+<li>Fetch the abstract verbatim from the arXiv API (the <code>id_list</code> query returns the full abstract).</li>
+<li><strong>Read it completely before writing anything.</strong> Note: what does the paper <em>claim</em> it
+  accomplished? What does it <em>name</em> as its mechanism? What is it <em>silent</em> on?</li>
+</ul>
+<h3 id="3-download-the-pdf">3. Download the PDF</h3>
+<ul>
+<li>Add an entry to <code>assets/download_papers.sh</code> (or <code>assets/download_new_papers.sh</code>) in the format
+  <code>"arxiv_id  module_subdir  filename.pdf"</code>, then run it. Verify the download (<code>head -c 4</code> should
+  be <code>%PDF</code>). The script mirrors to both <code>assets/papers/</code> and the module's <code>papers/</code> folder.</li>
+</ul>
+<h3 id="4-write-or-extend-the-module">4. Write (or extend) the module</h3>
+<p>Follow the <strong>module template</strong> (see below). Every claim should be attributable to a sentence in
+the abstract or PDF. Use inline phrases like <em>"per the abstract,"</em> <em>"the paper states,"</em>
+<em>"the abstract does not specify X"</em> to make the grounding visible.</p>
+<h3 id="5-update-the-cross-references">5. Update the cross-references</h3>
+<ul>
+<li><strong>Roadmap</strong> (<code>00-roadmap/roadmap.md</code>): add the paper to the relevant phase table.</li>
+<li><strong>Lab evolution paths</strong> (<code>00-roadmap/lab-evolution-paths.md</code>): add the model to its lab's
+  lineage with its ★ innovation; add/update cross-lab adoption arrows if the paper adopts or
+  originates a spreading idea.</li>
+<li><strong>Lineage SVG</strong> (<code>assets/svg/lab-lineage.svg</code>): add a node in the right swimlane at the right
+  time position; redraw adoption arrows if needed.</li>
+<li><strong>Interactive graph</strong> (<code>assets/interactive-graph.html</code>): add a node to the <code>NODES</code> array and
+  edges to the <code>EDGES</code> array.</li>
+<li><strong>Paper index</strong> (<code>assets/paper_index.md</code>): add a row.</li>
+<li><strong>Glossary</strong> (<code>assets/glossary.md</code>): add any new term the paper introduces.</li>
+<li><strong>Main README</strong> (<code>README.md</code>): update the repository map if a new directory was added.</li>
+</ul>
+<h3 id="6-verify">6. Verify</h3>
+<ul>
+<li>Run the link checker (see "Verification commands" below) — 0 broken links required.</li>
+<li>Validate all SVGs are well-formed XML.</li>
+<li>Confirm every new PDF is in both the module folder and <code>assets/papers/</code>.</li>
+<li><strong>Re-run the HTML render build</strong> (see "Rendering modules to HTML" below) so the new module
+  gets a rendered <code>README.html</code> and appears in the interactive graph's modal viewer.</li>
+</ul>
+<h2 id="rendering-modules-to-html">Rendering modules to HTML</h2>
+<p>The curriculum ships rendered, standalone HTML pages for every <code>.md</code> doc, plus an <code>index.html</code>
+landing page and a modal viewer in <code>assets/interactive-graph.html</code>. These are <strong>generated</strong> —
+never hand-edit the <code>.html</code>; edit the <code>.md</code> and re-run the build.</p>
+<h3 id="the-build-step">The build step</h3>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/path/to/ModernLLMLearning
+python<span class="w"> </span>assets/build_rendered.py
+</code></pre></div>
+
+<p>This:
+- renders every <code>.md</code> (README.md, roadmap.md, glossary.md, paper_index.md, MAINTENANCE.md, etc.)
+  to a sibling <code>&lt;name&gt;.html</code> with GitHub-like CSS, MathJax (for <code>$...$</code> and <code>$$...$$</code> math),
+  Pygments syntax highlighting, and inline SVG diagrams;
+- rewrites directory links (<code>path/to/dir/</code>) to <code>path/to/dir/README.html</code> and <code>.md</code> links to
+  <code>.html</code>, so navigating between modules stays in the rendered-viewer ecosystem;
+- makes PDF and external links open in a new tab.</p>
+<p><strong>Dependencies:</strong> <code>pip install markdown pygments</code> (the <code>markdown</code> library; Pygments is usually
+already present).</p>
+<h3 id="when-to-re-run">When to re-run</h3>
+<ul>
+<li>After editing <strong>any</strong> <code>.md</code> file (the corresponding <code>.html</code> is regenerated).</li>
+<li>After adding a new module (run it once to generate the new <code>README.html</code>).</li>
+<li>After adding a new SVG referenced by a module (the <code>&lt;img src&gt;</code> is already correct; re-render
+  only if you changed the markdown around it).</li>
+</ul>
+<h3 id="the-interactive-graph-modal-viewer">The interactive graph + modal viewer</h3>
+<p><code>assets/interactive-graph.html</code> opens modules in an <strong>in-page modal iframe</strong> (click a node →
+"Open module (rendered)"). The modal loads the module's <code>README.html</code>. If you add a new module:
+1. add its node to the <code>NODES</code> array and an edge to <code>EDGES</code>;
+2. add its path to the <code>moduleMap</code> object;
+3. re-run <code>python assets/build_rendered.py</code> so <code>README.html</code> exists for the iframe to load.</p>
+<h3 id="the-landing-page">The landing page</h3>
+<p><code>index.html</code> (repo root) is the human-friendly entry point — a dark-themed grid of all modules
+linking to their rendered <code>README.html</code>. It's hand-written (not generated) and should be updated
+when a new phase or lab is added.</p>
+<h2 id="module-template-copy-this-structure">Module template (copy this structure)</h2>
+<div class="codehilite"><pre><span></span><code><span class="gh"># &lt;Model/Paper name&gt;</span>
+
+<span class="k">&gt; </span><span class="ge">**Module X.Y** · &lt;one-sentence positioning: what this module is and why it&#39;s here&gt;</span>
+
+<span class="gs">**Paper(s) (local in `./papers/`):**</span>
+<span class="k">-</span><span class="w"> </span>&lt;Author&gt; — <span class="ge">*&lt;Title&gt;*</span>, &lt;year&gt;. ArXiv [<span class="nt">&lt;id&gt;</span>](<span class="na">https://arxiv.org/abs/&lt;id&gt;</span>)
+  Local: [<span class="sb">`papers/&lt;filename&gt;.pdf`</span>](./papers/&lt;filename&gt;.pdf)
+
+<span class="k">&gt; </span><span class="ge">**Sourcing note.** This module is grounded in the verbatim abstract(s) (read in full before</span>
+<span class="k">&gt; </span><span class="ge">writing). Where the abstract is silent on a detail, this module says so explicitly.</span>
+
+---
+
+<span class="gu">## TL;DR (from the abstract)</span>
+&lt;What the paper claims it accomplished, in 2-3 sentences, attributed to the abstract&gt;
+
+<span class="gu">## What it accomplished (per the abstract)</span>
+&lt;Bulleted claims, each traceable to an abstract sentence&gt;
+
+<span class="gu">## How it works (per the abstract)</span>
+&lt;The named mechanisms, exactly as the paper describes them. If the abstract doesn&#39;t give a
+detail, write &quot;the abstract does not specify X; consult the PDF&quot; — do NOT infer.&gt;
+
+<span class="gu">## Architecture diff</span>
+&lt;Table: before → after, only for dimensions the abstract/PDF actually addresses&gt;
+
+<span class="gu">## Where it sits in the curriculum</span>
+&lt;Cross-references to related modules, especially cross-lab adoption&gt;
+
+<span class="gu">## Reproduction / verification notes</span>
+&lt;What&#39;s verifiable, what&#39;s self-reported, what&#39;s open-weights&gt;
+
+<span class="gu">## Related in this repo</span>
+&lt;Links to prerequisite and adjacent modules&gt;
+</code></pre></div>
+
+<h2 id="verification-commands">Verification commands</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Check all internal markdown links resolve (should be 0 broken)</span>
+<span class="nb">cd</span><span class="w"> </span>/path/to/ModernLLMLearning
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+<span class="s2">import re, os</span>
+<span class="s2">broken=0; checked=0</span>
+<span class="s2">for root,_,files in os.walk(&#39;.&#39;):</span>
+<span class="s2">    if &#39;.git&#39; in root: continue</span>
+<span class="s2">    for fn in files:</span>
+<span class="s2">        if not fn.endswith(&#39;.md&#39;): continue</span>
+<span class="s2">        path=os.path.join(root,fn)</span>
+<span class="s2">        content=open(path,encoding=&#39;utf-8&#39;).read()</span>
+<span class="s2">        for m in re.finditer(r&#39;\]\(([^)]+)\)&#39;, content):</span>
+<span class="s2">            link=m.group(1)</span>
+<span class="s2">            if link.startswith(&#39;http&#39;) or link.startswith(&#39;#&#39;): continue</span>
+<span class="s2">            target=link.split(&#39;#&#39;)[0]</span>
+<span class="s2">            if not target or not (target.endswith(&#39;.md&#39;) or target.endswith(&#39;.svg&#39;) or target.endswith(&#39;.html&#39;)): continue</span>
+<span class="s2">            checked+=1</span>
+<span class="s2">            resolved=os.path.normpath(os.path.join(os.path.dirname(path),target))</span>
+<span class="s2">            if not os.path.exists(resolved): broken+=1; print(f&#39;BROKEN {path}: {link}&#39;)</span>
+<span class="s2">print(f&#39;checked={checked} broken={broken}&#39;)</span>
+<span class="s2">&quot;</span>
+
+<span class="c1"># Validate all SVGs are well-formed XML (should be all OK)</span>
+<span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>assets/svg/*.svg<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import xml.etree.ElementTree as ET; ET.parse(&#39;</span><span class="nv">$f</span><span class="s2">&#39;)&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;OK </span><span class="nv">$f</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;BAD </span><span class="nv">$f</span><span class="s2">&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+
+<span class="c1"># Count PDFs (master mirror should equal module copies)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;master: </span><span class="k">$(</span>ls<span class="w"> </span>assets/papers/*.pdf<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;module: </span><span class="k">$(</span>find<span class="w"> </span>.<span class="w"> </span>-path<span class="w"> </span><span class="s1">&#39;*/papers/*.pdf&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2">&quot;</span>
+</code></pre></div>
+
+<h2 id="sourcing-conventions">Sourcing conventions</h2>
+<p>Use these phrases to make grounding visible in the text:</p>
+<table>
+<thead>
+<tr>
+<th>Phrase</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>"per the abstract"</em></td>
+<td>claim is directly stated in the paper abstract</td>
+</tr>
+<tr>
+<td><em>"the paper states"</em></td>
+<td>claim is from the PDF body</td>
+</tr>
+<tr>
+<td><em>"the abstract does not specify X; consult the PDF"</em></td>
+<td>detail is missing from the abstract — do NOT infer</td>
+</tr>
+<tr>
+<td><em>"lab-reported, not paper-verified"</em></td>
+<td>claim is from a model card / blog, no paper</td>
+</tr>
+<tr>
+<td><em>"(verified via arXiv API)"</em></td>
+<td>the ArXiv ID/title was confirmed against the API</td>
+</tr>
+<tr>
+<td><strong>Correction note</strong></td>
+<td>when fixing a previously-wrong claim (see GLM-4.5)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-not-to-do">What NOT to do</h2>
+<ul>
+<li><strong>Do not infer architectural details</strong> the paper doesn't state (e.g. "it probably uses RoPE"
+  when the abstract is silent). State the gap instead.</li>
+<li><strong>Do not trust ArXiv IDs from memory or secondary sources</strong> — always verify via the API.</li>
+<li><strong>Do not add a model just because it's new</strong> — the bar is a <em>distinct architectural or training
+  contribution</em>. A "same recipe, bigger" model gets a line in the lineage, not a full module.</li>
+<li><strong>Do not remove the "Reproduction / verification notes"</strong> sections — they're the curriculum's
+  honesty mechanism.</li>
+<li><strong>Do not present benchmark numbers without attribution</strong> — always "the paper reports X" or
+  "self-reported", never bare "X%".</li>
+</ul>
+<h2 id="cadence-suggestion">Cadence suggestion</h2>
+<ul>
+<li><strong>Quarterly</strong> review: check each covered lab's HuggingFace + arXiv for new flagship papers;
+  add new modules/sections per the bar above.</li>
+<li><strong>On major releases</strong> (new DeepSeek/Qwen/GLM/Kimi/Gemini generation): update within 1–2 weeks,
+  following the step-by-step above.</li>
+<li><strong>Annually</strong>: re-verify all ArXiv IDs (papers get version-bumped), re-check that "lab-reported"
+  claims haven't gained paper backing (and update if so).</li>
+</ul>
+<h2 id="the-curriculums-integrity-contract">The curriculum's integrity contract</h2>
+<p>This curriculum is useful <em>only insofar as</em> its explanations are faithful to the papers. A
+reader trusts that "the paper states X" means the paper actually states X. Every inference, gap,
+or correction must be visible. <strong>When in doubt, under-claim and flag the gap.</strong> A module that
+says "the abstract does not specify this; read the PDF" is more valuable than one that guesses
+and is wrong.</p>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

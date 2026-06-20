@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 04-training-and-alignment/02-pretraining/README.md</span>
+<h1 id="pretraining-tokenization-data-and-the-objective">Pretraining — Tokenization, Data, and the Objective</h1>
+<blockquote>
+<p><strong>Module 4.2</strong> · Not a single paper, but the engineering decisions that determine whether a
+scaled model is actually good: <em>how you tokenize, what data you mix and in what order, and
+whether you augment the next-token objective</em> (MTP, already covered architecturally in 3.1).
+This module is the connective tissue between scaling laws (4.1) and the lab recipes in Phase 3.</p>
+</blockquote>
+<p>No single canonical paper — this module synthesizes from the technical reports of Llama, Qwen,
+DeepSeek, Chinchilla, and the tokenization/objective literature. Key references are cited inline.</p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>A base LLM is <code>next-token prediction on a curated token stream</code>. The three decisions that
+separate a good base model from a wasteful one:</p>
+<ol>
+<li><strong>Tokenization</strong> — BPE / SentencePiece with a vocabulary sized ~32k–256k. Choice of tokenizer
+   determines your effective data volume (compression ratio), multilingual fairness, and code
+   handling. Most 2024 flagships converge on ~128k–151k vocab Tiktoken-style BPE.</li>
+<li><strong>Data</strong> — the single biggest determinant of base-model quality. Mixing web text, books, code,
+   academic, and (increasingly) synthetic data; deduplication; quality filtering; and the
+   <em>ordering</em> (curriculum) all matter. Chinchilla (4.1) showed you need ~20 tokens/param;
+   Llama-3 (4.1) showed 200–1900 tokens/param of <em>good</em> data is even better.</li>
+<li><strong>Objective augmentation</strong> — plain CLM (1.3) is the default; <strong>MTP</strong> (3.1) adds multi-token
+   lookahead for richer signal; (historically) span corruption (1.4) and MLM (1.2) are
+   alternatives that lost. Most 2024+ flagships are CLM, optionally + MTP.</li>
+</ol>
+<h2 id="1-tokenization">1. Tokenization</h2>
+<h3 id="bpe-sentencepiece-the-standard">BPE / SentencePiece — the standard</h3>
+<p><strong>Byte-Pair Encoding (BPE)</strong>: start with bytes (or characters) as initial tokens; iteratively
+merge the most frequent adjacent pair into a new token, until the vocabulary reaches target size
+<code>V</code>. The result is a vocabulary where frequent sequences are single tokens and rare ones are
+broken into subwords/bytes.</p>
+<p><strong>SentencePiece</strong> (Google, 2018): implements BPE (or "Unigram") directly on raw text, treating
+whitespace as a normal character (so it works for languages without spaces, e.g. Chinese). The
+de-facto standard for multilingual LLMs.</p>
+<p><strong>Tiktoken</strong> (OpenAI): a fast BPE implementation used by GPT-3.5/4 and adopted (in variant form)
+by Llama-3, Qwen2, GLM-4. Pure BPE, byte-level.</p>
+<h3 id="why-it-matters">Why it matters</h3>
+<ul>
+<li><strong>Compression ratio</strong> determines <em>effective data volume</em>. A tokenizer that compresses English
+  at 4 chars/token gives you 2× more "tokens" per byte than one at 2 chars/token — directly
+  affecting your <code>D</code> in the scaling law (4.1) at fixed bytes.</li>
+<li><strong>Multilingual fairness</strong>: if the tokenizer compresses English well but Chinese poorly, the
+  Chinese data is "taxed" (more tokens per character → effectively less Chinese training per
+  byte). This is why Chinese-strong models (Qwen, GLM) have large, Chinese-optimized vocabularies
+  (Qwen2.5: 151k).</li>
+<li><strong>Code</strong>: code has long identifiers and rare symbols; a tokenizer that splits every identifier
+  into single chars wastes capacity. Code-aware tokenization (preserving common identifiers,
+  whitespace handling) materially helps code benchmarks.</li>
+<li><strong>Vocabulary size tradeoff</strong>: larger <code>V</code> → better compression but bigger embedding matrix
+  (<code>V × d_model</code> params, non-trivial at <code>V=128k, d=12288</code>). 128k is the 2024 sweet spot; very
+  large vocabs are mostly embedding-parameter overhead.</li>
+</ul>
+<h3 id="the-trend">The trend</h3>
+<table>
+<thead>
+<tr>
+<th>Era</th>
+<th>Vocab size</th>
+<th>Tokenizer</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-2 (2019)</td>
+<td>50k</td>
+<td>BPE</td>
+<td>byte-level</td>
+</tr>
+<tr>
+<td>Llama-2 (2023)</td>
+<td>32k</td>
+<td>SentencePiece BPE</td>
+<td></td>
+</tr>
+<tr>
+<td>Llama-3 (2024)</td>
+<td>128k</td>
+<td>Tiktoken BPE</td>
+<td>8× expansion for multilingual + code</td>
+</tr>
+<tr>
+<td>Qwen2.5 (2024)</td>
+<td>151k</td>
+<td>Tiktoken-like</td>
+<td>Chinese-optimized</td>
+</tr>
+<tr>
+<td>DeepSeek-V3 (2024)</td>
+<td>128k</td>
+<td>BPE</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The vocab growth from 32k → 128k+ between Llama-2 and Llama-3 is one of the bigger "boring but
+important" pretraining shifts — it materially improved multilingual and code quality.</p>
+<h2 id="2-data-the-real-determinant">2. Data — the real determinant</h2>
+<h3 id="the-components">The components</h3>
+<p>A modern pretraining mix (illustrative, from Llama/Qwen/DeepSeek reports):</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Typical share</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web text (CommonCrawl, filtered)</td>
+<td>50–70%</td>
+<td>breadth, volume</td>
+</tr>
+<tr>
+<td>Code (GitHub, filtered)</td>
+<td>10–30%</td>
+<td>reasoning, structure, tool use</td>
+</tr>
+<tr>
+<td>Books / long-form</td>
+<td>5–15%</td>
+<td>long-context, knowledge</td>
+</tr>
+<tr>
+<td>Academic / scientific</td>
+<td>1–5%</td>
+<td>technical knowledge</td>
+</tr>
+<tr>
+<td>Multilingual (non-English)</td>
+<td>10–30% (varies)</td>
+<td>language coverage</td>
+</tr>
+<tr>
+<td>Synthetic (2024+)</td>
+<td>growing</td>
+<td>high-quality reasoning/math, esp. for later training</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-pipeline-every-lab-does-some-version-of-this">The pipeline (every lab does some version of this)</h3>
+<ol>
+<li><strong>Deduplication</strong> (exact + fuzzy MinHash). Critical — duplicates inflate apparent data and
+   hurt generalization. Many "scaling laws break" results trace back to un-deduped data.</li>
+<li><strong>Quality filtering</strong> — heuristic (language ID, length, perplexity-under-a-small-model,
+   "is this coherent English"), and classifier-based (train a fast classifier on
+   high/low-quality examples, filter by score).</li>
+<li><strong>Safety / PII filtering</strong> — remove obvious PII, toxic content, etc. (imperfect; this is
+   where many base-model failures originate).</li>
+<li><strong>Mixing &amp; curriculum</strong> — the <em>proportions</em> matter (code-heavy mixes → better code;
+   multilingual-heavy → better multilingual), and often the <em>ordering</em> (start with more
+   general/educational data, phase in web data, finish with high-quality long-form). Llama and
+   DeepSeek both report staged curricula.</li>
+<li><strong>Upsampling key sources</strong> — e.g. Wikipedia, arXiv, high-quality code are often upsampled
+   relative to their natural web frequency.</li>
+</ol>
+<h3 id="the-chinchilla-overtraining-implication-link-to-41">The Chinchilla + overtraining implication (link to 4.1)</h3>
+<p>Chinchilla says ~20 tokens/param. But that assumes <em>each token is equally informative</em>. The
+2024 reality: <strong>data quality is the bottleneck, not data quantity.</strong> Getting 15T <em>high-quality</em>
+tokens (Llama-3) is much harder than getting 15T tokens of raw web; the filtering/dedup pipeline
+is where most of the engineering goes. And once you have it, overtraining small models on it
+(4.1) is the winning serve-cost strategy.</p>
+<h3 id="synthetic-data-the-2024-frontier">Synthetic data (the 2024+ frontier)</h3>
+<p>As human-text data is exhausted (the "data wall" argument), labs increasingly generate synthetic
+data — especially for <strong>code, math, and reasoning</strong> — using existing strong models, then filter
+it heavily and mix it in. DeepSeek-V3, Qwen2.5-Math, and NVIDIA's Nemotron-4 pipeline (3.4) all
+rely on substantial synthetic-data components. This is a return to the "self-improvement" idea,
+made practical by stronger generator models + rigorous filtering. (The risks — model collapse,
+generator-bias amplification — are active research; treat synthetic-data-heavy training as
+"powerful but needs care.")</p>
+<h2 id="3-the-objective">3. The objective</h2>
+<h3 id="clm-is-the-default">CLM is the default</h3>
+<p>By 2022 the field converged on plain <strong>causal language modeling</strong> (1.3): predict the next token,
+cross-entropy loss, done. The reasons (recap from 1.3):</p>
+<ul>
+<li>No train/inference mismatch (the objective <em>is</em> the deployment task).</li>
+<li>Infinite data (any text is automatically labeled).</li>
+<li>Scales cleanly.</li>
+</ul>
+<h3 id="mtp-as-the-augmentation-link-to-31">MTP as the augmentation (link to 3.1)</h3>
+<p><strong>Multi-Token Prediction</strong> (DeepSeek-V3, GLM-4.5) augments CLM by predicting <code>D+1</code> tokens ahead
+per position via cheap stacked heads. Benefits (recap from 3.1):</p>
+<ul>
+<li><code>D+1</code>× supervision signal per trunk forward → better data efficiency.</li>
+<li>Forces planful representations (the trunk must encode enough to predict 2+ ahead).</li>
+<li>Provides a built-in speculative-decoding draft head at inference.</li>
+</ul>
+<p>This is the one objective-augmentation that has actually shipped at flagship scale in 2024–2025.
+Whether it becomes universal or stays a DeepSeek/GLM choice is TBD.</p>
+<h3 id="what-lost">What lost</h3>
+<ul>
+<li><strong>MLM</strong> (BERT, 1.2): train/inference mismatch; not generative. Survives only for encoder
+  embedding models (NV-Embed, 3.4).</li>
+<li><strong>Span corruption</strong> (T5, 1.4): the sentinel-target format is artificial; CLM is simpler and
+  scales better. Survives in some translation / encoder-decoder niches.</li>
+<li><strong>Autoregressive blank filling</strong> (GLM-original, 3.6): legitimate third option, but GLM itself
+  abandoned it for CLM in the flagship — same lesson.</li>
+</ul>
+<p>The pattern: <em>the simplest generative objective that matches deployment wins</em>, and augmentations
+(MTP) are adopted only when they compose cleanly with CLM.</p>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>Data is the moat.</strong> Architectures are increasingly public (Phase 2 + 3); the differentiator
+  in 2024+ base-model quality is <em>the data pipeline</em>. This is why open labs (Llama, Qwen,
+  DeepSeek) invest heavily in documented data curation, and why their reports read like data
+  engineering papers.</li>
+<li><strong>The tokenizer is a quiet lever.</strong> The 32k→128k vocab move and Chinese/code-aware
+  tokenization are responsible for real, measurable quality gains that no architectural change
+  would have produced.</li>
+<li><strong>Synthetic data is the next frontier.</strong> Whether the "data wall" is real or not, the move to
+  synthetic-augmented pretraining (especially for reasoning/math) is the most consequential
+  pretraining shift of 2024–2025, and the one most likely to reshape the field in 2026+.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>Tokenizer compression ratios are directly measurable (encode a corpus, count tokens/byte) and
+  reproduce trivially. The multilingual-fairness claim reproduces by comparing per-language
+  tokens/char.</li>
+<li>Data-mix effects are well-documented in Llama/Qwen/DeepSeek reports but hard to <em>independently</em>
+  verify (you'd need to retrain). Treat reported mixes as recipes, not universal optima —
+  they're tuned to each lab's data pool.</li>
+<li>Synthetic-data contributions are often under-disclosed (labs don't publish exactly what they
+  generated); treat "trained on N% synthetic" claims as approximate.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The objective: <a href="../../01-foundations/04-gpt-family/README.html">GPT / CLM (1.3)</a>, <a href="../../01-foundations/03-bert/README.html">BERT / MLM (1.2)</a>,
+  <a href="../../01-foundations/05-t5/README.html">T5 / span corruption (1.4)</a>.</li>
+<li>The budget: <a href="../01-scaling-laws/README.html">Scaling laws (4.1)</a>.</li>
+<li>MTP in context: <a href="../../03-lab-architectures/02-deepseek/README.html">DeepSeek-V3 (3.1)</a>.</li>
+<li>Synthetic-data alignment: <a href="../../03-lab-architectures/03-nvidia/README.html">NVIDIA Nemotron-4 (3.4)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

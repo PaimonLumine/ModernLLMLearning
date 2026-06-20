@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>Normalization in Transformers: post-LN → pre-LN → RMSNorm → DeepNorm</title>
+  <desc>Four normalization layouts compared. Post-LN (original Transformer): norm after residual add, unstable at depth. Pre-LN: norm before sublayer, stable but weaker final representation. RMSNorm: drop the mean-centering, keep scaling. DeepNorm: post-LN variant with a downscaling constant alpha that stabilizes 1000-layer training.</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Normalization Layouts — the four that matter
+  </text>
+  <text x="500" y="48" text-anchor="middle" font-size="12" fill="#475569">
+    Each box = one Transformer sublayer wrap. "Sub" = attention or FFN.
+  </text>
+
+  <!-- ============ POST-LN (original 2017) ============ -->
+  <g transform="translate(30,80)">
+    <rect x="0" y="0" width="220" height="270" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="110" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">POST-LN</text>
+    <text x="110" y="42" text-anchor="middle" font-size="11" fill="#7c2d12">(Vaswani 2017, 1.1)</text>
+
+    <rect x="20" y="60" width="180" height="32" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="110" y="81" text-anchor="middle">x</text>
+
+    <rect x="20" y="105" width="180" height="32" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="110" y="126" text-anchor="middle">Sub(x)</text>
+
+    <circle cx="110" cy="160" r="9" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+    <text x="110" y="164" text-anchor="middle" font-size="10" font-weight="700">+</text>
+    <text x="135" y="164" font-size="11" fill="#475569">x + Sub(x)</text>
+
+    <rect x="20" y="190" width="180" height="32" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="110" y="211" text-anchor="middle">LayerNorm</text>
+
+    <text x="110" y="248" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">grad through residual is</text>
+    <text x="110" y="262" text-anchor="middle" font-size="11" fill="#b91c1c" font-style="italic">modulated by LN → unstable</text>
+  </g>
+
+  <!-- ============ PRE-LN (Xiong 2020) ============ -->
+  <g transform="translate(270,80)">
+    <rect x="0" y="0" width="220" height="270" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="110" y="24" text-anchor="middle" font-weight="700" fill="#1e3a8a">PRE-LN</text>
+    <text x="110" y="42" text-anchor="middle" font-size="11" fill="#1e3a8a">(Xiong 2020)</text>
+
+    <rect x="20" y="60" width="180" height="32" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="110" y="81" text-anchor="middle">x</text>
+
+    <rect x="20" y="105" width="180" height="32" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="110" y="126" text-anchor="middle">LayerNorm</text>
+
+    <rect x="20" y="150" width="180" height="32" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="110" y="171" text-anchor="middle">Sub(·)</text>
+
+    <circle cx="110" cy="215" r="9" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+    <text x="110" y="219" text-anchor="middle" font-size="10" font-weight="700">+</text>
+    <text x="135" y="219" font-size="11" fill="#475569">x + Sub(LN(x))</text>
+
+    <text x="110" y="252" text-anchor="middle" font-size="11" fill="#15803d" font-style="italic">residual is a clean</text>
+    <text x="110" y="266" text-anchor="middle" font-size="11" fill="#15803d" font-style="italic">identity → stable, deep</text>
+  </g>
+
+  <!-- ============ RMSNorm (Zhang 2019) ============ -->
+  <g transform="translate(510,80)">
+    <rect x="0" y="0" width="220" height="270" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="110" y="24" text-anchor="middle" font-weight="700" fill="#14532d">RMSNorm (pre-LN)</text>
+    <text x="110" y="42" text-anchor="middle" font-size="11" fill="#14532d">(Zhang 2019)</text>
+
+    <rect x="20" y="60" width="180" height="32" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="110" y="81" text-anchor="middle">x</text>
+
+    <rect x="20" y="105" width="180" height="32" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="110" y="126" text-anchor="middle">RMSNorm (no mean)</text>
+
+    <rect x="20" y="150" width="180" height="32" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="110" y="171" text-anchor="middle">Sub(·)</text>
+
+    <circle cx="110" cy="215" r="9" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+    <text x="110" y="219" text-anchor="middle" font-size="10" font-weight="700">+</text>
+
+    <text x="110" y="250" text-anchor="middle" font-size="11" fill="#15803d" font-style="italic">drops μ subtraction:</text>
+    <text x="110" y="264" text-anchor="middle" font-size="11" fill="#15803d" font-style="italic">faster, same quality</text>
+  </g>
+
+  <!-- ============ DeepNorm (Wang 2022) ============ -->
+  <g transform="translate(750,80)">
+    <rect x="0" y="0" width="220" height="270" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="110" y="24" text-anchor="middle" font-weight="700" fill="#4c1d95">DeepNorm</text>
+    <text x="110" y="42" text-anchor="middle" font-size="11" fill="#4c1d95">(Wang 2022)</text>
+
+    <rect x="20" y="60" width="180" height="32" rx="5" fill="#ddd6fe" stroke="#6d28d9"/>
+    <text x="110" y="81" text-anchor="middle">x  (scaled by α)</text>
+
+    <rect x="20" y="105" width="180" height="32" rx="5" fill="#ddd6fe" stroke="#6d28d9"/>
+    <text x="110" y="126" text-anchor="middle">Sub(·)  (init scaled by β)</text>
+
+    <circle cx="110" cy="160" r="9" fill="#fff" stroke="#1f2937" stroke-width="1.5"/>
+    <text x="110" y="164" text-anchor="middle" font-size="10" font-weight="700">+</text>
+    <text x="135" y="164" font-size="11" fill="#475569">α·x + Sub(x)</text>
+
+    <rect x="20" y="190" width="180" height="32" rx="5" fill="#ddd6fe" stroke="#6d28d9"/>
+    <text x="110" y="211" text-anchor="middle">LayerNorm (post)</text>
+
+    <text x="110" y="248" text-anchor="middle" font-size="11" fill="#6d28d9" font-style="italic">post-LN BUT α&gt;1 keeps</text>
+    <text x="110" y="262" text-anchor="middle" font-size="11" fill="#6d28d9" font-style="italic">residual dominant → 1000 layers</text>
+  </g>
+
+  <!-- equations strip -->
+  <g transform="translate(30,380)">
+    <rect x="0" y="0" width="940" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="14" y="24" font-weight="700" fill="#0f172a">Definitions</text>
+
+    <text x="14" y="50" font-size="12" fill="#334155">LayerNorm(x)  =  γ · (x − μ) / √(σ² + ε)  +  b        μ, σ² over the per-token feature dim</text>
+    <text x="14" y="74" font-size="12" fill="#334155">RMSNorm(x)   =  γ · x / √( mean(x²) + ε )             (no μ, no b → −7..9% faster, ~same loss)</text>
+    <text x="14" y="98" font-size="12" fill="#334155">DeepNorm:     y = LayerNorm( α·x + Sub(x) );   Sublayer weights init ~ N(0, β²),   α,β chosen so residual ≈ identity</text>
+  </g>
+
+  <!-- verdict strip -->
+  <g transform="translate(30,520)">
+    <rect x="0" y="0" width="940" height="120" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+    <text x="14" y="24" font-weight="700" fill="#9a3412">What modern LLMs actually use (2024–2026)</text>
+    <text x="14" y="50" font-size="12" fill="#334155">• Llama / Qwen / DeepSeek / GLM / MiniMax softmax layers  →  <tspan font-weight="700" fill="#0f172a">Pre-LN + RMSNorm</tspan> (the de-facto default)</text>
+    <text x="14" y="74" font-size="12" fill="#334155">• Original Transformer / BERT / early GPT  →  Post-LN + LayerNorm  (historical; do not use for deep models)</text>
+    <text x="14" y="98" font-size="12" fill="#334155">• DeepNet / some Microsoft 1000+ layer experiments  →  DeepNorm  (specialized for extreme depth; rare in flagship LLMs)</text>
+  </g>
+</svg>

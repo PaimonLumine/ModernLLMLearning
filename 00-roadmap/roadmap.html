@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>roadmap</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 00-roadmap/roadmap.md</span>
+<h1 id="the-roadmap-a-dependency-ordered-path-through-modern-llms">The Roadmap — A Dependency-Ordered Path Through Modern LLMs</h1>
+<p>This roadmap orders every paper in the curriculum so that <strong>each concept is taught only after the
+concepts it depends on</strong>. Read it as a directed graph: if you hit a term you don't recognize, jump
+to its source module (linked) and come back.</p>
+<p>The four phases are roughly: <strong>(1) learn the substrate → (2) learn the components modern models
+swap in → (3) see how each lab assembles them → (4) learn how the assembly is trained &amp; aligned.</strong></p>
+<p>A <code>⭐</code> marks the non-negotiable core; everything else is depth you can sample.</p>
+<hr />
+<h2 id="phase-1-foundations-the-substrate-every-paper-assumes-you-know">Phase 1 — Foundations (the substrate every paper assumes you know)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>Paper</th>
+<th>ArXiv</th>
+<th>Why it's here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0 ⭐</td>
+<td><a href="../01-foundations/02-transformer-anatomy/README.html">Transformer anatomy</a></td>
+<td><em>(our walkthrough)</em></td>
+<td>—</td>
+<td>The reference architecture. We define <em>encoder/decoder blocks, residual streams, attention head, KV cache, pre/post-LN</em> here so later modules can just say "the usual Transformer block" and mean something precise.</td>
+</tr>
+<tr>
+<td>1.1 ⭐</td>
+<td><a href="../01-foundations/01-attention-is-all-you-need/README.html">Attention Is All You Need</a></td>
+<td>Vaswani et al. 2017</td>
+<td><a href="https://arxiv.org/abs/1706.03762">1706.03762</a></td>
+<td>The seed. Scaled dot-product attention, multi-head attention, sinusoidal PE, the encoder–decoder Transformer.</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td><a href="../01-foundations/03-bert/README.html">BERT</a></td>
+<td>Devlin et al. 2018</td>
+<td><a href="https://arxiv.org/abs/1810.04805">1810.04805</a></td>
+<td>Establishes the <strong>encoder-only / bidirectional / MLM</strong> branch and the pretrain-then-finetune paradigm.</td>
+</tr>
+<tr>
+<td>1.3 ⭐</td>
+<td><a href="../01-foundations/04-gpt-family/README.html">GPT family</a></td>
+<td>Radford 2018/19; Brown et al. 2020</td>
+<td><a href="https://arxiv.org/abs/1801.1017">1801.1017</a>, <a href="https://arxiv.org/abs/2005.14165">2005.14165</a></td>
+<td>Establishes the <strong>decoder-only / autoregressive / next-token</strong> branch that <em>every</em> modern LLM descends from. GPT-3 introduces in-context learning &amp; few-shot prompting.</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td><a href="../01-foundations/05-t5/README.html">T5</a></td>
+<td>Raffel et al. 2019</td>
+<td><a href="https://arxiv.org/abs/1910.10683">1910.10683</a></td>
+<td>The <strong>encoder–decoder / text-to-text</strong> framing — still relevant for understanding some MoE designs and Google's lineage.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Checkpoint after Phase 1:</strong> you should be able to draw a decoder-only Transformer block from
+memory and explain <em>why autoregressive decoding needs a KV cache</em>.</p>
+</blockquote>
+<hr />
+<h2 id="phase-2-architecture-innovations-the-component-menu">Phase 2 — Architecture Innovations (the component menu)</h2>
+<p>These are the building blocks. Modern flagship models are best understood as <strong>a decoder-only
+Transformer where each default component has been swapped for one of these</strong>. Modules are ordered
+so that prerequisites come first.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>Paper(s)</th>
+<th>ArXiv</th>
+<th>Prereq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1 ⭐</td>
+<td><a href="../02-architecture-innovations/02-normalization/README.html">Normalization</a></td>
+<td>LayerNorm (Ba 2016); Pre-LN (Xiong 2020); RMSNorm (Zhang 2019); DeepNorm (Wang 2022)</td>
+<td><a href="https://arxiv.org/abs/1607.06450">1607.06450</a>, <a href="https://arxiv.org/abs/2002.04745">2002.04745</a>, <a href="https://arxiv.org/abs/1910.07467">1910.07467</a>, <a href="https://arxiv.org/abs/2203.00555">2203.00555</a></td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>2.2 ⭐</td>
+<td><a href="../02-architecture-innovations/04-activation-functions/README.html">Activation functions</a></td>
+<td>GLU Variants (Shazeer 2020)</td>
+<td><a href="https://arxiv.org/abs/2002.05202">2002.05202</a></td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>2.3 ⭐</td>
+<td><a href="../02-architecture-innovations/01-positional-encoding/README.html">Positional encoding</a></td>
+<td>RoPE (Su et al. 2021); ALiBi (Press et al. 2021)</td>
+<td><a href="https://arxiv.org/abs/2104.09864">2104.09864</a>, <a href="https://arxiv.org/abs/2108.12409">2108.12409</a></td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>2.4 ⭐</td>
+<td><a href="../02-architecture-innovations/03-attention-efficiency/README.html">Attention efficiency</a></td>
+<td>FlashAttention (Dao 2022); FlashAttention-2 (2023); MQA (Shazeer 2019); GQA (Ainslie 2023)</td>
+<td><a href="https://arxiv.org/abs/2205.14135">2205.14135</a>, <a href="https://arxiv.org/abs/2307.08691">2307.08691</a>, <a href="https://arxiv.org/abs/1911.02150">1911.02150</a>, <a href="https://arxiv.org/abs/2305.13245">2305.13245</a></td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>2.5 ⭐</td>
+<td><a href="../02-architecture-innovations/05-mixture-of-experts/README.html">Mixture of Experts</a></td>
+<td>Sparse MoE (Shazeer 2017); GShard (2020); Switch Transformer (2021)</td>
+<td><a href="https://arxiv.org/abs/1701.06538">1701.06538</a>, <a href="https://arxiv.org/abs/2006.16668">2006.16668</a>, <a href="https://arxiv.org/abs/2101.03961">2101.03961</a></td>
+<td>1.0, 2.1</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td><a href="../02-architecture-innovations/06-alternative-architectures/README.html">Alternative architectures</a></td>
+<td>Mamba (Gu &amp; Dao 2023); linear attention</td>
+<td><a href="https://arxiv.org/abs/2312.00752">2312.00752</a></td>
+<td>1.1, 2.4</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Checkpoint after Phase 2:</strong> given a 2025 model card that says "decoder-only, RMSNorm,
+SwiGLU, RoPE, GQA, grouped-query + shared expert MoE, MTP head" you should know exactly which
+module each term comes from and what it buys you.</p>
+</blockquote>
+<hr />
+<h2 id="phase-3-lab-architectures-the-assembly">Phase 3 — Lab Architectures (the assembly)</h2>
+<p>Now we watch each lab <em>assemble</em> the Phase-2 components into a flagship. Read the labs in this
+order: DeepSeek first (it introduced the most-copied 2024 trick — MLA), then the rest.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>Headline paper(s)</th>
+<th>ArXiv</th>
+<th>Key innovation to learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1 ⭐</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.html">DeepSeek</a></td>
+<td>V2 (2024), V3 (2024), R1 (2025), V3.2 (2025), V4 (2026)</td>
+<td><a href="https://arxiv.org/abs/2405.04434">2405.04434</a>, <a href="https://arxiv.org/abs/2412.19437">2412.19437</a>, <a href="https://arxiv.org/abs/2501.12948">2501.12948</a>, <a href="https://arxiv.org/abs/2512.02556">2512.02556</a>, <a href="https://arxiv.org/abs/2606.19348">2606.19348</a></td>
+<td><strong>MLA</strong> (low-rank KV compression) — the biggest attention redesign since GQA; auxiliary-loss-free MoE load balancing; <strong>multi-token prediction (MTP)</strong>; GRPO for reasoning RL; <strong>DSA</strong> (sparse attention, V3.2) + scaled RL to GPT-5 level; <strong>V4</strong> hybrid CSA+HCA attention + mHC + Muon optimizer, 1M context at 10% of V3.2 KV cache.</td>
+</tr>
+<tr>
+<td>3.2 ⭐</td>
+<td><a href="../03-lab-architectures/01-google/README.html">Google</a></td>
+<td>PaLM (2022); Chinchilla (2022); Gemini (2023)</td>
+<td><a href="https://arxiv.org/abs/2204.02311">2204.02311</a>, <a href="https://arxiv.org/abs/2203.15556">2203.15556</a>, <a href="https://arxiv.org/abs/2312.11805">2312.11805</a></td>
+<td>Chinchilla scaling law (compute-optimal training); PaLM's parallel computation in the FFN; Gemini's native multimodality &amp; long context.</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td><a href="../03-lab-architectures/04-qwen/README.html">Qwen</a></td>
+<td>Qwen, Qwen2, Qwen2.5, Qwen3</td>
+<td><a href="https://arxiv.org/abs/2309.16609">2309.16609</a>, <a href="https://arxiv.org/abs/2407.10671">2407.10671</a>, <a href="https://arxiv.org/abs/2505.09388">2505.09388</a></td>
+<td>Clean decoder-only recipe; dense + MoE variants; SwiGLU+RMSNorm+RoPE+GQA stack; long-context via YaRN; <strong>Qwen3's unified thinking/non-thinking mode + thinking budget</strong>.</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td><a href="../03-lab-architectures/03-nvidia/README.html">NVIDIA</a></td>
+<td>Nemotron-4 340B (2024); Nemotron-H (2025); Llama-Nemotron (2025); NV-Embed (2024)</td>
+<td><a href="https://arxiv.org/abs/2406.11704">2406.11704</a>, <a href="https://arxiv.org/abs/2504.03624">2504.03624</a>, <a href="https://arxiv.org/abs/2505.00949">2505.00949</a>, <a href="https://arxiv.org/abs/2405.17428">2405.17428</a></td>
+<td>System-level data curation (SFT/Reward model/AI feedback); <strong>Nemotron-H</strong> Mamba-Transformer hybrid + depth-up-scaling; efficient-reasoning distillation.</td>
+</tr>
+<tr>
+<td>3.5 ⭐</td>
+<td><a href="../03-lab-architectures/05-minimax/README.html">MiniMax</a></td>
+<td>MiniMax-01 (2025), MiniMax-M3 (2026)</td>
+<td><a href="https://arxiv.org/abs/2501.08313">2501.08313</a>, <a href="https://arxiv.org/abs/2606.13392">2606.13392</a></td>
+<td><strong>MiniMax-01</strong>: Lightning Attention (linear-attention) hybrid — the first production-scale linear-attention LLM. <strong>MiniMax-M3</strong>: pivots to <strong>MSA</strong> (MiniMax Sparse Attention) — blockwise sparse softmax with an Index Branch selecting top-k KV blocks per GQA group; 28.4× compute reduction at 1M context.</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td><a href="../03-lab-architectures/06-glm/README.html">GLM</a></td>
+<td>ChatGLM, GLM-4, GLM-4.5, GLM-5</td>
+<td><a href="https://arxiv.org/abs/2406.12793">2406.12793</a>, <a href="https://arxiv.org/abs/2508.06471">2508.06471</a>, <a href="https://arxiv.org/abs/2602.15763">2602.15763</a></td>
+<td>Autoregressive blank-filling objective; GLM-4.5's MoE + hybrid reasoning (thinking/direct) + RL post-training — the ARC convergence. <strong>GLM-5 adopts DSA</strong> (from DeepSeek-V3.2) + asynchronous RL infrastructure + agent RL algorithms. <em>(No GLM-5.2 paper exists on arXiv as of June 2026 — documented in module 3.6.)</em></td>
+</tr>
+<tr>
+<td>3.7 ⭐</td>
+<td><a href="../03-lab-architectures/07-moonshot/README.html">Moonshot / Kimi</a></td>
+<td>Kimi K1.5, K2, Kimi Linear, K2.5</td>
+<td><a href="https://arxiv.org/abs/2501.12599">2501.12599</a>, <a href="https://arxiv.org/abs/2507.20534">2507.20534</a>, <a href="https://arxiv.org/abs/2510.26692">2510.26692</a>, <a href="https://arxiv.org/abs/2602.02276">2602.02276</a></td>
+<td><strong>K1.5</strong> minimalist RL for reasoning (concurrent with R1); <strong>K2</strong> MuonClip/QK-clip optimizer + agentic RL; <strong>Kimi Linear</strong> KDA linear attention (claims to <em>outperform</em> full attention) hybridized with MLA; <strong>K2.5</strong> joint text-vision + Agent Swarm.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>New in this revision:</strong> Moonshot/Kimi (module 3.7) added. DeepSeek-V3.2 (★DSA), Qwen3
+(★unified thinking mode), and GLM-4.5 (★hybrid reasoning, paper-verified) sections added to
+their respective modules. See <a href="./lab-evolution-paths.html"><code>lab-evolution-paths.md</code></a> for the
+cross-lab lineage map with innovations marked, and <a href="../assets/interactive-graph.html"><code>../assets/interactive-graph.html</code></a>
+for the interactive knowledge graph.</p>
+<p><strong>Checkpoint after Phase 3:</strong> you should be able to fill a comparison table (architecture,
+attention, PE, norm, activation, MoE strategy, context length, training objective, reasoning
+mode) across all seven labs and spot the convergences: <strong>hybrid attention</strong> (MiniMax/NVIDIA/
+Kimi/GLM), <strong>unified thinking-mode</strong> (Qwen/NVIDIA/GLM), <strong>agentic-RL post-training</strong>
+(DeepSeek-V3.2/Kimi/GLM), <strong>MoE flagships</strong> (all).</p>
+</blockquote>
+<hr />
+<h2 id="phase-4-training-alignment-how-the-assembly-is-made">Phase 4 — Training &amp; Alignment (how the assembly is made)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>Paper(s)</th>
+<th>ArXiv</th>
+<th>Prereq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1 ⭐</td>
+<td><a href="../04-training-and-alignment/01-scaling-laws/README.html">Scaling laws</a></td>
+<td>Kaplan (2020); Chinchilla (2022)</td>
+<td><a href="https://arxiv.org/abs/2001.08361">2001.08361</a>, <a href="https://arxiv.org/abs/2203.15556">2203.15556</a></td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td><a href="../04-training-and-alignment/02-pretraining/README.html">Pretraining</a></td>
+<td>tokenization (BPE/SentencePiece), data mixing, curricula, MTP</td>
+<td>various</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>4.3 ⭐</td>
+<td><a href="../04-training-and-alignment/03-alignment/README.html">Alignment</a></td>
+<td>InstructGPT/RLHF (2022); Constitutional AI (2022); DPO (2023); RLAIF</td>
+<td><a href="https://arxiv.org/abs/2203.02155">2203.02155</a>, <a href="https://arxiv.org/abs/2212.08073">2212.08073</a>, <a href="https://arxiv.org/abs/2305.18290">2305.18290</a></td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>4.4 ⭐</td>
+<td><a href="../04-training-and-alignment/04-reasoning/README.html">Reasoning</a></td>
+<td>Chain-of-Thought (2022); Self-Consistency; DeepSeek-R1 (2025)</td>
+<td><a href="https://arxiv.org/abs/2201.11903">2201.11903</a>, <a href="https://arxiv.org/abs/2501.12948">2501.12948</a></td>
+<td>4.3, 3.1</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Checkpoint after Phase 4:</strong> explain why Chinchilla's "20 tokens per parameter" rule was
+<em>abandoned</em> by 2024, what DPO replaces in RLHF, and how R1 turns a base model into a reasoner
+<em>without</em> a human-labeled CoT corpus.</p>
+</blockquote>
+<hr />
+<h2 id="phase-5-inference-serving-how-models-become-services">Phase 5 — Inference &amp; Serving (how models become services)</h2>
+<p>The models built in Phases 1–4 are just weights until they're served. This phase covers the
+serving stack that turns them into high-throughput, low-latency services. Phase 2 reduces the
+KV-cache <em>size</em> (GQA, MLA, MSA); Phase 5 reduces the <em>cost of using it</em>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>Paper(s)</th>
+<th>ArXiv</th>
+<th>Bottleneck attacked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1 ⭐</td>
+<td><a href="../05-inference-and-serving/01-vllm-pagedattention/README.html">vLLM / PagedAttention</a></td>
+<td>Kwon et al. 2023</td>
+<td><a href="https://arxiv.org/abs/2309.06180">2309.06180</a></td>
+<td>KV-cache memory waste (fragmentation) → OS-paging analogy, 2–4× throughput</td>
+</tr>
+<tr>
+<td>5.2 ⭐</td>
+<td><a href="../05-inference-and-serving/02-sglang-radixattention/README.html">SGLang / RadixAttention</a></td>
+<td>Zheng et al. 2023</td>
+<td><a href="https://arxiv.org/abs/2312.07104">2312.07104</a></td>
+<td>Redundant prefix recomputation → KV cache as shared radix tree, up to 6.4× throughput</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td><a href="../05-inference-and-serving/03-scheduling-chunked-prefill/README.html">Scheduling: chunked prefill &amp; disaggregation</a></td>
+<td>SARATHI (Agrawal 2023), DistServe (Zhong 2024)</td>
+<td><a href="https://arxiv.org/abs/2308.16369">2308.16369</a>, <a href="https://arxiv.org/abs/2401.09670">2401.09670</a></td>
+<td>Compute underutilization (decode is memory-bound) → piggyback decodes on prefill, or disaggregate phases</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td><a href="../05-inference-and-serving/04-speculative-decoding/README.html">Speculative decoding</a></td>
+<td>Medusa (Cai 2024), EAGLE (Li 2024)</td>
+<td><a href="https://arxiv.org/abs/2401.10774">2401.10774</a>, <a href="https://arxiv.org/abs/2401.15077">2401.15077</a></td>
+<td>Sequential latency (1 token/pass) → predict k tokens, verify in one pass, 2.2–3.6× speedup</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td><a href="../05-inference-and-serving/05-attention-kernels/README.html">Attention kernels for serving</a></td>
+<td>FlashInfer (Ye 2025)</td>
+<td><a href="https://arxiv.org/abs/2501.01005">2501.01005</a></td>
+<td>Kernel can't handle paged/sparse/dynamic KV → JIT-compiled composable block-sparse kernels</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Checkpoint after Phase 5:</strong> explain the four serving bottlenecks (memory waste, compute
+underutilization, redundant computation, sequential latency) and which technique fixes each;
+describe how vLLM and SGLang compose PagedAttention + scheduling + RadixAttention + FlashInfer
+into a serving stack; and connect MTP (3.1) to speculative decoding (5.4) as the
+architecture→serving link.</p>
+</blockquote>
+<h3 id="the-frameworks-which-techniques-each-composes">The frameworks (which techniques each composes)</h3>
+<table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Key techniques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vLLM</strong></td>
+<td>PagedAttention + continuous batching + chunked prefill + FlashAttention/FlashInfer</td>
+</tr>
+<tr>
+<td><strong>SGLang</strong></td>
+<td>RadixAttention + frontend DSL + chunked prefill + FlashInfer</td>
+</tr>
+<tr>
+<td><strong>TensorRT-LLM</strong> (NVIDIA)</td>
+<td>fused kernels + in-flight batching + FP8/INT4 quantization (no single paper)</td>
+</tr>
+<tr>
+<td><strong>TGI</strong> (HuggingFace)</td>
+<td>continuous batching + FlashAttention</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="suggested-4-week-pace">Suggested 4-week pace</h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Modules</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.0–1.3, 2.1–2.2</td>
+<td>Can draw &amp; annotate a modern Transformer block</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.3–2.6</td>
+<td>Can justify every default-component swap (RoPE/RMSNorm/SwiGLU/GQA/MoE)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.1–3.6</td>
+<td>Can fill the six-lab comparison table from memory</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4.1–4.4</td>
+<td>Can describe the full train→align→reason pipeline end to end</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glossary-index">Glossary &amp; index</h2>
+<p>Cross-cutting terms (MLA, MTP, GRPO, YaRN, MQA/GQA, etc.) are defined in place at first use and
+collected in <a href="../assets/glossary.html"><code>assets/glossary.md</code></a>. Diagrams are collected in
+<a href="../assets/svg/"><code>assets/svg/</code></a>.</p>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

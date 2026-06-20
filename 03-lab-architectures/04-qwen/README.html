@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 03-lab-architectures/04-qwen/README.md</span>
+<h1 id="qwen-qwen-qwen2-qwen25-qwen3-dense-moe">Qwen — Qwen, Qwen2, Qwen2.5, Qwen3 (dense + MoE)</h1>
+<blockquote>
+<p><strong>Module 3.3</strong> · Alibaba's Qwen family. Qwen3's contribution is a <strong>unified thinking/non-thinking
+mode</strong> (one model serves both chat and reasoning) plus a <strong>thinking-budget mechanism</strong> — a
+clean answer to the "do I emit a long reasoning trace or answer directly?" question that
+Llama-Nemotron (3.4) and GLM-4.5 (3.6) also tackle.</p>
+</blockquote>
+<p><strong>Papers (local in <code>./papers/</code>):</strong>
+- Bai, Jin, Shi, … — <em>Qwen Technical Report</em>, 2023. ArXiv
+  <a href="https://arxiv.org/abs/2309.16609">2309.16609</a>
+- Yang, An, Pan, … — <em>Qwen2 Technical Report</em>, 2024. ArXiv
+  <a href="https://arxiv.org/abs/2407.10671">2407.10671</a>
+- Yang et al. — <em>Qwen3 Technical Report</em>, 2025. ArXiv
+  <a href="https://arxiv.org/abs/2505.09388">2505.09388</a></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>Qwen is Alibaba's decoder-only LLM family. Its architectural significance is <strong>not a single
+novel component</strong> (it uses the off-the-shelf Phase-2 stack) but the demonstration that this
+stack, trained carefully on a large multilingual + code + math corpus and aligned well, produces
+frontier-competitive open models in both dense (0.5B–72B) and MoE (Qwen2.5-MoE, A14B) variants,
+with long context (up to 1M in Qwen2.5). If you want to know what "the default modern recipe"
+looks like absent a lab-specific twist, Qwen is it.</p>
+<h2 id="the-problem-before-what-it-accomplished">The problem before / what it accomplished</h2>
+<p>By mid-2023 the open-weights frontier was Llama-2 (dense, 7B/13B/70B, 4k context, GQA). Qwen-1
+(Sept 2023) shipped a competitive dense family (1.8B–72B) with notably <strong>better multilingual</strong>
+(especially Chinese) and <strong>code/math</strong> performance, and longer context. Qwen2 (July 2024)
+consolidated the recipe: GQA across all sizes, YaRN-extended context, a clean MoE variant
+(Qwen2-57B-A14B), and a Mixture-of-Roles alignment approach. Qwen2.5 (late 2024) pushed context
+to 128k (and 1M experimentally) and added a much larger MoE (Qwen2.5-MoE, 232B/A22B).</p>
+<h2 id="how-it-works-the-stack">How it works — the stack</h2>
+<p>Qwen2's per-layer block is <em>exactly</em> the Phase-2 default assembled:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Choice</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shape</td>
+<td>decoder-only, CLM</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>Norm</td>
+<td>RMSNorm, pre-LN</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>Activation</td>
+<td>SwiGLU, <code>d_ff ≈ 2.67·d</code></td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>PE</td>
+<td>RoPE</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>Attention</td>
+<td>GQA (<code>n_kv_heads &lt; n_heads</code>)</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>Attention kernel</td>
+<td>FlashAttention-2</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>FFN (dense variant)</td>
+<td>single SwiGLU FFN</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>FFN (MoE variant)</td>
+<td>fine-grained + shared-expert MoE (cf. DeepSeekMoE, 2.5)</td>
+<td>2.5</td>
+</tr>
+</tbody>
+</table>
+<p>This is the point: Qwen is the reference implementation of "everything from Phase 2, no more, no
+less." The interesting Qwen-specific choices are at the <em>training</em> and <em>data</em> level:</p>
+<ul>
+<li><strong>Multilingual + code-heavy pretraining</strong>: Qwen is notably strong on Chinese and on
+  code-benchmarks because the pretraining mix is heavily weighted toward both.</li>
+<li><strong>YaRN long-context extension</strong> (2.3): trained at 4k–32k, extended to 128k (1M experimentally in
+  Qwen2.5) via RoPE-frequency interpolation + a small long-context fine-tune.</li>
+<li><strong>MoE in Qwen2.5-MoE</strong> follows the DeepSeekMoE pattern (2.5): fine-grained routed experts +
+  shared expert, top-k routing. This is the post-DeepSeek consensus MoE design.</li>
+<li><strong>Alignment</strong>: Qwen uses a multi-stage SFT + RLHF + DPO (4.3) pipeline with emphasis on
+  multilingual instruction following and tool use (Qwen-Agent).</li>
+</ul>
+<h2 id="architecture-diff-vs-llama-23">Architecture diff vs. Llama-2/3</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Llama-2</th>
+<th>Llama-3</th>
+<th><strong>Qwen2 / 2.5</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Norm</td>
+<td>RMSNorm, pre-LN</td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Activation</td>
+<td>SwiGLU</td>
+<td>SwiGLU</td>
+<td>SwiGLU</td>
+</tr>
+<tr>
+<td>PE</td>
+<td>RoPE</td>
+<td>RoPE</td>
+<td>RoPE</td>
+</tr>
+<tr>
+<td>Attention</td>
+<td>GQA (70B)</td>
+<td>GQA (all)</td>
+<td>GQA (all)</td>
+</tr>
+<tr>
+<td>Context (train)</td>
+<td>4k</td>
+<td>8k</td>
+<td>32k (Qwen2.5)</td>
+</tr>
+<tr>
+<td>Context (extended)</td>
+<td>—</td>
+<td>YaRN → 128k (3.1)</td>
+<td>YaRN → 128k–1M</td>
+</tr>
+<tr>
+<td>MoE variant</td>
+<td>—</td>
+<td>—</td>
+<td>Qwen2.5-MoE (shared+fine-grained)</td>
+</tr>
+<tr>
+<td>Tokenizer</td>
+<td>BPE (32k)</td>
+<td>Tiktoken (128k)</td>
+<td>Tiktoken-like (151k)</td>
+</tr>
+</tbody>
+</table>
+<p>The Qwen vs. Llama differences are mostly <em>data, tokenizer, and context</em>, not novel
+architecture — which is itself the lesson: by 2024 the architectural stack had converged, and
+differentiation moved to data, scale, and alignment.</p>
+<hr />
+<h2 id="qwen3-unified-thinking-mode-thinking-budget">Qwen3 — unified thinking mode + thinking budget</h2>
+<blockquote>
+<p>Source: abstract of <a href="https://arxiv.org/abs/2505.09388">2505.09388</a> (read in full before
+writing).</p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-abstract">What it accomplished (per the abstract)</h3>
+<ul>
+<li>The Qwen3 series spans "models of both dense and Mixture-of-Expert (MoE) architectures, with
+  parameter scales ranging from 0.6 to 235 billion."</li>
+<li>The headline contribution: "the integration of <strong>thinking mode</strong> (for complex, multi-step
+  reasoning) and <strong>non-thinking mode</strong> (for rapid, context-driven responses) into a unified
+  framework." The abstract states this "eliminates the need to switch between different models —
+  such as chat-optimized models (e.g. GPT-4o) and dedicated reasoning models (e.g. QwQ-32B) — and
+  enables dynamic mode switching based on user queries or chat templates." One model serves both
+  regimes; no separate reasoning model needed.</li>
+<li>A <strong>"thinking budget mechanism"</strong>: "allowing users to allocate computational resources
+  adaptively during inference, thereby balancing latency and performance based on task
+  complexity." So the user (or the model itself) can dial how much reasoning compute to spend
+  per query.</li>
+<li><strong>Strong-small-model distillation</strong>: "by leveraging the knowledge from the flagship models, we
+  significantly reduce the computational resources required to build smaller-scale models, while
+  ensuring their highly competitive performance." (This is the R1-distillation pattern, 4.4,
+  applied at the family level.)</li>
+<li><strong>Multilingual expansion</strong>: from 29 (Qwen2.5) to <strong>119 languages and dialects</strong>.</li>
+<li>All models released under Apache 2.0.</li>
+</ul>
+<h3 id="how-it-works-per-the-abstract">How it works (per the abstract)</h3>
+<p>The architectural details are not given in the abstract (it does not specify attention variant,
+MoE routing, etc.); the abstract's emphasis is on the <em>training/inference regime</em> rather than
+the block-level architecture. What is stated:</p>
+<ul>
+<li>The thinking/non-thinking modes are "integrated... into a unified framework" and switched "based
+  on user queries or chat templates" — i.e. mode selection is a prompt/template-level control,
+  not a separate model. This is the same idea as Llama-Nemotron's reasoning toggle (3.4), but
+  Qwen3 frames it as a <em>unified</em> design from the start rather than a post-hoc mode.</li>
+<li>The <strong>thinking budget</strong> is an inference-time compute allocation — directly addressing the
+  efficiency-of-reasoning problem (cf. 4.4: long reasoning traces are expensive; not every query
+  needs them).</li>
+<li>The "knowledge from flagship models" → smaller models pipeline is distillation (cf. R1-Distill,
+  4.4), explicitly cited as how Qwen3 keeps small-model training cheap.</li>
+</ul>
+<p><em>(The abstract is silent on the exact attention/MoE internals of Qwen3; this module does not
+speculate. The Qwen2 stack described earlier in this module is the reasonable prior; consult the
+PDF for the Qwen3-specific architecture deltas.)</em></p>
+<h3 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h3>
+<p>Qwen3 is Qwen's entry in the 2025 <strong>"one model, two modes"</strong> theme — the response to the
+realization that maintaining separate chat models (fast) and reasoning models (slow, R1-style)
+is wasteful. The same problem is addressed by:</p>
+<ul>
+<li><strong>Llama-Nemotron</strong> (3.4): reasoning-mode toggle via system prompt.</li>
+<li><strong>GLM-4.5</strong> (3.6): "hybrid reasoning method that supports both thinking and direct response
+  modes" (per its abstract).</li>
+<li><strong>Qwen3</strong> (here): unified thinking/non-thinking + thinking budget.</li>
+</ul>
+<p>Three independent labs converging on "one model, switchable reasoning depth, controllable
+budget" is strong evidence this is the 2025 default reasoning-serving pattern. Qwen3's
+<em>thinking-budget mechanism</em> is the most explicit "make the cost controllable" formulation.</p>
+<h3 id="architecture-diff-qwen2-qwen3-per-the-abstracts">Architecture diff (Qwen2 → Qwen3, per the abstracts)</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Qwen2 / 2.5</th>
+<th><strong>Qwen3</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modes</td>
+<td>chat only (reasoning via separate QwQ-32B)</td>
+<td><strong>unified thinking + non-thinking, switchable</strong></td>
+</tr>
+<tr>
+<td>Inference compute control</td>
+<td>none</td>
+<td><strong>thinking budget mechanism</strong></td>
+</tr>
+<tr>
+<td>Small-model creation</td>
+<td>from-scratch training</td>
+<td><strong>distillation from flagship</strong></td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>29</td>
+<td><strong>119</strong></td>
+</tr>
+<tr>
+<td>Sizes</td>
+<td>dense + MoE</td>
+<td>dense + MoE, <strong>0.6B–235B</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>The reference "default stack" model.</strong> Qwen is the cleanest exemplar of
+  RMSNorm+SwiGLU+RoPE+GQA(+MoE) — useful as a baseline when reading more exotic designs (DeepSeek,
+  MiniMax, Nemotron-H).</li>
+<li><strong>Multilingual open frontier.</strong> Qwen's Chinese (and broadly non-English) capability set a bar
+  that pushed every open lab to take multilingual data seriously.</li>
+<li><strong>MoE + dense from one recipe.</strong> Qwen2.5 ships both dense (0.5B–72B) and MoE (232B/A22B) from
+  the same stack, confirming the Phase-2 thesis that MoE is "the FFN swapped for the 2.5 recipe"
+  with everything else unchanged.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>Qwen-1/Qwen2/Qwen2.5 are <strong>open weights</strong>, so capabilities are directly verifiable. The
+  architectural details in the technical reports match the released configs.</li>
+<li>The Qwen2.5 1M-context claim is <em>experimental</em>; the production long-context is 128k. Treat the
+  1M number as "lab demo" until you test it on your own needle-in-haystack workload.</li>
+</ul>
+<h2 id="figures">Figures</h2>
+<ul>
+<li>(No Qwen-specific diagram — it uses the standard block from
+  <a href="../../assets/svg/transformer-block-anatomy.svg">transformer-block-anatomy.svg</a> and the MoE
+  diagram from <a href="../../assets/svg/mixture-of-experts.svg">mixture-of-experts.svg</a>.)</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The stack Qwen assembles: <a href="../../02-architecture-innovations/">Phase 2</a> modules.</li>
+<li>The MoE recipe Qwen2.5 uses: <a href="../../02-architecture-innovations/05-mixture-of-experts/README.html">MoE (2.5)</a>,
+  <a href="../02-deepseek/README.html">DeepSeek (3.1)</a>.</li>
+<li>The long-context extension: <a href="../../02-architecture-innovations/01-positional-encoding/README.html">RoPE/YaRN (2.3)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

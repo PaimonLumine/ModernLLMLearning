@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>Alignment: RLHF (InstructGPT) vs Constitutional AI vs DPO</title>
+  <desc>Three post-training alignment recipes. RLHF/InstructGPT: SFT, then train a reward model on human preferences, then PPO against the reward. Constitutional AI: replace human labels with AI feedback (a model critiques/redrafts against a constitution). DPO: derive the optimal policy analytically from the preference data, skip the reward model and RL entirely — just a classification loss on preferences.</desc>
+
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Alignment — turning a base LM into a helpful, safe assistant
+  </text>
+  <text x="500" y="48" text-anchor="middle" font-size="12" fill="#475569">
+    Base model (1.3) predicts next token on any text. Alignment makes it follow instructions, refuse harm, and be useful.
+  </text>
+
+  <!-- RLHF -->
+  <g transform="translate(30,80)">
+    <rect x="0" y="0" width="300" height="500" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">RLHF (InstructGPT, 2022)</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#7c2d12">Ouyang et al.</text>
+
+    <text x="150" y="68" text-anchor="middle" font-size="11" fill="#475569">3 stages:</text>
+
+    <rect x="20" y="80" width="260" height="50" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="150" y="100" text-anchor="middle" font-weight="700">1. SFT</text>
+    <text x="150" y="118" text-anchor="middle" font-size="11">fine-tune on human-written demonstrations</text>
+
+    <rect x="20" y="145" width="260" height="60" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="150" y="165" text-anchor="middle" font-weight="700">2. Reward Model</text>
+    <text x="150" y="183" text-anchor="middle" font-size="11">humans rank K responses to a prompt;</text>
+    <text x="150" y="199" text-anchor="middle" font-size="11">train RM to predict human preference</text>
+
+    <rect x="20" y="220" width="260" height="70" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="150" y="240" text-anchor="middle" font-weight="700">3. PPO (RL)</text>
+    <text x="150" y="258" text-anchor="middle" font-size="11">policy = SFT model;</text>
+    <text x="150" y="274" text-anchor="middle" font-size="11">reward = RM(prompt, response)</text>
+    <text x="150" y="290" text-anchor="middle" font-size="11">− KL penalty to SFT (stay close)</text>
+
+    <text x="20" y="316" font-size="11" fill="#475569">Strengths:</text>
+    <text x="30" y="334" font-size="11" fill="#334155">• Produces genuinely useful assistants</text>
+    <text x="30" y="352" font-size="11" fill="#334155">• The recipe that made ChatGPT</text>
+
+    <text x="20" y="378" font-size="11" fill="#b91c1c">Weaknesses:</text>
+    <text x="30" y="396" font-size="11" fill="#b91c1c">• Needs lots of human labels</text>
+    <text x="30" y="414" font-size="11" fill="#b91c1c">• PPO is unstable &amp; expensive</text>
+    <text x="30" y="432" font-size="11" fill="#b91c1c">• Reward hacking / goodharting</text>
+    <text x="30" y="450" font-size="11" fill="#b91c1c">• 2 models (policy + RM + value) in memory</text>
+    <text x="30" y="478" font-size="11" fill="#475569">Used by: GPT-3.5/4, Claude-1/2, Llama-2-chat</text>
+  </g>
+
+  <!-- Constitutional AI -->
+  <g transform="translate(350,80)">
+    <rect x="0" y="0" width="300" height="500" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#1e3a8a">Constitutional AI (2022)</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#1e3a8a">Bai et al. (Anthropic)</text>
+
+    <text x="150" y="68" text-anchor="middle" font-size="11" fill="#475569">Replace humans with AI feedback:</text>
+
+    <rect x="20" y="80" width="260" height="70" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="150" y="100" text-anchor="middle" font-weight="700">1. Constitutional prompt</text>
+    <text x="150" y="118" text-anchor="middle" font-size="11">model generates a response to a prompt,</text>
+    <text x="150" y="134" text-anchor="middle" font-size="11">then critiques it against a "constitution"</text>
+    <text x="150" y="146" text-anchor="middle" font-size="11">of principles, then redrafts.</text>
+
+    <rect x="20" y="165" width="260" height="50" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="150" y="185" text-anchor="middle" font-weight="700">2. RLAIF Reward Model</text>
+    <text x="150" y="203" text-anchor="middle" font-size="11">train RM on the AI-redrafted preferences</text>
+
+    <rect x="20" y="230" width="260" height="50" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="150" y="250" text-anchor="middle" font-weight="700">3. PPO against RLAIF RM</text>
+    <text x="150" y="268" text-anchor="middle" font-size="11">(same as RLHF, RM trained on AI labels)</text>
+
+    <text x="20" y="316" font-size="11" fill="#1d4ed8">Strengths:</text>
+    <text x="30" y="334" font-size="11" fill="#334155">• Scales without human labelers</text>
+    <text x="30" y="352" font-size="11" fill="#334155">• Explicit, auditable principles</text>
+    <text x="30" y="370" font-size="11" fill="#334155">• Better harmlessness at mild helpfulness cost</text>
+
+    <text x="20" y="396" font-size="11" fill="#b91c1c">Weaknesses:</text>
+    <text x="30" y="414" font-size="11" fill="#b91c1c">• Still PPO (unstable) in the loop</text>
+    <text x="30" y="432" font-size="11" fill="#b91c1c">• Quality bounded by critic model</text>
+    <text x="30" y="450" font-size="11" fill="#b91c1c">• Constitution design is its own art</text>
+    <text x="30" y="478" font-size="11" fill="#475569">Used by: Claude-2/3 (Anthropic)</text>
+  </g>
+
+  <!-- DPO -->
+  <g transform="translate(670,80)">
+    <rect x="0" y="0" width="300" height="500" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-weight="700" fill="#14532d">DPO (2023)</text>
+    <text x="150" y="42" text-anchor="middle" font-size="11" fill="#14532d">Rafailov et al.</text>
+
+    <text x="150" y="68" text-anchor="middle" font-size="11" fill="#475569">The key insight:</text>
+    <rect x="20" y="80" width="260" height="60" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="150" y="100" text-anchor="middle" font-size="11" fill="#14532d">The optimal RLHF policy can be written</text>
+    <text x="150" y="116" text-anchor="middle" font-size="11" fill="#14532d">CLOSED-FORM as a function of the reward.</text>
+    <text x="150" y="132" text-anchor="middle" font-size="11" fill="#14532d">Invert it → train policy directly on preferences.</text>
+
+    <rect x="20" y="155" width="260" height="80" rx="5" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+    <text x="150" y="175" text-anchor="middle" font-weight="700">DPO loss (one classification problem)</text>
+    <text x="150" y="195" text-anchor="middle" font-size="11">−log σ( β·log[π(y_w)/π_ref(y_w)]</text>
+    <text x="150" y="211" text-anchor="middle" font-size="11">          − β·log[π(y_l)/π_ref(y_l)] )</text>
+    <text x="150" y="227" text-anchor="middle" font-size="11" fill="#475569">y_w = preferred, y_l = dispreferred</text>
+
+    <rect x="20" y="250" width="260" height="34" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="150" y="272" text-anchor="middle" font-size="11">NO reward model. NO PPO. NO RL.</text>
+
+    <text x="20" y="316" font-size="11" fill="#15803d">Strengths:</text>
+    <text x="30" y="334" font-size="11" fill="#334155">• Simple, stable, 1-stage training</text>
+    <text x="30" y="352" font-size="11" fill="#334155">• ~half the compute of RLHF</text>
+    <text x="30" y="370" font-size="11" fill="#334155">• Matches RLHF on most benchmarks</text>
+
+    <text x="20" y="396" font-size="11" fill="#b91c1c">Weaknesses:</text>
+    <text x="30" y="414" font-size="11" fill="#b91c1c">• Off-policy (can't improve beyond data)</text>
+    <text x="30" y="432" font-size="11" fill="#b91c1c">• Weaker on tasks needing exploration</text>
+    <text x="30" y="450" font-size="11" fill="#b91c1c">  (e.g. reasoning — see R1, 4.4)</text>
+    <text x="30" y="478" font-size="11" fill="#475569">Used by: Llama-3, Mistral, Zephyr, …</text>
+  </g>
+
+  <!-- bottom -->
+  <g transform="translate(30,600)">
+    <rect x="0" y="0" width="940" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="14" y="24" font-weight="700" fill="#0f172a">The trajectory</text>
+    <text x="14" y="46" font-size="12" fill="#334155">RLHF (2022, humans + PPO) → Constitutional AI (2022, AI feedback + PPO) → DPO (2023, closed-form, no RL).</text>
+    <text x="14" y="64" font-size="12" fill="#334155">DPO is the default for instruction-following. But for <tspan font-weight="700">reasoning</tspan>, on-policy RL (GRPO, R1, 4.4) returned — exploration matters there. Each recipe has its niche.</text>
+  </g>
+</svg>

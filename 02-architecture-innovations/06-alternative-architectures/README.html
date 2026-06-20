@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 02-architecture-innovations/06-alternative-architectures/README.md</span>
+<h1 id="alternative-architectures-mamba-selective-state-space-models">Alternative Architectures — Mamba / Selective State-Space Models</h1>
+<blockquote>
+<p><strong>Module 2.6</strong> · The first serious challenge to attention since 2017. Mamba (2023) showed a
+recurrent, <strong>input-dependent</strong> state-space model can match Transformers on language at
+<code>O(T)</code> compute. By 2024 the verdict settled: pure SSMs lose on retrieval, but
+<strong>SSM-attention hybrids</strong> are competitive and ship in MiniMax-01, Nemotron-H, GLM-4.5, Jamba.</p>
+</blockquote>
+<p><strong>Paper:</strong> Gu &amp; Dao — <em>Mamba: Linear-Time Sequence Modeling with Selective State Spaces</em>, 2023.
+<strong>ArXiv:</strong> <a href="https://arxiv.org/abs/2312.00752">2312.00752</a>
+<strong>Local:</strong> <a href="./papers/gu2023-mamba-linear-time-sequence-modeling-with-selective-state-spaces.pdf"><code>papers/gu2023-mamba-linear-time-sequence-modeling-with-selective-state-spaces.pdf</code></a></p>
+<p><img alt="diagram" src="../../assets/svg/mamba-ssm.svg" /></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>A <strong>state-space model (SSM)</strong> is a recurrence: <code>h_t = A·h_{t-1} + B·x_t</code>, output <code>y_t = C·h_t</code>. The
+whole history is compressed into the fixed-size state <code>h_t</code>, so compute is <code>O(T·N)</code> (not
+<code>O(T²)</code>) and decode memory is <code>O(N)</code> (not <code>O(T)</code> like the KV cache). Classical SSMs (S4, 2021)
+fixed <code>A, B, C</code> as learned-but-input-independent parameters — they were great at long-range
+<em>signal modeling</em> (audio, ECG) but couldn't compete with attention on language.</p>
+<p><strong>Mamba's contribution</strong>: make <code>A, B</code> <strong>input-dependent</strong> (selective). The model now <em>decides per
+token</em> whether to write a lot into the state (selective forgetting/remembering), exactly as
+attention's softmax decides per token where to look. This closes the quality gap on language
+while keeping <code>O(T)</code> compute. The 2024+ lesson: pure Mamba still loses on tasks needing <em>exact</em>
+in-context retrieval (where attention's dense lookup wins), so production models <strong>hybridize</strong> —
+mostly SSM layers with an attention layer every <code>k</code>-th position.</p>
+<h2 id="the-problem-before">The problem before</h2>
+<p>Attention (1.1) has two costs that grow with sequence length <code>T</code>:</p>
+<ol>
+<li><strong>Compute</strong>: <code>O(T²·d)</code> for the <code>T×T</code> attention matrix.</li>
+<li><strong>Decode memory</strong>: <code>O(T)</code> for the KV cache (1.0, 2.4).</li>
+</ol>
+<p>For <code>T &lt; 8k</code> and FlashAttention (2.4) these are fine. But as context ambitions grew to 100k–1M,
+the quadratic compute and linear cache became the wall. RNNs have <code>O(T)</code> compute and <code>O(1)</code>
+decode memory — <em>if</em> you could make them as good as attention. Pre-Mamba SSMs (S4, S5, H3)
+couldn't: their dynamics were input-independent, so they couldn't do the "look at this specific
+earlier token" behavior that attention excels at.</p>
+<h2 id="what-it-accomplished">What it accomplished</h2>
+<ul>
+<li><strong>Mamba-3B</strong> matched a 3B Transformer on language modeling perplexity and several zero-shot
+  benchmarks, at <code>O(T)</code> compute and <code>O(1)</code> decode memory.</li>
+<li>Showed <strong>selectivity</strong> is the missing ingredient: input-dependent dynamics are what let an SSM
+  compete with attention on language, where fixed-dynamics SSMs (S4) could not.</li>
+<li>Established a <strong>hardware-efficient parallel scan</strong> algorithm so Mamba trains as fast as
+  FlashAttention-equivalent Transformers on GPUs (the recurrence is parallelized via prefix-scan,
+  not unrolled sequentially).</li>
+<li>Spawned the hybrid wave: <strong>Jamba</strong> (1 SSM : 7 attention), <strong>MiniMax-01</strong> (3.5),
+  <strong>Nemotron-H</strong> (3.4), <strong>GLM-4.5</strong> (3.6), <strong>Zamba</strong> — all interleave Mamba-style SSM layers with
+  (sparse) attention.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="the-classical-ssm-continuous-discrete">The classical SSM (continuous → discrete)</h3>
+<p>A continuous-time state-space model:</p>
+<p>$$h'(t) = A\,h(t) + B\,x(t), \quad y(t) = C\,h(t)$$</p>
+<p>Discretize with step <code>Δ</code> (zero-order hold): <code>Ā = exp(ΔA)</code>, <code>B̄ = (ΔA)^{-1}(exp(ΔA) - I)·ΔB</code>, giving
+the discrete recurrence:</p>
+<p>$$h_t = \bar{A}\,h_{t-1} + \bar{B}\,x_t, \quad y_t = C\,h_t$$</p>
+<p>S4 (2021) learned <code>A, B, C, Δ</code> as parameters — but they were <strong>the same for every input token</strong>.
+This is the problem: a fixed <code>A</code> can't decide "forget everything" for a comma and "remember
+hard" for a key fact.</p>
+<h3 id="mambas-selectivity">Mamba's selectivity</h3>
+<p>Mamba makes <code>B, C, Δ</code> (and via <code>Δ</code>, <code>Ā, B̄</code>) <strong>functions of the input</strong> <code>x_t</code>:</p>
+<div class="codehilite"><pre><span></span><code>Δ_t = softplus(x_t · W_Δ)            ← step size, input-dependent
+B_t = x_t · W_B                       ← input-dependent write projection
+C_t = x_t · W_C                       ← input-dependent read projection
+Ā_t = exp(Δ_t · A)                    ← state transition now depends on x_t
+B̄_t = Δ_t · B_t                       (simplified discretization)
+h_t = Ā_t · h_{t-1} + B̄_t · x_t
+y_t = C_t · h_t
+</code></pre></div>
+
+<p>Now the model can:
+- <strong>Selectively forget</strong> — if <code>Δ_t</code> is small, <code>Ā_t ≈ I</code> and the state barely changes (ignore this
+  token).
+- <strong>Selectively write</strong> — if <code>Δ_t</code> is large, <code>Ā_t ≈ 0</code> and the state is <em>replaced</em> by <code>B̄_t·x_t</code>
+  (reset to this token's content).
+- <strong>Selectively read</strong> — <code>C_t</code> decides <em>what part of the state</em> to read out as the output.</p>
+<p>This is structurally analogous to attention's softmax: attention decides <em>where to look</em>
+(input-dependent); Mamba decides <em>what to remember</em> (input-dependent). Different mechanism, same
+"data-dependent routing" intuition (cf. SwiGLU 2.2, MoE 2.5).</p>
+<h3 id="hardware-efficiency-the-parallel-scan">Hardware efficiency: the parallel scan</h3>
+<p>A naive recurrence is sequential — you can't compute <code>h_t</code> until <code>h_{t-1}</code>. Mamba uses a
+<strong>prefix-scan</strong> algorithm (an associative, parallelizable reduction) to compute all <code>h_t</code> in
+<code>O(log T)</code> sequential steps on GPU. Combined with kernel fusion (compute <code>Δ, B, C, A, h, y</code> in
+one SRAM-resident kernel, FlashAttention-style), Mamba's training throughput matches or beats
+Transformer + FlashAttention at the same parameter count, and is much faster at long <code>T</code>.</p>
+<h3 id="why-pure-mamba-still-loses-on-retrieval">Why pure Mamba still loses on retrieval</h3>
+<p>Attention's <code>T×T</code> matrix is a <em>lossless, addressable</em> lookup: token <code>t</code> can directly copy any
+specific earlier token. Mamba's <code>h_t</code> is a <em>compressed, fixed-size</em> summary: if the relevant
+token was overwritten by later tokens (because <code>Δ</code> was large), it's gone. On tasks like
+"needle-in-haystack" retrieval or in-context learning with many examples, attention's exact
+lookup wins.</p>
+<p>This is why <strong>hybrids</strong> dominate: use SSM layers (cheap, long-range, compressed) for the bulk of
+the model, and drop in an attention layer every <code>k</code>-th position (e.g. 1-in-8) to provide the
+exact-recall path. The attention layers are the "memory registers"; the SSM layers are the
+"working memory."</p>
+<h2 id="architecture-diff">Architecture diff</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Transformer (attention)</th>
+<th>Classical SSM (S4)</th>
+<th><strong>Mamba (selective SSM)</strong></th>
+<th>Hybrid (e.g. Jamba)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute</td>
+<td><code>O(T²·d)</code></td>
+<td><code>O(T·d·N)</code></td>
+<td><code>O(T·d·N)</code></td>
+<td>mixed</td>
+</tr>
+<tr>
+<td>Decode memory</td>
+<td><code>O(T)</code> KV cache</td>
+<td><code>O(N)</code> fixed</td>
+<td><code>O(N)</code> fixed</td>
+<td>mostly <code>O(N)</code>, attention layers <code>O(T)</code></td>
+</tr>
+<tr>
+<td>Dynamics</td>
+<td>input-dependent (softmax)</td>
+<td><strong>fixed</strong></td>
+<td><strong>input-dependent (selective)</strong></td>
+<td>mixed</td>
+</tr>
+<tr>
+<td>Exact in-context recall</td>
+<td>strong</td>
+<td>weak</td>
+<td>weak</td>
+<td>strong (via attn layers)</td>
+</tr>
+<tr>
+<td>Long-context wall</td>
+<td>quadratic</td>
+<td>none</td>
+<td>none</td>
+<td>none (mostly)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
+<ul>
+<li><strong>Selectivity is the conceptual breakthrough.</strong> The reason S4 couldn't beat attention is that
+  its dynamics were input-independent; Mamba's <code>Δ_t(x_t)</code> fixes exactly that. This generalizes:
+  any fixed-dynamics sequence model is likely to lose to a data-dependent one — a principle that
+  shows up across modern architecture design.</li>
+<li><strong>Hybrids are the practical legacy.</strong> Pure Mamba is a research result; <strong>MiniMax-01 (3.5),
+  Nemotron-H (3.4), GLM-4.5 (3.6)</strong> are products. They ship Mamba-style SSM layers interleaved
+  with attention, getting most of the <code>O(T)</code> efficiency with attention's retrieval capability.
+  When a 2025 model card says "linear attention hybrid" or "SSM-Transformer hybrid," this is
+  the family.</li>
+<li><strong>Linear-attention as the middle ground.</strong> MiniMax-01's "Lightning Attention" (3.5) is a
+  <em>linearized</em> attention (kernelized so the <code>T×T</code> matrix never forms) rather than an SSM, but the
+  goal is identical: <code>O(T)</code> compute, fixed-size state. The two approaches (selective SSM,
+  linearized attention) are converging on the same niche.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>Mamba-3B's perplexity match to a 3B Transformer reproduces in open re-implementations
+  (the official <code>mamba</code> repo and <code>mamba2</code>).</li>
+<li>The "pure SSM underperforms on retrieval" finding reproduces cleanly on needle-in-haystack and
+  in-context-learning benchmarks — this is now well-established and is the empirical reason
+  everyone hybridizes.</li>
+<li>Hybrid recipes are still maturing; the exact SSM:attention ratio and where to place attention
+  layers are active research, not settled. Treat specific hybrid model numbers as "lab recipe"
+  rather than "fundamental truth."</li>
+</ul>
+<h2 id="figures">Figures</h2>
+<ul>
+<li><a href="../../assets/svg/mamba-ssm.svg"><code>mamba-ssm.svg</code></a> — Transformer attention vs Mamba's
+  selective recurrence, with the hybrid verdict.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The attention Mamba challenges: <a href="../../01-foundations/01-attention-is-all-you-need/README.html">Attention (1.1)</a>,
+  <a href="../03-attention-efficiency/README.html">FlashAttention (2.4)</a>.</li>
+<li>Where Mamba landed in production: <a href="../../03-lab-architectures/05-minimax/README.html">MiniMax-01 (3.5)</a>,
+  <a href="../../03-lab-architectures/03-nvidia/README.html">Nemotron-H (3.4)</a>, <a href="../../03-lab-architectures/06-glm/README.html">GLM-4.5 (3.6)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 80px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
+  max-width: 980px; margin: 0 auto;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li { margin: .25em 0; }
+blockquote {
+  margin: 1em 0; padding: .6em 1em; color: #57606a;
+  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+}
+blockquote p { margin: .3em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
+  overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 650; }
+tr:nth-child(2n) td { background: #fbfcfd; }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+strong { font-weight: 680; }
+/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
+.badge {
+  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
+  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<span class="badge">📄 rendered from 05-inference-and-serving/04-speculative-decoding/README.md</span>
+<h1 id="speculative-decoding-medusa-eagle">Speculative Decoding — Medusa &amp; EAGLE</h1>
+<blockquote>
+<p><strong>Module 5.4</strong> · The inference-time attack on the <strong>sequential bottleneck</strong>: autoregressive
+decoding emits one token per forward pass, so generating <code>N</code> tokens takes <code>N</code> passes. Speculative
+decoding predicts several future tokens cheaply, then <strong>verifies them in one forward pass</strong> of the
+full model — accepting the correct ones and resampling where wrong. Net: fewer forward passes per
+generated token, lossless if done right.</p>
+</blockquote>
+<p><strong>Papers (local in <code>./papers/</code>):</strong>
+- Cai, Li, Geng, Peng, Lee, Chen, Dao — <em>Medusa: Simple LLM Inference Acceleration Framework with
+  Multiple Decoding Heads</em>, 2024. ArXiv <a href="https://arxiv.org/abs/2401.10774">2401.10774</a>
+- Li et al. — <em>EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty</em>, 2024.
+  ArXiv <a href="https://arxiv.org/abs/2401.15077">2401.15077</a></p>
+<blockquote>
+<p><strong>Source:</strong> abstracts of <a href="https://arxiv.org/abs/2401.10774">2401.10774</a> and
+<a href="https://arxiv.org/abs/2401.15077">2401.15077</a>, read in full.</p>
+</blockquote>
+<hr />
+<h2 id="tldr-from-the-abstracts">TL;DR (from the abstracts)</h2>
+<p><strong>Medusa</strong>: "augments LLM inference by adding extra decoding heads to predict multiple subsequent
+tokens in parallel. Using a tree-based attention mechanism, Medusa constructs multiple candidate
+continuations and verifies them simultaneously in each decoding step." Two fine-tuning variants:
+Medusa-1 (frozen backbone, "lossless inference acceleration," <strong>&gt;2.2× speedup</strong>) and Medusa-2
+(joint fine-tune, "2.3–3.6× speedup" with a recipe preserving backbone capability).</p>
+<p><strong>EAGLE</strong>: "reconsiders speculative sampling" with two observations — "autoregression at the
+feature (second-to-top-layer) level is more straightforward than at the token level," and "the
+inherent uncertainty in feature-level autoregression constrains its performance." EAGLE resolves
+the uncertainty "by incorporating a token sequence advanced by one time step." Result: for
+LLaMA2-Chat 70B, "<strong>2.7×–3.5× latency speedup</strong>, doubled throughput, while maintaining the
+distribution of the generated text" (lossless).</p>
+<h2 id="the-problem-before">The problem before</h2>
+<p>Autoregressive decoding (1.0) is <strong>inherently sequential</strong>: token <code>t+1</code> needs token <code>t</code>'s output.
+Each step loads the full model weights from HBM to compute one token — decode is
+memory-bandwidth-bound (5.3), so most of the GPU's compute sits idle. The latency is <code>N</code> forward
+passes for <code>N</code> tokens, with each pass underutilizing the hardware.</p>
+<p><strong>Speculative decoding</strong> (Leviathan et al. 2023, Chen et al. 2023 — the foundational variant not
+covered here) reframes this: have a small <strong>draft model</strong> propose <code>k</code> tokens, then run the full
+model once to <strong>verify</strong> all <code>k</code> in parallel (the verification is a single forward pass over the
+proposed sequence). Accept the longest correct prefix; resample from the first mismatch. This is
+<strong>lossless</strong> (the output distribution matches the full model's) and turns <code>N</code> passes into ~<code>N/k_avg</code>
+passes if the draft is usually right.</p>
+<p>The obstacle: you need a draft model, which is extra parameters and engineering. <strong>Medusa and
+EAGLE are two ways to get the draft "for free"</strong> — without a separate model.</p>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="medusa-extra-decoding-heads-no-separate-draft-model">Medusa — extra decoding heads (no separate draft model)</h3>
+<p>Per the abstract, Medusa "augments LLM inference by adding extra decoding heads to predict
+multiple subsequent tokens in parallel." Instead of a separate draft <em>model</em>, Medusa adds <code>k</code>
+lightweight <strong>prediction heads</strong> to the frozen (or jointly-tuned) backbone:</p>
+<ul>
+<li>Head 1 predicts token <code>t+1</code> (the next token, like the normal LM head).</li>
+<li>Head 2 predicts token <code>t+2</code> (given the same hidden state at <code>t</code>).</li>
+<li>... Head <code>k</code> predicts token <code>t+k</code>.</li>
+</ul>
+<p>So in <em>one</em> forward pass at position <code>t</code>, you get <code>k</code> candidate future tokens. But these are
+independent predictions (head 2 doesn't see head 1's output), so they may be inconsistent.
+Medusa handles this with <strong>tree-based attention</strong>: "constructs multiple candidate continuations"
+(tree of possible token sequences) "and verifies them simultaneously in each decoding step" —
+i.e. the tree is verified by one forward pass of the full model, accepting the longest consistent
+prefix.</p>
+<p><strong>Medusa-1 vs. Medusa-2</strong> (per the abstract):
+- <strong>Medusa-1</strong>: "directly fine-tuned on top of a frozen backbone LLM" → "lossless inference
+  acceleration," &gt;2.2× speedup. The backbone is untouched, so outputs match exactly.
+- <strong>Medusa-2</strong>: "fine-tuned together with the backbone LLM" → better head accuracy, 2.3–3.6×
+  speedup, but "needs a special training recipe that preserves the backbone model's capabilities"
+  (so it's no longer strictly lossless, but the recipe keeps quality).</p>
+<p>Extensions mentioned: "self-distillation to handle situations where no training data is
+available" and "a typical acceptance scheme to boost the acceptance rate."</p>
+<h3 id="eagle-draft-at-the-feature-level">EAGLE — draft at the feature level</h3>
+<p>EAGLE's two observations (from the abstract):</p>
+<ol>
+<li><strong>"Autoregression at the feature (second-to-top-layer) level is more straightforward than at
+   the token level."</strong> Predicting the <em>next hidden state</em> (a continuous feature vector) is easier
+   than predicting the <em>next token</em> (a discrete choice) — features are smoother and more
+   predictable. So EAGLE's draft operates on features, not tokens.</li>
+<li><strong>"The inherent uncertainty in feature-level autoregression constrains its performance."</strong>
+   Even features are uncertain (the next hidden state depends on the actual next token, which
+   isn't known yet). This uncertainty caps how well a feature-level draft can do.</li>
+</ol>
+<p>EAGLE's fix: "incorporating a token sequence advanced by one time step" — feed the draft the
+<em>actual</em> previous token (one step ahead of where a naive feature predictor would be), which
+"effectively resolves the uncertainty, enabling precise second-to-top-layer feature prediction
+with minimal overhead." The draft predicts the next feature, which maps to a token, verified by
+the full model.</p>
+<p>Result: "2.7×–3.5× latency speedup, doubled throughput, while maintaining the distribution of the
+generated text" — i.e. <strong>lossless</strong> (distribution-preserving), for LLaMA2-Chat 70B and
+Mixtral 8x7B.</p>
+<h2 id="architecture-diff">Architecture diff</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Classic spec. decoding</th>
+<th><strong>Medusa</strong></th>
+<th><strong>EAGLE</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft source</td>
+<td>separate small model</td>
+<td><strong>extra heads on the backbone</strong></td>
+<td><strong>feature-level draft head</strong></td>
+</tr>
+<tr>
+<td>Extra params</td>
+<td>full draft model</td>
+<td><code>k</code> small heads</td>
+<td>one feature-prediction head</td>
+</tr>
+<tr>
+<td>Draft level</td>
+<td>token</td>
+<td>token (per-head)</td>
+<td><strong>feature (second-to-top-layer)</strong></td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>tree, one forward pass</td>
+<td>tree-attention, one pass</td>
+<td>one pass</td>
+</tr>
+<tr>
+<td>Lossless?</td>
+<td>yes (rejection sampling)</td>
+<td>Medusa-1 yes; Medusa-2 ~yes (recipe)</td>
+<td><strong>yes (distribution-preserving)</strong></td>
+</tr>
+<tr>
+<td>Speedup</td>
+<td>varies</td>
+<td>2.2–3.6×</td>
+<td>2.7–3.5×</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h2>
+<ul>
+<li><strong>MTP (3.1, DeepSeek-V3) is the training-time version of this.</strong> DeepSeek-V3's multi-token
+  prediction heads, trained during pretraining, double as a speculative-decoding draft model at
+  inference — exactly the Medusa pattern, but the heads were trained with the model rather than
+  added after. This is a direct architecture↔serving link: an architectural choice (MTP) pays off
+  in the serving layer (free speculative decoding).</li>
+<li>Speculative decoding addresses the <strong>sequential latency</strong> bottleneck that chunked prefill
+  (5.3) doesn't — 5.3 fixes <em>throughput</em> (batch efficiency); 5.4 fixes <em>per-request latency</em>
+  (fewer passes per token).</li>
+<li>The verification step uses the full model's forward pass, which still goes through the
+  attention kernel (2.4, 5.5) and KV cache (5.1) — speculative decoding composes with all the
+  other serving layers.</li>
+</ul>
+<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<ul>
+<li>Both Medusa and EAGLE are open-source and the speedups reproduce on the stated models.</li>
+<li>"Lossless" means the output <em>distribution</em> matches — individual outputs differ in sampling
+  order but converge in distribution. Verify on your quality metrics, not just latency.</li>
+<li>Speedup depends on draft accuracy (how many tokens are accepted), which varies by task —
+  repetitive/structured text accepts more; creative/divergent text accepts less.</li>
+</ul>
+<h2 id="related-in-this-repo">Related in this repo</h2>
+<ul>
+<li>The training-time counterpart: <a href="../../03-lab-architectures/02-deepseek/README.html">MTP in DeepSeek-V3 (3.1)</a>.</li>
+<li>The sequential decode bottleneck: <a href="../../01-foundations/02-transformer-anatomy/README.html">Transformer anatomy (1.0)</a>.</li>
+<li>The serving stack this fits into: <a href="../01-vllm-pagedattention/README.html">vLLM (5.1)</a>,
+  <a href="../03-scheduling-chunked-prefill/README.html">scheduling (5.3)</a>.</li>
+</ul>
+<script>
+// make PDF and external links open in a new tab; keep internal module links in-frame
+document.querySelectorAll('a').forEach(function(a){
+  var h = a.getAttribute('href') || '';
+  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  }
+});
+</script>
+</body>
+</html>

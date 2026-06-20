@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 760" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <title>DeepSeek Multi-Head Latent Attention (MLA) — low-rank KV compression</title>
+  <desc>Compares standard MHA/GQA (cache full K and V per head, O(n_kv * d_kv * T) memory) with DeepSeek's MLA: project the concatenated K,V into a tiny latent vector c_KV of dimension d_c (much smaller than n_kv*d_kv), cache only c_KV, and reconstruct per-head K,V on the fly via up-projection. RoPE is handled by a separate "decoupled" path because RoPE doesn't commute with the low-rank absorption. Result: KV cache ~10-20x smaller than MHA at the same quality.</desc>
+
+  <text x="520" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    DeepSeek MLA — Multi-Head Latent Attention (the 2024 attention redesign)
+  </text>
+  <text x="520" y="48" text-anchor="middle" font-size="12" fill="#475569">
+    Cache a tiny low-rank latent instead of full K, V. ~10–20× KV-cache cut vs MHA, no quality loss.
+  </text>
+
+  <!-- ============ MHA / GQA reference ============ -->
+  <g transform="translate(30,80)">
+    <rect x="0" y="0" width="470" height="380" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="235" y="24" text-anchor="middle" font-weight="700" fill="#7c2d12">Standard MHA / GQA (the baseline, 2.4)</text>
+
+    <rect x="20" y="44" width="430" height="30" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="235" y="64" text-anchor="middle">x  ∈ ℝ^{d_model}</text>
+
+    <rect x="20" y="86" width="210" height="34" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="125" y="108" text-anchor="middle">K = x · W_K  ∈ ℝ^{n_kv·d_kv}</text>
+    <rect x="240" y="86" width="210" height="34" rx="5" fill="#fecaca" stroke="#b91c1c"/>
+    <text x="345" y="108" text-anchor="middle">V = x · W_V  ∈ ℝ^{n_kv·d_kv}</text>
+
+    <text x="20" y="142" font-size="11" fill="#475569">Per token, cache BOTH K and V for all n_kv heads.</text>
+
+    <rect x="20" y="158" width="430" height="50" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+    <text x="235" y="180" text-anchor="middle" font-weight="700">KV cache per token  =  2 · n_kv · d_kv</text>
+    <text x="235" y="198" text-anchor="middle" font-size="11" fill="#7c2d12">e.g. Llama-3: 2 · 8 · 128 = 2048 floats/token</text>
+
+    <rect x="20" y="225" width="430" height="34" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="235" y="247" text-anchor="middle">Q = x · W_Q   (n_heads · d_kv)</text>
+
+    <text x="20" y="285" font-size="12" fill="#0f172a" font-weight="700">Attention:</text>
+    <rect x="20" y="294" width="430" height="34" rx="5" fill="#fde68a" stroke="#b45309"/>
+    <text x="235" y="316" text-anchor="middle">softmax( Q Kᵀ / √d ) · V</text>
+
+    <text x="20" y="350" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">Cache size scales with n_kv · d_kv.</text>
+    <text x="20" y="368" text-anchor="middle" font-size="11" fill="#475569">GQA (2.4) already cut n_kv; MLA cuts the d_kv side too.</text>
+  </g>
+
+  <!-- ============ MLA ============ -->
+  <g transform="translate(540,80)">
+    <rect x="0" y="0" width="470" height="660" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="235" y="24" text-anchor="middle" font-weight="700" fill="#14532d">MLA — Multi-Head Latent Attention (DeepSeek-V2)</text>
+
+    <rect x="20" y="44" width="430" height="30" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="235" y="64" text-anchor="middle">x  ∈ ℝ^{d_model}</text>
+
+    <!-- down projection to latent -->
+    <rect x="20" y="86" width="430" height="50" rx="5" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+    <text x="235" y="108" text-anchor="middle" font-weight="700">c_KV  =  W_DKV · x     ∈ ℝ^{d_c}     (d_c ≪ n_kv·d_kv)</text>
+    <text x="235" y="126" text-anchor="middle" font-size="11" fill="#14532d">down-project to a TINY latent — this is all we cache</text>
+
+    <!-- cache box -->
+    <rect x="20" y="148" width="430" height="50" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+    <text x="235" y="170" text-anchor="middle" font-weight="700">CACHE c_KV only  (per token)</text>
+    <text x="235" y="188" text-anchor="middle" font-size="11" fill="#7c2d12">e.g. d_c = 512  vs  MHA's 2048  →  4× smaller here</text>
+
+    <!-- up projection -->
+    <rect x="20" y="212" width="210" height="40" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="125" y="237" text-anchor="middle">K = W_UK · c_KV  (n_kv·d_kv)</text>
+    <rect x="240" y="212" width="210" height="40" rx="5" fill="#bbf7d0" stroke="#15803d"/>
+    <text x="345" y="237" text-anchor="middle">V = W_UV · c_KV  (n_kv·d_kv)</text>
+    <text x="20" y="270" font-size="11" fill="#475569">Reconstruct K, V on the fly at compute time. Never cached.</text>
+
+    <rect x="20" y="288" width="430" height="34" rx="5" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <text x="235" y="310" text-anchor="middle">Q = W_Q · x   (then also low-rank: c_Q = W_DQ·x, Q = W_UQ·c_Q)</text>
+
+    <!-- the absorption trick -->
+    <rect x="20" y="335" width="430" height="80" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+    <text x="235" y="357" text-anchor="middle" font-weight="700" fill="#7c2d12">The absorption trick (why this is fast)</text>
+    <text x="235" y="378" text-anchor="middle" font-size="11" fill="#334155">softmax( Q Kᵀ ) V  =  softmax( Q (W_UK c_KV)ᵀ ) (W_UV c_KV)</text>
+    <text x="235" y="396" text-anchor="middle" font-size="11" fill="#334155">= softmax( (Q W_UK) c_KVᵀ ) · (W_UV c_KV)  ← fold W_UK, W_UV into Q,V</text>
+    <text x="235" y="412" text-anchor="middle" font-size="11" fill="#14532d">→ compute attention directly from c_KV, never materialize K, V!</text>
+
+    <!-- the RoPE problem -->
+    <rect x="20" y="430" width="430" height="110" rx="5" fill="#fecaca" stroke="#b91c1c" stroke-width="1.6"/>
+    <text x="235" y="452" text-anchor="middle" font-weight="700" fill="#7c2d12">The RoPE problem (the subtle part)</text>
+    <text x="20" y="472" font-size="11" fill="#334155">RoPE (2.3) rotates Q and K. But W_UK is a learned linear map, and</text>
+    <text x="20" y="488" font-size="11" fill="#334155">rotation does NOT commute with arbitrary linear maps:</text>
+    <text x="20" y="504" font-size="11" fill="#334155">  RoPE·(W_UK·c_KV) ≠ W_UK·(RoPE·c_KV).</text>
+    <text x="20" y="520" font-size="11" fill="#b91c1c">→ Can't absorb W_UK into Q if RoPE is applied to K. The trick fails.</text>
+    <text x="20" y="536" font-size="11" fill="#14532d">→ Solution: DECOUPLE. A small extra K-path carries RoPE separately.</text>
+
+    <!-- decoupled RoPE path -->
+    <rect x="20" y="552" width="430" height="70" rx="5" fill="#ddd6fe" stroke="#6d28d9" stroke-width="1.6"/>
+    <text x="235" y="574" text-anchor="middle" font-weight="700" fill="#4c1d95">Decoupled RoPE path</text>
+    <text x="20" y="594" font-size="11" fill="#334155">k_pe = RoPE(W_KR · x)   ← a tiny per-token "position key"</text>
+    <text x="20" y="610" font-size="11" fill="#334155">Cache (c_KV, k_pe). Attention concat:  K = [W_UK·c_KV ; k_pe]</text>
+    <text x="20" y="626" font-size="11" fill="#475569">The RoPE part is small (d_h floats), the compressed part dominates the cache.</text>
+
+    <text x="20" y="650" font-size="11" fill="#15803d" font-weight="700">Result: ~10–20× smaller KV cache than MHA, ~same quality.</text>
+  </g>
+
+  <!-- bottom comparison strip -->
+  <g transform="translate(30,760)">
+    <rect x="0" y="-110" width="980" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="14" y="-86" font-weight="700" fill="#0f172a">Why MLA &gt; GQA for long context</text>
+    <text x="14" y="-64" font-size="12" fill="#334155">GQA (2.4) cuts the cache by sharing K,V across query-head GROUPS — a discrete, coarse reduction (n_kv = 1…n_heads).</text>
+    <text x="14" y="-44" font-size="12" fill="#334155">MLA cuts the cache via a CONTINUOUS low-rank projection — d_c can be set anywhere, and the absorption trick means K,V are never materialized at all during decode.</text>
+    <text x="14" y="-24" font-size="12" fill="#334155">At equal cache budget, MLA &gt; GQA in quality; at equal quality, MLA's cache is ~10–20× smaller than MHA's (vs GQA's ~4–8×).</text>
+    <text x="14" y="-6" font-size="12" fill="#15803d" font-weight="700">Adopted by: DeepSeek-V2/V3/R1, and influencing many 2025 designs. The biggest attention change since GQA.</text>
+  </g>
+</svg>
