@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">04-training-and-alignment</span><span class="sep">/</span><a href="README.zh.html">02-pretraining</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 04-training-and-alignment/02-pretraining/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="_1">预训练 — 分词、数据与目标</h1>
+<blockquote>
+<p><strong>模块 4.2</strong> · 不是一个单一论文，而是决定一个规模化模型是否真的好用的工程决策：<em>如何分词、混合什么数据及按什么顺序、以及是否增强下一 token 目标</em>（MTP，已在 3.1 中从架构角度讲解）。本模块是缩放定律（4.1）与第三阶段实验室配方之间的结缔组织。</p>
+</blockquote>
+<p>没有单一权威论文 —— 本模块综合自 Llama、Qwen、DeepSeek、Chinchilla 的技术报告以及分词/目标文献。关键引用就地标注。</p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>一个基座 LLM 就是<code>在精选 token 流上做下一 token 预测</code>。区分一个好基座模型与一个浪费的基座模型的三个决策：</p>
+<ol>
+<li><strong>分词（Tokenization）</strong> —— BPE / SentencePiece，词表大小约 32k–256k。分词器的选择决定了你的有效数据量（压缩比）、多语言公平性和代码处理。多数 2024 旗舰收敛于约 128k–151k 词表的 Tiktoken 风格 BPE。</li>
+<li><strong>数据</strong> —— 基座模型质量最大的单一决定因素。混合网页文本、书籍、代码、学术以及（越来越多的）合成数据；去重；质量过滤；以及<em>顺序</em>（课程）都重要。Chinchilla（4.1）表明你需要约 20 tokens/param；Llama-3（4.1）表明 200–1900 tokens/param 的<em>好</em>数据更好。</li>
+<li><strong>目标增强</strong> —— 朴素 CLM（1.3）是默认；<strong>MTP</strong>（3.1）加上多 token 前瞻以获得更丰富信号；（历史上）区间破坏（1.4）和 MLM（1.2）是落败的替代。多数 2024+ 旗舰是 CLM，可选 + MTP。</li>
+</ol>
+<h2 id="1">1. 分词</h2>
+<h3 id="bpe-sentencepiece">BPE / SentencePiece —— 标准</h3>
+<p><strong>字节对编码（BPE）</strong>：以字节（或字符）作为初始 token；迭代地将最频繁的相邻对合并为一个新 token，直到词表达到目标大小 <code>V</code>。结果是一个词表：频繁序列是单个 token，罕见序列被拆成子词/字节。</p>
+<p><strong>SentencePiece</strong>（Google，2018）：直接在原始文本上实现 BPE（或"Unigram"），把空格当作普通字符（因此适用于无空格的语言，如中文）。多语言 LLM 的事实标准。</p>
+<p><strong>Tiktoken</strong>（OpenAI）：GPT-3.5/4 使用的快速 BPE 实现，被 Llama-3、Qwen2、GLM-4（以变体形式）采纳。纯 BPE，字节级。</p>
+<h3 id="_2">为何重要</h3>
+<ul>
+<li><strong>压缩比</strong>决定<em>有效数据量</em>。一个把英语压缩到 4 chars/token 的分词器，每字节给你的"token"是 2 chars/token 分词器的 2 倍 —— 直接影响固定字节下你在缩放定律（4.1）中的 <code>D</code>。</li>
+<li><strong>多语言公平性</strong>：如果分词器把英语压缩得好但中文差，中文数据就被"征税"（每字符更多 token → 每字节实际更少的中文训练）。这就是中文强的模型（Qwen、GLM）拥有大的、中文优化的词表（Qwen2.5：151k）的原因。</li>
+<li><strong>代码</strong>：代码有长标识符和罕见符号；把每个标识符拆成单字符的分词器浪费容量。代码感知分词（保留常见标识符、空格处理）实质性地有助于代码基准。</li>
+<li><strong>词表大小权衡</strong>：更大 <code>V</code> → 更好压缩但更大的嵌入矩阵（<code>V × d_model</code> 参数，在 <code>V=128k, d=12288</code> 时不容忽视）。128k 是 2024 的甜点；非常大的词表主要是嵌入参数开销。</li>
+</ul>
+<h3 id="_3">趋势</h3>
+<table>
+<thead>
+<tr>
+<th>时代</th>
+<th>词表大小</th>
+<th>分词器</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-2 (2019)</td>
+<td>50k</td>
+<td>BPE</td>
+<td>字节级</td>
+</tr>
+<tr>
+<td>Llama-2 (2023)</td>
+<td>32k</td>
+<td>SentencePiece BPE</td>
+<td></td>
+</tr>
+<tr>
+<td>Llama-3 (2024)</td>
+<td>128k</td>
+<td>Tiktoken BPE</td>
+<td>8× 扩展以支持多语言 + 代码</td>
+</tr>
+<tr>
+<td>Qwen2.5 (2024)</td>
+<td>151k</td>
+<td>Tiktoken 类</td>
+<td>中文优化</td>
+</tr>
+<tr>
+<td>DeepSeek-V3 (2024)</td>
+<td>128k</td>
+<td>BPE</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Llama-2 到 Llama-3 之间词表从 32k → 128k+ 的增长，是更大的"乏味但重要"的预训练转变之一 —— 它实质性地改善了多语言和代码质量。</p>
+<h2 id="2">2. 数据 —— 真正的决定因素</h2>
+<h3 id="_4">组成部分</h3>
+<p>一个现代预训练配比（示意，来自 Llama/Qwen/DeepSeek 报告）：</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>典型份额</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网页文本（CommonCrawl，过滤）</td>
+<td>50–70%</td>
+<td>广度、体量</td>
+</tr>
+<tr>
+<td>代码（GitHub，过滤）</td>
+<td>10–30%</td>
+<td>推理、结构、工具使用</td>
+</tr>
+<tr>
+<td>书籍 / 长文</td>
+<td>5–15%</td>
+<td>长上下文、知识</td>
+</tr>
+<tr>
+<td>学术 / 科学</td>
+<td>1–5%</td>
+<td>技术知识</td>
+</tr>
+<tr>
+<td>多语言（非英语）</td>
+<td>10–30%（变化）</td>
+<td>语言覆盖</td>
+</tr>
+<tr>
+<td>合成（2024+）</td>
+<td>增长中</td>
+<td>高质量推理/数学，尤用于后期训练</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">流水线（每个实验室都做某种版本）</h3>
+<ol>
+<li><strong>去重</strong>（精确 + 模糊 MinHash）。关键 —— 重复会虚增表观数据并损害泛化。许多"缩放定律失效"的结果都可追溯到未去重的数据。</li>
+<li><strong>质量过滤</strong> —— 启发式（语言 ID、长度、小模型下的困惑度、"这是连贯的英语吗"），以及基于分类器（在高质量/低质量示例上训练一个快速分类器，按分数过滤）。</li>
+<li><strong>安全 / PII 过滤</strong> —— 移除明显的个人身份信息、有毒内容等（不完美；许多基座模型失败就源于此）。</li>
+<li><strong>混合与课程</strong> —— <em>比例</em>重要（代码重的配比 → 更好的代码；多语言重 → 更好的多语言），且常常<em>顺序</em>重要（从更通用/教育性的数据开始，逐步引入网页数据，以高质量长文收尾）。Llama 和 DeepSeek 都报告了分阶段课程。</li>
+<li><strong>关键来源上采样</strong> —— 例如 Wikipedia、arXiv、高质量代码常相对于其自然网页频率被上采样。</li>
+</ol>
+<h3 id="chinchilla-41">Chinchilla + 过训练的含义（链接到 4.1）</h3>
+<p>Chinchilla 说约 20 tokens/param。但这假设<em>每个 token 信息量相同</em>。2024 的现实：<strong>数据质量是瓶颈，而非数据数量。</strong> 获得 15T <em>高质量</em> token（Llama-3）比获得 15T 原始网页 token 难得多；过滤/去重流水线是大部分工程投入所在。而一旦你有了它，在其上过训练小模型（4.1）是制胜的服务成本策略。</p>
+<h3 id="2024">合成数据（2024+ 前沿）</h3>
+<p>随着人类文本数据被耗尽（"数据墙"论点），各实验室越来越多地生成合成数据 —— 尤其是用于<strong>代码、数学和推理</strong> —— 使用现有强模型，然后重度过滤并混入。DeepSeek-V3、Qwen2.5-Math 和 NVIDIA 的 Nemotron-4 流水线（3.4）都依赖大量合成数据组件。这是"自我改进"理念的回归，因更强的生成模型 + 严格过滤而变得可行。（风险 —— 模型坍塌、生成器偏置放大 —— 是活跃研究；请把合成数据密集的训练视作"强大但需谨慎"。）</p>
+<h2 id="3">3. 目标</h2>
+<h3 id="clm">CLM 是默认</h3>
+<p>到 2022 年，该领域收敛于朴素<strong>因果语言建模</strong>（1.3）：预测下一 token，交叉熵损失，完事。原因（回顾 1.3）：</p>
+<ul>
+<li>无训练/推理不匹配（目标<em>就是</em>部署任务）。</li>
+<li>无限数据（任何文本自动带标注）。</li>
+<li>干净地扩展。</li>
+</ul>
+<h3 id="mtp-31">MTP 作为增强（链接到 3.1）</h3>
+<p><strong>多 token 预测</strong>（DeepSeek-V3、GLM-4.5）通过廉价堆叠的头，每位置预测后 <code>D+1</code> 个 token 来增强 CLM。收益（回顾 3.1）：</p>
+<ul>
+<li>每次主干前向 <code>D+1</code>× 监督信号 → 更好的数据效率。</li>
+<li>迫使有规划性的表示（主干必须编码足够信息以预测后 2+ 个）。</li>
+<li>推理时提供一个内置的推测解码草稿头。</li>
+</ul>
+<p>这是 2024–2025 唯一真正在旗舰规模上交付的目标增强。它是否会成为通用还是停留在 DeepSeek/GLM 的选择，尚待定。</p>
+<h3 id="_6">落败者</h3>
+<ul>
+<li><strong>MLM</strong>（BERT，1.2）：训练/推理不匹配；非生成式。仅在编码器嵌入模型（NV-Embed，3.4）中存活。</li>
+<li><strong>区间破坏</strong>（T5，1.4）：哨兵-目标格式是人为的；CLM 更简单且扩展更好。在某些翻译 / 编码器-解码器细分中存活。</li>
+<li><strong>自回归填空</strong>（GLM 原始，3.6）：合法的第三选项，但 GLM 自己在旗舰中放弃了它转向 CLM —— 同一教训。</li>
+</ul>
+<p>模式：<em>最简单的、匹配部署的生成目标胜出</em>，而增强（MTP）只在能干净地与 CLM 组合时才被采纳。</p>
+<h2 id="_7">为何重要 / 遗产</h2>
+<ul>
+<li><strong>数据是护城河。</strong> 架构越来越公开（第二、三阶段）；2024+ 基座模型质量的差异化因素是<em>数据流水线</em>。这就是为什么开放实验室（Llama、Qwen、DeepSeek）在文档化的数据精选上重金投入，以及为什么它们的报告读起来像数据工程论文。</li>
+<li><strong>分词器是一个安静的杠杆。</strong> 32k→128k 的词表迁移和中文/代码感知分词带来了真实、可测量的质量提升，这是任何架构改变都无法产生的。</li>
+<li><strong>合成数据是下一个前沿。</strong> 无论"数据墙"是否真实，转向合成增强预训练（尤其是推理/数学）是 2024–2025 最具后果的预训练转变，也是最可能在 2026+ 重塑该领域的那一个。</li>
+</ul>
+<h2 id="_8">复现 / 验证说明</h2>
+<ul>
+<li>分词器压缩比可直接测量（编码一个语料库，计数 token/字节）并平凡复现。多语言公平性声称可通过比较每语言 token/字符来复现。</li>
+<li>数据配比效果在 Llama/Qwen/DeepSeek 报告中有充分文档，但难以<em>独立</em>验证（你需要重训）。请把报告的配比视作配方而非普适最优 —— 它们针对各实验室的数据池调优。</li>
+<li>合成数据贡献常披露不足（实验室不公布确切生成了什么）；请把"在 N% 合成上训练"的声称视作近似。</li>
+</ul>
+<h2 id="_9">本仓库中的相关内容</h2>
+<ul>
+<li>目标：<a href="../../01-foundations/04-gpt-family/README.zh.html">GPT / CLM (1.3)</a>、<a href="../../01-foundations/03-bert/README.zh.html">BERT / MLM (1.2)</a>、<a href="../../01-foundations/05-t5/README.zh.html">T5 / 区间破坏 (1.4)</a>。</li>
+<li>预算：<a href="../01-scaling-laws/README.zh.html">缩放定律 (4.1)</a>。</li>
+<li>MTP 语境：<a href="../../03-lab-architectures/02-deepseek/README.zh.html">DeepSeek-V3 (3.1)</a>。</li>
+<li>合成数据对齐：<a href="../../03-lab-architectures/03-nvidia/README.zh.html">NVIDIA Nemotron-4 (3.4)</a>。</li>
+</ul>
+</body>
+</html>

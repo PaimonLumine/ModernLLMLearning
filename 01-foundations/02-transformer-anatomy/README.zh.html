@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">01-foundations</span><span class="sep">/</span><a href="README.zh.html">02-transformer-anatomy</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 01-foundations/02-transformer-anatomy/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="transformer-anatomytransformer">Transformer Anatomy（Transformer 解剖学）——参考块</h1>
+<blockquote>
+<p><strong>模块 1.0</strong> · 没有单一论文——这是<em>我们</em>对词汇表的汇编，后续每个模块都默认这些词汇。读一遍，
+之后每当某个后续模块提到"通常的 Transformer 块"时再回来查阅。</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>一个现代 LLM 是一堆<strong>相同的残差块</strong>。每个块对隐藏状态 <code>x ∈ ℝ^{B×T×d_model}</code> 做两件事：</p>
+<ol>
+<li><strong>跨位置混合信息</strong>——<em>自注意力</em>。</li>
+<li><strong>跨通道混合信息</strong>（在每个位置内部）——<em>前馈网络</em>。</li>
+</ol>
+<p>每个子层都由残差连接和归一化包裹。归一化的确切位置（pre-LN 还是 post-LN）以及归一化器 / 激活函数 / 注意力变体的选择，正是第二阶段其余部分的主题。这里我们敲定<em>骨架</em>。</p>
+<p><img alt="decoder-only block" src="../../assets/svg/transformer-block-anatomy.svg" /></p>
+<hr />
+<h2 id="_1">残差流作为脊柱</h2>
+<p>最实用的心智模型（由 Anthropic 的 <em>A Mathematical Framework</em> 推广）是：</p>
+<blockquote>
+<p><strong>残差流</strong>是一个向量序列 <code>x_1, …, x_T</code>，每个 token 位置一个。每个子层（注意力、FFN，后来还有：MoE、MTP 头）都是一个<strong>读 → 计算 → 写</strong>操作，把其输出加回流中。</p>
+</blockquote>
+<p>具体地，对于层 <code>ℓ</code>：</p>
+<div class="codehilite"><pre><span></span><code>x^ℓ  →  Attention  →  +x^ℓ  =  x^{ℓ, mid}
+x^{ℓ, mid}  →  FFN  →  +x^{ℓ, mid}  =  x^{ℓ+1}
+</code></pre></div>
+
+<p>这就是为什么你可以堆叠 100 多层而梯度不爆炸——后面需要的信息可以从嵌入层沿残差流直达，绕过每一个变换。这也解释了为什么<strong>注意力和 FFN 是仅有的两个"真正的"计算操作</strong>：其他一切都是路由、归一化或存取。</p>
+<h2 id="1-mha">子层 1 —— 多头自注意力（MHA）</h2>
+<p>给定 <code>x ∈ ℝ^{T×d_model}</code>，将其投影为查询、键、值：</p>
+<div class="codehilite"><pre><span></span><code>Q = x W_Q ∈ ℝ^{T×d_model}      (拆分为 n_heads 个维度为 d_k = d_model / n_heads 的头)
+K = x W_K ∈ ℝ^{T×d_model}      (同上)
+V = x W_V ∈ ℝ^{T×d_model}      (同上)
+</code></pre></div>
+
+<p>对每个头 <code>h</code>，计算：</p>
+<div class="codehilite"><pre><span></span><code>head_h = softmax( Q_h K_hᵀ / √d_k + M ) · V_h
+</code></pre></div>
+
+<p>其中 <code>M</code> 是因果掩码（<code>M_ij = 0 if j ≤ i else -∞</code>）。拼接各头并投影：</p>
+<div class="codehilite"><pre><span></span><code>MHA(x) = concat(head_1, …, head_{n_heads}) · W_O
+</code></pre></div>
+
+<p><strong>为什么是 √d_k？</strong> 两个维度为 <code>d_k</code> 的随机向量的点积方差约为 <code>d_k</code>。若不缩放，更大的 <code>d_k</code> 会把 softmax 推入饱和区域，那里梯度消失。按 <code>1/√d_k</code> 缩放可使参数无论头宽度如何都保持单位方差。</p>
+<p><strong>为什么需要多个头？</strong> 单个注意力是一个加权平均——它一次只能沿一种相似性"方向"进行混合。多个头让模型可以按<em>不同的</em>相似性标准并行地施加注意力（句法、共指、位置……）并将其组合。这是经验上的理由；它<em>并非</em>严格必要，事实上 GQA/MQA（模块 2.4）之所以减少 K/V 侧的头数，正是因为许多头最终是冗余的。</p>
+<h3 id="kv">KV 缓存（每篇效率论文都瞄准的目标）</h3>
+<p>在<strong>训练</strong>期间，整个序列是已知的，所以 <code>Q, K, V</code> 都是 <code>T</code> 长度且只计算一次。</p>
+<p>在<strong>自回归解码</strong>期间，在第 <code>t</code> 步模型需要 <code>Q_t</code>（新的），但也需要 <code>K_{1:t}</code>、<code>V_{1:t}</code>（旧的）。每步都重新计算旧值总开销是 <code>O(T²)</code>；<strong>缓存</strong>它们使每步变为 <code>O(T)</code> 计算但 <code>O(T · d_kv · n_kv_heads)</code> <strong>内存</strong>。在长上下文下，缓存是占主导的内存开销——这正是 <strong>MQA / GQA（2.4）</strong> 和 <strong>MLA（3.1，DeepSeek）</strong> 所要攻克的问题。</p>
+<h2 id="2-ffn">子层 2 —— 前馈网络（FFN）</h2>
+<p>FFN 是<strong>逐位置</strong>应用的（不在 <code>T</code> 上混合）：</p>
+<div class="codehilite"><pre><span></span><code>经典:   FFN(x) = max(0, x W_up) W_down        # 2 次矩阵乘法，ReLU，d_model → d_ff → d_model
+现代:    FFN(x) = ( silu(x W_up) ⊙ x W_gate ) W_down   # SwiGLU，3 次矩阵乘法（见 2.4）
+</code></pre></div>
+
+<p>其中 <code>d_ff ≈ 4·d_model</code>（经典）或 <code>≈ (8/3)·d_model</code>（SwiGLU，以保持 FLOPs 等价）。FFN 是模型存储<strong>知识</strong>的地方：一个经典结论是 FFN 神经元对应于可解释的特征（例如"法语"、"代码"、"折射"）。它也是大多数参数所在之处，这正是为什么 <strong>Mixture-of-Experts（2.5）</strong> 以乘法方式扩展<em>这个</em>子层而不是注意力的原因。</p>
+<h2 id="pre-ln-post-ln">归一化：pre-LN 与 post-LN</h2>
+<p>原始 Transformer 使用 <strong>post-LN（后归一化）</strong>：<code>LayerNorm(x + Sublayer(x))</code>。这在深度较大时训练不稳定，因为流经残差路径的梯度被 LN 的方差所调制，导致训练早期信号爆炸/消失。</p>
+<p><strong>Pre-LN（前归一化）</strong>（Xiong et al. 2020，模块 2.1）：<code>x + Sublayer(LayerNorm(x))</code>。此时残差路径是一条干净的恒等映射，梯度可以直通。这正是<strong>每个现代 LLM 所使用的</strong>。模块 2.1 涵盖了进一步替换为 <strong>RMSNorm</strong> 的做法（去掉均值减法、保留缩放），它移除了一个统计量，在无质量损失的情况下略快。</p>
+<h2 id="_2">词表头与损失</h2>
+<p>经过 <code>n_layers</code> 个块后，最终隐藏状态 <code>x^{L} ∈ ℝ^{T×d_model}</code> 通过 <code>W_unembed ∈ ℝ^{d_model × V}</code>（通常与输入嵌入矩阵绑定）被投影为词表 logits，而针对<strong>下一个 token</strong> 的 softmax + 交叉熵即为预训练损失：</p>
+<div class="codehilite"><pre><span></span><code>L = -Σ_t  log p(x_{t+1} | x_{≤t})
+</code></pre></div>
+
+<p>这就是一个基础 LLM 的全部训练目标。第四阶段的一切都关乎你往 <code>x</code> 里放<em>什么</em>以及<em>如何</em>对损失加权。</p>
+<h2 id="transformer">Transformer 的三种"形态"</h2>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>堆栈</th>
+<th>示例</th>
+<th>后代是否仍在使用？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>仅编码器（Encoder-only）</strong></td>
+<td>n × 编码器块；双向；MLM</td>
+<td>BERT</td>
+<td>嵌入模型、重排序器（包括 NV-Embed，3.3）</td>
+</tr>
+<tr>
+<td><strong>仅解码器（Decoder-only）</strong></td>
+<td>n × 解码器块；因果；下一 token</td>
+<td>GPT、Llama、Qwen、DeepSeek、GLM……</td>
+<td><strong>是——这几乎就是所有现代 LLM</strong></td>
+</tr>
+<tr>
+<td><strong>编码器–解码器（Encoder–decoder）</strong></td>
+<td>编码器 + 交叉注意力 + 解码器</td>
+<td>T5、原始 Transformer</td>
+<td>对 LLM 基本已弃用；在翻译 / 某些 MoE 设计中存留</td>
+</tr>
+</tbody>
+</table>
+<p>本课程的其余部分几乎只讨论<strong>仅解码器</strong>形态，因为这是第三阶段每个实验室所构建的。原因是经验性的，而非理论性的：到 2020 年已经很清楚，"预测下一个 token"的简洁性 + 规模 + 残差流的灵活性压倒了其他替代方案。</p>
+<hr />
+<h2 id="_3">架构对比表（本模块 = "默认"）</h2>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>默认（本模块）</th>
+<th>第二阶段替换为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>位置信息</td>
+<td>此处未定义（取决于 PE）</td>
+<td>RoPE / ALiBi / NoPE（2.3）</td>
+</tr>
+<tr>
+<td>归一化器</td>
+<td>LayerNorm，pre-LN</td>
+<td>RMSNorm（2.1）</td>
+</tr>
+<tr>
+<td>注意力</td>
+<td>完整 MHA，<code>n_kv_heads = n_heads</code></td>
+<td>MQA / GQA（2.4）、FlashAttention 内核（2.4）、MLA（3.1）</td>
+</tr>
+<tr>
+<td>FFN</td>
+<td>ReLU，<code>d_ff = 4·d_model</code></td>
+<td>SwiGLU（2.2）；MoE（2.5）</td>
+</tr>
+<tr>
+<td>因果掩码</td>
+<td>完整下三角</td>
+<td>滑动窗口 + 全局（3.5）</td>
+</tr>
+<tr>
+<td>头</td>
+<td>线性 <code>W_unembed</code>，下一 token CE</td>
+<td>+ MTP 头（3.1、3.6）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_4">图示</h2>
+<ul>
+<li><a href="../../assets/svg/transformer-block-anatomy.svg"><code>transformer-block-anatomy.svg</code></a> — 上面的图示。在浏览器中打开。</li>
+</ul>
+<h2 id="_5">需要记住的</h2>
+<ul>
+<li><strong>两个计算操作</strong>：注意力（跨位置）和 FFN（跨通道）。</li>
+<li><strong>一条脊柱</strong>：残差流。Pre-LN 使其保持干净。</li>
+<li><strong>解码时的两项开销</strong>：FLOPs（小，每个新 token）和 <strong>KV 缓存内存</strong>（随上下文增长）。后者正是整个 2024–2025 效率浪潮所撬动的杠杆。</li>
+</ul>
+<p>下一篇：定义了上述一切的论文 → <a href="../01-attention-is-all-you-need/README.zh.html">Attention Is All You Need（注意力即你所需）</a>。</p>
+</body>
+</html>

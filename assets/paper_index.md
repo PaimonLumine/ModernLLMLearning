@@ -1,6 +1,6 @@
 # Master Paper Index
 
-All 39 papers mirrored in this curriculum, in roadmap order. Each row gives the ArXiv ID, the
+All 40 papers mirrored in this curriculum, in roadmap order. Each row gives the ArXiv ID, the
 short citation, the module that covers it, and the local path (relative to repo root). Master
 copies live in `assets/papers/`; per-module copies in each `<module>/papers/`.
 
@@ -84,6 +84,7 @@ copies live in `assets/papers/`; per-module copies in each `<module>/papers/`.
 | 2401.09670 | Zhong 2024 — DistServe (disaggregation) | [5.3](../05-inference-and-serving/03-scheduling-chunked-prefill/) | `05-inference-and-serving/03-scheduling-chunked-prefill/papers/zhong2024-distserve-disaggregating-prefill-and-decoding-for-goodput-optimized-llm-serving.pdf` |
 | 2401.10774 | Cai 2024 — Medusa | [5.4](../05-inference-and-serving/04-speculative-decoding/) | `05-inference-and-serving/04-speculative-decoding/papers/cai2024-medusa-simple-llm-inference-acceleration-framework-with-multiple-decoding-heads.pdf` |
 | 2401.15077 | Li 2024 — EAGLE | [5.4](../05-inference-and-serving/04-speculative-decoding/) | `05-inference-and-serving/04-speculative-decoding/papers/li2024-eagle-speculative-sampling-requires-rethinking-feature-uncertainty.pdf` |
+| *(PDF-only)* | Cheng 2026 — DSpark (speculative decoding) | [5.4](../05-inference-and-serving/04-speculative-decoding/) | `05-inference-and-serving/04-speculative-decoding/papers/cheng2026-dspark-confidence-scheduled-speculative-decoding.pdf` |
 | 2501.01005 | Ye 2025 — FlashInfer | [5.5](../05-inference-and-serving/05-attention-kernels/) | `05-inference-and-serving/05-attention-kernels/papers/ye2025-flashinfer-efficient-and-customizable-attention-engine-for-llm-inference-serving.pdf` |
 
 ## Cross-referenced (not a primary paper for any module, cited inline)
@@ -99,8 +100,8 @@ copies live in `assets/papers/`; per-module copies in each `<module>/papers/`.
 
 ## Notes on the corpus
 
-- All **57 primary papers** are **downloaded locally** (verify with
-  `find . -path "*/papers/*.pdf" | wc -l` — should be 57 in module folders + 57 in
+- All **58 primary papers** are **downloaded locally** (verify with
+  `find . -path "*/papers/*.pdf" | wc -l` — should be 58 in module folders + 58 in
   `assets/papers/` master mirror).
 - ArXiv IDs were verified against the arXiv API at build time. Two were corrected from
   commonly-mis-cited values: Nemotron-4 340B is `2406.11704` (not 2410.19012), MiniMax-01 is
@@ -122,3 +123,9 @@ copies live in `assets/papers/`; per-module copies in each `<module>/papers/`.
 - The Phase 5 (inference & serving) papers (modules 5.1–5.5) are all grounded in their verbatim
   abstracts. **TensorRT-LLM has no single arXiv paper** — module 5.5 describes it from public
   documentation, clearly flagged as non-paper-sourced.
+- **DSpark** (Cheng et al., 2026) is **not on arXiv** at time of writing (verified via the arXiv
+  API — `ti:DSpark` returns no match). The full PDF is mirrored locally and is the primary source;
+  module 5.4's DSpark section was written from the full PDF read in advance. It is a **serving-system
+  drafter** co-deployed with the DeepSeek-V4 (preview) base models — *not* a new V4 base
+  architecture — so it lives in module 5.4, cross-referenced from 3.1. Checkpoints are on HuggingFace
+  and the training code is released as `DeepSpec`; benchmark/speedup numbers are self-reported.

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">04-training-and-alignment</span><span class="sep">/</span><a href="README.zh.html">04-reasoning</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 04-training-and-alignment/04-reasoning/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="deepseek-r1">推理 — 思维链与 DeepSeek-R1</h1>
+<blockquote>
+<p><strong>模块 4.4 ⭐</strong> · LLM 如何从"如果你提示得当有时能推理"（CoT，2022）走到"经 RL 显式训练推理，再蒸馏进小模型"（R1，2025）。这是 2024–2025 最具后果的训练侧进展，也解释了为什么在策略 RL（GRPO）在 DPO（4.3）看似使 RL 不必要之后又回归了。</p>
+</blockquote>
+<p><strong>论文（本地位于 <code>./papers/</code>）：</strong>
+- Wei, Wang, Narayan, Bonetta, Zhou, Wei — <em>Chain-of-Thought Prompting Elicits Reasoning in
+  Large Language Models</em>, NeurIPS 2022. ArXiv <a href="https://arxiv.org/abs/2201.11903">2201.11903</a>
+- DeepSeek-AI — <em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement
+  Learning</em>, 2025. ArXiv <a href="https://arxiv.org/abs/2501.12948">2501.12948</a></p>
+<p><strong>图示：</strong><a href="../../assets/svg/reasoning.svg"><code>reasoning.svg</code></a></p>
+<p><em>（DeepSeek-R1 的架构在 3.1 讲解；本模块聚焦推理训练配方。GRPO 在此引入，因为它是推理-RL 的部分，而非真正的架构部分。）</em></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>两个阶段：</p>
+<ol>
+<li>
+<p><strong>思维链（CoT）提示（Wei 2022）。</strong> 一种<em>提示</em>技术：在少样本示例中包含逐步推理（或仅追加"let's think step by step"），模型就遵循该模式，在答案前产出推理。在规模上对数学/逻辑有大增益。无需训练 —— 纯上下文内。证明 LLM <em>能</em>推理，但仅限基座模型潜在能力所允许的程度。</p>
+</li>
+<li>
+<p><strong>DeepSeek-R1 (2025)。</strong> 一种<em>训练</em>配方。将 <strong>GRPO</strong>（Group Relative Policy Optimization，组相对策略优化）RL 直接施加于基座模型（DeepSeek-V3），用<strong>可验证奖励</strong>（数学/代码正确性）—— <em>无</em>对人类书写思维链的监督微调。推理行为（长 <code>think</code> 轨迹、自我验证、回溯）<strong>涌现</strong>。然后把 R1 的输出蒸馏进小稠密模型，后者远超其规模。这重置了该领域的方法：推理现在是一个<em>训练目标</em>，而不仅是提示技巧。</p>
+</li>
+</ol>
+<h2 id="_1">此前的问题</h2>
+<p>2022 年前，LLM 在多步推理（算术、逻辑、数学应用题）上很差。它们会直接跳到答案并出错。Wei 等人的观察：人类<em>逐步</em>解决此类问题；也许提示模型也这么做会有帮助。确实如此 —— 戏剧性地，但仅在约 100B 参数以上（小模型无法遵循 CoT 模式）。</p>
+<p>但 CoT 是<em>提示</em> —— 它引出基座模型已有的推理能力。要让模型成为<em>更好</em>的推理器，你需要<em>训练</em>它们。障碍：推理训练数据从哪来？人类书写的思维链昂贵，且人类的推理未必匹配对模型有用的东西。R1 的答案：<strong>完全不用人类 CoT —— 让带可验证奖励的 RL 去发现它。</strong></p>
+<h2 id="_2">它达成了什么</h2>
+<h3 id="wei-2022">思维链 (Wei 2022)</h3>
+<ul>
+<li>表明用逐步推理示例提示能引出大型（<code>&gt;100B</code>）模型的推理，在 GSM8K（小学数学）、SVAMP、MAWPS、CommonsenseQA 等上大增益 —— 这些任务直接作答会失败。</li>
+<li>确立 CoT 为默认推理提示技术（以及自一致性、由少到多、思维树等的基础）。</li>
+<li>证明逐步推理的<em>能力</em>潜伏在大 LLM 中；CoT 只是把它带到表面。</li>
+</ul>
+<h3 id="deepseek-r1-2025">DeepSeek-R1 (2025)</h3>
+<ul>
+<li><strong>R1-Zero</strong>：用正确性 + 格式奖励将 GRPO RL 直接施加于 V3 基座模型，无 SFT-on-human-CoT。推理<strong>涌现</strong> —— 模型学会产出长 <code>think … /think</code> 轨迹、自我验证、回溯、反思，全无需被示范。</li>
+<li><strong>R1</strong>：在 RL 之前加少量冷启动 SFT（种子推理数据）以修复 R1-Zero 的可读性和语言混杂问题。这是发布模型；在数学/代码/推理基准上与 o1 有竞争力。</li>
+<li><strong>R1-Distilled</strong>：把 R1 的推理输出蒸馏进小稠密模型（Qwen 1.5B–70B、Llama-3 8B/70B）。蒸馏模型远超其规模 —— <em>推理行为可经蒸馏迁移</em>的直接证据。</li>
+<li>重置该领域："纯 RL → 涌现推理，再蒸馏"成为 2025 默认推理训练叙事。</li>
+</ul>
+<h2 id="_3">工作原理</h2>
+<h3 id="_4">思维链提示</h3>
+<p>两种形式：</p>
+<ul>
+<li><strong>少样本 CoT</strong>：在提示中放 <code>k</code> 个示例，每个含问题、逐步推理轨迹、答案。模型在新问题上遵循该模式。</li>
+<li><strong>零样本 CoT</strong>（Kojima 等人 2022，<a href="https://arxiv.org/abs/2205.11916">2205.11916</a>）：仅追加"Let's think step by step."到问题。在大模型上出奇有效。</li>
+</ul>
+<p>机制是上下文学习（1.3）：示例配置模型行为为"答前先产出推理"。推理步骤把问题分解为更易的子问题，每个模型比整体更可靠地能解 —— 且中间 token 给模型每问题更多"算力"（更多前向传播）。</p>
+<p><strong>为何需要规模。</strong> 小模型无法可靠遵循 CoT 模式 —— 它们模仿推理的<em>形式</em>但在步骤中出错。约 100B 以上，模型的潜在能力足够，引出的步骤通常正确。这一"能力随规模涌现"的发现后来被复杂化（Schaeffer 2023），但实用要点成立。</p>
+<h3 id="grpo-critic-rl">GRPO —— 无 critic 的 RL</h3>
+<p>标准 PPO（用于 RLHF，4.3）需要一个学习到的价值函数（critic）来估计优势（一个给定动作比预期好多少）。对 LLM，critic 是另一个同尺寸模型 —— 昂贵且不稳定。</p>
+<p><strong>GRPO（Group Relative Policy Optimization）</strong>通过从一<em>组</em>采样响应估计基线来消除 critic：</p>
+<ol>
+<li>对一个提示 <code>x</code>，从当前策略采样 <code>G</code> 个响应 <code>{y_1, …, y_G}</code>。</li>
+<li>用奖励（正确性 + 格式）给每个打分。</li>
+<li>计算<em>相对组的</em>优势：<code>A_i = (r_i - mean(r)) / std(r)</code>。</li>
+<li>用 PPO 风格截断目标更新策略，使用这些组相对优势。</li>
+</ol>
+<p>无 critic。基线是组均值 —— 便宜且自适应。唯一要求是奖励<em>可验证</em>（你能客观打分正确性），这就是为什么 R1 首先聚焦数学/代码（那些有可验证答案），而对开放式任务更难。</p>
+<h3 id="r1-zero">R1-Zero：涌现推理</h3>
+<p>显著结果：仅用 GRPO 加正确性奖励（无人类 CoT、无 SFT），模型<em>发现</em>了推理行为：</p>
+<ul>
+<li>它在训练中开始产出更长的响应（RL 发现想得更久有助于正确性）。</li>
+<li>它发展出自我验证（复查中间步骤）、回溯（放弃失败的方法尝试另一个）和反思。</li>
+<li>这些是<strong>涌现的</strong> —— 未由奖励或数据规定，只是优化正确性的后果。</li>
+</ul>
+<p>这是迄今最强的证据：推理可由 RL <em>引出</em>而非由模仿<em>教会</em>。奖励只说"要正确"；模型自己想清楚推理有帮助。</p>
+<h3 id="r1-sft-rl">R1：冷启动 SFT，再 RL</h3>
+<p>R1-Zero 的原始输出杂乱：语言混杂（轨迹中中/英夹杂）、格式差、难读。R1 通过以下方式修复：</p>
+<ol>
+<li><strong>冷启动 SFT</strong>：在<em>少量</em>高质量种子推理数据上微调（长、可读、格式良好的 CoT 示例 —— 远小于早期方法所需的海量语料）。</li>
+<li><strong>再 RL</strong>（GRPO）在冷启动模型之上，奖励也包含语言一致性项。</li>
+</ol>
+<p>结果（R1）保留 R1-Zero 的推理质量但可读、可部署。</p>
+<h3 id="r1-distilled">R1-Distilled：推理可迁移</h3>
+<p>取 R1 的推理轨迹（它在大型问题集上的 <code>think</code> 输出）并 SFT 进小稠密模型（Qwen-1.5B/7B/14B/32B、Llama-3-8B/70B）。蒸馏模型对其规模而言是出色的推理器 —— 如 R1-Distill-Qwen-32B 在某些数学基准上击败 GPT-4o。</p>
+<p>含义：<strong>推理<em>行为</em>可经蒸馏迁移</strong>，即便从零<em>产生</em>它的方案（大规模 RL）昂贵。这就是为什么 R1 的影响巨大 —— 每个小模型都可廉价地 R1 蒸馏，使推理能力民主化。（一个细微之处：蒸馏模型经进一步 RL 改进不大，表明蒸馏迁移了<em>行为</em>但非<em>自我改进的能力</em> —— 一个开放研究问题。）</p>
+<h2 id="_5">架构差异</h2>
+<p>推理是一个<em>训练</em>话题；架构是你起手的任何第三阶段模型（R1 用 DeepSeek-V3）。"差异"在训练流水线和推理格式：</p>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th>CoT（提示）</th>
+<th>RLHF (4.3)</th>
+<th><strong>R1（推理 RL）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练</td>
+<td>无（上下文内）</td>
+<td>SFT → RM → PPO</td>
+<td>(冷启动 SFT →) GRPO RL</td>
+</tr>
+<tr>
+<td>奖励信号</td>
+<td>不适用</td>
+<td>人类/AI 偏好</td>
+<td><strong>可验证正确性</strong>（数学、代码）</td>
+</tr>
+<tr>
+<td>需人类 CoT？</td>
+<td>是（少样本示例）</td>
+<td>否</td>
+<td><strong>否</strong>（涌现）</td>
+</tr>
+<tr>
+<td>在/离策略</td>
+<td>不适用</td>
+<td>离（DPO）/ 在（PPO）</td>
+<td><strong>在策略</strong>（GRPO）</td>
+</tr>
+<tr>
+<td>推理格式</td>
+<td>提示中 CoT</td>
+<td>直接作答</td>
+<td><strong><code>think</code> 轨迹，再作答</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>think … /think</code> 轨迹格式和"推理 token 预算"是新的首要关注点 —— 模型现在以显式推理阶段和可配置预算被服务（参 Llama-Nemotron 的推理开关，3.4）。</p>
+<h2 id="_6">为何重要 / 遗产</h2>
+<ul>
+<li><strong>推理现在是一个训练目标，而不仅是提示技巧。</strong> CoT（2022）表明模型<em>能</em>推理；R1（2025）表明你能<em>训练</em>它们推理得更好。这是 2025 的推理训练范式转变。</li>
+<li><strong>GRPO 使 RL-on-LLM 可承受。</strong> 通过消除 critic，GRPO 便宜到足以做大规模推理 RL。它是关键工程技巧；预计它（及变体）成为 LLM 的默认 RL 方法。</li>
+<li><strong>可验证奖励 + 蒸馏使推理民主化。</strong> 你不需要巨大的人类 CoT 语料（可验证奖励替代它），也不必在每个模型上跑昂贵 RL（蒸馏迁移行为）。这一组合就是为什么每个小模型在 2025 都获得了 R1 蒸馏的推理变体。</li>
+<li><strong>在策略 RL 的回归。</strong> DPO（4.3）看似使 RL 对对齐不必要。R1 表明 RL 对推理<em>必不可少</em> —— 因为推理需要<em>探索</em>（发现好的推理轨迹），这是离策略 DPO 做不到的。该领域现在两者都用：指令跟随用 DPO，推理用 GRPO 风格 RL。</li>
+</ul>
+<h2 id="_7">复现 / 验证说明</h2>
+<ul>
+<li>CoT 的增益在大模型上稳健复现；规模阈值发现（小模型受益少）也复现，附带"涌现是指标假象"的注意事项。</li>
+<li>R1 与 R1-Distilled 模型是<strong>开放权重</strong> —— 其能力可直接验证，蒸馏小模型的强推理真实且可复现。</li>
+<li>R1-Zero 的"推理从纯 RL 涌现"在开源重新实现中精神上可复现，尽管<em>确切</em>涌现行为对奖励设计、基座模型和 RL 超参敏感。定性发现（RL 无需 CoT 监督即引出推理）稳健。</li>
+<li>"蒸馏模型经进一步 RL 改进不大"的发现来自 R1 报告，是活跃研究问题；请视作初步。</li>
+</ul>
+<h2 id="_8">图示</h2>
+<ul>
+<li><a href="../../assets/svg/reasoning.svg"><code>reasoning.svg</code></a> —— CoT 提示对比 R1 的 R1-Zero→R1→R1-Distilled 流水线，附 GRPO。</li>
+</ul>
+<h2 id="_9">本仓库中的相关内容</h2>
+<ul>
+<li>R1 训练所用的基座模型：<a href="../../03-lab-architectures/02-deepseek/README.zh.html">DeepSeek-V3 (3.1)</a>。</li>
+<li>对齐背景（为何 DPO 对推理不够）：<a href="../03-alignment/README.zh.html">对齐 (4.3)</a>。</li>
+<li>高效推理的后续：<a href="../../03-lab-architectures/03-nvidia/README.zh.html">Llama-Nemotron (3.4)</a>。</li>
+<li>上下文学习基础：<a href="../../01-foundations/04-gpt-family/README.zh.html">GPT-3 (1.3)</a>。</li>
+</ul>
+</body>
+</html>

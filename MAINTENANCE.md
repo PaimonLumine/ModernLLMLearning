@@ -195,6 +195,50 @@ echo "master: $(ls assets/papers/*.pdf | wc -l)"
 echo "module: $(find . -path '*/papers/*.pdf' | wc -l)"
 ```
 
+## Bilingual content (EN / 简体中文)
+
+The curriculum is bilingual: every translatable `.md` has a sibling `<name>.zh.md`
+(Simplified Chinese). English is **canonical** (the papers are in English); Chinese is a
+**translation**, and every rendered ZH page carries an injected disclaimer stating this and that
+"on ambiguity, English prevails."
+
+**When adding or editing a module/paper, do BOTH languages** in the same update:
+
+1. Write the English `<name>.md` first (it is the source of truth, grounded in the paper per the
+   integrity contract above).
+2. Create/update the sibling `<name>.zh.md` to match. Translation conventions:
+   - **Technical terms**: Chinese + English/acronym in parens on first use, e.g.
+     "多头潜在注意力（MLA）". The acronym or Chinese may be used thereafter.
+   - **Keep unchanged across languages**: ArXiv IDs, equations, code blocks, URLs, filenames,
+     benchmark numbers, and paper English titles (a Chinese gloss may follow in parens).
+   - **Links**: keep the link *target* (path/URL) exactly as in the English source — do **not**
+     pre-rewrite paths to `.zh.html`. The build script rewrites links in-language automatically
+     (a ZH source's links resolve to `.zh.html` when the `.zh.md` exists, else fall back to `.html`
+     — so links to not-yet-translated modules degrade gracefully rather than 404).
+   - **Sourcing phrases** translate consistently: "per the abstract"→"据摘要";
+     "the paper states"→"论文指出"; "the abstract does not specify X; consult the PDF"→
+     "摘要未说明 X；请参阅 PDF"; "self-reported"→"自述（未经第三方验证）";
+     "verified via arXiv API"→"经 arXiv API 验证".
+   - Do **not** add a translation disclaimer by hand — `build_rendered.py` injects one into every
+     rendered ZH page.
+3. Re-run `python assets/build_rendered.py` — it renders every `.md` **and** every `.zh.md` to a
+   sibling `.html`/`.zh.html` with `<html lang="zh-CN">`, a localized badge, the toggle, and the
+   disclaimer.
+
+**The language toggle** (`EN | 中文`, top-right) is injected into every rendered page, the landing
+page (`index.html` ↔ `index.zh.html`), and the interactive graph. It swaps the current page's
+`.html`↔`.zh.html` suffix and persists the choice in `localStorage['mllm_lang']` (with a
+best-effort auto-redirect under http(s); on `file://` it is toggle-only).
+
+**Hand-written HTML** (`index.html`, `assets/interactive-graph.html`) is not generated — maintain
+both languages there by hand. The interactive graph stores per-node ZH translations in a
+`NODES_ZH` map (with EN fallback for any untranslated node), so adding a graph node means adding
+both an EN `desc`/`links` and a `NODES_ZH[id]` entry.
+
+> **Translation is a fidelity boundary.** A mistranslated technical claim violates the integrity
+> contract as much as an invented one. If unsure how to render a term, keep the English. The
+> disclaimer makes clear the English is authoritative.
+
 ## Sourcing conventions
 
 Use these phrases to make grounding visible in the text:
@@ -225,9 +269,11 @@ Use these phrases to make grounding visible in the text:
 - **Quarterly** review: check each covered lab's HuggingFace + arXiv for new flagship papers;
   add new modules/sections per the bar above.
 - **On major releases** (new DeepSeek/Qwen/GLM/Kimi/Gemini generation): update within 1–2 weeks,
-  following the step-by-step above.
+  following the step-by-step above. **Update both EN and ZH** in the same window (see "Bilingual
+  content") so the two languages don't drift.
 - **Annually**: re-verify all ArXiv IDs (papers get version-bumped), re-check that "lab-reported"
-  claims haven't gained paper backing (and update if so).
+  claims haven't gained paper backing (and update if so), and spot-audit a few ZH modules against
+  their EN source for translation drift.
 
 ## The curriculum's integrity contract
 

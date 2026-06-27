@@ -41,6 +41,12 @@ module where the term is defined in depth.
 - **DSA** — DeepSeek Sparse Attention (DeepSeek-V3.2). A sparse attention that reduces
   *computational* complexity in long-context scenarios (complementary to MLA's *memory*-axis
   compression). Per the abstract, the exact sparsity pattern is not specified there. → [3.1](../03-lab-architectures/02-deepseek/)
+- **DSpark** — DeepSeek's production speculative-decoding drafter (Cheng et al., 2026). A
+  *serving-system* component (not a base model): a **semi-autoregressive** drafter (parallel
+  backbone + lightweight Markov/RNN sequential head) plus **confidence-scheduled verification**
+  (calibrated confidence head + hardware-aware prefix scheduler). Co-deployed with the DeepSeek-V4
+  (preview) base models; supersedes the MTP-1 serving baseline; 60–85% per-user speedup under live
+  traffic. Not arXiv-listed (PDF-sourced). → [5.4](../05-inference-and-serving/04-speculative-decoding/), [3.1](../03-lab-architectures/02-deepseek/)
 - **DPO** — Direct Preference Optimization. Train policy directly on preferences via closed-form
   RLHF solution; no reward model, no PPO. → [4.3](../04-training-and-alignment/03-alignment/)
 - **DUS** — Depth-Up-Scaling. Insert new layers into a pretrained model, continue pretraining. → [3.4](../03-lab-architectures/03-nvidia/)
@@ -49,6 +55,13 @@ module where the term is defined in depth.
 
 - **FFN** — Feed-Forward Network. The per-position MLP sublayer (where params/knowledge live). → [1.0](../01-foundations/02-transformer-anatomy/)
 - **FlashAttention** — IO-aware fused attention kernel; never materializes T×T in HBM. → [2.4](../02-architecture-innovations/03-attention-efficiency/)
+- **Hardware-aware prefix scheduler** — DSpark's verification-length selector. Formulates
+  per-request verification length as a global throughput-maximization
+  `Θ = τ · SPS(B)` (expected accepts × profiled engine steps-per-second), solved greedily by
+  sorting draft tokens by cumulative survival probability `∏ c_i`. In production it runs
+  *asynchronously* (truncation length `K` approximated from two-steps-prior confidence) to stay
+  compatible with CUDA-graph replay / Zero-Overhead Scheduling while remaining lossless.
+  → [5.4](../05-inference-and-serving/04-speculative-decoding/)
 
 ## G
 
@@ -121,10 +134,21 @@ module where the term is defined in depth.
 
 - **Shared expert** — always-on MoE expert for common knowledge; routed experts specialize. → [2.5](../02-architecture-innovations/05-mixture-of-experts/)
 - **silu / Swish** — `x·σ(x)`; the activation in SwiGLU. → [2.2](../02-architecture-innovations/04-activation-functions/)
+- **Semi-autoregressive generation** — DSpark's drafter design: a heavy **parallel backbone**
+  produces all γ draft logits in one pass (draft latency ≈ independent of block size), then a
+  *lightweight sequential head* (Markov or RNN) injects intra-block dependency to stop the
+  "suffix decay" of pure parallel drafters. Combines parallel capacity (deep network, high
+  position-1 accuracy) with autoregressive suffix coherence. → [5.4](../05-inference-and-serving/04-speculative-decoding/)
 - **Speculative decoding** — predict k future tokens with a cheap draft (separate model, extra
-  heads like Medusa, or feature-level like EAGLE), verify all k in one forward pass of the full
-  model; accept the longest correct prefix. Lossless if done via rejection sampling. 2.2–3.6×
-  speedup. → [5.4](../05-inference-and-serving/04-speculative-decoding/)
+  heads like Medusa, feature-level like EAGLE, or semi-autoregressive like DSpark), verify all k
+  in one forward pass of the full model; accept the longest correct prefix. Lossless if done via
+  rejection sampling. 2.2–3.6× speedup (Medusa/EAGLE); DSpark adds load-aware verification for
+  production high-concurrency serving. → [5.4](../05-inference-and-serving/04-speculative-decoding/)
+- **STS** — Sequential Temperature Scaling (DSpark). Post-hoc calibration of the confidence head:
+  on a held-out set, calibrate the cumulative survival product `∏_{i≤k} c_i` left-to-right with a
+  per-position 1D temperature grid search (order-preserving), reducing ECE from ~3–8% to ~1% so
+  the scheduler's expected-acceptance estimates are accurate in absolute magnitude.
+  → [5.4](../05-inference-and-serving/04-speculative-decoding/)
 - **SSM** — State-Space Model. Recurrent `h_t = A·h_{t-1} + B·x_t`; Mamba makes A, B
   input-dependent (selective). → [2.6](../02-architecture-innovations/06-alternative-architectures/)
 - **SwiGLU** — `(silu(xW_up) ⊙ xW_gate)·W_down`; the universal 2022+ FFN activation. → [2.2](../02-architecture-innovations/04-activation-functions/)

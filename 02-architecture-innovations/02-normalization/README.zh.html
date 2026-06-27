@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">02-architecture-innovations</span><span class="sep">/</span><a href="README.zh.html">02-normalization</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 02-architecture-innovations/02-normalization/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="layernorm-pre-ln-rmsnorm-deepnorm">归一化 — LayerNorm, Pre-LN, RMSNorm, DeepNorm</h1>
+<blockquote>
+<p><strong>模块 2.1 ⭐</strong> · 四篇论文，一个问题：<em>归一化器放在哪里，它使用什么统计量？</em> 答案决定了你的模型能否在深度上训练。</p>
+</blockquote>
+<p><strong>论文（全部本地位于 <code>./papers/</code>）：</strong>
+- Ba, Kiros, Hinton — <em>Layer Normalization</em>, 2016. ArXiv <a href="https://arxiv.org/abs/1607.06450">1607.06450</a>
+- Zhang &amp; Sennrich — <em>Root Mean Square Layer Normalization</em>, NeurIPS 2019. ArXiv <a href="https://arxiv.org/abs/1910.07467">1910.07467</a>
+- Xiong et al. — <em>On Layer Normalization in the Transformer Architecture</em>, ICML 2020. ArXiv <a href="https://arxiv.org/abs/2002.04745">2002.04745</a>
+- Wang et al. — <em>DeepNet: Scaling Transformers to 1,000 Layers</em>, ICLR 2022. ArXiv <a href="https://arxiv.org/abs/2203.00555">2203.00555</a></p>
+<p><img alt="示意图" src="../../assets/svg/normalization.svg" /></p>
+<hr />
+<h2 id="tldr">摘要（TL;DR）</h2>
+<p>原始 Transformer 在残差相加<strong>之后</strong>进行归一化（post-LN，后归一化）。这在 6–12 层时训练良好，但超过约 30 层就会发散，因为沿残差路径回流的梯度会被 LayerNorm 的方差项调制。<strong>Pre-LN</strong>（前置归一化，将归一化移到子层<em>之前</em>）恢复了一条干净的恒等残差路径，并在任意深度下稳定——这是每个现代 LLM 所采用的。<strong>RMSNorm</strong> 随后从 LayerNorm 中去掉均值减法（只保留 RMS 缩放），速度约快 7–9% 且无可测的质量损失——同样被普遍采用。<strong>DeepNorm</strong> 是一个巧妙的后归一化变体，通过在残差上引入单一标量 <code>α</code> 并配以匹配的初始化方案，使后归一化在 1000+ 层下稳定；它较为专用，在旗舰模型中罕见。</p>
+<h2 id="_1">此前的问题</h2>
+<p>批归一化（Batch Normalization，Ioffe &amp; Szegedy 2015）曾革命性地改变了 CNN，但对序列模型并不合适：当序列长度可变且注意力会混合位置时，"batch"统计量没有意义。<strong>层归一化</strong>（Layer Normalization，Ba 2016）就是其适配版本——在每个 token 的<em>特征</em>维度上独立归一化，不依赖 batch。原始 Transformer 在 <strong>post-LN</strong> 位置采用它（<code>LayerNorm(x + Sublayer(x))</code>），这是直到约 2019 年的默认做法。</p>
+<p>后来人们尝试把 Transformer 堆叠得更深（以获取容量），训练却发散了。Xiong 等（2020）将原因归咎于 post-LN 的放置位置。</p>
+<h2 id="_2">它达成了什么（逐篇论文）</h2>
+<h3 id="layernormba-2016">LayerNorm（Ba 2016）</h3>
+<ul>
+<li>定义了下面所有方法都在修改的那个运算。通过不依赖 batch 且按 token，使归一化在 RNN 和 Transformer 中变得实用。</li>
+</ul>
+<h3 id="pre-lnxiong-2020">Pre-LN（Xiong 等 2020）</h3>
+<ul>
+<li>从理论与经验上证明了 <strong>pre-LN</strong>（<code>x + Sublayer(LN(x))</code>）具有更干净的梯度流：残差路径是纯恒等映射，因此流向早期层的梯度不会被 LN 的方差衰减。表明 pre-LN 能在<em>无需</em>学习率预热（warmup）的情况下、在更大深度上训练。</li>
+<li>这一单独的架构改变，可以说是现代深度 LLM（32–120 层）最重要的"隐形"推动者。</li>
+</ul>
+<h3 id="rmsnormzhang-sennrich-2019">RMSNorm（Zhang &amp; Sennrich 2019）</h3>
+<ul>
+<li>观察到 LayerNorm 中的<strong>均值减法</strong>在经验上并非必要——真正起作用的是重新缩放。RMSNorm 只保留 RMS（均方根，root mean square）分母。</li>
+<li>比 LayerNorm 快约 7–9%，下游效果相同或略好。被 Llama、Qwen、DeepSeek、GLM 等采用——即基本上<strong>每个 2022 年后的 LLM</strong>。</li>
+</ul>
+<h3 id="deepnormwang-2022">DeepNorm（Wang 等 2022）</h3>
+<ul>
+<li>对于<em>极端</em>深度（他们训练了 1000 层的 Transformer），pre-LN 的"最终表示偏弱"问题很重要：因为每个子层看到的是归一化（单位方差）的输入，残差流的幅度不会随深度增长，从而限制了表达能力。</li>
+<li>DeepNorm 保留<strong>post-LN</strong>，但将残差乘以一个常数 <code>α &gt; 1</code>，并按 <code>β</code> 缩小子层初始化，使得初始化时 <code>α·x + Sub(x) ≈ x</code>——残差占主导，稳定性得以保持，同时保留了 post-LN 更强的梯度信号。稳定地训练了 1000 层模型，创下深度纪录。</li>
+</ul>
+<h2 id="_3">工作原理 — 数学</h2>
+<h3 id="layernorm">LayerNorm</h3>
+<p>$$\text{LN}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + b, \quad
+  \mu = \frac{1}{d}\sum_i x_i,\ \ \sigma^2 = \frac{1}{d}\sum_i (x_i - \mu)^2$$</p>
+<p><code>μ, σ²</code> 是<strong>按 token</strong>在特征维度 <code>d</code> 上计算的。<code>γ, b</code> 是按特征学习的。</p>
+<h3 id="rmsnorm">RMSNorm</h3>
+<p>$$\text{RMSNorm}(x) = \gamma \odot \frac{x}{\sqrt{\frac{1}{d}\sum_i x_i^2 + \epsilon}}$$</p>
+<p>没有均值，没有偏置。其理由（Zhang &amp; Sennrich §3）：在 LayerNorm 中，按 <code>1/√σ²</code> 的重新缩放才是防止幅度爆炸的部分；均值中心化是借用 BatchNorm 公式带来的副作用，贡献甚微。经验上：消融均值，毫无损失，省下一次求和与一次减法。</p>
+<h3 id="pre-ln-post-ln">Pre-LN 对比 post-LN — 为何放置位置重要</h3>
+<p>将一个子层封装写成：</p>
+<div class="codehilite"><pre><span></span><code>post-LN:  y = LN(x + Sub(x))
+pre-LN:   y = x + Sub(LN(x))
+</code></pre></div>
+
+<p>在 <strong>post-LN</strong> 中，对残差反向传播得到 <code>∂y/∂x = LN'(·)·(I + Sub'(x))</code>——<code>LN'</code> 因子依赖数据且可能很小，因此流向早期层的梯度被每个下游 LN 调制。在 <strong>pre-LN</strong> 中，残差项为 <code>∂y/∂x = I + Sub'(LN(x))·LN'(x)</code>，因此恒等映射 <code>I</code> 直接无损地流过。在深度下，这就是"能训练"与"发散"之间的差别。</p>
+<p>pre-LN 的代价：因为每个子层的输入都被归一化为单位方差，残差流的幅度不会随深度增长，这可能限制表达能力。这正是 DeepNorm 在极端深度场景下所修复的问题。</p>
+<h3 id="deepnorm">DeepNorm</h3>
+<p>$$y = \text{LN}\big(\alpha \cdot x + \text{Sub}(x)\big), \quad W_{\text{Sub}} \sim \mathcal{N}(0, \beta^2)$$</p>
+<p>选取 <code>(α, β)</code> 使得初始化时 <code>α·x + Sub(x) ≈ x</code>——残差占主导，且 post-LN 的梯度表现良好。具体而言，注意力路径的 <code>α</code> 约为 <code>O(depth)</code> 量级，FFN 则不同。初始化缩放 <code>β</code> 使 <code>Sub(x)</code> 初始时保持较小。结果：post-LN 的训练信号 + 类 pre-LN 的稳定性。</p>
+<h2 id="_4">架构差异（整个模块浓缩为一张表）</h2>
+<table>
+<thead>
+<tr>
+<th>变体</th>
+<th>位置</th>
+<th>使用的统计量</th>
+<th>稳定深度</th>
+<th>2025 年 LLM 是否使用？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post-LN（原始）</td>
+<td>相加之后</td>
+<td>μ, σ²</td>
+<td>~12</td>
+<td>仅遗留模型</td>
+</tr>
+<tr>
+<td><strong>Pre-LN</strong></td>
+<td>子层之前</td>
+<td>μ, σ²</td>
+<td>100+</td>
+<td><strong>是（配合下方的 RMSNorm）</strong></td>
+</tr>
+<tr>
+<td><strong>RMSNorm</strong></td>
+<td>（通常为 pre-LN）</td>
+<td>仅 σ²（无 μ）</td>
+<td>100+</td>
+<td><strong>是 — 通用</strong></td>
+</tr>
+<tr>
+<td>DeepNorm</td>
+<td>相加之后</td>
+<td>μ, σ² + α,β 初始化</td>
+<td>1000+</td>
+<td>罕见；极端深度实验</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">为何重要 / 遗产</h2>
+<ul>
+<li><strong>Pre-LN + RMSNorm 是隐形的默认选择。</strong> 第三阶段的每个模型都在使用它。当模型卡上说"我们使用 RMSNorm"而无进一步说明时，意思就是 pre-LN + RMSNorm。</li>
+<li>更深层的教训——<strong>"保持残差路径干净"</strong>——在现代 LLM 设计中反复出现。这正是激发残差流心智模型（1.0）的同一原则，也是 MTP 头（3.1）和 MoE 路由器（2.5）被设计为向残差"累加"而非"替换"的同一原因。</li>
+<li>DeepNorm 的 <code>(α, β)</code> 技巧是一个更宏大的 2022–2024 主题的先驱思想：<strong>通过修正初始化与残差缩放</strong>来稳定极端配置（例如 DeepSeek-V3 的无辅助损失 MoE 均衡，3.1，有同样的味道——让新机制在初始化时是微扰性的）。</li>
+</ul>
+<h2 id="_6">复现说明</h2>
+<ul>
+<li>RMSNorm"相对 LayerNorm 无质量损失"在 Llama 规模的消融中可复现。</li>
+<li>Pre-LN"无需预热即稳定"可复现；实践中，大多数现代训练出于其他原因（优化器状态、MoE 路由稳定性）<em>仍然</em>使用预热，因此"无需预热"更多是一个理论主张而非生产实践。</li>
+<li>DeepNorm 的 1000 层结果可复现，但配方较为挑剔；很少有团队有理由做到那么深，因为宽度 + MoE（2.5）通常比极端深度更具计算效率。</li>
+</ul>
+<h2 id="_7">图示</h2>
+<ul>
+<li><a href="../../assets/svg/normalization.svg"><code>normalization.svg</code></a> — 四种布局并排展示，附带方程条以及"现代模型使用什么"的结论。</li>
+</ul>
+<h2 id="_8">本仓库中的相关内容</h2>
+<ul>
+<li>归一化在 block 中的位置：<a href="../../01-foundations/02-transformer-anatomy/README.zh.html">Transformer anatomy (1.0)</a>。</li>
+<li>另一个"即插即用"的默认组件：<a href="../04-activation-functions/README.zh.html">SwiGLU activations (2.2)</a>。</li>
+</ul>
+</body>
+</html>

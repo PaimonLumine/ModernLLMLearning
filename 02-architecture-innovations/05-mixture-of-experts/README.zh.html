@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">02-architecture-innovations</span><span class="sep">/</span><a href="README.zh.html">05-mixture-of-experts</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 02-architecture-innovations/05-mixture-of-experts/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="moegshardswitch-transformer">混合专家 —— 稀疏 MoE、GShard、Switch Transformer</h1>
+<blockquote>
+<p><strong>模块 2.5 ⭐</strong> · 一种让你在扩展<em>参数</em>（容量）的同时不必扩展<em>FLOPs</em>（每 token 计算量）的机制。2024 年以后的每一款旗舰 —— DeepSeek-V3、Qwen2.5-MoE、GLM-4.5、Llama-4、Mixtral —— 都是 MoE。</p>
+</blockquote>
+<p><strong>论文（本地位于 <code>./papers/</code>）：</strong>
+- Shazeer, Mirhoseini, Dutkiewicz, Le, Davis, Chen, …… —— <em>Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer</em>（惊人的大神经网络：稀疏门控混合专家层），ICLR 2017。ArXiv <a href="https://arxiv.org/abs/1701.06538">1701.06538</a>  <em>（稀疏 MoE，原始论文）</em>
+- Lepikhin, Lee, Xu, Chen, Schuster, Qi, …… —— <em>GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding</em>（GShard：用条件计算与自动分片扩展巨型模型），2020。ArXiv <a href="https://arxiv.org/abs/2006.16668">2006.16668</a>
+- Fedus, Zoph, Shazeer —— <em>Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity</em>（Switch Transformer：用简单高效的稀疏性扩展到万亿参数模型），JMLR 2022。ArXiv <a href="https://arxiv.org/abs/2101.03961">2101.03961</a></p>
+<p><img alt="diagram" src="../../assets/svg/mixture-of-experts.svg" /></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>稠密 FFN 对每个 token 施加<em>相同</em>的矩阵乘法。<strong>混合专家（MoE）</strong>层用 <code>N</code> 个并行 FFN（"专家"）替换那个单一 FFN，并用一个<strong>路由器（router）</strong>把每个 token 只送到其中 top-<code>k</code> 个（通常 <code>k=1</code> 或 <code>2</code>）。模型现在拥有 <code>N×</code> 的参数，但每 token 只有约 <code>k/N×</code> 的 FLOPs —— 你在每单位算力上获得更多容量，代价是内存（所有专家都必须驻留）以及路由 + 负载均衡的工程开销。Switch Transformer（2021）证明这可以扩展到万亿参数；DeepSeekMoE（2024）加入了<strong>共享专家（shared expert）</strong>的理念（一个始终开启的专家处理通用知识，被路由的专家各自专精），这就是现代配方。</p>
+<h2 id="_1">此前的问题</h2>
+<p>缩放定律（scaling laws，4.1）表明：更多参数 + 更多数据 = 更好的模型，<em>但</em>稠密模型的代价随其参数量增长 —— 一个 1T 参数的稠密模型每 token 要做 1T 参数量级的 FLOPs，这无法承受。问题是：你能否在 100B 参数模型的<em>算力</em>下获得 1T 参数模型的<em>容量</em>？</p>
+<p><strong>条件计算（conditional computation）</strong>就是答案：拥有大量参数，但每 token 只<em>使用</em>其中少数。这一思路曾被提出（Jacobs 1991、Bengio 2013），但从未在大规模下做好。Shazeer 2017 是第一个干净且可扩展的方案。</p>
+<h2 id="_2">各论文的成果</h2>
+<h3 id="moeshazeer-2017">稀疏 MoE（Shazeer 2017）</h3>
+<ul>
+<li>定义了现代 MoE 层：<code>N</code> 个专家、一个在专家上产生 softmax 的路由器、top-<code>k</code> 门控、用于探索的<strong>带噪声（noisy）</strong>top-k。</li>
+<li>引入了<strong>负载均衡损失（load-balancing loss）</strong> —— 一个惩罚专家使用不均的辅助项，没有它训练就会崩溃（少数专家获得全部流量，其余萎缩）。</li>
+<li>将 LSTM 扩展到 137B 参数（在当时极为庞大），相比稠密模型训练加速 6 倍。</li>
+</ul>
+<h3 id="gshard2020">GShard（2020）</h3>
+<ul>
+<li>将 MoE 引入 Transformer，并且关键是引入<strong>分布式训练</strong>：展示了如何把专家分片到各设备上（每个核一个专家，token 经 all-to-all 送到其被分配的专家），使模型能放进一个 TPU pod。</li>
+<li>确立了万亿规模<em>翻译</em>模型的配方。"GShard"拓扑（专家并行分片）至今仍是每个 MoE 的训练方式。</li>
+</ul>
+<h3 id="switch-transformer2021">Switch Transformer（2021）</h3>
+<ul>
+<li>简化为 <strong>top-1 路由</strong>（每个 token 恰好去到一个专家）。反直觉的是，这比 top-2 <em>更好</em>：路由更简单、通信更少，省下的 FLOPs 可以投入更多专家。</li>
+<li>扩展到 1T 参数，在相同 FLOPs 下预训练比 T5 稠密基线快 4 倍。</li>
+<li>使 MoE 对通用语言建模（而不仅是翻译）变得<em>实用</em>。此后的一切都是改进。</li>
+</ul>
+<h2 id="_3">工作原理</h2>
+<h3 id="moe-ffn">MoE 层（替换 FFN）</h3>
+<p>给定输入 <code>x ∈ ℝ^{T×d_model}</code>（注意力子层之后的残差流）：</p>
+<div class="codehilite"><pre><span></span><code>路由器 logits:  g = x · W_g        ∈ ℝ^{T×N}      (W_g ∈ ℝ^{d_model×N})
+路由器概率:     p = softmax(g)     ∈ ℝ^{T×N}
+选择 top-k:     对每个 token t，选取 p_t 最高的 k 个专家
+输出:           y_t = Σ_{i ∈ top-k(t)}  p_t,i · FFN_i(x_t)
+</code></pre></div>
+
+<p>因此每个 token 由 <code>N</code> 个专家中的 <code>k</code> 个处理，并按其路由器概率加权。注意力子层<strong>保持不变</strong> —— 只有 FFN 被替换。</p>
+<p><strong>参数 vs FLOPs。</strong> 当有 <code>N</code> 个宽度均为 <code>d_ff</code> 的专家时，该层拥有 <code>N ×</code> 的 FFN 参数，但每个 token 只调用其中 <code>k</code> 个，因此每 token 的 FLOPs 是稠密等价物的 <code>k/N ×</code>。一个典型配置：<code>N=8, k=2</code> → 8× 参数，1× FLOPs（粗略而言 —— 再加上始终开启的共享专家，见下文）。</p>
+<h3 id="_4">负载均衡（难点所在）</h3>
+<p>路由器通过 softmax 可微，但如果专家 3 在训练早期获得略多流量，它学得更快 → 获得更多流量 → 一个反馈回路使其他专家训练不足（"专家坍塌（expert collapse）"）。有两种修复方法：</p>
+<ol>
+<li>
+<p><strong>辅助损失（auxiliary loss）</strong>（Shazeer 2017、Switch、GShard）。添加一个最小化各专家流量方差的项：
+   <code>L_aux = N · Σ_i  f_i · P_i</code>
+   其中 <code>f_i</code> = 被路由到专家 <code>i</code> 的 token 比例，<code>P_i</code> = 专家 <code>i</code> 的平均路由器概率。这推动使用趋于均匀。由一个小的系数（如 0.01）加权。它有效，但这是一个干扰梯度的取巧手段，且系数需要调参。</p>
+</li>
+<li>
+<p><strong>无辅助损失的均衡（auxiliary-loss-free balancing）</strong>（DeepSeek-V3，3.1）。不添加损失。而是用一个与各专家近期平均使用量成正比的项来<strong>偏置每个专家的路由器得分</strong>：被大量使用的专家得到负偏置（于是更少 token 选它），使用不足的专家得到正偏置。该偏置是一个滑动统计量，而非可被梯度训练的参数。这在不产生任何损失项梯度干扰的情况下实现均衡。它是 2024 年以后的默认做法。</p>
+</li>
+</ol>
+<h3 id="deepseekmoe-2024">共享专家理念（DeepSeekMoE 2024）</h3>
+<p>原始 MoE 的一个微妙问题：路由器会把相似 token 路由到同一专家，但<em>所有</em> token 都需要一些"通用"处理（基础语法、高频词知识）。在纯路由下，这些通用知识要么在各专家间重复（浪费容量），要么分布不均。</p>
+<p><strong>DeepSeekMoE 的修复</strong>：保持一个（或少数几个）专家<strong>始终开启</strong> —— 即"共享专家" —— 并只路由<em>专精</em>计算：</p>
+<div class="codehilite"><pre><span></span><code>y_t = SharedFFN(x_t)  +  Σ_{i ∈ top-k(t)}  p_t,i · RoutedFFN_i(x_t)
+</code></pre></div>
+
+<p>共享专家处理通用模式；被路由的专家真正专精。经验上这能在每活跃 FLOP 上带来更好的质量，是 DeepSeek-V2/V3、Qwen2.5-MoE、GLM-4.5 等的配方。</p>
+<h3 id="deepseekmoe">细粒度专家（DeepSeekMoE 的另一个理念）</h3>
+<p>不用 <code>N=8</code> 个胖专家，改用 <code>N=64</code> 个小专家（每个 <code>1/8</code> 大小）并路由到其中 <code>k=8</code> 个。总参数和活跃参数相同，但组合更多 → 更细粒度的专精。常与共享专家结合使用。</p>
+<h2 id="_5">架构对比</h2>
+<table>
+<thead>
+<tr>
+<th>设计</th>
+<th>专家</th>
+<th>每 token 激活</th>
+<th>负载均衡</th>
+<th>每 FLOP 质量</th>
+<th>用于</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>稠密 FFN</td>
+<td>1</td>
+<td>1</td>
+<td>不适用</td>
+<td>1.0×（基线）</td>
+<td>小模型、稠密 Llama/Qwen</td>
+</tr>
+<tr>
+<td>稀疏 MoE（Shazeer / Switch）</td>
+<td>N（如 64）</td>
+<td>top-1 或 top-2</td>
+<td>辅助损失</td>
+<td>好 ~2–4×</td>
+<td>Switch、GShard、Mixtral</td>
+</tr>
+<tr>
+<td><strong>共享 + 细粒度 MoE</strong></td>
+<td>共享 + N 个小的被路由专家</td>
+<td>共享 + top-k</td>
+<td><strong>无辅助损失（DeepSeek）</strong></td>
+<td><strong>最佳</strong></td>
+<td><strong>DeepSeek-V2/V3、Qwen2.5-MoE、GLM-4.5</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">为何重要 / 影响</h2>
+<ul>
+<li><strong>MoE 是旗舰模型以可承受的训练/服务成本达到 100B–1T+ 参数的方式。</strong> DeepSeek-V3 为 671B 总量 / 37B 活跃；Qwen2.5-MoE 类似；GLM-4.5 处于这一量级。没有 MoE，一个 671B 的稠密模型在训练或服务上都得不偿失。</li>
+<li><strong>"条件计算"的论点已成为主流。</strong> 它不仅用于 FFN —— 同一理念（路由到参数子集）出现在长上下文注意力中（MiniMax-01 的滑动窗口 + 全局专家，3.5）、MoE <em>视觉</em>模型中，以及推理路由中（"调用哪种技能"）。</li>
+<li><strong>DeepSeek 的两项改进</strong> —— 共享专家和无辅助损失均衡 —— 是 2024 年被模仿最多的 MoE 理念。它们使 MoE 足够<em>可靠</em>，能在开源旗舰中部署。从 Switch（2021）到 DeepSeek-V3（2024）的主线是"让路由既更智能（共享专家）又更稳定（无辅助损失）"。</li>
+</ul>
+<h2 id="_7">复现 / 验证说明</h2>
+<ul>
+<li>Switch Transformer 在相同 FLOPs 下相对稠密模型的加速在开源复现中可复现。</li>
+<li>DeepSeekMoE 的共享专家改进在小规模消融中可复现；无辅助损失均衡的稳定性优势在没有大规模训练时较难验证，但已发表的配方（以及大家都采用了它们这一事实）是强有力的证据。</li>
+<li>一个持续存在的注意事项：MoE 模型比稠密模型<strong>更难服务</strong>（所有专家都必须在内存中；专家并行增加通信）。2024 年一些"我们以稠密方式服务它"的说法（例如有报道称 Mixtral 在某些部署中被蒸馏为稠密模型）是真实的权衡，而非对 MoE 理念的否定。</li>
+</ul>
+<h2 id="_8">图表</h2>
+<ul>
+<li><a href="../../assets/svg/mixture-of-experts.svg"><code>mixture-of-experts.svg</code></a> —— 稠密 FFN、稀疏 MoE、共享专家 MoE 的对比，以及两种负载均衡方法。</li>
+</ul>
+<h2 id="_9">本仓库中的相关内容</h2>
+<ul>
+<li>被替换的 FFN：<a href="../../01-foundations/02-transformer-anatomy/README.zh.html">Transformer 解剖（1.0）</a>、<a href="../04-activation-functions/README.zh.html">SwiGLU（2.2）</a>。</li>
+<li>旗舰模型语境下的 MoE：<a href="../../03-lab-architectures/02-deepseek/README.zh.html">DeepSeek V2/V3（3.1）</a>、<a href="../../03-lab-architectures/04-qwen/README.zh.html">Qwen（3.3）</a>、<a href="../../03-lab-architectures/06-glm/README.zh.html">GLM-4.5（3.6）</a>。</li>
+</ul>
+</body>
+</html>

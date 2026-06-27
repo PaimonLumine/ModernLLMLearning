@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><a href="../README.zh.html">05-inference-and-serving</a><span class="sep">/</span><a href="README.zh.html">02-sglang-radixattention</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 05-inference-and-serving/02-sglang-radixattention/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="sglang-radixattention-lm">SGLang — RadixAttention 与结构化 LM 程序</h1>
+<blockquote>
+<p><strong>模块 5.2 ⭐</strong> · SGLang 攻克<em>冗余计算</em>：当许多请求共享一个前缀（少样本示例、系统提示、
+多轮对话历史、RAG 上下文）时，该前缀的 KV cache 会为每个请求重算。<strong>RadixAttention</strong> 将
+cache 组织为一棵共享前缀树（radix tree），使前缀只计算一次并被复用。SGLang 还为其搭配了
+一个用于结构化多次调用 LM 程序的前端 DSL。</p>
+</blockquote>
+<p><strong>论文：</strong> Zheng, Yin, Xie, Sun, Huang, Yu, Cao, Kozyrakis, Stoica, Gonzalez, Barrett, Sheng —
+<em>SGLang: Efficient Execution of Structured Language Model Programs</em>, 2023（2024 修订）。
+<strong>ArXiv:</strong> <a href="https://arxiv.org/abs/2312.07104">2312.07104</a>
+<strong>本地：</strong> <a href="./papers/zheng2023-sglang-efficient-execution-of-structured-language-model-programs.pdf"><code>papers/zheng2023-sglang-efficient-execution-of-structured-language-model-programs.pdf</code></a></p>
+<blockquote>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2312.07104">2312.07104</a> 的摘要，已完整阅读。</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR（据摘要）</h2>
+<p>LLM“日益被用于需要多次生成调用、高级提示技术、控制流以及结构化输入/输出的复杂任务”，但“缺乏用于编程和执行这些应用的高效系统。”SGLang 是“一个用于高效执行复杂语言模型程序的系统”，配备一个前端语言（用于生成与并行的原语）以及一个运行时，其“新颖优化”包括用于 KV cache 复用的 <strong>RadixAttention</strong> “以及用于更快结构化输出解码的压缩有限状态机。”结果：在 agent 控制、推理、少样本、JSON 解码、RAG 和多轮对话上，“相比最先进的推理系统吞吐提高达 <strong>6.4×</strong>”。</p>
+<h2 id="_1">此前的问题</h2>
+<p>一个现代 LLM <em>应用</em>（一个 agent、一条 RAG 流水线、一个多轮聊天机器人）不是单次 <code>generate(prompt)</code> 调用 — 它是一个由许多共享上下文的调用组成的<em>程序</em>：</p>
+<ul>
+<li>一个带有 5 个示例的少样本提示在所有查询间共享相同的示例前缀。</li>
+<li>多轮对话在用户发送新消息时共享所有先前轮次的 KV cache。</li>
+<li>RAG 在针对相同文档的多个问题间共享检索到的上下文前缀。</li>
+<li>Agent 工作流在许多工具调用间共享系统提示 + 工具描述。</li>
+</ul>
+<p>朴素地，每次调用都从头重算共享前缀的 KV cache — 纯粹的浪费。前缀是相同的，但系统并不知道这一点。SGLang 的观察：共享前缀的 KV cache 应当<strong>被复用，而非被重算</strong>。</p>
+<h2 id="_2">工作原理（据摘要）</h2>
+<h3 id="radixattention-kv-cache">RadixAttention — 把 KV cache 当作基数树</h3>
+<p><strong>基数树（radix tree，又称压缩 trie）</strong> 按字符串的共享前缀存储字符串：公共前缀只存储一次，分支仅在字符串不同处分叉。SGLang 将此应用于 KV cache：</p>
+<ul>
+<li>每个请求的 KV cache 是<strong>token 序列基数树</strong>中的一条路径。</li>
+<li>当新请求到达时，SGLang 遍历树以找到已缓存的最长匹配前缀；该前缀的 KV 被<strong>复用</strong>（零重算）。</li>
+<li>只有分叉的后缀需要新的预填充计算。</li>
+<li>该树以 LRU 驱逐管理 — 当需要内存时释放旧分支。</li>
+</ul>
+<p>因此，如果 100 个请求共享一个 4k-token 的系统提示，该提示的 KV cache 只计算<em>一次</em>并被复用 100 次 — 对该提示而言前缀预填充 FLOPs 减少 100×。摘要将此表述为“KV cache 复用”，即核心运行时优化。</p>
+<h3 id="dsl">前端 DSL</h3>
+<p>SGLang 还提供了一个<strong>前端语言</strong>，带有“用于生成与并行控制的原语”。这让你可以声明式地编写一个多次调用的 LM 程序（例如“并行生成 5 条推理分支，挑出最佳”），而运行时可以跨调用优化 — 例如调度并行分支以共享前缀 KV，或融合它们的 attention。这就是“结构化语言模型程序”部分：程序结构对运行时可见，因此它可以全局优化而非逐调用优化。</p>
+<h3 id="_3">用于结构化输出的压缩有限状态机</h3>
+<p>对于<strong>结构化输出</strong>（JSON、正则约束生成），SGLang 使用“压缩有限状态机” — 它将输出文法编译成一个 FSM 并压缩之，使逐 token 的掩码（只强制合法 token）更廉价。这加速了受约束解码，否则它会很慢，因为每一步都必须将模型的 logits 与文法允许的 token 取交集。</p>
+<h2 id="_4">在课程中的位置</h2>
+<ul>
+<li>RadixAttention 与 PagedAttention（5.1）<strong>互补</strong>：PagedAttention 管理<em>内存布局</em>（一个请求的 cache 内无浪费）；RadixAttention 管理<em>内容共享</em>（跨共享前缀的请求无重算）。生产系统两者并用 — SGLang 的运行时构建于分页 KV 原语之上并添加基数树共享层。</li>
+<li><strong>共享前缀</strong>场景正是长上下文 + 少样本 + RAG 工作负载所产生的，因此 RadixAttention 的增益与第三阶段的长上下文架构叠加放大。</li>
+<li>SGLang 使用 <strong>FlashInfer</strong>（5.5）作为其 attention 内核后端 — FlashInfer 提供的可组合块稀疏格式正是使基数树的非连续 KV 布局能够高效 attend 的原因。</li>
+</ul>
+<h2 id="_5">复现/验证说明</h2>
+<ul>
+<li>6.4× 的吞吐数字依赖任务（在重度前缀共享的工作负载上增益最大，如少样本和多轮）；请在你的工作负载上复现。</li>
+<li>RadixAttention 的复用收益可由构造验证（它是一个缓存命中论证）。</li>
+<li>SGLang 是开源且被广泛部署的；基数树 KV 管理是相对原生 vLLM 的核心差异化优势。</li>
+</ul>
+<h2 id="_6">本仓库中的相关内容</h2>
+<ul>
+<li>RadixAttention 所基于的内存布局层：<a href="../01-vllm-pagedattention/README.zh.html">vLLM/PagedAttention (5.1)</a>。</li>
+<li>非连续 KV 的内核：<a href="../05-attention-kernels/README.zh.html">FlashInfer (5.5)</a>。</li>
+<li>产生共享前缀的工作负载：<a href="../../01-foundations/04-gpt-family/README.zh.html">RAG/上下文学习 (1.3)</a>、
+  长上下文模型（第三阶段）。</li>
+</ul>
+</body>
+</html>

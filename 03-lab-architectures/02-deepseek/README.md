@@ -36,7 +36,7 @@
 | **V3** (Dec 2024) | **Aux-loss-free MoE load balancing** + **Multi-Token Prediction (MTP)** + shared/fine-grained experts | The reliable MoE recipe; 671B total / 37B active, trained on ~2.8M H800-hours (remarkably cheap) |
 | **R1** (Jan 2025) | **GRPO** RL *without* any SFT-on-human-CoT → emergent reasoning; then distill into small dense models | Proved reasoning can be elicited by pure RL, not imitation; reset the field's approach to reasoning |
 | **V3.2** (Dec 2025) | **DeepSeek Sparse Attention (DSA)** + scaled RL framework + large-scale agentic task synthesis | First DeepSeek attention redesign since MLA; RL scaled to GPT-5-comparable reasoning (V3.2-Speciale = IMO/IOI gold) |
-| **V4** (Jun 2026) | **Hybrid CSA + HCA attention** + **Manifold-Constrained Hyper-Connections (mHC)** + **Muon optimizer**; 1M context at 10% of V3.2 KV cache | Two MoEs (V4-Pro 1.6T/49B, V4-Flash 284B/13B); 32T+ tokens; routine 1M-token serving |
+| **V4** (Jun 2026) | **Hybrid CSA + HCA attention** + **Manifold-Constrained Hyper-Connections (mHC)** + **Muon optimizer**; 1M context at 10% of V3.2 KV cache | Two MoEs (V4-Pro 1.6T/49B, V4-Flash 284B/13B); 32T+ tokens; routine 1M-token serving. *Serving layer: DSpark spec-decode drafter (→ 5.4)* |
 
 Read V2 first (MLA), then V3 (which builds on V2's architecture + adds MoE + MTP), then R1 (which
 is about *training*, not architecture, and is covered in more depth in module 4.4), then V3.2
@@ -351,6 +351,13 @@ two cross-lab 2026 convergences:
 The 10%-of-V3.2 KV-cache number is the most striking concrete result: it means V4 made a further
 ~10× cut on top of V3.2's already-compressed cache — the long-context efficiency story is not
 saturating.
+
+> **Serving cross-reference.** The V4 serving system ships **DSpark** — DeepSeek's
+> production speculative-decoding drafter (Cheng et al., 2026) — which supersedes the MTP-1
+> serving baseline and accelerates per-user generation 60–85% (V4-Flash) / 57–78% (V4-Pro) under
+> live traffic. DSpark is a *serving-system* contribution (a drafter), not a V4 base-architecture
+> change; the `DeepSeek-V4-Flash-DSpark` / `DeepSeek-V4-Pro-DSpark` checkpoints are DSpark drafters
+> co-deployed *with* the V4 base models. It is covered in [module 5.4 (Speculative Decoding)](../../05-inference-and-serving/04-speculative-decoding/).
 
 ---
 

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><a href="../README.zh.html">05-inference-and-serving</a><span class="sep">/</span><a href="README.zh.html">03-scheduling-chunked-prefill</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 05-inference-and-serving/03-scheduling-chunked-prefill/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="sarathi-distserve">调度 — 分块预填充（SARATHI）与预填充-解码分离（DistServe）</h1>
+<blockquote>
+<p><strong>模块 5.3</strong> · 两项修复预填充/解码失配的调度创新：预填充是<strong>计算受限（compute-bound）</strong>的（一次性处理整个 prompt，饱和 GPU），解码是<strong>内存带宽受限（memory-bound）</strong>的（每步一个 token，未充分利用算力）。朴素地将二者一起批处理会浪费其中之一。SARATHI 将二者<em>交织</em>（分块预填充 + 解码搭便车）；DistServe 将二者<em>分离</em>到不同 GPU 上。</p>
+</blockquote>
+<p><strong>论文（本地位于 <code>./papers/</code>）：</strong>
+- Agrawal, Panwar, Mohan, Kwatra, Gulavani, Ramjee — <em>SARATHI: Efficient LLM Inference by
+  Piggybacking Decodes with Chunked Prefills</em>, 2023. ArXiv
+  <a href="https://arxiv.org/abs/2308.16369">2308.16369</a>
+- Zhong, Liu, Chen, Hu, Zhu, Liu, Jin, Zhang — <em>DistServe: Disaggregating Prefill and Decoding
+  for Goodput-optimized Large Language Model Serving</em>, 2024. ArXiv
+  <a href="https://arxiv.org/abs/2401.09670">2401.09670</a></p>
+<blockquote>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2308.16369">2308.16369</a> 与
+<a href="https://arxiv.org/abs/2401.09670">2401.09670</a> 的摘要，已完整阅读。</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR（据摘要）</h2>
+<p>LLM 推理有两个计算特征相反的阶段：
+- <strong>预填充</strong>（处理 prompt）：“在小批次下即可有效饱和 GPU 算力。”
+- <strong>解码</strong>（生成 token）：“由于每个请求一次只生成一个 token，导致算力利用率低。”</p>
+<p><strong>SARATHI</strong>（同 GPU 交织）：“采用分块预填充（chunked-prefills），将一个预填充请求切分为等大小的块；以及解码最大化批处理（decode-maximal batching），用一个预填充块构造批次并用解码填充其余槽位。”预填充块饱和算力；解码以近乎零的边际成本“搭便车（piggyback）”。结果：“解码吞吐提升达 <strong>10×</strong>”且“端到端吞吐提升达 <strong>1.33×</strong>”（LLaMA-13B）。</p>
+<p><strong>DistServe</strong>（跨 GPU 分离）：“将预填充与解码计算分配到不同 GPU，从而消除预填充-解码干扰”，并“为每个阶段量身定制地协同优化资源分配与并行策略”。结果：相对 SOTA“<strong>多承载 7.4× 的请求</strong>或 <strong>SLO 收紧 12.6×</strong>”，“同时为 &gt;90% 的请求保持在延迟约束内。”</p>
+<h2 id="_1">此前的问题</h2>
+<p>两个阶段有冲突的资源需求：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>计算特征</th>
+<th>延迟指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预填充</td>
+<td>计算受限（对整个 prompt 的大矩阵乘）</td>
+<td>TTFT（首 token 延迟，time to first token）</td>
+</tr>
+<tr>
+<td>解码</td>
+<td>内存带宽受限（1 个 token，但读取所有权重 + KV）</td>
+<td>TPOT（每输出 token 延迟，time per output token）</td>
+</tr>
+</tbody>
+</table>
+<p>现有系统（Orca、vLLM 的连续批处理）将二者<strong>共置（colocate）</strong>于一个批次中。这导致“强烈的预填充-解码干扰”（DistServe 摘要）：批次中的一个大预填充会拖延解码（损害 TPOT），而许多小解码会阻止大预填充饱和算力（损害 TTFT）。系统“不得不在两种延迟之间优先其一，或过度配置算力资源以满足两者。”两篇论文，两种方案。</p>
+<h2 id="_2">工作原理</h2>
+<h3 id="sarathi-gpu">SARATHI — 分块预填充 + 解码搭便车（同 GPU）</h3>
+<p>据摘要，两个想法：</p>
+<ol>
+<li><strong>分块预填充</strong>：“将一个预填充请求切分为等大小的块。”不是在一个巨型矩阵乘中处理 4k-token 的 prompt，而是将其切分为例如 512-token 的块。这使预填充变得<em>可分块</em> — 你可以将一个块与其他工作交织，而非阻塞在整段 prompt 上。</li>
+<li><strong>解码最大化批处理</strong>：“用一个预填充块构造批次并用解码填充其余槽位。”一个预填充块（饱和算力）+ 同一批次中许多解码请求（一旦算力饱和便近乎免费）。解码“<strong>搭便车</strong>” — “成本相比纯解码批次低达一个数量级。”</li>
+</ol>
+<p>关键洞察：解码是内存带宽受限的，因此一旦预填充块饱和了<em>算力</em>单元，内存带宽仍有余量“免费”做解码工作。分块预填充让你能从一个预填充请求构造许多这样的搭便车批次，“最大化可搭便车解码的覆盖范围。”</p>
+<p>额外收益：这些批次“均匀的算力设计缓解了”流水线并行中“微批次之间的不平衡”，“显著减少流水线气泡” — 在 GPT-3 上气泡减少 6.29×。</p>
+<h3 id="distserve-gpu">DistServe — 分离（不同 GPU）</h3>
+<p>SARATHI 在一个 GPU 上<em>交织</em>；DistServe <em>分离</em>到不同 GPU：</p>
+<ul>
+<li>预填充与解码运行在<strong>独立的 GPU 池</strong>上，因此大预填充不会拖延解码（无干扰）。</li>
+<li>给定应用的 TTFT 与 TPOT 需求，DistServe“<strong>为每个阶段量身定制地协同优化资源分配与并行策略</strong>” — 例如预填充（计算受限）获得更多张量并行 GPU；解码（内存带宽受限）获得不同配置。</li>
+<li>“依据服务集群的带宽放置这两个阶段，以最小化分离带来的通信” — KV cache 必须从预填充 GPU 传输到解码 GPU，因此放置需尊重网络拓扑。</li>
+</ul>
+<p>结果是“goodput（有效吞吐）”优化：在 TTFT 和 TPOT 两个约束<em>之内</em>可服务的最大请求速率。通过不耦合两个阶段，每个阶段都可以针对各自的延迟目标来配置规模。</p>
+<h2 id="sarathi-distserve_1">SARATHI 与 DistServe — 何时用哪个</h2>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th>SARATHI（交织）</th>
+<th>DistServe（分离）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU 使用</td>
+<td>同一 GPU</td>
+<td>不同 GPU 池</td>
+</tr>
+<tr>
+<td>KV 传输</td>
+<td>无（同一 GPU）</td>
+<td>预填充→解码 KV 经网络传输</td>
+</tr>
+<tr>
+<td>最适合</td>
+<td>中等规模、网络受限</td>
+<td>大规模、延迟关键、能负担额外 GPU</td>
+</tr>
+<tr>
+<td>SLO 灵活性</td>
+<td>交织式折中</td>
+<td>按阶段优化</td>
+</tr>
+</tbody>
+</table>
+<p>实践中，现代框架（vLLM、SGLang、TensorRT-LLM）将<strong>分块预填充</strong>（SARATHI 的想法）实现为默认的同 GPU 调度器；DistServe 式分离用于大规模部署场景，其中额外 GPU 成本由 SLO 需求所证明合理。二者是同一设计轴上互补的点。</p>
+<h2 id="_3">在课程中的位置</h2>
+<ul>
+<li>这是 PagedAttention（5.1，内存布局）之上、应用之下的<strong>调度层</strong>。vLLM/SGLang 组合三者：PagedAttention 管理 cache，连续批处理 + 分块预填充（SARATHI）调度请求，RadixAttention（5.2）共享前缀。</li>
+<li>预填充/解码的区分是自回归解码（1.0）固有的；这些技术是架构所造成不对称性的系统级解答。</li>
+<li>“解码是内存带宽受限的”这一事实<em>正是</em>第二阶段 KV cache 压缩（GQA、MLA、MSA）对服务重要的原因：更小的 cache 意味着解码读取更少内存，缩小算力/带宽差距。</li>
+</ul>
+<h2 id="_4">复现/验证说明</h2>
+<ul>
+<li>SARATHI 的吞吐增益在各模型/硬件上可复现；分块预填充现已是 vLLM/SGLang 的标准特性（可通过开关验证）。</li>
+<li>DistServe 的 goodput 增益依赖架构（需要一个带预填充/解码分离的集群）；它所消除的干扰有充分记录。</li>
+<li>“解码是内存带宽受限的”这一刻画是跨 GPU 世代的稳健经验事实。</li>
+</ul>
+<h2 id="_5">本仓库中的相关内容</h2>
+<ul>
+<li>调度器所管理的 cache：<a href="../01-vllm-pagedattention/README.zh.html">vLLM/PagedAttention (5.1)</a>。</li>
+<li>内存布局共享层：<a href="../02-sglang-radixattention/README.zh.html">SGLang/RadixAttention (5.2)</a>。</li>
+<li>解码为何内存带宽受限（KV cache）：<a href="../../01-foundations/02-transformer-anatomy/README.zh.html">Transformer 结构 (1.0)</a>。</li>
+</ul>
+</body>
+</html>

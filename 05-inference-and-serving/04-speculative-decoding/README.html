@@ -5,48 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>README</title>
 <style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  margin: 0; padding: 32px 24px 80px;
+  margin: 0; padding: 72px 24px 96px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16px; line-height: 1.7; color: #1f2328; background: #ffffff;
-  max-width: 980px; margin: 0 auto;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-a { color: #0969da; text-decoration: none; }
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
 a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.8em; margin-bottom: 0.6em; font-weight: 650; }
-h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: .3em; margin-top: .5em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: .3em; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
 h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
-ul, ol { padding-left: 2em; }
-li { margin: .25em 0; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
 blockquote {
-  margin: 1em 0; padding: .6em 1em; color: #57606a;
-  background: #f6f8fa; border-left: 4px solid #d0d7de; border-radius: 4px;
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
 }
-blockquote p { margin: .3em 0; }
+blockquote p { margin: .35em 0; }
 code {
   font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
 }
 pre {
-  background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px;
-  overflow-x: auto; line-height: 1.5;
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
 }
 pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
-th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left; vertical-align: top; }
-th { background: #f6f8fa; font-weight: 650; }
-tr:nth-child(2n) td { background: #fbfcfd; }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1em auto; }
-hr { border: none; border-top: 2px solid #d0d7de; margin: 2em 0; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
 strong { font-weight: 680; }
-/* iframe-friendly: no fixed header, content flows. A subtle top badge. */
-.badge {
-  display:inline-block; font-size:12px; color:#57606a; background:#f6f8fa;
-  border:1px solid #d0d7de; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
 }
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
 
 pre code { background: none; }
 .codehilite .err { color: #f97583; }
@@ -61,32 +95,92 @@ pre code { background: none; }
 .codehilite .p { color: #e6edf3; }
 </style>
 <script>
-window.MathJax = {
-  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
-  svg: { fontCache: 'global' },
-  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
-};
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
 </head>
 <body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><a href="../README.html">05-inference-and-serving</a><span class="sep">/</span><a href="README.html">04-speculative-decoding</a><span class="sep">/</span><span class="cur">README.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
 <span class="badge">📄 rendered from 05-inference-and-serving/04-speculative-decoding/README.md</span>
-<h1 id="speculative-decoding-medusa-eagle">Speculative Decoding — Medusa &amp; EAGLE</h1>
+
+<h1 id="speculative-decoding-medusa-eagle-dspark">Speculative Decoding — Medusa, EAGLE &amp; DSpark</h1>
 <blockquote>
 <p><strong>Module 5.4</strong> · The inference-time attack on the <strong>sequential bottleneck</strong>: autoregressive
 decoding emits one token per forward pass, so generating <code>N</code> tokens takes <code>N</code> passes. Speculative
 decoding predicts several future tokens cheaply, then <strong>verifies them in one forward pass</strong> of the
 full model — accepting the correct ones and resampling where wrong. Net: fewer forward passes per
-generated token, lossless if done right.</p>
+generated token, lossless if done right. The 2024 papers (Medusa, EAGLE) proved the idea; <strong>DSpark
+(2026)</strong> is the production-scale next step, addressing the two bottlenecks that surface once you
+try to deploy long draft blocks under live traffic: <em>suffix decay</em> (draft quality) and
+<em>verification waste</em> (system throughput).</p>
 </blockquote>
 <p><strong>Papers (local in <code>./papers/</code>):</strong>
 - Cai, Li, Geng, Peng, Lee, Chen, Dao — <em>Medusa: Simple LLM Inference Acceleration Framework with
   Multiple Decoding Heads</em>, 2024. ArXiv <a href="https://arxiv.org/abs/2401.10774">2401.10774</a>
 - Li et al. — <em>EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty</em>, 2024.
-  ArXiv <a href="https://arxiv.org/abs/2401.15077">2401.15077</a></p>
+  ArXiv <a href="https://arxiv.org/abs/2401.15077">2401.15077</a>
+- Cheng, Yu, Shao, Li, Xiong et al. (Peking University &amp; DeepSeek-AI) — <em>DSpark:
+  Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation</em>, 2026.
+  <em>(Not on arXiv at time of writing — PDF-sourced; checkpoints on HuggingFace, training code as
+  <code>DeepSpec</code>.)</em> Local: <a href="./papers/cheng2026-dspark-confidence-scheduled-speculative-decoding.pdf"><code>papers/cheng2026-dspark-confidence-scheduled-speculative-decoding.pdf</code></a></p>
 <blockquote>
 <p><strong>Source:</strong> abstracts of <a href="https://arxiv.org/abs/2401.10774">2401.10774</a> and
-<a href="https://arxiv.org/abs/2401.15077">2401.15077</a>, read in full.</p>
+<a href="https://arxiv.org/abs/2401.15077">2401.15077</a>, read in full; for DSpark, the full PDF (read in
+full before writing — it is not arXiv-listed, so the PDF is the primary source).</p>
 </blockquote>
 <hr />
 <h2 id="tldr-from-the-abstracts">TL;DR (from the abstracts)</h2>
@@ -101,6 +195,16 @@ inherent uncertainty in feature-level autoregression constrains its performance.
 the uncertainty "by incorporating a token sequence advanced by one time step." Result: for
 LLaMA2-Chat 70B, "<strong>2.7×–3.5× latency speedup</strong>, doubled throughput, while maintaining the
 distribution of the generated text" (lossless).</p>
+<p><strong>DSpark</strong> (2026, the production-scale step): unifies "high-throughput parallel generation with
+adaptive, load-aware verification." Two mechanisms — (1) a <strong>semi-autoregressive</strong> drafter that
+keeps a parallel backbone (so draft latency is ~independent of block size) but appends a
+<em>lightweight sequential head</em> (Markov or RNN) to inject intra-block dependencies and stop the
+"suffix decay" that plagues pure parallel drafters; (2) <strong>confidence-scheduled verification</strong>,
+where a calibrated confidence head estimates per-position prefix-survival probability and a
+hardware-aware scheduler dynamically trims the verification length per request against the
+engine's live throughput profile. Deployed in the <strong>DeepSeek-V4</strong> serving system under live
+traffic, DSpark accelerates per-user generation <strong>60%–85% (V4-Flash)</strong> and <strong>57%–78% (V4-Pro)</strong>
+over the prior MTP-1 baseline at matched throughput, and stays lossless.</p>
 <h2 id="the-problem-before">The problem before</h2>
 <p>Autoregressive decoding (1.0) is <strong>inherently sequential</strong>: token <code>t+1</code> needs token <code>t</code>'s output.
 Each step loads the full model weights from HBM to compute one token — decode is
@@ -165,6 +269,7 @@ Mixtral 8x7B.</p>
 <th>Classic spec. decoding</th>
 <th><strong>Medusa</strong></th>
 <th><strong>EAGLE</strong></th>
+<th><strong>DSpark</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -173,52 +278,197 @@ Mixtral 8x7B.</p>
 <td>separate small model</td>
 <td><strong>extra heads on the backbone</strong></td>
 <td><strong>feature-level draft head</strong></td>
+<td><strong>parallel backbone + lightweight sequential head</strong> (semi-AR)</td>
 </tr>
 <tr>
-<td>Extra params</td>
-<td>full draft model</td>
-<td><code>k</code> small heads</td>
-<td>one feature-prediction head</td>
+<td>Draft latency vs block size</td>
+<td><code>∝ γ</code> (autoregressive)</td>
+<td>~independent of γ (parallel heads)</td>
+<td><code>∝ γ</code> (sequential feature AR)</td>
+<td>~independent of γ (parallel backbone; serial head is <code>≪</code> parallel)</td>
 </tr>
 <tr>
-<td>Draft level</td>
-<td>token</td>
-<td>token (per-head)</td>
-<td><strong>feature (second-to-top-layer)</strong></td>
+<td>Intra-block dependency</td>
+<td>yes (sequential)</td>
+<td><strong>no</strong> (independent heads)</td>
+<td>yes (sequential)</td>
+<td><strong>partly</strong> — injected by the cheap serial head</td>
 </tr>
 <tr>
-<td>Verification</td>
-<td>tree, one forward pass</td>
-<td>tree-attention, one pass</td>
-<td>one pass</td>
+<td>Verification length</td>
+<td>fixed</td>
+<td>fixed / tree</td>
+<td>fixed</td>
+<td><strong>dynamic, per-request, load-aware</strong> (confidence-scheduled)</td>
 </tr>
 <tr>
 <td>Lossless?</td>
 <td>yes (rejection sampling)</td>
 <td>Medusa-1 yes; Medusa-2 ~yes (recipe)</td>
 <td><strong>yes (distribution-preserving)</strong></td>
+<td><strong>yes</strong> (causality-preserving scheduler; exact target distribution)</td>
 </tr>
 <tr>
-<td>Speedup</td>
+<td>Scale evaluated</td>
 <td>varies</td>
 <td>2.2–3.6×</td>
 <td>2.7–3.5×</td>
+<td>+30% accepted length vs EAGLE/DFlash offline; 60–85% per-user speedup in V4 production</td>
 </tr>
 </tbody>
 </table>
-<h2 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h2>
+<h2 id="dspark-semi-autoregressive-generation-confidence-scheduled-verification">DSpark — semi-autoregressive generation + confidence-scheduled verification</h2>
+<blockquote>
+<p>Source: full PDF of <em>DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive
+Generation</em> (Cheng et al., 2026), read in full before writing. The paper is <strong>not on arXiv</strong> at
+time of writing (verified via the arXiv API); the PDF is the primary source. Checkpoints are on
+HuggingFace and the training code is released as <code>DeepSpec</code>. Treat benchmark/speedup numbers as
+<strong>self-reported</strong>.</p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-paper">What it accomplished (per the paper)</h3>
+<p>The paper frames speculative decoding around the per-token latency identity
+<code>L = (T_draft + T_verify) / τ</code> (draft time + verify time, divided by accepted-token count). The
+two 2024 drafters each optimize one term: autoregressive drafters (EAGLE-line) get high <code>τ</code> but
+pay <code>T_draft ∝ γ</code>; parallel drafters collapse <code>T_draft</code> to one pass but lose <code>τ</code> because each
+position is predicted <em>independently</em> (no inter-token dependency → "suffix decay"). DSpark attacks
+both:</p>
+<ul>
+<li><strong>Draft quality (τ).</strong> A <em>semi-autoregressive</em> architecture: a heavy <strong>parallel backbone</strong>
+  (instantiated as DFlash) produces all γ base logits in one forward pass, then a <em>lightweight
+  </em><em>sequential head</em><strong> injects intra-block dependency. Per the paper this "mitigates suffix decay"
+  while keeping draft latency "nearly independent of γ." Offline, across Qwen3-{4B,8B,14B},
+  DSpark improves macro-average accepted length over the autoregressive </strong>Eagle3<strong> by </strong>30.9%,
+  26.7%, 30.0%<strong> and over the parallel </strong>DFlash<strong> by </strong>16.3%, 18.4%, 18.3%**, respectively (Table 1).</li>
+<li><strong>System efficiency (T_verify).</strong> <strong>Confidence-scheduled verification</strong>: a confidence head
+  estimates each position's conditional survival probability; a <strong>hardware-aware prefix scheduler</strong>
+  dynamically trims the per-request verification length against a <em>profiled</em> engine throughput
+  curve <code>SPS(B)</code>, "routing target verification budget only toward tokens with the highest expected
+  return." This stops the throughput collapse that fixed-length verification causes under high
+  concurrency.</li>
+<li><strong>Production result (the headline).</strong> Deployed in the <strong>DeepSeek-V4</strong> serving system under live
+  traffic, vs. the prior <strong>MTP-1</strong> production baseline: DSpark accelerates per-user generation by
+  <strong>60%–85% (V4-Flash)</strong> and <strong>57%–78% (V4-Pro)</strong> at matched aggregate throughput, and — critically
+  — avoids the throughput cliff under strict interactivity SLAs (e.g. 120 tok/s/user for Flash, 50
+  for Pro) where the single-token baseline degrades severely, "shifting the Pareto frontier."</li>
+</ul>
+<p>A key conceptual point the paper makes about <em>why</em> parallel generation can beat autoregression:
+speculative decoding is a <strong>strict prefix-survival</strong> process, so <strong>position 1 carries the highest
+leverage</strong> — a rejection there invalidates the whole block. Parallel drafters can afford <em>deeper</em>
+networks (their <code>O(1)</code> latency vs the autoregressive <code>O(γ)</code>), giving a large position-1 accuracy
+margin that disproportionately boosts accepted length, even though they decay later in the block.
+DSpark's design is explicitly "combine the high initial-token capacity of parallel models with the
+suffix coherence of autoregressive models."</p>
+<h3 id="how-it-works-per-the-paper">How it works (per the paper)</h3>
+<p><strong>1. Semi-autoregressive generation (§3.1).</strong> Split drafting into two stages:</p>
+<ul>
+<li><em>Parallel stage</em> — the backbone runs one forward pass over the whole block, producing hidden
+  states <code>h_1…h_γ</code> and base logits <code>U_1…U_γ</code>. (Minor DFlash modification: treat the anchor token
+  itself as the first prediction position, so γ input tokens yield γ logits.)</li>
+<li><em>Sequential stage</em> — supplement the base logits with a <em>prefix-dependent transition bias</em>
+  <code>B_k(x_0, x_&lt;k, x_k)</code>, inducing a causal block distribution by autoregressive factorization
+  <code>P(X|x_0) = ∏ p_k(x_k | x_0, x_&lt;k)</code>, where
+  <code>p_k(v|…) = softmax(U_k(v) + B_k(…))</code>. Because sampling is left-to-right, this block must be
+  computationally <em>lightweight</em> (<code>T_sequential ≪ T_parallel</code>) so overall draft latency stays
+  dominated by the parallel stage. Two instantiations:</li>
+<li><strong>Markov head</strong> (default) — <code>B_k</code> depends only on the immediately preceding token, approximated
+    by a low-rank <code>V×V</code> factorization <code>B = W_1 W_2</code> (rank <code>r=256</code>): given <code>x_{k-1}</code>,
+    <code>B(x_{k-1}, ·) = W_1[x_{k-1}] · W_2</code>. A lookup + projection; cheap even for large vocabularies.</li>
+<li><strong>RNN head</strong> — maintains a recurrent state <code>s_k</code> accumulating the full prefix within a block,
+    via a gated update over <code>[s_{k-1}; W_1[x_{k-1}]; h_k]</code>. The paper reports the RNN head gives
+    only marginal gains over the Markov head (mainly at longer block sizes) and is harder to
+    deploy, so the <strong>Markov head is the default</strong>.</li>
+</ul>
+<p><strong>2. Confidence head + calibration (§3.2.1).</strong> A lightweight linear+sigmoid head outputs
+<code>c_k ∈ (0,1)</code> — the <em>conditional</em> probability that position <code>k</code>'s draft token survives target
+verification <em>given all preceding tokens were accepted</em>. Supervision target is the analytical
+per-step acceptance rate <code>c*_k = 1 − ½‖p_d_k − p_t_k‖₁</code> (total-variation distance between draft and
+target distributions). Because the scheduler needs the <em>absolute magnitudes</em> of cumulative survival
+probabilities (not just rankings), and neural estimates are overconfident, DSpark adds <strong>Sequential
+Temperature Scaling (STS)</strong>: on a held-out set, calibrate the cumulative product <code>∏_{i≤k} c_i</code>
+left-to-right with a 1D grid search per position (order-preserving, so rankings are untouched),
+dropping ECE from ~3–8% to ~1%.</p>
+<p><strong>3. Hardware-aware prefix scheduler (§3.2.2).</strong> Verification-length selection is formulated as a
+<strong>global throughput-maximization</strong> problem. For a batch of <code>R</code> requests: survival probability of
+position <code>j</code> is the cumulative product <code>a_{r,j} = ∏_{i≤j} c_{r,i}</code> (monotonically non-increasing);
+batch size <code>B = Σ(1+ℓ_r)</code>; expected accepts <code>τ = Σ(1 + Σ a_{r,j})</code>; engine throughput <code>SPS(B)</code> is
+profiled once at init. Maximize <code>Θ = τ · SPS(B)</code>. The monotonicity of <code>a_{r,j}</code> makes a <strong>greedy</strong>
+solution exact under a smooth/unimodal capacity curve: globally sort all prefix extensions by
+<code>a_{r,j}</code>, admit in order, and stop when throughput drops (Algorithm 1).</p>
+<p><strong>Losslessness.</strong> Speculative decoding requires the <em>non-anticipating</em> property: admission
+decisions must not depend on future candidate tokens. Because the confidence head uses the previous
+<em>sampled</em> token, computing the next <code>a_{r,k+1}</code> would leak <code>x_{r,k}</code> into the step-<code>k</code> admission
+decision — a causality violation (the paper gives a concrete counterexample in Appendix A). The
+synchronous scheduler avoids this by <strong>early-stopping</strong> the greedy search at the first throughput
+drop, so the truncation depends only on the prefix processed up to that step.</p>
+<p><strong>4. Production adaptation (§5.2) — the part that makes it deployable.</strong> The clean Algorithm 1
+clashes with real infrastructure on two fronts, and the paper is explicit about the engineering
+compromises:</p>
+<ul>
+<li><em>Discrete, jagged <code>SPS(B)</code></em> (not smooth/unimodal) and <em>continuous CUDA-graph replay / Zero-Overhead
+  Scheduling (ZOS)</em>, which requires the next step's batch size to be known <em>before</em> the current
+  step finishes (synchronous scheduling would stall the GPU).</li>
+<li>
+<p>The fix: run the scheduler <strong>asynchronously</strong>. Candidate tokens in the <em>current</em> step are still
+  strictly sorted by their up-to-date cumulative confidence; but the <strong>dynamic truncation length
+  (batch-capacity limit <code>K</code>) is approximated using the confidence outputs from two steps prior</strong>.
+  This casts admission as a dynamic <strong>top-K selection</strong> (rank-preserving: most-confident tokens are
+  always prioritized) and fully hides scheduling latency for ZOS. Crucially, because the
+  retrospective search now evaluates only <em>historical</em> (two-steps-prior) predictions, it is
+  causally isolated from the current token <code>x_{r,k}</code> — so the early-stopping break can be <em>removed</em>
+  (enabling an unconstrained global search over hardware cliffs) <strong>without</strong> breaking losslessness.
+  The paper calls this "asynchronous design forms a causal barrier."</p>
+</li>
+<li>
+<p><em>Variable-length execution</em> (§5.3): the dynamic scheduler routes variable verification lengths,
+  which standard decode kernels (optimized for fixed query lengths) handle poorly. The fix decouples
+  physical execution from logical sequence tracking — all tokens across requests are flattened and
+  processed identically, with intra-sequence dependencies conveyed via a marker tensor in the sparse
+  attention implementation. On DeepSeek-V4 specifically, "only the index-attention and compress
+  kernels require modification."</p>
+</li>
+</ul>
+<p><strong>Training (§3.3).</strong> Target model frozen; drafter shares (frozen) embedding + LM head. Three losses,
+all position-weighted by <code>w_k = exp(−(k−1)/γ)</code> (earlier positions matter more under prefix
+verification): cross-entropy <code>L_ce</code>, a <strong>distribution-matching TV loss</strong> <code>L_tv</code> (minimizing
+<code>‖p_d − p_t‖₁</code> directly maximizes acceptance rate), and a confidence BCE loss <code>L_conf</code>. Weights
+<code>α_ce=0.1, α_tv=0.9, α_conf=1.0</code>. Two training-side system optimizations in HAI-LLM: communicate
+target <em>hidden states</em> (not full <code>V≈10⁵</code>-vocab logits) across workers and project the LM head
+locally on sampled positions; and <strong>anchor-bounded sequence packing</strong> (token-level attention indices)
+to decouple drafter cost from target context length.</p>
+<h3 id="what-dspark-is-and-is-not">What DSpark is — and is not</h3>
+<blockquote>
+<p><strong>Placement note.</strong> DSpark is a <strong>serving-system drafter</strong>, not a base model. The released
+<code>DeepSeek-V4-Flash-DSpark</code> / <code>DeepSeek-V4-Pro-DSpark</code> checkpoints are <strong>DSpark drafter models
+co-deployed <em>with</em> the existing V4-Flash/V4-Pro (preview) base models</strong> — the paper states this
+directly ("The DSpark draft models are co-deployed with the preview versions of DeepSeek-V4-Flash
+and DeepSeek-V4-Pro"). So DSpark lives here in the serving module (5.4), with a cross-reference
+from the DeepSeek lab module (3.1). It does <em>not</em> change the V4 base architecture, and the
+<code>…-DSpark</code> suffix denotes the drafter, not a new model generation.</p>
+</blockquote>
+<h3 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h3>
 <ul>
 <li><strong>MTP (3.1, DeepSeek-V3) is the training-time version of this.</strong> DeepSeek-V3's multi-token
   prediction heads, trained during pretraining, double as a speculative-decoding draft model at
   inference — exactly the Medusa pattern, but the heads were trained with the model rather than
   added after. This is a direct architecture↔serving link: an architectural choice (MTP) pays off
-  in the serving layer (free speculative decoding).</li>
+  in the serving layer (free speculative decoding). DSpark is the <em>production successor</em> to
+  DeepSeek's MTP-1 serving baseline — the paper notes MTP-1 "was historically maintained in
+  production because deploying a static multi-token drafter (e.g. MTP-3/5) strictly degrades
+  aggregate throughput under high concurrency," and DSpark's load-aware scheduling is what finally
+  makes larger draft blocks safe to deploy.</li>
 <li>Speculative decoding addresses the <strong>sequential latency</strong> bottleneck that chunked prefill
   (5.3) doesn't — 5.3 fixes <em>throughput</em> (batch efficiency); 5.4 fixes <em>per-request latency</em>
-  (fewer passes per token).</li>
+  (fewer passes per token). DSpark explicitly co-optimizes both at once (per-user speed <em>and</em>
+  aggregate throughput), and its hardware-aware scheduler is a direct relative of the
+  load-aware scheduling theme in 5.3.</li>
 <li>The verification step uses the full model's forward pass, which still goes through the
   attention kernel (2.4, 5.5) and KV cache (5.1) — speculative decoding composes with all the
-  other serving layers.</li>
+  other serving layers. DSpark's variable-length routing even required kernel-level changes
+  (index-attention / compress kernels on V4), tying back to 5.5.</li>
+<li>DSpark is a <strong>2026 convergence point</strong>: semi-autoregressive / hybrid drafting (parallel +
+  sequential) and load-aware, confidence-scheduled verification are the post-Medusa/EAGLE frontier.
+  The non-anticipating/causality analysis is the rigorous version of "how to prune adaptively
+  <em>without</em> breaking losslessness."</li>
 </ul>
 <h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
 <ul>
@@ -227,22 +477,20 @@ Mixtral 8x7B.</p>
   order but converge in distribution. Verify on your quality metrics, not just latency.</li>
 <li>Speedup depends on draft accuracy (how many tokens are accepted), which varies by task —
   repetitive/structured text accepts more; creative/divergent text accepts less.</li>
+<li><strong>DSpark</strong> artifacts are open-sourced (checkpoints on HuggingFace, <code>DeepSpec</code> training repo
+  including Eagle3, DFlash, DSpark). The offline accepted-length gains and the production
+  speedups (60–85% / 57–78%) are <strong>self-reported</strong> by DeepSeek under their live traffic and engine
+  configuration; the production numbers in particular are not independently reproducible without
+  their serving stack. The paper is <strong>not arXiv-listed</strong> at time of writing (verified via the API);
+  the local PDF is the primary source. The losslessness argument (causal barrier via two-steps-prior
+  approximation) is a theoretical claim backed by an Appendix-A counterexample for the naive case.</li>
 </ul>
 <h2 id="related-in-this-repo">Related in this repo</h2>
 <ul>
-<li>The training-time counterpart: <a href="../../03-lab-architectures/02-deepseek/README.html">MTP in DeepSeek-V3 (3.1)</a>.</li>
+<li>The training-time counterpart and the production base models: <a href="../../03-lab-architectures/02-deepseek/README.html">DeepSeek — V3 (MTP) &amp; V4 (3.1)</a>.</li>
 <li>The sequential decode bottleneck: <a href="../../01-foundations/02-transformer-anatomy/README.html">Transformer anatomy (1.0)</a>.</li>
 <li>The serving stack this fits into: <a href="../01-vllm-pagedattention/README.html">vLLM (5.1)</a>,
-  <a href="../03-scheduling-chunked-prefill/README.html">scheduling (5.3)</a>.</li>
+  <a href="../03-scheduling-chunked-prefill/README.html">scheduling (5.3)</a>, <a href="../05-attention-kernels/README.html">attention kernels (5.5)</a>.</li>
 </ul>
-<script>
-// make PDF and external links open in a new tab; keep internal module links in-frame
-document.querySelectorAll('a').forEach(function(a){
-  var h = a.getAttribute('href') || '';
-  if (h.endsWith('.pdf') || h.startsWith('http://') || h.startsWith('https://') || h.startsWith('mailto:')){
-    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-  }
-});
-</script>
 </body>
 </html>

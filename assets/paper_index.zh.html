@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>paper_index.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">assets</span><span class="sep">/</span><span class="cur">paper_index.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 assets/paper_index.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="_1">论文总索引</h1>
+<p>本课程中收录的全部 40 篇论文镜像，按路线图顺序排列。每一行给出 ArXiv ID、短引用、覆盖该论文的模块，以及本地路径（相对于仓库根目录）。主副本位于 <code>assets/papers/</code>；各模块副本位于每个 <code>&lt;module&gt;/papers/</code> 中。</p>
+<h2 id="1">阶段 1 — 基础</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>论文</th>
+<th>模块</th>
+<th>本地路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1706.03762</td>
+<td>Vaswani 2017 — Attention Is All You Need</td>
+<td><a href="../01-foundations/01-attention-is-all-you-need/README.zh.html">1.1</a></td>
+<td><code>01-foundations/01-attention-is-all-you-need/papers/vaswani2017-attention-is-all-you-need.pdf</code></td>
+</tr>
+<tr>
+<td>1810.04805</td>
+<td>Devlin 2018 — BERT</td>
+<td><a href="../01-foundations/03-bert/README.zh.html">1.2</a></td>
+<td><code>01-foundations/03-bert/papers/devlin2018-bert.pdf</code></td>
+</tr>
+<tr>
+<td>1801.1017</td>
+<td>Radford 2018 — GPT-1</td>
+<td><a href="../01-foundations/04-gpt-family/README.zh.html">1.3</a></td>
+<td><code>01-foundations/04-gpt-family/papers/radford2018-gpt1-improving-language-understanding-by-generative-pretraining.pdf</code></td>
+</tr>
+<tr>
+<td>2005.14165</td>
+<td>Brown 2020 — GPT-3 (Few-Shot Learners)</td>
+<td><a href="../01-foundations/04-gpt-family/README.zh.html">1.3</a></td>
+<td><code>01-foundations/04-gpt-family/papers/brown2020-gpt3-language-models-are-few-shot-learners.pdf</code></td>
+</tr>
+<tr>
+<td>1910.10683</td>
+<td>Raffel 2019 — T5</td>
+<td><a href="../01-foundations/05-t5/README.zh.html">1.4</a></td>
+<td><code>01-foundations/05-t5/papers/raffel2019-t5-exploring-the-limits-of-transfer-learning.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2">阶段 2 — 架构创新</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>论文</th>
+<th>模块</th>
+<th>本地路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1607.06450</td>
+<td>Ba 2016 — Layer Normalization</td>
+<td><a href="../02-architecture-innovations/02-normalization/README.zh.html">2.1</a></td>
+<td><code>02-architecture-innovations/02-normalization/papers/ba2016-layer-normalization.pdf</code></td>
+</tr>
+<tr>
+<td>1910.07467</td>
+<td>Zhang 2019 — RMSNorm</td>
+<td><a href="../02-architecture-innovations/02-normalization/README.zh.html">2.1</a></td>
+<td><code>02-architecture-innovations/02-normalization/papers/zhang2019-root-mean-square-layer-normalization.pdf</code></td>
+</tr>
+<tr>
+<td>2002.04745</td>
+<td>Xiong 2020 — On Layer Normalization (Pre-LN)</td>
+<td><a href="../02-architecture-innovations/02-normalization/README.zh.html">2.1</a></td>
+<td><code>02-architecture-innovations/02-normalization/papers/xiong2020-on-layer-normalization-in-the-transformer-architecture.pdf</code></td>
+</tr>
+<tr>
+<td>2203.00555</td>
+<td>Wang 2022 — DeepNet</td>
+<td><a href="../02-architecture-innovations/02-normalization/README.zh.html">2.1</a></td>
+<td><code>02-architecture-innovations/02-normalization/papers/wang2022-deepnorm.pdf</code></td>
+</tr>
+<tr>
+<td>2002.05202</td>
+<td>Shazeer 2020 — GLU Variants (SwiGLU)</td>
+<td><a href="../02-architecture-innovations/04-activation-functions/README.zh.html">2.2</a></td>
+<td><code>02-architecture-innovations/04-activation-functions/papers/shazeer2020-glu-variants-improve-transformer.pdf</code></td>
+</tr>
+<tr>
+<td>2104.09864</td>
+<td>Su 2021 — RoFormer (RoPE)</td>
+<td><a href="../02-architecture-innovations/01-positional-encoding/README.zh.html">2.3</a></td>
+<td><code>02-architecture-innovations/01-positional-encoding/papers/su2021-roformer-enhanced-transformer-with-rotary-position-embedding.pdf</code></td>
+</tr>
+<tr>
+<td>2108.12409</td>
+<td>Press 2021 — ALiBi</td>
+<td><a href="../02-architecture-innovations/01-positional-encoding/README.zh.html">2.3</a></td>
+<td><code>02-architecture-innovations/01-positional-encoding/papers/press2021-train-short-test-long-attention-with-linear-biases.pdf</code></td>
+</tr>
+<tr>
+<td>2205.14135</td>
+<td>Dao 2022 — FlashAttention</td>
+<td><a href="../02-architecture-innovations/03-attention-efficiency/README.zh.html">2.4</a></td>
+<td><code>02-architecture-innovations/03-attention-efficiency/papers/dao2022-flashattention-fast-and-memory-efficient-exact-attention.pdf</code></td>
+</tr>
+<tr>
+<td>2307.08691</td>
+<td>Dao 2023 — FlashAttention-2</td>
+<td><a href="../02-architecture-innovations/03-attention-efficiency/README.zh.html">2.4</a></td>
+<td><code>02-architecture-innovations/03-attention-efficiency/papers/dao2023-flashattention-2-faster-attention-with-better-parallelism-and-work-partitioning.pdf</code></td>
+</tr>
+<tr>
+<td>1911.02150</td>
+<td>Shazeer 2019 — MQA</td>
+<td><a href="../02-architecture-innovations/03-attention-efficiency/README.zh.html">2.4</a></td>
+<td><code>02-architecture-innovations/03-attention-efficiency/papers/shazeer2019-fast-transformer-decoding-with-one-write-head.pdf</code></td>
+</tr>
+<tr>
+<td>2305.13245</td>
+<td>Ainslie 2023 — GQA</td>
+<td><a href="../02-architecture-innovations/03-attention-efficiency/README.zh.html">2.4</a></td>
+<td><code>02-architecture-innovations/03-attention-efficiency/papers/ainslie2023-gqa-training-generalized-multi-query-transformer-models-from-multi-head-checkpoints.pdf</code></td>
+</tr>
+<tr>
+<td>1701.06538</td>
+<td>Shazeer 2017 — Sparse MoE</td>
+<td><a href="../02-architecture-innovations/05-mixture-of-experts/README.zh.html">2.5</a></td>
+<td><code>02-architecture-innovations/05-mixture-of-experts/papers/shazeer2017-outrageously-large-neural-networks-the-sparsely-gated-mixture-of-experts-layer.pdf</code></td>
+</tr>
+<tr>
+<td>2006.16668</td>
+<td>Lepikhin 2020 — GShard</td>
+<td><a href="../02-architecture-innovations/05-mixture-of-experts/README.zh.html">2.5</a></td>
+<td><code>02-architecture-innovations/05-mixture-of-experts/papers/lepikhin2020-gshard-scaling-giant-models-with-conditional-computation.pdf</code></td>
+</tr>
+<tr>
+<td>2101.03961</td>
+<td>Fedus 2021 — Switch Transformer</td>
+<td><a href="../02-architecture-innovations/05-mixture-of-experts/README.zh.html">2.5</a></td>
+<td><code>02-architecture-innovations/05-mixture-of-experts/papers/fedus2021-switch-transformers-scaling-to-trillion-parameter-models.pdf</code></td>
+</tr>
+<tr>
+<td>2312.00752</td>
+<td>Gu 2023 — Mamba</td>
+<td><a href="../02-architecture-innovations/06-alternative-architectures/README.zh.html">2.6</a></td>
+<td><code>02-architecture-innovations/06-alternative-architectures/papers/gu2023-mamba-linear-time-sequence-modeling-with-selective-state-spaces.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">阶段 3 — 实验室架构</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>论文</th>
+<th>模块</th>
+<th>本地路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2204.02311</td>
+<td>Chowdhery 2022 — PaLM</td>
+<td><a href="../03-lab-architectures/01-google/README.zh.html">3.2</a></td>
+<td><code>03-lab-architectures/01-google/papers/chowdhery2022-palm-scaling-language-modeling-with-pathways.pdf</code></td>
+</tr>
+<tr>
+<td>2203.15556</td>
+<td>Hoffmann 2022 — Chinchilla</td>
+<td><a href="../03-lab-architectures/01-google/README.zh.html">3.2</a>, <a href="../04-training-and-alignment/01-scaling-laws/README.zh.html">4.1</a></td>
+<td><code>03-lab-architectures/01-google/papers/hoffmann2022-training-compute-optimal-large-language-models-chinchilla.pdf</code></td>
+</tr>
+<tr>
+<td>2312.11805</td>
+<td>Gemini Team 2023 — Gemini</td>
+<td><a href="../03-lab-architectures/01-google/README.zh.html">3.2</a></td>
+<td><code>03-lab-architectures/01-google/papers/gemini-team2023-gemini-a-family-of-highly-capable-multimodal-models.pdf</code></td>
+</tr>
+<tr>
+<td>2405.04434</td>
+<td>DeepSeek-AI 2024 — DeepSeek-V2</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.zh.html">3.1</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/deepseek-ai2024-deepseek-v2-a-strong-economical-and-efficient-mixture-of-experts-language-model.pdf</code></td>
+</tr>
+<tr>
+<td>2412.19437</td>
+<td>DeepSeek-AI 2024 — DeepSeek-V3</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.zh.html">3.1</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/deepseek-ai2024-deepseek-v3-technical-report.pdf</code></td>
+</tr>
+<tr>
+<td>2501.12948</td>
+<td>DeepSeek-AI 2025 — DeepSeek-R1</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.zh.html">3.1</a>, <a href="../04-training-and-alignment/04-reasoning/README.zh.html">4.4</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/deepseek-ai2025-deepseek-r1-incentivizing-reasoning-capability.pdf</code></td>
+</tr>
+<tr>
+<td>2512.02556</td>
+<td>DeepSeek-AI 2025 — DeepSeek-V3.2</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.zh.html">3.1</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/deepseek-ai2025-deepseek-v3.2-pushing-the-frontier-of-open-llms.pdf</code></td>
+</tr>
+<tr>
+<td>2606.19348</td>
+<td>DeepSeek-AI 2026 — DeepSeek-V4</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.zh.html">3.1</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/deepseek-ai2026-deepseek-v4-towards-highly-efficient-million-token-context-intelligence.pdf</code></td>
+</tr>
+<tr>
+<td>2504.21801</td>
+<td>Ren et al. 2025 — DeepSeek-Prover-V2</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.zh.html">3.1</a></td>
+<td><code>03-lab-architectures/02-deepseek/papers/ren2025-deepseek-prover-v2-advancing-formal-mathematical-reasoning.pdf</code></td>
+</tr>
+<tr>
+<td>2406.11704</td>
+<td>NVIDIA 2024 — Nemotron-4 340B</td>
+<td><a href="../03-lab-architectures/03-nvidia/README.zh.html">3.4</a></td>
+<td><code>03-lab-architectures/03-nvidia/papers/nvidia2024-nemotron-4-340b-technical-report.pdf</code></td>
+</tr>
+<tr>
+<td>2504.03624</td>
+<td>NVIDIA 2025 — Nemotron-H (hybrid)</td>
+<td><a href="../03-lab-architectures/03-nvidia/README.zh.html">3.4</a></td>
+<td><code>03-lab-architectures/03-nvidia/papers/nvidia2025-nemotron-h-hybrid-mamba-transformer-models.pdf</code></td>
+</tr>
+<tr>
+<td>2505.00949</td>
+<td>Bercovich 2025 — Llama-Nemotron</td>
+<td><a href="../03-lab-architectures/03-nvidia/README.zh.html">3.4</a></td>
+<td><code>03-lab-architectures/03-nvidia/papers/nvidia2025-llama-nemotron-efficient-reasoning-models.pdf</code></td>
+</tr>
+<tr>
+<td>2405.17428</td>
+<td>Lee 2024 — NV-Embed</td>
+<td><a href="../03-lab-architectures/03-nvidia/README.zh.html">3.4</a></td>
+<td><code>03-lab-architectures/03-nvidia/papers/lee2024-nv-embed-improved-techniques-for-training-llms-as-generalist-embedding-models.pdf</code></td>
+</tr>
+<tr>
+<td>2309.16609</td>
+<td>Bai 2023 — Qwen Technical Report</td>
+<td><a href="../03-lab-architectures/04-qwen/README.zh.html">3.3</a></td>
+<td><code>03-lab-architectures/04-qwen/papers/bai2023-qwen-technical-report.pdf</code></td>
+</tr>
+<tr>
+<td>2407.10671</td>
+<td>Yang 2024 — Qwen2 Technical Report</td>
+<td><a href="../03-lab-architectures/04-qwen/README.zh.html">3.3</a></td>
+<td><code>03-lab-architectures/04-qwen/papers/yang2024-qwen2-technical-report.pdf</code></td>
+</tr>
+<tr>
+<td>2505.09388</td>
+<td>Yang et al. 2025 — Qwen3 Technical Report</td>
+<td><a href="../03-lab-architectures/04-qwen/README.zh.html">3.3</a></td>
+<td><code>03-lab-architectures/04-qwen/papers/yang2025-qwen3-technical-report.pdf</code></td>
+</tr>
+<tr>
+<td>2501.08313</td>
+<td>MiniMax 2025 — MiniMax-01</td>
+<td><a href="../03-lab-architectures/05-minimax/README.zh.html">3.5</a></td>
+<td><code>03-lab-architectures/05-minimax/papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf</code></td>
+</tr>
+<tr>
+<td>2606.13392</td>
+<td>MiniMax 2026 — MiniMax Sparse Attention (M3)</td>
+<td><a href="../03-lab-architectures/05-minimax/README.zh.html">3.5</a></td>
+<td><code>03-lab-architectures/05-minimax/papers/minimax2026-minimax-sparse-attention.pdf</code></td>
+</tr>
+<tr>
+<td>2406.12793</td>
+<td>GLM Team 2024 — ChatGLM/GLM-4</td>
+<td><a href="../03-lab-architectures/06-glm/README.zh.html">3.6</a></td>
+<td><code>03-lab-architectures/06-glm/papers/glm-team2024-glm-4-a-capable-multilingual-multimodal-model.pdf</code></td>
+</tr>
+<tr>
+<td>2508.06471</td>
+<td>GLM-4.5 Team 2025 — GLM-4.5 (ARC)</td>
+<td><a href="../03-lab-architectures/06-glm/README.zh.html">3.6</a></td>
+<td><code>03-lab-architectures/06-glm/papers/glm-4.5-team2025-glm-4.5-agentic-reasoning-and-coding-foundation-models.pdf</code></td>
+</tr>
+<tr>
+<td>2602.15763</td>
+<td>GLM-5 Team 2026 — GLM-5</td>
+<td><a href="../03-lab-architectures/06-glm/README.zh.html">3.6</a></td>
+<td><code>03-lab-architectures/06-glm/papers/glm-5-team2026-glm-5-from-vibe-coding-to-agentic-engineering.pdf</code></td>
+</tr>
+<tr>
+<td>2501.12599</td>
+<td>Kimi Team 2025 — Kimi K1.5</td>
+<td><a href="../03-lab-architectures/07-moonshot/README.zh.html">3.7</a></td>
+<td><code>03-lab-architectures/07-moonshot/papers/kimi-team2025-kimi-k1.5-scaling-reinforcement-learning-with-llms.pdf</code></td>
+</tr>
+<tr>
+<td>2507.20534</td>
+<td>Kimi Team 2025 — Kimi K2</td>
+<td><a href="../03-lab-architectures/07-moonshot/README.zh.html">3.7</a></td>
+<td><code>03-lab-architectures/07-moonshot/papers/kimi-team2025-kimi-k2-open-agentic-intelligence.pdf</code></td>
+</tr>
+<tr>
+<td>2510.26692</td>
+<td>Kimi Team 2025 — Kimi Linear</td>
+<td><a href="../03-lab-architectures/07-moonshot/README.zh.html">3.7</a></td>
+<td><code>03-lab-architectures/07-moonshot/papers/kimi-team2025-kimi-linear-an-expressive-efficient-attention-architecture.pdf</code></td>
+</tr>
+<tr>
+<td>2602.02276</td>
+<td>Kimi Team 2026 — Kimi K2.5</td>
+<td><a href="../03-lab-architectures/07-moonshot/README.zh.html">3.7</a></td>
+<td><code>03-lab-architectures/07-moonshot/papers/kimi-team2026-kimi-k2.5-visual-agentic-intelligence.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">阶段 4 — 训练与对齐</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>论文</th>
+<th>模块</th>
+<th>本地路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2001.08361</td>
+<td>Kaplan 2020 — Scaling Laws</td>
+<td><a href="../04-training-and-alignment/01-scaling-laws/README.zh.html">4.1</a></td>
+<td><code>04-training-and-alignment/01-scaling-laws/papers/kaplan2020-scaling-laws-for-neural-language-models.pdf</code></td>
+</tr>
+<tr>
+<td>2203.02155</td>
+<td>Ouyang 2022 — InstructGPT (RLHF)</td>
+<td><a href="../04-training-and-alignment/03-alignment/README.zh.html">4.3</a></td>
+<td><code>04-training-and-alignment/03-alignment/papers/ouyang2022-training-language-models-to-follow-instructions-with-human-feedback-instructgpt.pdf</code></td>
+</tr>
+<tr>
+<td>2212.08073</td>
+<td>Bai 2022 — Constitutional AI</td>
+<td><a href="../04-training-and-alignment/03-alignment/README.zh.html">4.3</a></td>
+<td><code>04-training-and-alignment/03-alignment/papers/bai2022-constitutional-ai-harmlessness-from-ai-feedback.pdf</code></td>
+</tr>
+<tr>
+<td>2305.18290</td>
+<td>Rafailov 2023 — DPO</td>
+<td><a href="../04-training-and-alignment/03-alignment/README.zh.html">4.3</a></td>
+<td><code>04-training-and-alignment/03-alignment/papers/rafailov2023-direct-preference-optimization-dpo.pdf</code></td>
+</tr>
+<tr>
+<td>2201.11903</td>
+<td>Wei 2022 — Chain-of-Thought</td>
+<td><a href="../04-training-and-alignment/04-reasoning/README.zh.html">4.4</a></td>
+<td><code>04-training-and-alignment/04-reasoning/papers/wei2022-chain-of-thought-prompting-elicits-reasoning.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">阶段 5 — 推理与服务</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>论文</th>
+<th>模块</th>
+<th>本地路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2309.06180</td>
+<td>Kwon 2023 — vLLM / PagedAttention</td>
+<td><a href="../05-inference-and-serving/01-vllm-pagedattention/README.zh.html">5.1</a></td>
+<td><code>05-inference-and-serving/01-vllm-pagedattention/papers/kwon2023-efficient-memory-management-for-llm-serving-with-pagedattention-vllm.pdf</code></td>
+</tr>
+<tr>
+<td>2312.07104</td>
+<td>Zheng 2023 — SGLang / RadixAttention</td>
+<td><a href="../05-inference-and-serving/02-sglang-radixattention/README.zh.html">5.2</a></td>
+<td><code>05-inference-and-serving/02-sglang-radixattention/papers/zheng2023-sglang-efficient-execution-of-structured-language-model-programs.pdf</code></td>
+</tr>
+<tr>
+<td>2308.16369</td>
+<td>Agrawal 2023 — SARATHI (chunked prefill)</td>
+<td><a href="../05-inference-and-serving/03-scheduling-chunked-prefill/README.zh.html">5.3</a></td>
+<td><code>05-inference-and-serving/03-scheduling-chunked-prefill/papers/agrawal2023-sarathi-efficient-llm-inference-by-piggybacking-decodes-with-chunked-prefills.pdf</code></td>
+</tr>
+<tr>
+<td>2401.09670</td>
+<td>Zhong 2024 — DistServe (disaggregation)</td>
+<td><a href="../05-inference-and-serving/03-scheduling-chunked-prefill/README.zh.html">5.3</a></td>
+<td><code>05-inference-and-serving/03-scheduling-chunked-prefill/papers/zhong2024-distserve-disaggregating-prefill-and-decoding-for-goodput-optimized-llm-serving.pdf</code></td>
+</tr>
+<tr>
+<td>2401.10774</td>
+<td>Cai 2024 — Medusa</td>
+<td><a href="../05-inference-and-serving/04-speculative-decoding/README.zh.html">5.4</a></td>
+<td><code>05-inference-and-serving/04-speculative-decoding/papers/cai2024-medusa-simple-llm-inference-acceleration-framework-with-multiple-decoding-heads.pdf</code></td>
+</tr>
+<tr>
+<td>2401.15077</td>
+<td>Li 2024 — EAGLE</td>
+<td><a href="../05-inference-and-serving/04-speculative-decoding/README.zh.html">5.4</a></td>
+<td><code>05-inference-and-serving/04-speculative-decoding/papers/li2024-eagle-speculative-sampling-requires-rethinking-feature-uncertainty.pdf</code></td>
+</tr>
+<tr>
+<td><em>(PDF-only)</em></td>
+<td>Cheng 2026 — DSpark (speculative decoding)</td>
+<td><a href="../05-inference-and-serving/04-speculative-decoding/README.zh.html">5.4</a></td>
+<td><code>05-inference-and-serving/04-speculative-decoding/papers/cheng2026-dspark-confidence-scheduled-speculative-decoding.pdf</code></td>
+</tr>
+<tr>
+<td>2501.01005</td>
+<td>Ye 2025 — FlashInfer</td>
+<td><a href="../05-inference-and-serving/05-attention-kernels/README.zh.html">5.5</a></td>
+<td><code>05-inference-and-serving/05-attention-kernels/papers/ye2025-flashinfer-efficient-and-customizable-attention-engine-for-llm-inference-serving.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">交叉引用（非任何模块的主论文，正文中引用）</h2>
+<table>
+<thead>
+<tr>
+<th>ArXiv</th>
+<th>论文</th>
+<th>引用位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2404.19737</td>
+<td>Gloeckle 2024 — Multi-Token Prediction (origin of MTP)</td>
+<td><a href="../03-lab-architectures/02-deepseek/README.zh.html">3.1</a></td>
+</tr>
+<tr>
+<td>1907.11692</td>
+<td>RoBERTa (on NSP)</td>
+<td><a href="../01-foundations/03-bert/README.zh.html">1.2</a></td>
+</tr>
+<tr>
+<td>2205.11916</td>
+<td>Kojima 2022 — Zero-shot CoT</td>
+<td><a href="../04-training-and-alignment/04-reasoning/README.zh.html">4.4</a></td>
+</tr>
+<tr>
+<td>2310.13523</td>
+<td>Schaeffer 2023 — Are Emergent Abilities a Mirage?</td>
+<td><a href="../04-training-and-alignment/01-scaling-laws/README.zh.html">4.1</a>, <a href="../01-foundations/04-gpt-family/README.zh.html">1.3</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_3">语料说明</h2>
+<ul>
+<li>全部 <strong>58 篇主论文</strong>均已<strong>本地下载</strong>（用 <code>find . -path "*/papers/*.pdf" | wc -l</code> 验证——模块文件夹中应有 58 篇 + <code>assets/papers/</code> 主镜像中 58 篇）。</li>
+<li>ArXiv ID 在构建时经 arXiv API 验证。其中两个从常见误引值更正：Nemotron-4 340B 为 <code>2406.11704</code>（非 2410.19012），MiniMax-01 为 <code>2501.08313</code>（非 2501.08661）。</li>
+<li><strong>GLM-4.5 有一篇 arXiv 技术报告</strong>（<a href="https://arxiv.org/abs/2508.06471">2508.06471</a>）——本索引的早期版本曾错误地称其没有论文。已更正。模块 3.6 的 GLM-4.5 章节现以该摘要为依据。</li>
+<li><strong>GLM-5</strong>（<a href="https://arxiv.org/abs/2602.15763">2602.15763</a>）以其摘要为依据（采用 DSA、异步 RL）。<strong>截至 2026 年 6 月，arXiv 上不存在 GLM-5.2 论文</strong>——最新的 GLM 语言模型论文是 GLM-5。这一点在模块 3.6 中明确记录，而非臆造。</li>
+<li><strong>DeepSeek-V4</strong>（<a href="https://arxiv.org/abs/2606.19348">2606.19348</a>）与 <strong>MiniMax Sparse Attention / M3</strong>（<a href="https://arxiv.org/abs/2606.13392">2606.13392</a>）均以其摘要为依据（已完整阅读）。对于 M3，已发表论文描述的是 MSA（注意力机制）；M3 模型本身在 HuggingFace 上发布，但在 arXiv 上没有单独的"M3 技术报告"——MSA 才是架构论文。</li>
+<li>Moonshot/Kimi 论文（模块 3.7）全部经 arXiv API 验证，并在编写模块前完整阅读了其摘要。</li>
+<li>阶段 5（推理与服务）论文（模块 5.1–5.5）均以其逐字摘要为依据。<strong>TensorRT-LLM 没有单一 arXiv 论文</strong>——模块 5.5 依据公开文档描述，并明确标注为非论文来源。</li>
+<li><strong>DSpark</strong>（Cheng 等，2026）在撰写时尚<strong>未上 arXiv</strong>（经 arXiv API 验证——<code>ti:DSpark</code> 无匹配结果）。完整 PDF 已镜像至本地并作为主要来源；模块 5.4 的 DSpark 章节是依据提前阅读的完整 PDF 写就的。它是一个<strong>服务系统 drafter</strong>，与 DeepSeek-V4（预览版）基座模型协同部署——<em>并非</em>新的 V4 基座架构——因此归入模块 5.4，并从 3.1 交叉引用。检查点在 HuggingFace 上，训练代码以 <code>DeepSpec</code> 之名发布；基准/加速数据为自述（未经第三方验证）。</li>
+</ul>
+</body>
+</html>

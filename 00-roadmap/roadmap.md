@@ -102,14 +102,15 @@ KV-cache *size* (GQA, MLA, MSA); Phase 5 reduces the *cost of using it*.
 | 5.1 ⭐ | [vLLM / PagedAttention](../05-inference-and-serving/01-vllm-pagedattention/) | Kwon et al. 2023 | [2309.06180](https://arxiv.org/abs/2309.06180) | KV-cache memory waste (fragmentation) → OS-paging analogy, 2–4× throughput |
 | 5.2 ⭐ | [SGLang / RadixAttention](../05-inference-and-serving/02-sglang-radixattention/) | Zheng et al. 2023 | [2312.07104](https://arxiv.org/abs/2312.07104) | Redundant prefix recomputation → KV cache as shared radix tree, up to 6.4× throughput |
 | 5.3 | [Scheduling: chunked prefill & disaggregation](../05-inference-and-serving/03-scheduling-chunked-prefill/) | SARATHI (Agrawal 2023), DistServe (Zhong 2024) | [2308.16369](https://arxiv.org/abs/2308.16369), [2401.09670](https://arxiv.org/abs/2401.09670) | Compute underutilization (decode is memory-bound) → piggyback decodes on prefill, or disaggregate phases |
-| 5.4 | [Speculative decoding](../05-inference-and-serving/04-speculative-decoding/) | Medusa (Cai 2024), EAGLE (Li 2024) | [2401.10774](https://arxiv.org/abs/2401.10774), [2401.15077](https://arxiv.org/abs/2401.15077) | Sequential latency (1 token/pass) → predict k tokens, verify in one pass, 2.2–3.6× speedup |
+| 5.4 | [Speculative decoding](../05-inference-and-serving/04-speculative-decoding/) | Medusa (Cai 2024), EAGLE (Li 2024), DSpark (Cheng 2026) | [2401.10774](https://arxiv.org/abs/2401.10774), [2401.15077](https://arxiv.org/abs/2401.15077), *(PDF-only)* | Sequential latency (1 token/pass) → predict k tokens, verify in one pass, 2.2–3.6× speedup. **DSpark** (2026): semi-autoregressive drafter (parallel backbone + light sequential head) + confidence-scheduled, load-aware verification; 60–85% per-user speedup in DeepSeek-V4 production |
 | 5.5 | [Attention kernels for serving](../05-inference-and-serving/05-attention-kernels/) | FlashInfer (Ye 2025) | [2501.01005](https://arxiv.org/abs/2501.01005) | Kernel can't handle paged/sparse/dynamic KV → JIT-compiled composable block-sparse kernels |
 
 > **Checkpoint after Phase 5:** explain the four serving bottlenecks (memory waste, compute
 > underutilization, redundant computation, sequential latency) and which technique fixes each;
 > describe how vLLM and SGLang compose PagedAttention + scheduling + RadixAttention + FlashInfer
 > into a serving stack; and connect MTP (3.1) to speculative decoding (5.4) as the
-> architecture→serving link.
+> architecture→serving link — including how **DSpark** (2026) turns MTP's training-time idea into a
+> production serving layer (the DeepSeek-V4 drafter) with load-aware, lossless verification.
 
 ### The frameworks (which techniques each composes)
 

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.zh.html">06-glm</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 03-lab-architectures/06-glm/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="glm-chatglm-glm-4-glm-45-glm-5">GLM — ChatGLM, GLM-4, GLM-4.5, GLM-5</h1>
+<blockquote>
+<p><strong>模块 3.6</strong> · 智谱 AI / 清华大学的 GLM 家族。历史上因<strong>自回归填空（autoregressive blank filling）</strong>目标而著称（与 BERT 的 MLM 和 GPT 的 CLM 并列的第三种预训练范式）；当前之所以值得关注，是因为<strong>GLM-4.5</strong>（据其技术报告）是一个处于 DeepSeek-V3 谱系中的 MoE + 混合推理模型，且 ARC（Agentic/Reasoning/Coding，即智能体/推理/编码）框架与 2025 年的后训练收敛趋势一致。</p>
+</blockquote>
+<p><strong>论文（本地位于 <code>./papers/</code>）：</strong>
+- GLM Team, Zhipu AI — <em>ChatGLM: A Family of Large Language Models from GLM-130B to GLM-4</em>, 2024。
+  ArXiv <a href="https://arxiv.org/abs/2406.12793">2406.12793</a>
+- GLM-4.5 Team — <em>GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models</em>, 2025。
+  ArXiv <a href="https://arxiv.org/abs/2508.06471">2508.06471</a>
+- GLM-5 Team — <em>GLM-5: from Vibe Coding to Agentic Engineering</em>, 2026。
+  ArXiv <a href="https://arxiv.org/abs/2602.15763">2602.15763</a></p>
+<blockquote>
+<p><strong>来源说明。</strong>下文的 GLM-4.5 与 GLM-5 小节分别以 <a href="https://arxiv.org/abs/2508.06471">2508.06471</a> 和 <a href="https://arxiv.org/abs/2602.15763">2602.15763</a> 的逐字摘要为依据（两篇均于撰写前全文阅读）。本模块的早期版本错误地声称 GLM-4.5 没有 arXiv 论文——那是错的，此处已更正。<strong>截至 2026 年 6 月，arXiv 上不存在 GLM-5.2 论文</strong>；这一点在 GLM-5 小节中已明确记录，而非杜撰。</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>GLM 起步于（2021）一个不同于 BERT 或 GPT 的预训练目标：<strong>自回归填空</strong>——掩码若干 span，然后<em>自回归地生成</em>它们（把 BERT 的双向上下文与 GPT 的生成式目标结合起来）。历经 ChatGLM → GLM-3 → GLM-4，该家族在旗舰模型上收敛到标准的仅解码器 + CLM 栈（1.3），填空思路主要残存于 GLM 的训练数据混合中。<strong>GLM-4.5</strong>（2025）是当前架构上最有趣的模型：它遵循 <strong>DeepSeek-V3 模板</strong>——共享 + 细粒度 MoE、注意力/线性混合、MTP——是该模板如今已成为开放旗舰默认选择的最清晰证据。</p>
+<h2 id="_1">之前的问题 / 取得了什么</h2>
+<h3 id="glm-2021">原始 GLM 目标（2021）</h3>
+<p>到 2021 年，该领域已有 BERT（MLM，编码器，双向）和 GPT（CLM，解码器，自回归），二者各有训练/推理不匹配问题：BERT 无法原生生成；GPT 无法使用右侧上下文。GLM 提出<strong>自回归填空</strong>以兼得二者：</p>
+<ul>
+<li>在输入中掩码若干 <strong>span</strong>（连续的，类似 T5/1.4）。</li>
+<li>未掩码的上下文被<strong>双向</strong>处理（类似 BERT）。</li>
+<li>被掩码的 span 被<strong>自回归地</strong>填入（类似 GPT），顺序随机。</li>
+</ul>
+<p>这给出了一个单一目标，可同时训练理解（双向）与生成（自回归）。GLM-130B（2022，一个 130B 双语模型）使用了该目标，并是最早的开放大型双语（中/英）模型之一。</p>
+<h3 id="chatglm-glm-420222024">ChatGLM → GLM-4（2022–2024）</h3>
+<p>历经迭代，该家族在旗舰模型上转向仅解码器 + CLM 共识（更简单、扩展性更好——与 1.3/1.4 同样的教训），同时在<strong>分词器</strong>（对中文友好）、<strong>数据混合</strong>（大量中文 + 代码）和<strong>对齐</strong>（自洽性、工具使用、RLHF）上保留 GLM 特有的选择。GLM-4（2024）是一个具竞争力的稠密 + MoE 家族，拥有强大的多模态（GLM-4V）和工具使用（GLM-4-AllTools）变体。GLM-4 技术报告也是<strong>后训练</strong>（4.3）的有用案例——其对齐流程有详尽文档。</p>
+<h3 id="glm-452025-arc">GLM-4.5（2025）— ARC 基础模型</h3>
+<blockquote>
+<p>来源：<a href="https://arxiv.org/abs/2508.06471">2508.06471</a> 的摘要（撰写前已全文阅读）。</p>
+</blockquote>
+<h4 id="_2">取得了什么（据摘要）</h4>
+<ul>
+<li>"一个开源的混合专家（MoE）大语言模型，<strong>总参数 355B、激活参数 32B</strong>"——即约 9% 激活，是与 DeepSeek-V3（3.1）和 Kimi K2（3.7）处于同一区间的 MoE。</li>
+<li>"具有<strong>支持思考与直接响应两种模式的混合推理方法</strong>。"这与 Qwen3（3.3）和 Llama-Nemotron（3.4）的"一模型两模式"模式相同——GLM-4.5 是 2025 年第三个收敛于此的模型。</li>
+<li>"通过在 <strong>23T tokens</strong> 上的多阶段训练，以及包含专家模型迭代与强化学习的全面后训练。"即：重度过训练（355B 模型用 23T tokens 约合每参数 65 tokens，远超 Chinchilla——这是 2024 年后由服务成本驱动的转向，4.1），以及一个 RL 后训练阶段。</li>
+<li>报告的结果："TAU-Bench 上 70.1%，AIME 24 上 91.0%，SWE-bench Verified 上 64.2%"；"在所有受评模型中总排名第 3，在智能体基准上排第 2。"</li>
+<li><strong>发布两个规模</strong>：GLM-4.5（355B）与 <strong>GLM-4.5-Air（106B）</strong>——一个紧凑变体。</li>
+</ul>
+<h4 id="_3">工作原理（据摘要）——以及一处更正</h4>
+<p>摘要强调了 <strong>ARC</strong> 框架（Agentic、Reasoning、Coding）与混合推理模式，但<strong>未</strong>说明模块级架构（注意力变体、MoE 路由策略、是否包含 MTP 等）。</p>
+<blockquote>
+<p><strong>更正说明。</strong>本模块的早期版本曾称 GLM-4.5 使用"注意力 + 线性注意力混合"和"MTP"，并将其称为"DeepSeek 模板采用者"。<strong>这些具体主张未获</strong> 2508.06471 <strong>摘要支持</strong>，已被撤回。摘要仅确认：MoE（355B/32B）、混合思考/直接响应推理、23T-token 多阶段训练、RL 后训练，以及 ARC 取向。关于确切的注意力/MoE/MTP 内部细节，请参阅已下载的 PDF——不要依赖早期的模块文本。</p>
+</blockquote>
+<p>摘要<em>确实</em>确立的是<strong>后训练收敛</strong>："专家模型迭代与强化学习"契合 2025 年的模式（DeepSeek-V3.2 的规模化 RL，3.1；Kimi K2 的联合 RL，3.7），即面向智能体/推理能力的重度 RL 后训练。而思考/直接响应的混合将 GLM-4.5 归入统一模式集群（Qwen3，3.3；Llama-Nemotron，3.4）。</p>
+<h2 id="_4">各部件如何工作</h2>
+<h3 id="_5">自回归填空（历史目标）</h3>
+<p>给定输入 <code>x</code>，采样若干 span <code>[s_1, …, s_k]</code> 予以掩码。将每个 span 替换为单个 <code>Desk</code> 占位符。模型看到的是未掩码的上下文 + 占位符（双向），并必须以随机的 span 顺序、每次自回归地生成一个 span：</p>
+<div class="codehilite"><pre><span></span><code>input:   The  Desk sat on the  Desk.
+target:   Desk→&quot;cat&quot;,  Desk→&quot;mat&quot;   (generated autoregressively, span order randomized)
+</code></pre></div>
+
+<p>这介于 BERT（掩码单个 token、做分类）与 T5（掩码 span、作为序列生成）之间：GLM 在对其余部分使用双向上下文的同时<em>逐个</em>生成 span。实际收益是一个同时在 NLU 与 NLG 上都出色的单一预训练模型。实际代价是复杂度（预训练内部进行自回归生成比 CLM 更繁琐），这也是该家族最终在旗舰上采用纯 CLM 的原因。</p>
+<p>（在混合家族中涉及——见 2.6、3.4、3.5。）<em>注：本模块的早期版本曾声称 GLM-4.5 使用注意力 + 线性注意力混合布局与 MTP。GLM-4.5 摘要（2508.06471）并未如此表述；该主张已在上方撤回。关于 GLM-4.5 真实的注意力/目标内部细节，请参阅 PDF。</em></p>
+<h2 id="glm-52026-dsa-rl">GLM-5（2026）— 智能体工程、DSA 采用、异步智能体 RL</h2>
+<blockquote>
+<p>来源：<a href="https://arxiv.org/abs/2602.15763">2602.15763</a> 的摘要（撰写前已全文阅读）。</p>
+</blockquote>
+<h3 id="_6">取得了什么（据摘要）</h3>
+<ul>
+<li>"一个旨在将 vibe coding 范式转变为 agentic engineering 的下一代基础模型，构建于其前代（GLM-4.5）的智能体、推理与编码（ARC）能力之上"。</li>
+<li>"在主要开放基准上取得最先进（state-of-the-art）的性能。"</li>
+<li>"在真实世界编码任务中展现了前所未有的能力，在应对端到端软件工程挑战上超越了以往的基线。"</li>
+<li>代码/模型发布于 <code>github.com/zai-org/GLM-5</code>。</li>
+</ul>
+<h3 id="_7">工作原理（据摘要）</h3>
+<p>三项具名创新：</p>
+<ol>
+<li><strong>DSA 采用。</strong>"GLM-5 采用 DSA，在保持长上下文保真的同时显著降低训练与推理成本。"<strong>DSA 即 DeepSeek 稀疏注意力（DeepSeek Sparse Attention）</strong>——DeepSeek-V3.2 引入的机制（3.1）。这是一次直接的跨实验室采用：GLM-5 使用 DeepSeek 的稀疏注意力设计，而非自行发明。（这是 DSA 正成为 2026 年共享原语的最清晰可能证据——GLM 在 GLM-4.5 中已使用 MoE + 混合推理，如今又采用 DeepSeek 的注意力。）</li>
+<li><strong>异步 RL 基础设施。</strong>"一种新的异步强化学习基础设施，通过将生成与训练解耦来大幅提升后训练效率。"这是一项系统级贡献：标准 RLHF/RL 将生成 rollout 与梯度更新以锁步方式耦合；GLM-5 将二者解耦，使生成与训练并发/异步运行，从而提升吞吐。这之所以重要，是因为 RL 后训练（R1 风格，4.4）日益成为成本瓶颈。</li>
+<li><strong>异步智能体 RL 算法。</strong>"新颖的异步智能体 RL 算法，进一步提升 RL 质量，使模型能够更有效地从复杂、长程交互中学习。"因此，除了<em>基础设施</em>之外，GLM-5 还为智能体 RL 贡献了<em>算法</em>——从漫长的多步环境交互中学习，这正是智能体 RL 后训练模式（参见 DeepSeek-V3.2、Kimi K2，3.1/3.7）。</li>
+</ol>
+<h3 id="glm-52">关于 "GLM-5.2"</h3>
+<p><strong>截至本次修订（2026 年 6 月），arXiv 上不存在 GLM-5.2 论文。</strong>对 arXiv API 搜索 <code>ti:"GLM-5.2"</code>（及 <code>5.1</code>、<code>4.6</code>、<code>6</code>）返回零结果。最新的 GLM <em>语言模型</em>论文是 GLM-5（<a href="https://arxiv.org/abs/2602.15763">2602.15763</a>，2026 年 2 月）。已存在的相关 2026 年 GLM 团队论文：<strong>GLM-5V-Turbo</strong>（<a href="https://arxiv.org/abs/2604.26752">2604.26752</a>，一个多模态智能体基础模型，2026 年 4 月）与 <strong>GLM-OCR</strong>（<a href="https://arxiv.org/abs/2603.10910">2603.10910</a>，一个紧凑 OCR 模型，2026 年 3 月）——这些是领域特定的，并非 "GLM-5.2" 旗舰增量。</p>
+<p>依据课程的诚信原则（见 <a href="../../MAINTENANCE.zh.html"><code>MAINTENANCE.md</code></a>）：我们不为不存在的论文杜撰内容。若/当 GLM-5.2 发表时，请遵循维护指南，以其摘要为依据将其加入。目前，GLM-5 是 GLM 语言模型谱系的当前前沿。</p>
+<h3 id="_8">在课程中的位置</h3>
+<p>GLM-5 的 DSA 采用是与课程最相关的事实：它使 DeepSeek-V3.2 → GLM-5 的注意力采用箭头变得明确（见演化图）。异步 RL 基础设施则联系到 2026 年让 RL 后训练变得<em>廉价</em>这一更宏大主题（参见 Kimi K2 用于稳定训练的 MuonClip、DeepSeek-V4 的 Muon 优化器——这是"让前沿规模训练变得可行"的不同轴线）。</p>
+<h2 id="glm">架构对比（GLM 的发展弧线）</h2>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>目标</th>
+<th>结构</th>
+<th>注意力</th>
+<th>FFN</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM / GLM-130B（2021–22）</td>
+<td><strong>自回归填空</strong></td>
+<td>类编码器-解码器（双向 + 自回归）</td>
+<td>MHA</td>
+<td>稠密</td>
+<td>原始目标</td>
+</tr>
+<tr>
+<td>ChatGLM（2022–23）</td>
+<td>CLM（+ 遗留）</td>
+<td>仅解码器</td>
+<td>MHA → GQA</td>
+<td>稠密</td>
+<td>收敛至 GPT 栈</td>
+</tr>
+<tr>
+<td>GLM-4（2024）</td>
+<td>CLM</td>
+<td>仅解码器</td>
+<td>GQA</td>
+<td>稠密 + MoE 变体</td>
+<td>+ 多模态（GLM-4V）</td>
+</tr>
+<tr>
+<td><strong>GLM-4.5（2025）</strong></td>
+<td>CLM，<strong>混合推理（思考 + 直接）</strong></td>
+<td>仅解码器</td>
+<td><em>（摘要未说明）</em></td>
+<td><strong>MoE 355B/32B</strong></td>
+<td>23T tokens，RL 后训练，ARC；+ GLM-4.5-Air 106B</td>
+</tr>
+<tr>
+<td>GLM-5（2026）</td>
+<td>CLM</td>
+<td>仅解码器</td>
+<td><strong>DSA</strong>（采用自 DeepSeek-V3.2）</td>
+<td>MoE</td>
+<td>异步 RL 基础设施 + 智能体 RL 算法；"vibe coding → agentic engineering"</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>关于 GLM-4.5 行的说明：</strong>2508.06471 的摘要确认了 MoE（355B/32B）、混合推理、23T-token 训练和 RL 后训练。它<strong>未</strong>确认注意力变体或 MTP——这些单元格被刻意留空。（该表的早期版本曾断言"混合 attn+linear"和"MTP"——已撤回；见上方更正说明。）</p>
+</blockquote>
+<h2 id="_9">为何重要 / 遗产</h2>
+<ul>
+<li><strong>GLM-4.5 作为 2025 年的收敛点。</strong>关于 GLM-4.5（据其摘要）最有用的一点事实是，它独立地达到了与 DeepSeek-V3.2（3.1）和 Kimi K2（3.7）相同的 2025 年后训练模式：MoE 主干 + 重度过训练 + 重度 RL 后训练 + 混合思考/直接响应推理。三家以上实验室的收敛是有力证据，表明这是 2025 年的默认选择。</li>
+<li><strong>自回归填空的历史教训。</strong>GLM 的原始目标是一个正当的第三范式；它最终被 CLM 取代，本身就是"CLM 因最简单且可扩展而胜出"这一叙事（1.3、1.4）中的一个数据点。这对理解该领域<em>为何</em>收敛是有用的背景。</li>
+<li><strong>强大的双语 / 中文开放模型。</strong>与 Qwen（3.3）并列，GLM 是另一个主要的中文溯源开放家族，其训练/数据选择是多语言 LLM 工程的有用参考。</li>
+</ul>
+<h2 id="_10">复现 / 验证说明</h2>
+<ul>
+<li>GLM-130B、ChatGLM、GLM-4 与 GLM-4.5 为<strong>开放权重</strong>——能力可直接验证。</li>
+<li>GLM-4 技术报告是开放的。<strong>GLM-4.5 有一份 arXiv 技术报告</strong>（<a href="https://arxiv.org/abs/2508.06471">2508.06471</a>）；本模块的 GLM-4.5 小节以该论文摘要为依据。<em>（本模块的早期版本错误地声称不存在此类论文——已更正。）</em>摘要确认了 MoE 355B/32B、混合推理、23T tokens、RL 后训练以及 ARC 框架；它<strong>未</strong>说明注意力变体、MoE 路由或 MTP。关于这些内部细节，请参阅已下载的 PDF。</li>
+<li><strong>GLM-5</strong>（<a href="https://arxiv.org/abs/2602.15763">2602.15763</a>）以其摘要为依据（已全文阅读）：它采用 DSA，使用异步 RL 基础设施 + 智能体 RL 算法。<strong>截至本次修订，arXiv 上不存在 GLM-5.2 论文</strong>——见上方"关于 GLM-5.2"的说明。</li>
+</ul>
+<h2 id="_11">本仓库中的相关内容</h2>
+<ul>
+<li>GLM-4.5 所遵循的模板：<a href="../02-deepseek/README.zh.html">DeepSeek-V3 (3.1)</a>。</li>
+<li>混合注意力家族：<a href="../../02-architecture-innovations/06-alternative-architectures/README.zh.html">Mamba (2.6)</a>、<a href="../05-minimax/README.zh.html">MiniMax-01 (3.5)</a>、<a href="../03-nvidia/README.zh.html">Nemotron-H (3.4)</a>。</li>
+<li>另一个中文开放家族：<a href="../04-qwen/README.zh.html">Qwen (3.3)</a>。</li>
+<li>MTP 与 MoE 详解：<a href="../02-deepseek/README.zh.html">DeepSeek-V3 (3.1)</a>、<a href="../../02-architecture-innovations/05-mixture-of-experts/README.zh.html">MoE (2.5)</a>。</li>
+</ul>
+</body>
+</html>

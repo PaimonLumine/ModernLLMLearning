@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.zh.html">07-moonshot</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 03-lab-architectures/07-moonshot/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="moonshot-kimi-k15-k2-kimi-linear-k25">Moonshot / Kimi — K1.5, K2, Kimi Linear, K2.5</h1>
+<blockquote>
+<p><strong>模块 3.7</strong> · Moonshot AI 的 Kimi 家族。应覆盖该实验室的请求而加入课程。<strong>下文每一项主张均以论文摘要为来源（撰写前已全文阅读；引用为行内形式）。</strong>Kimi 谱系以三项独特贡献著称：(1) <strong>用于推理的 RL 扩展</strong>（K1.5，与 DeepSeek-R1 同期），(2) 用于稳定大型 MoE 训练的 <strong>MuonClip 优化器与 QK-clip</strong>（K2），以及 (3) <strong>Kimi Delta Attention（KDA）</strong>，一个新的线性注意力模块，论文报告其在公平比较下<em>优于完整注意力</em>（Kimi Linear）。</p>
+</blockquote>
+<p><strong>论文（本地位于 <code>./papers/</code>）：</strong>
+- Kimi Team — <em>Kimi k1.5: Scaling Reinforcement Learning with LLMs</em>, 2025。ArXiv
+  <a href="https://arxiv.org/abs/2501.12599">2501.12599</a>
+- Kimi Team — <em>Kimi K2: Open Agentic Intelligence</em>, 2025。ArXiv
+  <a href="https://arxiv.org/abs/2507.20534">2507.20534</a>
+- Kimi Team — <em>Kimi Linear: An Expressive, Efficient Attention Architecture</em>, 2025。ArXiv
+  <a href="https://arxiv.org/abs/2510.26692">2510.26692</a>
+- Kimi Team — <em>Kimi K2.5: Visual Agentic Intelligence</em>, 2026。ArXiv
+  <a href="https://arxiv.org/abs/2602.02276">2602.02276</a></p>
+<blockquote>
+<p><strong>来源说明。</strong>下文的解释派生自这四篇论文的逐字摘要（经 arXiv API 获取）。在摘要对某细节保持沉默之处，本模块明确说明而非推断。关于完整架构细节（层数、确切超参数），请参阅已下载的 PDF。</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR（来自摘要）</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>要点（作者自述）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K1.5</strong>（2025 年 1 月）</td>
+<td>一个用于推理的 RL 训练多模态 LLM；"长上下文扩展与改进的策略优化方法是关键要素"；明确<em>不</em>依赖 MCTS、价值函数或过程奖励模型。报告与 OpenAI o1 持平（如 77.5 AIME、96.2 MATH-500）。还引入 <strong>long2short</strong> 方法，将长 CoT 能力蒸馏到短 CoT 模型中。</td>
+</tr>
+<tr>
+<td><strong>K2</strong>（2025 年 7 月）</td>
+<td>一个 <strong>1T 总参 / 32B 激活的 MoE</strong>。提出 <strong>MuonClip 优化器</strong>（Muon + 一种 "QK-clip" 技术）以应对训练不稳定；在 <strong>15.5T tokens 上预训练，零 loss spike</strong>。后训练包含大规模智能体数据合成流水线 + 联合 RL。在智能体/SWE 基准上表现强劲（65.8 SWE-Bench Verified）。</td>
+</tr>
+<tr>
+<td><strong>Kimi Linear</strong>（2025 年 10 月）</td>
+<td>一个混合线性注意力架构，其核心是 <strong>Kimi Delta Attention（KDA）</strong>——用更细粒度的门控扩展 Gated DeltaNet。论文报告 KDA+MLA 混合在相同训练配方下<em>优于完整 MLA</em>，<strong>KV 缓存减少 75%</strong>，<strong>1M 上下文下解码吞吐最高达 6×</strong>。3B 激活 / 48B 总参。</td>
+</tr>
+<tr>
+<td><strong>K2.5</strong>（2026 年 2 月）</td>
+<td>一个多模态智能体模型，强调<strong>联合文本-视觉优化</strong>（联合预训练、"zero-vision SFT"、联合文本-视觉 RL）。引入 <strong>Agent Swarm</strong>，一个自主的并行智能体编排框架；报告相对单智能体基线最高 4.5× 的延迟降低。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kimi">Kimi 谱系 / 演化路径</h2>
+<div class="codehilite"><pre><span></span><code>K1.5 (Jan 2025) ── RL scaling for reasoning (no MCTS/value/PRM), long2short
+   │
+   ├── K2 (Jul 2025) ── 1T MoE, MuonClip+QK-clip optimizer, agentic data synth + joint RL
+   │      │
+   │      └── K2.5 (Feb 2026) ── joint text-vision, Agent Swarm orchestration
+   │
+   └── Kimi Linear (Oct 2025) ── KDA linear attention + MLA hybrid (efficiency track)
+</code></pre></div>
+
+<p>两条路线从 K1.5 的推理基础分叉：一条<strong>规模/智能体路线</strong>（K2 → K2.5）和一条<strong>效率/注意力路线</strong>（Kimi Linear）。注意力路线在架构上最具特色，并直接关联到模块 2.6、3.4、3.5 的混合注意力主题。</p>
+<hr />
+<h2 id="kimi-k15-rl">Kimi K1.5 — 用于推理的 RL 扩展</h2>
+<blockquote>
+<p>来源：<a href="https://arxiv.org/abs/2501.12599">2501.12599</a> 的摘要。</p>
+</blockquote>
+<h3 id="_1">取得了什么（据摘要）</h3>
+<ul>
+<li>一个用 RL 训练的多模态 LLM，实现"在多个基准与模态上最先进的推理性能"，报告为 <strong>AIME 77.5、MATH 500 96.2、Codeforces 第 94 百分位、MathVista 74.9</strong>——据称与 OpenAI 的 o1 持平。</li>
+<li>论文将其贡献定位为如下证据："扩展强化学习开启了人工智能持续改进的新轴线"，因为 RL 让 LLM 能够"通过学习以奖励进行探索来扩展其训练数据"（而预训练受限于可用的文本数据）。</li>
+<li><strong>long2short 方法</strong>："使用长 CoT 技术来改进短 CoT 模型"，报告产生 SOTA 短 CoT 结果（60.8 AIME、94.6 MATH500、47.3 LiveCodeBench），"以巨大优势（最高 +550%）超越 GPT-4o 和 Claude Sonnet 3.5 等现有短 CoT 模型"。</li>
+</ul>
+<h3 id="_2">工作原理（据摘要）</h3>
+<p>摘要明确说明了 K1.5 <em>不</em>使用什么以及使用什么：</p>
+<ul>
+<li><strong>所述关键要素</strong>："长上下文扩展与改进的策略优化方法。"</li>
+<li><strong>明确不使用</strong>："更复杂的技术，如蒙特卡洛树搜索、价值函数和过程奖励模型。"这与 DeepSeek-R1 的 GRPO（4.4 / 3.1）的极简 RL 哲学相同——避开早期推理 RL 工作的重型机制（AlphaCode 式 MCTS、过程奖励模型）。论文称之为"一个简化而有效的 RL 框架"。</li>
+<li><strong>long2short</strong>：摘要描述了使用长 CoT 技术来改进短 CoT 模型——即把长推理模型的能力蒸馏回更快的短推理模型。（摘要未给出确切机制；这是摘要仅提供高层描述的唯一之处。）</li>
+</ul>
+<h3 id="_3">在课程中的位置</h3>
+<p>K1.5 <strong>与 DeepSeek-R1 同期</strong>（均为 2025 年 1 月）并给出相同的概念要点：推理可以通过带有可验证奖励的 RL 来激发，<em>而无需</em> MCTS/价值函数/过程奖励模型。两篇论文独立地得出极简 RL 论题，这构成对该论题的有力证据。平行叙事见 <a href="../../04-training-and-alignment/04-reasoning/README.zh.html">Reasoning (4.4)</a> 与 <a href="../02-deepseek/README.zh.html">DeepSeek-R1 (3.1)</a>。</p>
+<hr />
+<h2 id="kimi-k2-muonclip-moe">Kimi K2 — MuonClip 优化器 + 智能体 MoE</h2>
+<blockquote>
+<p>来源：<a href="https://arxiv.org/abs/2507.20534">2507.20534</a> 的摘要。</p>
+</blockquote>
+<h3 id="_4">取得了什么（据摘要）</h3>
+<ul>
+<li>一个<strong>具有 320 亿激活参数和 1 万亿总参数的混合专家 LLM</strong>——即约 3% 激活，一个激进稀疏的 MoE。</li>
+<li>在 <strong>15.5 万亿 tokens 上预训练，"零 loss spike"</strong>——摘要将训练稳定性作为标题性结果加以强调。</li>
+<li>"在开源非思考模型中达到最先进性能，在智能体能力上见长。"报告的数字：66.1 Tau2-Bench、76.5 ACEBench（En）、65.8 SWE-Bench Verified、47.3 SWE-Bench Multilingual、53.7 LiveCodeBench v6、49.5 AIME 2025、75.1 GPQA-Diamond、27.1 OJBench——"全部无需扩展思考"。</li>
+<li>检查点（基座 + 后训练）已发布。</li>
+</ul>
+<h3 id="_5">工作原理（据摘要）</h3>
+<p>两项具名技术贡献：</p>
+<ol>
+<li><strong>MuonClip 优化器</strong>。摘要称 K2"提出 MuonClip 优化器，它以新颖的 QK-clip 技术改进 Muon，在享受 Muon 先进 token 效率的同时应对训练不稳定"。即：MuonClip = Muon（一个在 LLM 训练中渐受青睐的近期优化器）<strong>+ 一种 "QK-clip" 技术</strong>，针对训练不稳定。"QK-clip"之名暗示它对注意力中 Q/K（查询/键）路径上的某些量进行截断或约束，以防注意力 logits 发散——这是大模型训练中一种已知的失效模式（注意力熵坍缩/爆炸）。摘要将 15.5T tokens 上的"零 loss spike"结果归功于这一组合。<em>（摘要未给出确切的截断规则；精确机制请参阅 PDF。）</em></li>
+<li><strong>后训练流水线</strong>："一个多阶段后训练过程，以大规模智能体数据合成流水线和一个联合强化学习（RL）阶段为亮点，模型通过与真实和合成环境的交互来提升其能力。"因此 K2 的后训练是智能体数据合成 + 联合 RL——有别于纯基于偏好的对齐（DPO/RLHF，4.3），并面向工具使用/智能体能力。</li>
+</ol>
+<h3 id="_6">架构对比（相对共识栈）</h3>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th>共识（Qwen2.5/Llama-3）</th>
+<th><strong>Kimi K2</strong>（据摘要）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FFN</td>
+<td>稠密或 MoE</td>
+<td><strong>1T 总参 / 32B 激活 MoE</strong>（约 3% 激活——非常稀疏）</td>
+</tr>
+<tr>
+<td>优化器</td>
+<td>AdamW</td>
+<td><strong>MuonClip（Muon + QK-clip）</strong></td>
+</tr>
+<tr>
+<td>训练稳定性声明</td>
+<td>（不一）</td>
+<td><strong>15.5T tokens 上"零 loss spike"</strong></td>
+</tr>
+<tr>
+<td>后训练</td>
+<td>SFT + DPO/RLHF</td>
+<td><strong>智能体数据合成 + 联合 RL</strong></td>
+</tr>
+<tr>
+<td>重点</td>
+<td>通用/对话</td>
+<td><strong>智能体 / SWE</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>优化器</strong>是 K2 最具新意的、架构相邻的贡献——大多数实验室使用 AdamW，而用于前沿规模训练的 Muon 变体优化器是新兴的。QK-clip 思路（专门稳定注意力）联系到更宏大的主题：注意力 logit 不稳定是深度训练的一个关键失效模式。</p>
+<h3 id="_7">在课程中的位置</h3>
+<p>K2 将 MoE 叙事（2.5）扩展到极端稀疏（3% 激活），并增加了一项优化器层面的创新。智能体数据合成 + 联合 RL 后训练是 2025 年的一个模式，亦见于 DeepSeek-V3.2（见下）与 GLM-4.5——"通过带环境交互的 RL 获得智能体能力"正取代"通过偏好 RL 实现指令遵循"成为后训练前沿。</p>
+<hr />
+<h2 id="kimi-linear-kimi-delta-attentionkda">Kimi Linear — Kimi Delta Attention（KDA）</h2>
+<blockquote>
+<p>来源：<a href="https://arxiv.org/abs/2510.26692">2510.26692</a> 的摘要。<strong>这是架构上最具特色的 Kimi 论文。</strong></p>
+</blockquote>
+<h3 id="_8">取得了什么（据摘要）</h3>
+<ul>
+<li>一个"混合线性注意力架构，首次在各种场景下的公平比较中超越完整注意力——包括短上下文、长上下文和强化学习（RL）扩展 regime"。"首次"/"公平比较"的措辞是论文的标题性主张：先前的线性注意力工作（2.6、3.5）以质量换效率；而 KDA 声称<em>并非如此</em>。</li>
+<li>所述具体效率收益："将 KV 缓存用量降低最多 75%，并在 1M 上下文下实现最高 6 倍解码吞吐"，相对完整 MLA。</li>
+<li>模型规模："3B 激活参数和 48B 总参数"，使用"KDA 与多头潜在注意力（Multi-Head Latent Attention，MLA）的逐层混合"。</li>
+<li>已开源：KDA 内核、vLLM 实现、预训练 + 指令微调检查点。</li>
+</ul>
+<h3 id="_9">工作原理（据摘要）</h3>
+<p>核心模块是 <strong>Kimi Delta Attention（KDA）</strong>，描述为：</p>
+<blockquote>
+<p>"一个富有表达力的线性注意力模块，它以更细粒度的门控机制扩展 Gated DeltaNet，从而更有效地利用有限的有限状态 RNN 记忆。"</p>
+</blockquote>
+<p>因此 KDA 的谱系是：<strong>DeltaNet → Gated DeltaNet → KDA</strong>。DeltaNet 与 Gated DeltaNet 是近期的线性 RNN / 线性注意力变体（delta 规则家族——对固定大小循环状态的学习型、门控更新，概念上与 Mamba 的选择性 SSM 相邻，2.6）。KDA 相对 Gated DeltaNet 的贡献在于<strong>"更细粒度的门控机制"</strong>，使固定大小状态能存储更多有用信息（"更有效地利用有限的有限状态 RNN 记忆"）。</p>
+<p>摘要还描述了一个面向硬件效率的<strong>定制分块算法</strong>，基于"对角加低秩（Diagonal-Plus-Low-Rank，DPLR）转移矩阵的一个特化变体，与一般 DPLR 形式相比大幅减少计算，同时与经典 delta 规则保持更一致"。这是内核层面的贡献：一种定制的并行扫描形式，使递推在大规模下可训练（类比于 FlashAttention 的分块如何使 softmax 注意力在大规模下可训练，2.4，以及 Mamba 的前缀扫描之于 SSM，2.6）。</p>
+<p><strong>与 MLA 混合。</strong>该架构是"KDA 与多头潜在注意力（MLA）的逐层混合"——即部分层使用 KDA（线性、固定状态），部分层使用 MLA（DeepSeek-V2 的低秩注意力，3.1）。这使 Kimi Linear 完全处于混合家族（2.6、3.4、3.5、3.6）之中：以线性层为主以获得 <code>O(T)</code> 计算和固定解码内存，配以 softmax 注意力层（此处为 MLA，而非原始 GQA）用于精确召回。</p>
+<h3 id="_10">架构对比</h3>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th>完整 MLA（DeepSeek，3.1）</th>
+<th><strong>Kimi Linear（KDA + MLA 混合）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每层注意力</td>
+<td>处处 MLA</td>
+<td><strong>多数层用 KDA（线性）+ 部分层用 MLA</strong></td>
+</tr>
+<tr>
+<td>计算（线性层）</td>
+<td><code>O(T²)</code></td>
+<td><code>O(T)</code></td>
+</tr>
+<tr>
+<td>KV 缓存</td>
+<td>已经很小（MLA）</td>
+<td><strong>比完整 MLA 小 75%</strong></td>
+</tr>
+<tr>
+<td>1M 上下文解码吞吐</td>
+<td>基线</td>
+<td><strong>最高快 6×</strong></td>
+</tr>
+<tr>
+<td>相对完整注意力的质量</td>
+<td>（MLA ≈ MHA）</td>
+<td><strong>摘要声称<em>优于</em>完整 MLA</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_11">在课程中的位置</h3>
+<p>Kimi Linear 是 <strong>2025 年混合注意力浪潮的第三大条目</strong>（继 MiniMax-01 的闪电注意力，3.5，与 NVIDIA 的 Nemotron-H Mamba 混合，3.4 之后），并且是首个在公平比较下<em>声称</em>质量<em>胜出</em>（而不仅是持平）完整注意力的。其 softmax 路径使用 MLA（而非原始注意力）值得注意——它在一个模型中结合了 2024–2025 年两大注意力效率思路（MLA 的低秩压缩，3.1，<em>以及</em>线性注意力的固定状态递推，2.6）。</p>
+<hr />
+<h2 id="kimi-k25-agent-swarm">Kimi K2.5 — 多模态智能体 + Agent Swarm</h2>
+<blockquote>
+<p>来源：<a href="https://arxiv.org/abs/2602.02276">2602.02276</a> 的摘要。</p>
+</blockquote>
+<h3 id="_12">取得了什么（据摘要）</h3>
+<ul>
+<li>一个"开源多模态智能体模型"，"在包括编码、视觉、推理和智能体任务在内的各个领域取得最先进结果"。</li>
+<li><strong>Agent Swarm</strong>："一个自主的并行智能体编排框架，能动态地将复杂任务分解为异构子问题并并发执行它们。"报告"相对单智能体基线最高 4.5× 的延迟降低"。</li>
+<li>后训练检查点已发布。</li>
+</ul>
+<h3 id="_13">工作原理（据摘要）</h3>
+<p>重点在于<strong>联合文本-视觉优化</strong>，以使"两种模态相互增强"，包含三项具名技术：</p>
+<ol>
+<li><strong>联合文本-视觉预训练</strong>，</li>
+<li><strong>zero-vision SFT</strong>（摘要未定义该术语；可能是一个在无先前视觉监督下初始化视觉能力的 SFT 阶段——但此为推断；摘要仅命名之），</li>
+<li><strong>联合文本-视觉强化学习</strong>。</li>
+</ol>
+<p>这是<strong>从零开始的原生多模态</strong>哲学（参见 Gemini，3.2）向 RL 的延伸：不是把视觉编码器接到文本 LLM 上，而是在预训练<em>和</em> RL 中联合训练文本与视觉。Agent Swarm 贡献位于<em>推理/编排</em>层而非模型架构——这提醒我们"智能体智能"日益成为一种系统属性，而不仅是权重属性。</p>
+<h3 id="_14">在课程中的位置</h3>
+<p>K2.5 将模块 3.7 与多模态（3.2 Gemini）和智能体 RL（DeepSeek-V3.2、GLM-4.5）主题相连接。在架构上它是 K2 的演进；独特贡献是联合模态训练与 Agent Swarm 编排。</p>
+<hr />
+<h2 id="moonshot-kimi">Moonshot / Kimi 对本课程为何重要</h2>
+<ul>
+<li><strong>K1.5</strong> 是极简 RL（无 MCTS/价值/PRM）能激发推理的<em>第二个</em>独立存在证明（与 DeepSeek-R1 并列）——强化了 4.4 的论题。</li>
+<li><strong>K2 的 MuonClip / QK-clip</strong> 是一项真正新颖的<em>优化器层面</em>贡献（多数架构创新在层级；这在训练算法层面），并直接针对注意力不稳定这一失效模式。</li>
+<li><strong>Kimi Linear 的 KDA</strong> 是混合注意力路线迄今最强的主张——<em>优于</em>完整注意力，而非仅仅以更低成本持平。它还独特地将 KDA（线性）<em>与 MLA</em>（DeepSeek 的低秩 softmax 注意力）结合，桥接了两种效率思路。</li>
+<li>Kimi 谱系展现了 2025 年的分叉：一条<strong>规模+智能体路线</strong>（K2→K2.5）和一条<strong>效率+注意力路线</strong>（Kimi Linear），二者均源自 K1.5 的推理基础。</li>
+</ul>
+<h2 id="_15">复现 / 验证说明</h2>
+<ul>
+<li>全部四篇论文<strong>在 arXiv 上开放获取</strong>，其中三篇提供<strong>开放权重</strong>（K2 基座+后训练、Kimi Linear 检查点、K2.5 后训练）。能力可验证。</li>
+<li>Kimi Linear"在公平比较下超越完整注意力"的主张最强、最值得审视——请在自己的工作负载上验证，因为"公平比较"的定义各异。75% KV 缓存与 6× 吞吐的主张是机制性的，更可直接验证。</li>
+<li>K2 的"零 loss spike"是训练动力学声明；没有完整运行则不可独立复现，但已发布的基座检查点与稳定训练一致。</li>
+</ul>
+<h2 id="_16">本仓库中的相关内容</h2>
+<ul>
+<li>平行的推理 RL 叙事：<a href="../02-deepseek/README.zh.html">DeepSeek-R1 (3.1)</a>、<a href="../../04-training-and-alignment/04-reasoning/README.zh.html">Reasoning (4.4)</a>。</li>
+<li>KDA 所加入的混合注意力家族：<a href="../../02-architecture-innovations/06-alternative-architectures/README.zh.html">Mamba (2.6)</a>、<a href="../05-minimax/README.zh.html">MiniMax-01 (3.5)</a>、<a href="../03-nvidia/README.zh.html">Nemotron-H (3.4)</a>。</li>
+<li>MLA（Kimi Linear 与之混合）：<a href="../02-deepseek/README.zh.html">DeepSeek-V2 (3.1)</a>。</li>
+<li>MoE + 智能体 RL 后训练模式：<a href="../02-deepseek/README.zh.html">DeepSeek-V3.2 (3.1)</a>、<a href="../06-glm/README.zh.html">GLM-4.5 (3.6)</a>。</li>
+</ul>
+</body>
+</html>

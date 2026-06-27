@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAINTENANCE.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">MAINTENANCE.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 MAINTENANCE.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="_1">维护与更新指南</h1>
+<blockquote>
+<p>本课程追踪一个快速发展的领域。新模型和新论文每月都会出现。本指南告诉未来的维护者（人或 AI）<strong>如何精确地添加新论文或模型</strong>，同时保持课程的关键特性：<strong>每一处讲解都以论文本身为依据，而非推断。</strong> 当新模型/论文发表时，请遵循本指南。</p>
+</blockquote>
+<hr />
+<h2 id="_2">最重要的一条规则</h2>
+<blockquote>
+<p><strong>先读论文。再动笔。绝不反过来。</strong></p>
+</blockquote>
+<p>每个模块的讲解都必须可追溯到论文文本（至少是摘要；架构细节则需关键章节）。当论文对某个细节避而不谈时，模块必须<em>明确指出</em>（"摘要未说明 X；请参阅 PDF"）而不是推断。本次修订中的 GLM-4.5 更正 —— 早期版本声称的"混合注意力 + MTP"并不被摘要支持 —— 就是前车之鉴。<strong>把推断当作事实来呈现，正是本课程要避免的失败模式。</strong></p>
+<h2 id="_3">何时更新</h2>
+<p>当以下任一情况发生时进行更新：</p>
+<ol>
+<li><strong>已收录的实验室发布新旗舰</strong>（例如 DeepSeek-V4、Qwen4、GLM-6、Kimi K3）。</li>
+<li><strong>出现一个有独特架构贡献的新实验室</strong>（新增 <code>03-lab-architectures/0X-&lt;lab&gt;/</code> 模块的门槛是：一个真正新颖的组件或训练配方，而不仅仅是"又一个好模型"）。</li>
+<li><strong>第二阶段的某篇组件论文</strong>引入了新的默认做法（例如 FlashAttention 的继任者、新的位置编码（PE）、新的归一化方法）。</li>
+<li><strong>第四阶段的某项训练/对齐结果</strong>重塑了实践（例如 DPO 的继任者、新的推理强化学习方法）。</li>
+<li><strong>某项声称的创新后来被独立复现验证或反驳</strong> —— 更新"复现 / 验证说明"章节。</li>
+</ol>
+<h2 id="_4">如何添加新论文（分步指南）</h2>
+<h3 id="1-arxiv-id">1. 验证论文存在并获取正确的 ArXiv ID</h3>
+<ul>
+<li><strong>始终查询 arXiv API</strong>（<code>https://export.arxiv.org/api/query?id_list=&lt;ID&gt;</code> 或 <code>?search_query=ti:"&lt;title&gt;"</code>）以确认 ID、标题和作者。不要凭记忆或博客文章 —— ID 经常被错误引用（本次修订更正了两处：Nemotron-4 340B 是 <code>2406.11704</code> 而非 <code>2410.19012</code>；MiniMax-01 是 <code>2501.08313</code> 而非 <code>2501.08661</code>）。</li>
+<li>对于仅在 HuggingFace 发布（无 arXiv）的版本，明确注明这一点，并将模型卡视为主要来源，将相关声称标注为"实验室自述，未经论文验证"。</li>
+</ul>
+<h3 id="2">2. 完整阅读摘要</h3>
+<ul>
+<li>从 arXiv API 获取逐字的摘要（<code>id_list</code> 查询会返回完整摘要）。</li>
+<li><strong>在动笔之前完整读完。</strong> 注意：论文<em>声称</em>自己实现了什么？它把什么<em>命名为</em>自己的机制？它对什么<em>避而不谈</em>？</li>
+</ul>
+<h3 id="3-pdf">3. 下载 PDF</h3>
+<ul>
+<li>在 <code>assets/download_papers.sh</code>（或 <code>assets/download_new_papers.sh</code>）中按 <code>"arxiv_id  module_subdir  filename.pdf"</code> 格式添加条目，然后运行它。验证下载（<code>head -c 4</code> 应为 <code>%PDF</code>）。该脚本会镜像到 <code>assets/papers/</code> 和模块的 <code>papers/</code> 文件夹两处。</li>
+</ul>
+<h3 id="4">4. 编写（或扩展）模块</h3>
+<p>遵循<strong>模块模板</strong>（见下文）。每一处声称都应能归因到摘要或 PDF 中的某句话。使用内联短语如<em>"据摘要"</em>、<em>"论文指出"</em>、<em>"摘要未说明 X"</em>来让溯源可见。</p>
+<h3 id="5">5. 更新交叉引用</h3>
+<ul>
+<li><strong>路线图</strong>（<code>00-roadmap/roadmap.md</code>）：将论文添加到相应阶段表中。</li>
+<li><strong>实验室演进路径</strong>（<code>00-roadmap/lab-evolution-paths.md</code>）：将该模型添加到其实验室的谱系中并标注 ★ 创新；如果该论文采纳或首创了一个正在传播的想法，则添加/更新跨实验室采纳箭头。</li>
+<li><strong>谱系 SVG</strong>（<code>assets/svg/lab-lineage.svg</code>）：在正确的泳道、正确的时间位置添加节点；如有需要则重绘采纳箭头。</li>
+<li><strong>交互式图谱</strong>（<code>assets/interactive-graph.html</code>）：在 <code>NODES</code> 数组中添加节点，在 <code>EDGES</code> 数组中添加边。</li>
+<li><strong>论文索引</strong>（<code>assets/paper_index.md</code>）：添加一行。</li>
+<li><strong>术语表</strong>（<code>assets/glossary.md</code>）：添加该论文引入的任何新术语。</li>
+<li><strong>主 README</strong>（<code>README.md</code>）：如果新增了目录，则更新仓库地图。</li>
+</ul>
+<h3 id="6">6. 验证</h3>
+<ul>
+<li>运行链接检查器（见下文"验证命令"）—— 要求 0 个断链。</li>
+<li>验证所有 SVG 都是格式良好的 XML。</li>
+<li>确认每个新 PDF 同时存在于模块文件夹和 <code>assets/papers/</code> 中。</li>
+<li><strong>重新运行 HTML 渲染构建</strong>（见下文"将模块渲染为 HTML"），以便新模块获得渲染后的 <code>README.html</code> 并出现在交互式图谱的模态查看器中。</li>
+</ul>
+<h2 id="en">双语内容（EN / 简体中文）</h2>
+<p>本课程是双语的：每个可翻译的 <code>.md</code> 都有一个同级的 <code>&lt;name&gt;.zh.md</code>（简体中文）。英文是<strong>权威版本</strong>（论文是英文的）；中文是<strong>翻译</strong>，每个渲染后的中文页面都会注入一段声明，说明这一点以及"如有歧义，以英文为准"。</p>
+<p><strong>添加或编辑模块/论文时，在同一更新中兼顾两种语言：</strong></p>
+<ol>
+<li>先写英文 <code>&lt;name&gt;.md</code>（它是事实来源，按上述诚信契约以论文为依据）。</li>
+<li>创建/更新同级 <code>&lt;name&gt;.zh.md</code> 使之匹配。翻译约定：
+   - <strong>技术术语</strong>：首次使用时给中文 + 英文/缩写，例如"多头潜在注意力（MLA）"。之后可用中文或缩写。
+   - <strong>跨语言保持不变</strong>：ArXiv ID、公式、代码块、URL、文件名、基准数字、论文英文标题（可在括号中附中文意译）。
+   - <strong>链接</strong>：保持链接<em>目标</em>（路径/URL）与英文源完全一致 —— <strong>切勿</strong>手动把路径改写成 <code>.zh.html</code>。构建脚本会自动按语言重写链接（中文源里的链接在对应 <code>.zh.md</code> 存在时解析为 <code>.zh.html</code>，否则回退到 <code>.html</code> —— 因此指向尚未翻译模块的链接会优雅降级而非 404）。
+   - <strong>溯源短语</strong>统一翻译："per the abstract"→"据摘要"；"the paper states"→"论文指出"；"the abstract does not specify X; consult the PDF"→"摘要未说明 X；请参阅 PDF"；"self-reported"→"自述（未经第三方验证）"；"verified via arXiv API"→"经 arXiv API 验证"。
+   - <strong>切勿</strong>手动添加翻译声明 —— <code>build_rendered.py</code> 会为每个渲染的中文页面注入一段。</li>
+<li>重新运行 <code>python assets/build_rendered.py</code> —— 它会把每个 <code>.md</code> <strong>和</strong>每个 <code>.zh.md</code> 渲染为同级的 <code>.html</code>/<code>.zh.html</code>，并设置 <code>&lt;html lang="zh-CN"&gt;</code>、本地化的徽章、语言切换和声明。</li>
+</ol>
+<p><strong>语言切换</strong>（<code>EN | 中文</code>，右上角）会注入到每个渲染页面、落地页（<code>index.html</code> ↔ <code>index.zh.html</code>）和交互式图谱中。它切换当前页面的 <code>.html</code>↔<code>.zh.html</code> 后缀，并把选择持久化到 <code>localStorage['mllm_lang']</code>（在 http(s) 下有尽力而为的自动重定向；在 <code>file://</code> 下仅支持手动切换）。</p>
+<p><strong>手写的 HTML</strong>（<code>index.html</code>、<code>assets/interactive-graph.html</code>）不是生成的 —— 需手动维护两种语言。交互式图谱把每个节点的中文翻译存在 <code>NODES_ZH</code> 映射中（对任何未翻译的节点回退到英文），因此新增图谱节点意味着同时添加英文 <code>desc</code>/<code>links</code> 和一个 <code>NODES_ZH[id]</code> 条目。</p>
+<blockquote>
+<p><strong>翻译是一道保真边界。</strong> 一个被错误翻译的技术声称，与一个编造的声称一样违反诚信契约。如果拿不准某个术语如何翻译，保留英文。声明已明确英文是权威版本。</p>
+</blockquote>
+<h2 id="html">将模块渲染为 HTML</h2>
+<p>本课程为每个 <code>.md</code> 文档提供渲染后的独立 HTML 页面，外加 <code>index.html</code> 落地页和 <code>assets/interactive-graph.html</code> 中的模态查看器。这些都是<strong>生成的</strong> —— 切勿手动编辑 <code>.html</code>；编辑 <code>.md</code> 并重新运行构建。</p>
+<h3 id="_5">构建步骤</h3>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/path/to/ModernLLMLearning
+python<span class="w"> </span>assets/build_rendered.py
+</code></pre></div>
+
+<p>该脚本会：
+- 将每个 <code>.md</code>（README.md、roadmap.md、glossary.md、paper_index.md、MAINTENANCE.md 等）渲染为同级的 <code>&lt;name&gt;.html</code>，附带类 GitHub 的 CSS、MathJax（用于 <code>$...$</code> 和 <code>$$...$$</code> 数学公式）、Pygments 语法高亮和内联 SVG 图解；
+- 将目录链接（<code>path/to/dir/</code>）重写为 <code>path/to/dir/README.html</code>，将 <code>.md</code> 链接重写为 <code>.html</code>，使模块间的导航保持在渲染查看器生态内；
+- 使 PDF 和外部链接在新标签页中打开。</p>
+<p><strong>依赖：</strong> <code>pip install markdown pygments</code>（<code>markdown</code> 库；Pygments 通常已存在）。</p>
+<h3 id="_6">何时重新运行</h3>
+<ul>
+<li>编辑<strong>任一</strong> <code>.md</code> 文件后（对应的 <code>.html</code> 会重新生成）。</li>
+<li>新增模块后（运行一次以生成新的 <code>README.html</code>）。</li>
+<li>新增模块引用的 SVG 后（<code>&lt;img src&gt;</code> 已经正确；仅当修改了其周围的 markdown 时才需重新渲染）。</li>
+</ul>
+<h3 id="_7">交互式图谱 + 模态查看器</h3>
+<p><code>assets/interactive-graph.html</code> 在<strong>页面内模态 iframe</strong> 中打开模块（点击节点 → "Open module (rendered)"）。该模态会加载模块的 <code>README.html</code>。如果你新增一个模块：
+1. 将其节点添加到 <code>NODES</code> 数组，并将一条边添加到 <code>EDGES</code>；
+2. 将其路径添加到 <code>moduleMap</code> 对象；
+3. 重新运行 <code>python assets/build_rendered.py</code>，使 <code>README.html</code> 存在以供 iframe 加载。</p>
+<h3 id="_8">落地页</h3>
+<p><code>index.html</code>（仓库根目录）是面向人类的入口 —— 一个深色主题的网格，包含所有模块并链接到其渲染后的 <code>README.html</code>。它是手写的（非生成），当新增阶段或实验室时应予以更新。</p>
+<h2 id="_9">模块模板（复制此结构）</h2>
+<div class="codehilite"><pre><span></span><code><span class="gh"># &lt;模型/论文名&gt;</span>
+
+<span class="k">&gt; </span><span class="ge">**模块 X.Y** · &lt;一句话定位：本模块是什么以及为何在此&gt;</span>
+
+<span class="gs">**论文（本地位于 `./papers/`）：**</span>
+<span class="k">-</span><span class="w"> </span>&lt;作者&gt; — <span class="ge">*&lt;标题&gt;*</span>，&lt;年份&gt;。ArXiv [<span class="nt">&lt;id&gt;</span>](<span class="na">https://arxiv.org/abs/&lt;id&gt;</span>)
+  本地：[`papers/&lt;filename&gt;.pdf`](./papers/&lt;filename&gt;.pdf)
+
+<span class="k">&gt; </span><span class="ge">**溯源说明。** 本模块以逐字摘要为依据（写作前已完整阅读）。当摘要对某个细节避而不谈时，本模块会明确指出。</span>
+
+---
+
+<span class="gu">## TL;DR（据摘要）</span>
+&lt;论文声称自己实现了什么，2–3 句话，归因到摘要&gt;
+
+<span class="gu">## 它实现了什么（据摘要）</span>
+&lt;条目化的声称，每条可追溯到摘要中的某句话&gt;
+
+<span class="gu">## 工作原理（据摘要）</span>
+&lt;被点名的机制，严格按照论文的描述。如果摘要未给出某个细节，就写&quot;摘要未说明 X；请参阅 PDF&quot; —— 切勿推断。&gt;
+
+<span class="gu">## 架构差异</span>
+&lt;表格：之前 → 之后，仅针对摘要/PDF 实际涉及的那些维度&gt;
+
+<span class="gu">## 在课程中的位置</span>
+&lt;指向相关模块的交叉引用，尤其是跨实验室采纳&gt;
+
+<span class="gu">## 复现 / 验证说明</span>
+&lt;哪些可验证、哪些是自述、哪些是开放权重&gt;
+
+<span class="gu">## 本仓库中的相关内容</span>
+&lt;指向前置模块和相邻模块的链接&gt;
+</code></pre></div>
+
+<h2 id="_10">验证命令</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 检查所有内部 markdown 链接是否可达（应为 0 个断链）</span>
+<span class="nb">cd</span><span class="w"> </span>/path/to/ModernLLMLearning
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+<span class="s2">import re, os</span>
+<span class="s2">broken=0; checked=0</span>
+<span class="s2">for root,_,files in os.walk(&#39;.&#39;):</span>
+<span class="s2">    if &#39;.git&#39; in root: continue</span>
+<span class="s2">    for fn in files:</span>
+<span class="s2">        if not fn.endswith(&#39;.md&#39;): continue</span>
+<span class="s2">        path=os.path.join(root,fn)</span>
+<span class="s2">        content=open(path,encoding=&#39;utf-8&#39;).read()</span>
+<span class="s2">        for m in re.finditer(r&#39;\]\(([^)]+)\)&#39;, content):</span>
+<span class="s2">            link=m.group(1)</span>
+<span class="s2">            if link.startswith(&#39;http&#39;) or link.startswith(&#39;#&#39;): continue</span>
+<span class="s2">            target=link.split(&#39;#&#39;)[0]</span>
+<span class="s2">            if not target or not (target.endswith(&#39;.md&#39;) or target.endswith(&#39;.svg&#39;) or target.endswith(&#39;.html&#39;)): continue</span>
+<span class="s2">            checked+=1</span>
+<span class="s2">            resolved=os.path.normpath(os.path.join(os.path.dirname(path),target))</span>
+<span class="s2">            if not os.path.exists(resolved): broken+=1; print(f&#39;BROKEN {path}: {link}&#39;)</span>
+<span class="s2">print(f&#39;checked={checked} broken={broken}&#39;)</span>
+<span class="s2">&quot;</span>
+
+<span class="c1"># 验证所有 SVG 都是格式良好的 XML（应全部 OK）</span>
+<span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>assets/svg/*.svg<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import xml.etree.ElementTree as ET; ET.parse(&#39;</span><span class="nv">$f</span><span class="s2">&#39;)&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;OK </span><span class="nv">$f</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;BAD </span><span class="nv">$f</span><span class="s2">&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+
+<span class="c1"># 统计 PDF 数量（主镜像应与各模块副本数量相等）</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;master: </span><span class="k">$(</span>ls<span class="w"> </span>assets/papers/*.pdf<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;module: </span><span class="k">$(</span>find<span class="w"> </span>.<span class="w"> </span>-path<span class="w"> </span><span class="s1">&#39;*/papers/*.pdf&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2">&quot;</span>
+</code></pre></div>
+
+<h2 id="_11">溯源约定</h2>
+<p>使用这些短语让溯源在文本中可见：</p>
+<table>
+<thead>
+<tr>
+<th>短语</th>
+<th>何时使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>"据摘要"</em></td>
+<td>声称直接见于论文摘要</td>
+</tr>
+<tr>
+<td><em>"论文指出"</em></td>
+<td>声称来自 PDF 正文</td>
+</tr>
+<tr>
+<td><em>"摘要未说明 X；请参阅 PDF"</em></td>
+<td>摘要中缺失该细节 —— 切勿推断</td>
+</tr>
+<tr>
+<td><em>"实验室自述，未经论文验证"</em></td>
+<td>声称来自模型卡 / 博客，无论文</td>
+</tr>
+<tr>
+<td><em>"（经 arXiv API 验证）"</em></td>
+<td>ArXiv ID/标题已对照 API 确认</td>
+</tr>
+<tr>
+<td><strong>更正说明</strong></td>
+<td>修正先前错误的声称时（参见 GLM-4.5）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_12">不要做的事</h2>
+<ul>
+<li><strong>不要推断论文未陈述的架构细节</strong>（例如当摘要避而不谈时说"它可能用了 RoPE"）。应陈述这一空白。</li>
+<li><strong>不要凭记忆或二手来源信任 ArXiv ID</strong> —— 始终通过 API 验证。</li>
+<li><strong>不要仅仅因为模型很新就添加</strong> —— 门槛是<em>独特的架构或训练贡献</em>。"相同配方、更大规模"的模型只在谱系中占一行，而非一整个模块。</li>
+<li><strong>不要删除"复现 / 验证说明"章节</strong> —— 它们是课程的诚信机制。</li>
+<li><strong>不要在没有归因的情况下呈现基准数字</strong> —— 始终用"论文报告 X"或"自述（未经第三方验证）"，绝不使用光秃秃的"X%"。</li>
+</ul>
+<h2 id="_13">节奏建议</h2>
+<ul>
+<li><strong>每季度</strong>评审：检查每个已收录实验室的 HuggingFace + arXiv 是否有新旗舰论文；按上述门槛新增模块/章节。</li>
+<li><strong>重大发布时</strong>（新的 DeepSeek/Qwen/GLM/Kimi/Gemini 世代）：在 1–2 周内更新，遵循上述分步指南。<strong>在同一窗口内兼顾英文与中文</strong>（见"双语内容"），以免两种语言产生漂移。</li>
+<li><strong>每年</strong>：重新验证所有 ArXiv ID（论文会被版本升级），重新检查"实验室自述"的声称是否已获得论文支持（若有则更新），并抽查若干中文模块与英文源是否出现翻译漂移。</li>
+</ul>
+<h2 id="_14">课程的诚信契约</h2>
+<p>本课程之所以有用，<em>仅在于</em>其讲解忠实于论文。读者信任"论文指出 X"意味着论文确实指出了 X。每一处推断、空白或更正都必须可见。<strong>有疑虑时，宁可少声称并标注空白。</strong> 一个说"摘要未说明此点；请阅读 PDF"的模块，比一个瞎猜且猜错的模块更有价值。</p>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.zh.html">04-qwen</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 03-lab-architectures/04-qwen/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="qwen-qwen-qwen2-qwen25-qwen3-moe">Qwen — Qwen, Qwen2, Qwen2.5, Qwen3（稠密 + MoE）</h1>
+<blockquote>
+<p><strong>模块 3.3</strong> · 阿里巴巴的 Qwen 家族。Qwen3 的贡献是一个<strong>统一的思考/非思考模式</strong>
+（一个模型同时服务于聊天与推理）加上一个<strong>思考预算机制</strong> —— 这是对"我该输出一段
+长推理轨迹还是直接作答？"这一问题的干净回答，Llama-Nemotron（3.4）与 GLM-4.5（3.6）
+也各自处理了同一问题。</p>
+</blockquote>
+<p><strong>论文（本地存放于 <code>./papers/</code>）：</strong>
+- Bai, Jin, Shi, … — <em>Qwen Technical Report</em>, 2023. ArXiv
+  <a href="https://arxiv.org/abs/2309.16609">2309.16609</a>
+- Yang, An, Pan, … — <em>Qwen2 Technical Report</em>, 2024. ArXiv
+  <a href="https://arxiv.org/abs/2407.10671">2407.10671</a>
+- Yang et al. — <em>Qwen3 Technical Report</em>, 2025. ArXiv
+  <a href="https://arxiv.org/abs/2505.09388">2505.09388</a></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>Qwen 是阿里巴巴的纯解码器 LLM 家族。其架构意义<strong>不在于某个单一的新组件</strong>（它用的是现成的第二阶段技术栈）而在于证明：这套技术栈在经过精心训练的多语言 + 代码 + 数学语料上训练并做好对齐后，能在稠密（0.5B–72B）与 MoE（Qwen2.5-MoE，A14B）变体上产出前沿竞争力的开放模型，并支持长上下文（Qwen2.5 中可达 1M）。如果你想了解在没有任何实验室特定花样的情况下"现代默认配方"长什么样，Qwen 就是答案。</p>
+<h2 id="_1">此前的问题 / 它做到了什么</h2>
+<p>到 2023 年中，开放权重的前沿是 Llama-2（稠密，7B/13B/70B，4k 上下文，采用分组查询注意力（GQA））。Qwen-1（2023 年 9 月）发布了一个有竞争力的稠密家族（1.8B–72B），在<strong>多语言</strong>（尤其中文）与<strong>代码/数学</strong>上明显更强，上下文也更长。Qwen2（2024 年 7 月）巩固了配方：全尺寸采用 GQA、YaRN 扩展上下文、一个干净的 MoE（混合专家）变体（Qwen2-57B-A14B），以及一种"角色混合"（Mixture-of-Roles）的对齐方法。Qwen2.5（2024 年末）将上下文推到 128k（实验性 1M），并加入了更大的 MoE（Qwen2.5-MoE，232B/A22B）。</p>
+<h2 id="_2">它如何工作 —— 技术栈</h2>
+<p>Qwen2 的逐层模块<em>恰好</em>就是第二阶段的默认组装：</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>选择</th>
+<th>模块</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形态</td>
+<td>纯解码器，CLM（因果语言建模）</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>归一化</td>
+<td>RMSNorm，pre-LN</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>激活</td>
+<td>SwiGLU，<code>d_ff ≈ 2.67·d</code></td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>位置编码</td>
+<td>RoPE</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>注意力</td>
+<td>GQA（<code>n_kv_heads &lt; n_heads</code>）</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>注意力 kernel</td>
+<td>FlashAttention-2</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>FFN（稠密变体）</td>
+<td>单一 SwiGLU FFN</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>FFN（MoE 变体）</td>
+<td>细粒度 + 共享专家 MoE（参见 DeepSeekMoE，2.5）</td>
+<td>2.5</td>
+</tr>
+</tbody>
+</table>
+<p>关键就在这里：Qwen 是"第二阶段全部组件、不多不少"的参考实现。有意思的、Qwen 特有的选择在<em>训练</em>与<em>数据</em>层面：</p>
+<ul>
+<li><strong>多语言 + 代码密集的预训练</strong>：Qwen 在中文与代码基准上明显强，因为预训练配比对两者都重度倾斜。</li>
+<li><strong>YaRN 长上下文扩展</strong>（2.3）：在 4k–32k 上训练，通过 RoPE（旋转位置编码）频率插值 + 少量长上下文微调扩展到 128k（Qwen2.5 中实验性达到 1M）。</li>
+<li><strong>Qwen2.5-MoE 中的 MoE</strong> 遵循 DeepSeekMoE 模式（2.5）：细粒度路由专家 + 共享专家，top-k 路由。这是 DeepSeek 之后的共识 MoE 设计。</li>
+<li><strong>对齐</strong>：Qwen 使用多阶段 SFT（监督微调）+ RLHF（基于人类反馈的强化学习）+ DPO（直接偏好优化）（4.3）流水线，强调多语言指令遵循与工具使用（Qwen-Agent）。</li>
+</ul>
+<h2 id="llama-23">相对 Llama-2/3 的架构对比</h2>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th>Llama-2</th>
+<th>Llama-3</th>
+<th><strong>Qwen2 / 2.5</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>归一化</td>
+<td>RMSNorm，pre-LN</td>
+<td>同上</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>激活</td>
+<td>SwiGLU</td>
+<td>SwiGLU</td>
+<td>SwiGLU</td>
+</tr>
+<tr>
+<td>位置编码</td>
+<td>RoPE</td>
+<td>RoPE</td>
+<td>RoPE</td>
+</tr>
+<tr>
+<td>注意力</td>
+<td>GQA（70B）</td>
+<td>GQA（全尺寸）</td>
+<td>GQA（全尺寸）</td>
+</tr>
+<tr>
+<td>上下文（训练）</td>
+<td>4k</td>
+<td>8k</td>
+<td>32k（Qwen2.5）</td>
+</tr>
+<tr>
+<td>上下文（扩展）</td>
+<td>—</td>
+<td>YaRN → 128k（3.1）</td>
+<td>YaRN → 128k–1M</td>
+</tr>
+<tr>
+<td>MoE 变体</td>
+<td>—</td>
+<td>—</td>
+<td>Qwen2.5-MoE（共享 + 细粒度）</td>
+</tr>
+<tr>
+<td>分词器</td>
+<td>BPE（32k）</td>
+<td>Tiktoken（128k）</td>
+<td>Tiktoken 类（151k）</td>
+</tr>
+</tbody>
+</table>
+<p>Qwen 与 Llama 的差异主要在<em>数据、分词器与上下文</em>，而非新架构 —— 这本身就是一课：到 2024 年架构技术栈已收敛，差异化转移到了数据、规模与对齐上。</p>
+<hr />
+<h2 id="qwen3">Qwen3 —— 统一思考模式 + 思考预算</h2>
+<blockquote>
+<p>来源：<a href="https://arxiv.org/abs/2505.09388">2505.09388</a> 的摘要（撰写前已通读全文）。</p>
+</blockquote>
+<h3 id="_3">它做到了什么（据摘要）</h3>
+<ul>
+<li>Qwen3 系列涵盖"兼具稠密与混合专家（MoE）架构的模型，参数规模从 0.6 到 2350 亿不等。"</li>
+<li>头条贡献："将<strong>思考模式</strong>（用于复杂、多步推理）与<strong>非思考模式</strong>（用于快速、由上下文驱动的响应）整合进一个统一框架。"摘要指出这"消除了在不同模型之间切换的需要 —— 例如聊天优化模型（如 GPT-4o）与专用推理模型（如 QwQ-32B）—— 并支持基于用户查询或聊天模板的动态模式切换。"一个模型同时服务两种运行模式；无需单独的推理模型。</li>
+<li>一个<strong>"思考预算机制"</strong>："允许用户在推理期间自适应地分配计算资源，从而基于任务复杂度在延迟与性能之间取得平衡。"因此用户（或模型自身）可以调节每个查询投入多少推理计算。</li>
+<li><strong>强小模型蒸馏</strong>："通过利用来自旗舰模型的知识，我们大幅降低了构建较小规模模型所需的计算资源，同时确保其极具竞争力的性能。"（这是 R1 蒸馏模式，4.4，在家族层面的应用。）</li>
+<li><strong>多语言扩展</strong>：从 29 种（Qwen2.5）扩展到 <strong>119 种语言与方言</strong>。</li>
+<li>所有模型以 Apache 2.0 发布。</li>
+</ul>
+<h3 id="_4">它如何工作（据摘要）</h3>
+<p>架构细节并未在摘要中给出（未说明注意力变体、MoE 路由等）；摘要的重点在于<em>训练/推理 regime</em> 而非模块级架构。已陈述的内容：</p>
+<ul>
+<li>思考/非思考模式被"整合……进一个统一框架"并"基于用户查询或聊天模板"切换 —— 即模式选择是一种提示/模板层面的控制，而非一个单独的模型。这与 Llama-Nemotron 的推理开关（3.4）是同一思路，但 Qwen3 从一开始就将其框定为<em>统一</em>设计，而非事后补加的模式。</li>
+<li><strong>思考预算</strong>是一种推理时的计算分配 —— 直接回应推理效率问题（参见 4.4：长推理轨迹代价高昂；并非每个查询都需要）。</li>
+<li>"来自旗舰模型的知识" → 较小模型的流水线即蒸馏（参见 R1-Distill，4.4），被明确引用为 Qwen3 压低小模型训练成本的途径。</li>
+</ul>
+<p><em>（摘要对 Qwen3 的确切注意力/MoE 内部细节未作说明；本模块不作臆测。本模块前面描述的 Qwen2 技术栈是合理的先验；Qwen3 特有的架构差异请参阅 PDF。）</em></p>
+<h3 id="_5">它在课程中的位置</h3>
+<p>Qwen3 是 Qwen 在 2025 年<strong>"一个模型，两种模式"</strong>主题下的入场作 —— 这是对"维护分别的聊天模型（快）与推理模型（慢，R1 风格）很浪费"这一认识的回应。同一问题也由以下方案处理：</p>
+<ul>
+<li><strong>Llama-Nemotron</strong>（3.4）：通过系统提示的推理模式开关。</li>
+<li><strong>GLM-4.5</strong>（3.6）："支持思考与直接响应两种模式的混合推理方法"（据其摘要）。</li>
+<li><strong>Qwen3</strong>（此处）：统一思考/非思考 + 思考预算。</li>
+</ul>
+<p>三家独立实验室都收敛到"一个模型、可切换的推理深度、可控的预算"，这是该模式已成为 2025 年默认推理服务形态的强有力证据。Qwen3 的<em>思考预算机制</em>是其中最明确的"让成本可控"的表述。</p>
+<h3 id="qwen2-qwen3">架构对比（Qwen2 → Qwen3，据摘要）</h3>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th>Qwen2 / 2.5</th>
+<th><strong>Qwen3</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模式</td>
+<td>仅聊天（推理经由单独的 QwQ-32B）</td>
+<td><strong>统一思考 + 非思考，可切换</strong></td>
+</tr>
+<tr>
+<td>推理算力控制</td>
+<td>无</td>
+<td><strong>思考预算机制</strong></td>
+</tr>
+<tr>
+<td>小模型创建</td>
+<td>从头训练</td>
+<td><strong>从旗舰蒸馏</strong></td>
+</tr>
+<tr>
+<td>语言</td>
+<td>29</td>
+<td><strong>119</strong></td>
+</tr>
+<tr>
+<td>规模</td>
+<td>稠密 + MoE</td>
+<td>稠密 + MoE，<strong>0.6B–235B</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">为何重要 / 影响</h2>
+<ul>
+<li><strong>"默认技术栈"的参考模型。</strong> Qwen 是 RMSNorm+SwiGLU+RoPE+GQA（+MoE）最干净的范例 —— 在阅读更奇特的设计（DeepSeek、MiniMax、Nemotron-H）时可作为基线。</li>
+<li><strong>多语言开放前沿。</strong> Qwen 的中文（以及广义上的非英语）能力树立了一个标杆，倒逼每个开放实验室认真对待多语言数据。</li>
+<li><strong>同一配方下的 MoE + 稠密。</strong> Qwen2.5 从同一技术栈同时提供稠密（0.5B–72B）与 MoE（232B/A22B），印证了第二阶段论点：MoE 就是"把 FFN 换成 2.5 配方"，其余一切不变。</li>
+</ul>
+<h2 id="_7">复现 / 验证说明</h2>
+<ul>
+<li>Qwen-1/Qwen2/Qwen2.5 为<strong>开放权重</strong>，能力可直接验证。技术报告中的架构细节与发布配置一致。</li>
+<li>Qwen2.5 的 1M 上下文说法是<em>实验性</em>的；产线长上下文为 128k。在用自己的"大海捞针"工作负载验证之前，请把 1M 这个数字视作"实验室演示"。</li>
+</ul>
+<h2 id="_8">图表</h2>
+<ul>
+<li>（无 Qwen 专属图示 —— 它使用来自 <a href="../../assets/svg/transformer-block-anatomy.svg">transformer-block-anatomy.svg</a> 的标准模块图，以及来自 <a href="../../assets/svg/mixture-of-experts.svg">mixture-of-experts.svg</a> 的 MoE 图。）</li>
+</ul>
+<h2 id="_9">本仓库中的相关内容</h2>
+<ul>
+<li>Qwen 所组装的技术栈：<a href="../../02-architecture-innovations/">第二阶段</a>各模块。</li>
+<li>Qwen2.5 所用的 MoE 配方：<a href="../../02-architecture-innovations/05-mixture-of-experts/README.zh.html">MoE（2.5）</a>、<a href="../02-deepseek/README.zh.html">DeepSeek（3.1）</a>。</li>
+<li>长上下文扩展：<a href="../../02-architecture-innovations/01-positional-encoding/README.zh.html">RoPE/YaRN（2.3）</a>。</li>
+</ul>
+</body>
+</html>

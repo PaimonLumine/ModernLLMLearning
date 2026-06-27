@@ -8,6 +8,10 @@
 > *accomplished*, then dissect *how* — the math, the architecture diff vs. what came before,
 > and the engineering tricks that made it train. Each concept is illustrated with hand-drawn
 > **SVG diagrams** so the intuition lands before the equations.
+>
+> **Bilingual:** this curriculum is available in English (canonical) and Simplified Chinese
+> (简体中文). Use the **EN | 中文** toggle (top-right of any rendered page) or open
+> [`index.zh.html`](./index.zh.html). English prevails on conflict (the papers are in English).
 
 ---
 

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">02-architecture-innovations</span><span class="sep">/</span><a href="README.zh.html">04-activation-functions</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 02-architecture-innovations/04-activation-functions/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="glu-variants-improve-transformerswiglu">激活函数 —— GLU Variants Improve Transformer（SwiGLU）</h1>
+<blockquote>
+<p><strong>模块 2.2 ⭐</strong> · Noam Shazeer 的一篇短论文，悄然成为前馈网络（FFN）的通用默认选择。自 PaLM（2022）以来的每一款旗舰 LLM 都使用 <strong>SwiGLU</strong>。</p>
+</blockquote>
+<p><strong>论文：</strong> Shazeer —— <em>GLU Variants Improve Transformer</em>（GLU 变体改进 Transformer），2020。
+<strong>ArXiv：</strong> <a href="https://arxiv.org/abs/2002.05202">2002.05202</a>
+<strong>本地：</strong> <a href="./papers/shazeer2020-glu-variants-improve-transformer.pdf"><code>papers/shazeer2020-glu-variants-improve-transformer.pdf</code></a></p>
+<p><img alt="diagram" src="../../assets/svg/activations.svg" /></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>经典的 Transformer FFN 是 <code>FFN(x) = max(0, x·W_up)·W_down</code> —— 一个固定的非线性（ReLU）夹在两次矩阵乘法（matmul）之间。Shazeer 的想法：用一个<strong>可学习的、依赖数据的门（gate）</strong>替换固定非线性 —— <code>FFN(x) = (act(x·W_up) ⊙ x·W_gate)·W_down</code>，其中 <code>⊙</code> 是逐元素乘积，<code>W_gate</code> 是第三个可学习矩阵。这就是<strong>门控线性单元（GLU）</strong>家族，而以 <code>silu</code>（又称 Swish）作为激活函数的变体 —— <strong>SwiGLU</strong> —— 是最终的胜者。在 FLOPs 匹配的情况下，它比 ReLU/GeLU FFN 改善了约 0.3–0.5% 的损失，对于一处一行级别的改动来说，这相当可观。</p>
+<h2 id="_1">此前的问题</h2>
+<p>FFN 是 Transformer 中绝大多数参数所在之处（它是 <code>4·d_model</code> 宽度的多层感知机（MLP）），因此其设计影响巨大。到 2020 年，正在使用的激活函数有：</p>
+<ul>
+<li><strong>ReLU</strong>（原始 Transformer，1.1）：<code>max(0, x)</code>。硬性置零 → 约 50% 的单元可能"死亡"（永不激活），浪费容量。</li>
+<li><strong>GeLU</strong>（GPT-2、BERT-large）：<code>x·Φ(x)</code>，一种平滑的 ReLU。梯度更好，没有死亡单元，但仍是逐元素应用的<em>固定</em>函数。</li>
+</ul>
+<p>问题在于：同样的 FLOPs 有没有更好的用法？</p>
+<h2 id="_2">它取得了什么成果</h2>
+<p>Shazeer 做了一个干净的消融实验：同一个 Transformer，相同的 FLOPs，只有 FFN 的激活函数不同。GLU 家族（尤其是 SwiGLU 和 GeGLU）在所测试的每一种配置上都击败了 ReLU 和 GeLU 基线。以损失衡量改进虽小（约 0.3–0.5%），但在推理时是<strong>免费的</strong>（同一架构家族），并且<strong>在任何地方都能复现</strong> —— 这正是它成为通用选择的原因。</p>
+<h2 id="_3">工作原理</h2>
+<h3 id="_4">门控线性单元（一般形式）</h3>
+<p>$$\text{GLU}(x) = (xW_1 \odot \sigma(xW_2)), \quad \sigma = \text{some activation}$$</p>
+<p>输出是 <code>x</code> 的两个线性投影的<strong>逐元素乘积</strong>。一个投影是"值（value）"路径；另一个经过 <code>σ</code> 处理，是决定每个特征上该值是否通过的"门（gate）"。这个门是<strong>依赖数据的</strong>（它依赖于 <code>x</code>），不同于 ReLU/GeLU —— 后者的门是激活前值的固定函数。</p>
+<h3 id="shazeer">Shazeer 测试的变体</h3>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>公式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReGLU</td>
+<td><code>(xW_1) ⊙ ReLU(xW_2)</code></td>
+<td>采用 ReLU 门的 GLU</td>
+</tr>
+<tr>
+<td>GeGLU</td>
+<td><code>(xW_1) ⊙ GeLU(xW_2)</code></td>
+<td>采用 GeLU 门的 GLU</td>
+</tr>
+<tr>
+<td><strong>SwiGLU</strong></td>
+<td><code>(xW_1) ⊙ Swish(xW_2)</code> = <code>(xW_1) ⊙ (silu(xW_2))</code></td>
+<td><strong>胜出者</strong></td>
+</tr>
+</tbody>
+</table>
+<p>其中 <code>silu(x) = x·σ(x)</code>（sigmoid 线性单元，又称 Swish）。</p>
+<h3 id="flops">FLOPs 对齐技巧（重要且容易出错）</h3>
+<p>一个朴素的 GLU FFN 有<strong>三</strong>次矩阵乘法（<code>W_up, W_gate, W_down</code>），而经典 FFN 只有<strong>两</strong>次，因此在相同 <code>d_ff</code> 下要多 50% 的 FLOPs。为使比较公平，Shazeer <strong>将 <code>d_ff</code> 缩小为原来的 2/3</strong>，使参数量和 FLOPs 与基线匹配。由此形成的标准约定是：</p>
+<div class="codehilite"><pre><span></span><code>经典:     d_ff = 4 · d_model                          (2 次矩阵乘法)
+SwiGLU:   d_ff = (2/3) · 4 · d_model  ≈  2.67 · d_model   (3 次矩阵乘法，~相同 FLOPs)
+</code></pre></div>
+
+<p>这就是为什么你会在每个 SwiGLU 模型配置中看到 <code>d_ff ≈ 2.67·d_model</code>（或取整后的值）—— 它是与经典 <code>4·d_model</code> 在 FLOPs 上等价的对应值。</p>
+<h3 id="_5">门为何有效</h3>
+<p>像 ReLU 这样的固定激活对每个输入的每个特征都施加<em>相同</em>的阈值（零）。而可学习的门 <code>x·W_gate</code> 能为每个输入产生<em>不同</em>的门控模式 —— 对"代码"token 它可能调高语法特征，对"法语"token 调高语言特征，等等。这是一个微小的逐 token 路由决策，在概念上是混合专家（MoE，2.5）的一个微型表亲 —— 而这一经验性收益与"更依赖数据的路由 = 更好"相一致。</p>
+<h2 id="_6">架构对比</h2>
+<table>
+<thead>
+<tr>
+<th>FFN 变体</th>
+<th>矩阵乘法数</th>
+<th>d_ff（FLOPs 匹配）</th>
+<th>用于</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReLU</td>
+<td>2</td>
+<td>4·d</td>
+<td>Transformer 2017、BERT、GPT-1/2</td>
+</tr>
+<tr>
+<td>GeLU</td>
+<td>2</td>
+<td>4·d</td>
+<td>GPT-2/3、BERT-large</td>
+</tr>
+<tr>
+<td><strong>SwiGLU</strong></td>
+<td>3</td>
+<td><strong>(2/3)·4·d ≈ 2.67·d</strong></td>
+<td><strong>Llama、Qwen、DeepSeek、GLM、MiniMax、PaLM、Gemma、Mistral</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">为何重要 / 影响</h2>
+<ul>
+<li><strong>广泛采用。</strong> 找出一款 2022 年以后<em>不</em>使用 SwiGLU 的旗舰 LLM —— 名单很短。其代价（多一次矩阵乘法）微不足道；收益（一致的损失改善）在各实验室都能复现。这是现代 LLM 架构中最干净的"免费午餐"。</li>
+<li><strong>"依赖数据的门控"思想可以推广。</strong> SwiGLU 的门是一个逐 token、逐特征的路由决策。同样的理念 —— <em>让数据决定激活哪条路径</em> —— 在更大规模的 MoE 路由（2.5）和注意力规模的 DeepSeek MLA（3.1）中都有体现。一旦你把 SwiGLU 看作"尽可能小的可学习门"，2022–2024 年的其余架构文献读起来就更连贯了。</li>
+<li><strong>silu 普遍成为默认激活函数。</strong> 即使在 FFN 之外（例如某些注意力门控、某些 SSM 模块如 Mamba 的选择性门，2.6），<code>silu</code> 如今也是首选的平滑非线性函数。</li>
+</ul>
+<h2 id="_8">复现说明</h2>
+<p>该消融实验规模小且干净 —— 极易复现。约 0.3–0.5% 的损失改善虽不显著，但<strong>极其一致</strong>，这正是它成为通用选择的唯一原因：任何单个实验室都可能将其当作噪声而忽略，但每个尝试它的实验室都看到了同样的方向。</p>
+<h2 id="_9">图表</h2>
+<ul>
+<li><a href="../../assets/svg/activations.svg"><code>activations.svg</code></a> —— ReLU、GeLU、SwiGLU 的 FFN 结构并排对比，并附 FLOPs 对齐说明。</li>
+</ul>
+<h2 id="_10">本仓库中的相关内容</h2>
+<ul>
+<li>它所在的模块：<a href="../../01-foundations/02-transformer-anatomy/README.zh.html">Transformer 解剖（1.0）</a>。</li>
+<li>"可学习门控"的更大规模版本：<a href="../05-mixture-of-experts/README.zh.html">混合专家（2.5）</a>。</li>
+<li>Shazeer 的名字再次出现之处：<a href="../03-attention-efficiency/README.zh.html">MQA（2.4）</a>、<a href="../05-mixture-of-experts/README.zh.html">稀疏 MoE（2.5）</a> —— 他单枪匹马写出了三篇被引最多的"即插即用（swap-in）"论文。</li>
+</ul>
+</body>
+</html>

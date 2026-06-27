@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.zh.html">02-deepseek</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 03-lab-architectures/02-deepseek/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="deepseek-v2mlav3moemtpr1-rlv32dsav4csahca">DeepSeek — V2（MLA）、V3（MoE+MTP）、R1（推理 RL）、V3.2（DSA）、V4（CSA/HCA）</h1>
+<blockquote>
+<p><strong>模块 3.1 ⭐</strong> · 贡献了 2024–2026 年被复制最多的架构思想的实验室。
+<strong>多头潜在注意力（MLA）</strong>（V2）是自 GQA 以来最大的注意力重设计；<strong>无辅助损失的 MoE + MTP</strong> 组合（V3）是现代 MoE 方案；<strong>R1</strong> 表明纯 RL（GRPO，无 SFT CoT）可以教会推理；
+<strong>V3.2</strong> 引入 <strong>DeepSeek Sparse Attention（DSA）</strong>；<strong>V4</strong> 引入混合的
+<strong>CSA + HCA</strong> 注意力，加上 <strong>Manifold-Constrained Hyper-Connections（mHC）</strong> 以及 <strong>Muon</strong>
+优化器，在 V3.2 的 KV 缓存的 10% 开销下实现 1M-token 上下文。</p>
+</blockquote>
+<p><strong>论文（本地存放于 <code>./papers/</code>）：</strong>
+- DeepSeek-AI — <em>DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</em>（《DeepSeek-V2：一个强大、经济且高效的混合专家语言模型》），2024。ArXiv <a href="https://arxiv.org/abs/2405.04434">2405.04434</a>
+- DeepSeek-AI — <em>DeepSeek-V3 Technical Report</em>（《DeepSeek-V3 技术报告》），2024。ArXiv
+  <a href="https://arxiv.org/abs/2412.19437">2412.19437</a>
+- DeepSeek-AI — <em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</em>（《DeepSeek-R1：通过强化学习激励 LLM 的推理能力》），2025。ArXiv <a href="https://arxiv.org/abs/2501.12948">2501.12948</a>
+- DeepSeek-AI — <em>DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</em>（《DeepSeek-V3.2：推动开源大语言模型的前沿》），2025。
+  ArXiv <a href="https://arxiv.org/abs/2512.02556">2512.02556</a>
+- DeepSeek-AI — <em>DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence</em>（《DeepSeek-V4：迈向高效的百万 token 上下文智能》），
+  2026。ArXiv <a href="https://arxiv.org/abs/2606.19348">2606.19348</a>
+- Z. Z. Ren et al. — <em>DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition</em>（《DeepSeek-Prover-V2：通过面向子目标分解的强化学习推进形式化数学推理》），2025。ArXiv
+  <a href="https://arxiv.org/abs/2504.21801">2504.21801</a></p>
+<p><strong>示意图：</strong>
+- <a href="../../assets/svg/deepseek-mla.svg">MLA</a> —— 低秩 KV 压缩机制
+- <a href="../../assets/svg/deepseek-mtp.svg">MTP</a> —— 多 token 预测</p>
+<hr />
+<h2 id="tldr">TL;DR —— 三篇论文，三个四处传播的思想</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>核心思想</th>
+<th>为何重要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V2</strong>（2024 年 5 月）</td>
+<td><strong>Multi-head Latent Attention（MLA）</strong> —— 缓存一个微小的低秩潜在向量，而非完整的 K、V</td>
+<td>相比 MHA 减少 ~10–20× KV 缓存，无质量损失；自 GQA（2.4）以来最大的注意力变革</td>
+</tr>
+<tr>
+<td><strong>V3</strong>（2024 年 12 月）</td>
+<td><strong>无辅助损失的 MoE 负载均衡</strong> + <strong>Multi-Token Prediction（MTP）</strong> + 共享/细粒度专家</td>
+<td>可靠的 MoE 方案；671B 总量 / 37B 激活，在约 2.8M H800 小时上训练（异常便宜）</td>
+</tr>
+<tr>
+<td><strong>R1</strong>（2025 年 1 月）</td>
+<td><strong>GRPO</strong> RL，<em>无</em>任何 SFT-on-human-CoT → 涌现式推理；再蒸馏到小稠密模型</td>
+<td>证明推理可由纯 RL 激发，而非模仿；重置了该领域对推理的方法</td>
+</tr>
+<tr>
+<td><strong>V3.2</strong>（2025 年 12 月）</td>
+<td><strong>DeepSeek Sparse Attention（DSA）</strong> + 扩展的 RL 框架 + 大规模智能体任务合成</td>
+<td>自 MLA 以来 DeepSeek 首次注意力重设计；RL 扩展到与 GPT-5 可比的推理（V3.2-Speciale = IMO/IOI 金牌）</td>
+</tr>
+<tr>
+<td><strong>V4</strong>（2026 年 6 月）</td>
+<td><strong>混合 CSA + HCA 注意力</strong> + <strong>Manifold-Constrained Hyper-Connections（mHC）</strong> + <strong>Muon 优化器</strong>；1M 上下文为 V3.2 KV 缓存的 10%</td>
+<td>两个 MoE（V4-Pro 1.6T/49B，V4-Flash 284B/13B）；32T+ token；常规 1M-token 服务。<em>服务层：DSpark spec-decode drafter（→ 5.4）</em></td>
+</tr>
+</tbody>
+</table>
+<p>先读 V2（MLA），然后是 V3（在 V2 的架构之上 + 增加 MoE + MTP），接着是 R1（关于<em>训练</em>而非架构，在模块 4.4 中更深入讲解），然后是 V3.2（2025 年 12 月的注意力 + RL 规模更新），最后是 V4（2026 年 6 月的效率 + 1M 上下文更新）。</p>
+<hr />
+<h2 id="deepseek-v2-multi-head-latent-attentionmla">DeepSeek-V2 — Multi-head Latent Attention（MLA）</h2>
+<h3 id="_1">它的成果</h3>
+<ul>
+<li>引入了 <strong>MLA</strong>，在<em>质量相当</em>的情况下将 KV 缓存相比 MHA 减少约 10–20×（相比 GQA 减少约 2–5×）——是自 GQA 本身以来，首个在质量/缓存权衡上击败 GQA 的注意力变体。</li>
+<li>将 MLA 与<strong>细粒度 + 共享专家的 MoE</strong>（DeepSeekMoE 方案，2.5）结合，发布了一个 236B 总量 / 21B 激活的 MoE，以一小部分成本匹配了大得多的稠密模型。</li>
+<li>将 DeepSeek 定位为一个发布真正新颖架构的实验室，而非仅仅是工程。</li>
+</ul>
+<h3 id="mla">MLA 如何工作</h3>
+<p><strong>核心思想。</strong> 在 MHA/GQA 中，你为每个 token 缓存完整的 <code>K</code> 和 <code>V</code> 向量，总大小为 <code>2 · n_kv · d_kv</code> 个浮点数。DeepSeek 的观察：<em>联合的</em> KV 表示是低秩的——你可以把它压缩成一个维度为 <code>d_c ≪ n_kv·d_kv</code> 的、小得多的潜在向量 <code>c_KV</code>，只缓存 <code>c_KV</code>，并在需要时即时重建 <code>K, V</code>。</p>
+<div class="codehilite"><pre><span></span><code>down-project:   c_KV  = W_DKV · x        ∈ ℝ^{d_c}           (缓存这个，很小)
+up-project:     K = W_UK · c_KV,  V = W_UV · c_KV            (在计算时重建)
+</code></pre></div>
+
+<p>因此每个 token 的缓存从 <code>2·n_kv·d_kv</code>（例如 2048）降到 <code>d_c</code>（例如 512）——在此规模上是 4× 的削减，且该比值随 <code>n_kv·d_kv</code> 增长而改善。</p>
+<p><strong>吸收技巧（为何它快，而不仅仅是小）。</strong> 朴素做法是从 <code>c_KV</code> 重建 <code>K, V</code> 再计算注意力——但这会把压缩掉的东西又物化出来。技巧是：把升投影矩阵折叠进 <code>Q</code> 和输出投影：</p>
+<div class="codehilite"><pre><span></span><code>softmax(Q Kᵀ) V  =  softmax( Q (W_UK c_KV)ᵀ ) (W_UV c_KV)
+                 =  softmax( (Q W_UK) c_KVᵀ ) (W_UV c_KV)
+                   ^^^^^^^^^^^^                 ^^^^^^^^^^
+                   把 W_UK 吸收进 Q             把 W_UV 吸收进输出投影
+</code></pre></div>
+
+<p>因此在解码时，你只需预计算一次 <code>Q' = Q·W_UK</code>，然后注意力<strong>直接从缓存的 <code>c_KV</code></strong> 计算，再也不必物化 <code>K</code> 或 <code>V</code>。KV 缓存真正就只是那个潜在向量。</p>
+<p><strong>RoPE 的复杂之处（微妙的部分）。</strong> RoPE（2.3）按依赖位置的角度旋转 <code>Q</code> 和 <code>K</code>。吸收技巧要求 <code>K = W_UK · c_KV</code>，但 RoPE 是在<em>之后</em>施加的：实际的键是 <code>RoPE(W_UK · c_KV)</code>。旋转不与任意线性映射交换，因此 <code>RoPE(W_UK · c_KV) ≠ W_UK · RoPE(c_KV)</code>——当 RoPE 挡在中间时，你无法把 <code>W_UK</code> 吸收进 <code>Q</code>。</p>
+<p>DeepSeek 的解决方案：<strong>把 RoPE 解耦到一条单独的、微小的路径中。</strong> 保留一个每 token 的"位置键"<code>k_pe = RoPE(W_KR · x)</code>，把位置信息带到低秩压缩之外。缓存 <code>(c_KV, k_pe)</code>。完整的键是拼接 <code>K = [W_UK · c_KV ; k_pe]</code>。<code>k_pe</code> 部分很小（几个 <code>d_h</code> 浮点数），所以缓存仍由压缩的 <code>c_KV</code> 主导。位置信息搭便车于这条未压缩的尾部。</p>
+<p>这正是那种看起来像 hack、但实际上<em>承重</em>的细节：没有它，MLA 无法使用 RoPE，而 RoPE 是通用的位置编码（PE）（2.3）。这个解耦正是让 MLA + RoPE 能够组合的原因。</p>
+<h3 id="v2-llamaqwen">架构对比（V2 对比 Llama/Qwen 基线）</h3>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>Llama / Qwen 基线</th>
+<th><strong>DeepSeek-V2</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注意力</td>
+<td>GQA（2.4）</td>
+<td><strong>MLA</strong>（低秩 KV 潜在向量 + 解耦的 RoPE）</td>
+</tr>
+<tr>
+<td>FFN</td>
+<td>稠密 SwiGLU（2.2）</td>
+<td><strong>细粒度 + 共享专家 MoE</strong>（2.5）</td>
+</tr>
+<tr>
+<td>归一化</td>
+<td>RMSNorm，pre-LN（2.1）</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>位置编码（PE）</td>
+<td>RoPE（2.3）</td>
+<td>RoPE（解耦到单独的键路径）</td>
+</tr>
+<tr>
+<td>负载均衡</td>
+<td>不适用（稠密）</td>
+<td>辅助损失（V2；在 V3 中被替换）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="deepseek-v3-moe-mtp671b">DeepSeek-V3 —— 无辅助损失的 MoE + MTP，671B 规模</h2>
+<h3 id="_2">它的成果</h3>
+<ul>
+<li><strong>671B 总量 / 37B 激活</strong>的 MoE，在 14.8T token 上训练，仅用<strong>约 2.788M H800 小时</strong>——大约是同等能力类别模型算力的 1/10。这是头条数字：它粉碎了"前沿模型需要前沿算力"的假设。</li>
+<li>为 MoE 引入了<strong>无辅助损失的负载均衡</strong>——基于偏置的方案（2.5），它取代了干扰梯度的辅助损失，现已成为默认。</li>
+<li>增加了 <strong>Multi-Token Prediction（MTP）</strong>——在训练期间每个位置预测多个未来 token，以获得更丰富的训练信号，并在推理时提供一个内置的推测解码草稿头。</li>
+<li>在许多基准上匹配或击败了 GPT-4o/Claude-3.5；V3 → R1 → R1-distilled 的链条使 DeepSeek 成为 2024 年末 / 2025 年初最具影响力的开放实验室。</li>
+</ul>
+<h3 id="_3">新组件如何工作</h3>
+<h4 id="moe">无辅助损失的负载均衡（MoE 的修复）</h4>
+<p>回顾（2.5），经典的 MoE 均衡是一个辅助损失 <code>L_aux = N·Σ f_i·P_i</code>，它把专家使用量推向均匀。问题： 它是一个干扰梯度的 hack， 系数需要调参， 在大的 <code>N</code> 下它可能破坏训练稳定性。</p>
+<p>DeepSeek-V3 的替代方案：<strong>在路由器 logits 上加一个逐专家的偏置</strong>，其中偏置是<em>该专家近期使用量的滑动平均</em>（而非可训练参数）：</p>
+<div class="codehilite"><pre><span></span><code>router_logits_i = (x · W_g)_i  +  b_i
+其中 b_i 按如下更新：  b_i ← b_i + γ · (target_usage - actual_usage_i)
+</code></pre></div>
+
+<p>如果专家 <code>i</code> 被过度使用，<code>b_i</code> 变为负 → 更少的 token 选它。如果使用不足，<code>b_i</code> 变为正 → 更多的 token 选它。这是一个<em>控制回路</em>，而非损失——<code>b_i</code> 没有梯度流过，所以它不干扰主训练目标。稳定性提升，且调参问题消失。<strong>这是 2024 年以后的 MoE 默认。</strong></p>
+<p>从 Switch（2021）→ DeepSeek-V3（2024）的主线：<em>让均衡少一点梯度 hack 的味道，多一点反馈控制器的味道</em>。目标相同，机制干净得多。</p>
+<h4 id="multi-token-predictionmtp">Multi-Token Prediction（MTP）</h4>
+<p>标准的 NTP（下一个 token 预测）在每个位置预测后一个 token。MTP 用堆叠在共享主干上的 <code>D</code> 个额外浅层"MTP 头"，预测后 <code>D+1</code> 个 token：</p>
+<div class="codehilite"><pre><span></span><code>深度 0（主干）:       h_t        →  预测 x_{t+1}
+深度 1（MTP 头 1）:   h_t^{(1)}  =  MTPBlock( h_t,        embed(x_{t+1}) )  →  预测 x_{t+2}
+深度 2（MTP 头 2）:   h_t^{(2)}  =  MTPBlock( h_t^{(1)},  embed(x_{t+2}) )  →  预测 x_{t+3}
+… 直到深度 D  (DeepSeek-V3 用 D=1)
+</code></pre></div>
+
+<p>每个 MTP 头是一个<em>单</em> transformer 层 + 共享的 LM 头，所以相对于主干它很便宜。这些头是<strong>串行</strong>的（深度 <code>d</code> 消费深度 <code>d-1</code> 的输出和预测的 token <code>t+d</code>），这是关键设计选择——它不是 <code>D</code> 个独立的头，而是一条链，迫使每个深度以前一个预测为条件。</p>
+<p><strong>为何有用（训练）：</strong>
+- 每次主干前向传播获得 <code>D+1</code>× 的监督信号 → 更好的数据效率。
+- 迫使主干的隐藏状态 <code>h_t</code> 包含足够信息去预测后<em>两</em>个 token，而非仅一个 → 更丰富、更有规划性的表示。</p>
+<p><strong>为何有用（推理）：</strong>
+- MTP 头是用于推测解码的<em>内置草稿模型</em>——提议 <code>D</code> 个 token，用主干在一次前向中验证。或者，正如 DeepSeek 在标准服务中所做，直接丢掉 MTP 头，只用深度 0 的头（无推理开销）。
+- 这种双重用途（训练信号 + 推测解码）正是 MTP 不仅仅是一个训练技巧的原因。</p>
+<p>MTP 起源于 Gloeckle 等人 2024 年的工作（<a href="https://arxiv.org/abs/2404.19737">2404.19737</a>，Meta）；DeepSeek-V3 在旗舰规模上普及了它，GLM-4.5（3.6）也采用了它。</p>
+<h3 id="v3">V3 架构一览</h3>
+<ul>
+<li>61 层，d_model=7168，128 个注意力头（MLA，d_c=512，解耦的 RoPE）</li>
+<li>MoE FFN：1 个共享专家 + 256 个路由专家（top-8 路由），细粒度</li>
+<li>671B 总参数，每 token <strong>37B 激活</strong></li>
+<li>MTP 深度 1</li>
+<li>在 14.8T token 上训练（重度精选、多语言、代码密集）</li>
+</ul>
+<hr />
+<h2 id="deepseek-r1-rlgrpo">DeepSeek-R1 —— 通过纯 RL（GRPO）实现推理</h2>
+<p>R1 主要是一个<em>训练</em>故事，在<a href="../../04-training-and-alignment/04-reasoning/README.zh.html">模块 4.4</a>中深入讲解。与架构相关的摘要：</p>
+<ul>
+<li><strong>R1-Zero</strong>：将 <strong>GRPO</strong>（Group Relative Policy Optimization，组相对策略优化）RL 直接施加于 V3 基座模型，使用基于准确率的奖励 + 格式奖励，<em>不对人类书写的思维链做监督微调</em>。推理行为<strong>涌现</strong>——模型学会生成长长的 <code>think</code> 轨迹、自我验证、回溯等，而无需被示范如何做。</li>
+<li><strong>R1</strong>：在 RL 之前加入少量冷启动 SFT（种子推理数据），以修复 R1-Zero 的可读性/语言混杂问题，然后再做 RL。这是发布的模型。</li>
+<li><strong>R1-Distilled</strong>：取 R1 的推理输出，将其 SFT 进小稠密模型（Qwen/Llama 1.5B–70B）。蒸馏后的模型表现远超其规模——这是<em>推理行为</em>可通过蒸馏迁移的直接证据，即便从零<em>产生</em>该行为的方案才是困难的部分。</li>
+</ul>
+<p><strong>GRPO</strong>（无 critic）：标准 PPO 需要一个学习到的价值函数（critic），这对 LLM 而言昂贵且不稳定。GRPO 从对同一提示采样的一<em>组</em>响应中估计基线（采样 <code>G</code> 个补全，按该组的均值/标准差归一化优势），从而消除 critic。这是让 RL-on-LLM 对 DeepSeek 变得可行的关键工程技巧。</p>
+<h3 id="_4">架构相关性</h3>
+<p>R1 使用<strong>未更改的 V3 架构</strong>——它是一套训练方案，而非架构改动。但它具有塑造 2025 年设计的架构<em>含义</em>：</p>
+<ul>
+<li><code>think…/think</code> 追踪格式与"推理 token"预算成为首要关注点；模型如今以显式的推理 token 预算进行训练/推理。</li>
+<li>蒸馏的结果（小稠密模型若从强推理模型蒸馏而来，也能成为强推理模型）重塑了小模型格局——Qwen/Llama 的小模型获得了 R1-distilled 变体。</li>
+</ul>
+<hr />
+<h2 id="deepseek-v32-deepseek-sparse-attentiondsa-rl">DeepSeek-V3.2 — DeepSeek Sparse Attention（DSA）+ 扩展的 RL</h2>
+<blockquote>
+<p>来源：<a href="https://arxiv.org/abs/2512.02556">2512.02556</a> 的摘要（撰写前已完整阅读）。这是 DeepSeek 2025 年 12 月的更新，也是其自 MLA 以来的首次注意力重设计。</p>
+</blockquote>
+<h3 id="_5">它的成果（据摘要）</h3>
+<p>摘要指出 V3.2"将高计算效率与卓越的推理和智能体性能相协调"，并点名了三项"关键技术突破"：</p>
+<ol>
+<li><strong>DeepSeek Sparse Attention（DSA）</strong> —— "一种高效注意力机制，在保留长上下文场景下模型性能的同时，大幅降低计算复杂度。" 这是头条架构贡献：一种来自 DeepSeek 的<em>新</em>稀疏注意力，区别于 MLA（V2 的低秩压缩）。MLA 通过低秩投影压缩 KV 缓存（见上文 3.1），而 DSA 通过稀疏性降低<em>计算复杂度</em>——这是同一长上下文效率目标的互补两个轴。</li>
+<li><strong>可扩展的强化学习框架</strong> —— "通过实施稳健的强化学习协议并扩展后训练算力，DeepSeek-V3.2 的表现与 GPT-5 相当。" 摘要点名了一个高算力变体 <strong>DeepSeek-V3.2-Speciale</strong>，它"超越 GPT-5，并展现出与 Gemini-3.0-Pro 相当的推理水平，在 2025 年国际数学奥林匹克（IMO）和国际信息学奥林匹克（IOI）中均取得金牌成绩。" 这是 RL 扩展论题（4.4，上文 R1）被推到前沿可比的推理。</li>
+<li><strong>大规模智能体任务合成流水线</strong> —— "为了将推理整合进工具使用场景"，一个"系统化地大规模生成训练数据的新型合成流水线"，带来"在复杂、交互式环境中泛化与指令遵循稳健性的大幅提升"。这与 Kimi K2（3.7）和 GLM-4.5（3.6）中所见的智能体数据合成 + 环境交互 RL 模式相同——一种 2025 年的趋同。</li>
+</ol>
+<h3 id="_6">它如何工作（据摘要）</h3>
+<p>摘要点名了 DSA 并描述了其<em>效果</em>（降低复杂度、保留长上下文性能），但<strong>未</strong>给出稀疏模式的定义（例如它是滑动窗口、块稀疏、学习式稀疏，还是混合）。这是一种刻意的来源边界：本模块报告摘要所述内容，不对确切的稀疏机制进行推测。DSA 的定义请参阅已下载的 PDF。</p>
+<p>摘要<em>确实</em>讲清楚的是其与 MLA 的概念关系：
+- <strong>MLA（V2）</strong> 攻击<strong>内存</strong>轴（通过低秩潜在向量降低 KV 缓存大小）。
+- <strong>DSA（V3.2）</strong> 攻击<strong>算力</strong>轴（通过稀疏性降低注意力 FLOPs）。
+- 两者都保留质量——而 V3.2 对"长上下文场景"的强调表明，DSA 正是让模型即使在被 RL 扩展的推理增加 token 预算时，仍能廉价地服务长上下文的关键。</p>
+<h3 id="_7">它在课程中的位置</h3>
+<p>V3.2 是 DeepSeek 自身注意力演化路线的下一步：</p>
+<div class="codehilite"><pre><span></span><code>MLA (V2, 2024) ── 低秩 KV 压缩（内存轴）
+   │
+   └── DSA (V3.2, 2025) ── 稀疏注意力（算力轴）
+</code></pre></div>
+
+<p>它也证实了 2025 年的两项跨实验室趋同： 用于推理的扩展 RL<strong>（R1 → V3.2 → Kimi K1.5/K2，均为前沿可比），以及 </strong>智能体数据合成 + 环境 RL** 作为后训练模式（V3.2、Kimi K2、GLM-4.5）。并且 DSA 加入了更广泛的稀疏/线性注意力主题（2.6、3.4、3.5、3.7），成为"让注意力比 O(T²) 更便宜"设计空间中的又一个点。</p>
+<hr />
+<h2 id="deepseek-v4-csahca-mhcmuon1m">DeepSeek-V4 —— 混合 CSA/HCA 注意力、mHC、Muon、1M 上下文</h2>
+<blockquote>
+<p>来源：<a href="https://arxiv.org/abs/2606.19348">2606.19348</a> 的摘要（撰写前已完整阅读）。这是 DeepSeek 2026 年 6 月的"预览"发布，也是其最激进的长上下文效率更新。</p>
+</blockquote>
+<h3 id="_8">它的成果（据摘要）</h3>
+<ul>
+<li>两个 MoE 模型：<strong>DeepSeek-V4-Pro</strong>（1.6T 总量 / 49B 激活）和 <strong>DeepSeek-V4-Flash</strong>（284B 总量 / 13B 激活），"两者均支持一百万 token 的上下文长度。"</li>
+<li>"在超过 32T 多样且高质量的 token 上预训练，随后是一个全面的后训练流水线。"</li>
+<li><strong>DeepSeek-V4-Pro-Max</strong>（"DeepSeek-V4-Pro 的最大推理努力模式"）"重新定义了开源模型的最先进水平，在核心任务上超越其前代。"</li>
+<li>头条效率结果："在百万 token 上下文设定下，与 DeepSeek-V3.2 相比，DeepSeek-V4-Pro 仅需<strong>单 token 推理 FLOPs 的 27%</strong>和<strong>KV 缓存的 10%</strong>。" 这正是让"常规"1M-token 支持变得可行的关键（"从而使长程任务与进一步的测试时扩展更加可行"）。</li>
+<li>检查点发布于 <code>huggingface.co/collections/deepseek-ai/deepseek-v4</code>。</li>
+</ul>
+<h3 id="_9">它如何工作（据摘要）</h3>
+<p>摘要点名了三项"架构与优化方面的关键升级"：</p>
+<ol>
+<li>
+<p><strong>混合注意力：CSA + HCA。</strong> "一种混合注意力架构，结合 Compressed Sparse Attention（CSA）与 Heavily Compressed Attention（HCA），以提升长上下文效率。" 因此 V4 在混合中运行<em>两</em>种互补的高效注意力机制——延续 DeepSeek 自身的注意力演化路线：
+   <code>MLA (V2, 2024) ─ 内存轴（低秩 KV 潜在向量）
+     → DSA (V3.2, 2025) ─ 算力轴（稀疏性）
+       → CSA + HCA (V4, 2026) ─ 面向 1M 上下文的两种稀疏/压缩变体的混合</code>
+   <em>（摘要点名了 CSA 和 HCA，但</em><em>未</em><em>定义它们的确切机制——例如 CSA 是否像 MiniMax 的 MSA 那样是块稀疏，还是结构不同；又或者相对于 MLA 的低秩压缩，"重度压缩"意味着什么。本模块不作推测；CSA/HCA 的定义请参阅 PDF。）</em></p>
+</li>
+<li>
+<p><strong>Manifold-Constrained Hyper-Connections（mHC）。</strong> 它们"增强常规的残差连接"。这是对残差流（1.0）的修改——残差流是 pre-LN（2.1）保持干净的主干。"Hyper-Connections"暗示学习式的、可能是多输入的跳跃连接（一个 token 的输出可能依赖于多个更早的层，而非仅紧邻的前一层），而"流形约束（manifold constraint）"推测是对所学混合进行正则化。<em>（同样，摘要点名了该技术但未给出其确切形式；请参阅 PDF。）</em></p>
+</li>
+<li>
+<p><strong>Muon 优化器。</strong> "Muon 优化器，用于更快的收敛和更大的训练稳定性。" 这值得注意：Muon 正是 Kimi K2 所构建的同一优化器家族（加上其 QK-clip 加法 → MuonClip，3.7）。V4 直接采用了 Muon。两家独立的实验室（DeepSeek、Moonshot）如今都在旗舰规模上使用 Muon 变体优化器，这是 Muon 正在 2026 年前沿训练中取代 AdamW 的有力证据。</p>
+</li>
+</ol>
+<h3 id="_10">它在课程中的位置</h3>
+<p>V4 是 DeepSeek 注意力效率路线（MLA → DSA → CSA/HCA）的集大成，并证实了两项 2026 年的跨实验室趋同：
+- <strong>Muon 优化器的采用</strong>（DeepSeek V4 + Kimi K2 的 MuonClip）——优化器层面的创新是 2026 年的一个真实趋势，而非仅仅是 Moonshot 的一次性举措。
+- <strong>面向 1M 上下文的混合稀疏/压缩注意力</strong> —— V4 的 CSA+HCA、MiniMax-M3 的 MSA（见下文），以及 Kimi Linear 的 KDA+MLA（3.7），都是"组合两种廉价注意力机制来服务百万 token 上下文"的变体。三家实验室，同一目标，不同机制。</p>
+<p>10%-of-V3.2 KV 缓存这一数字是最惊人的具体结果：它意味着 V4 在 V3.2 已经压缩的缓存之上又削减了约 10×——长上下文效率的故事尚未饱和。</p>
+<blockquote>
+<p><strong>服务交叉引用。</strong> V4 服务系统搭载了 <strong>DSpark</strong>——DeepSeek 的生产级推测解码草稿器（Cheng 等人，2026）——它取代了 MTP-1 服务基线，并在真实流量下将每用户生成加速 60–85%（V4-Flash）/ 57–78%（V4-Pro）。DSpark 是一项<em>服务系统</em>贡献（一个草稿器），而非 V4 基座架构的改动；<code>DeepSeek-V4-Flash-DSpark</code> / <code>DeepSeek-V4-Pro-DSpark</code> 检查点是<em>与</em> V4 基座模型协同部署的 DSpark 草稿器。其在<a href="../../05-inference-and-serving/04-speculative-decoding/README.zh.html">模块 5.4（推测解码）</a>中讲解。</p>
+</blockquote>
+<hr />
+<h2 id="deepseek-prover-v2-rl">DeepSeek-Prover-V2 —— 用于形式化定理证明的 RL（侧栏）</h2>
+<blockquote>
+<p>来源：摘要可获取（经 arXiv API 验证，<a href="https://arxiv.org/abs/2504.21801">2504.21801</a>）。作为 DeepSeek RL 方案的一个专门应用收录。</p>
+</blockquote>
+<p>Prover-V2 将 R1 风格的 RL 方法（面向子目标分解的强化学习）应用于<em>形式化数学推理</em>（在 Lean 中做定理证明）。这是一个领域特定的演示，表明极简 RL 方案（4.4）能从聊天推理泛化到可验证的形式化领域。它并非旗舰架构；收录它是为了 DeepSeek 谱系的完整性，并作为通往形式化推理子领域的桥梁。</p>
+<hr />
+<h2 id="deepseek">为何 DeepSeek 重要 / 遗产</h2>
+<ul>
+<li><strong>MLA 是 2024 年的注意力创新。</strong> 它是自 GQA（2.4）以来首个实质性地推动质量/缓存帕累托前沿的东西，而解耦 RoPE 的技巧是"低秩压缩 + 旋转位置编码无法朴素组合"这一问题的典范解。预计 2025 年以后的长上下文模型会采用 MLA 或 MLA 变体。</li>
+<li><strong>V3 方案是开放旗舰模板。</strong> MLA + 共享/细粒度 MoE + 无辅助损失均衡 + MTP，在约 1/10 预期算力下训练。GLM-4.5（3.6）明确遵循该模板；Qwen2.5-MoE 和 Llama-4 是邻近的。</li>
+<li><strong>R1 重置了推理领域。</strong> "纯 RL → 涌现式推理，再蒸馏"如今是默认的推理训练叙事，取代了"收集海量人类 CoT 语料 + SFT"的做法。每个实验室 2025 年的推理模型都是 R1 谱系的工作。</li>
+</ul>
+<h2 id="_11">复现 / 验证说明</h2>
+<ul>
+<li>MLA 的缓存减少按构造即可验证（它是一个维度论证）。质量匹配 MHA 的声明在公开的消融中可复现。</li>
+<li>V3 的训练成本数字（约 2.788M H800 小时）是<em>自述（未经第三方验证）</em>的，且引人注目；请将其视为可信但未经第三方验证。其能力可通过开放权重验证。</li>
+<li>R1-Zero 的"推理从纯 RL 中涌现"在开源复现中精神上可复现，尽管确切的涌现行为对奖励设计和基座模型敏感。蒸馏模型的能力可直接验证（开放权重）。</li>
+</ul>
+<h2 id="_12">图</h2>
+<ul>
+<li><a href="../../assets/svg/deepseek-mla.svg"><code>deepseek-mla.svg</code></a> —— MHA/GQA 对比 MLA：降投影、缓存、吸收技巧、解耦 RoPE 的解法。</li>
+<li><a href="../../assets/svg/deepseek-mtp.svg"><code>deepseek-mtp.svg</code></a> —— NTP 对比 MTP：深度堆叠的头与训练/推理的双重用途。</li>
+</ul>
+<h2 id="_13">本仓库中的相关内容</h2>
+<ul>
+<li>前置知识：<a href="../../02-architecture-innovations/03-attention-efficiency/README.zh.html">GQA/MQA（2.4）</a>、<a href="../../02-architecture-innovations/05-mixture-of-experts/README.zh.html">MoE（2.5）</a>、<a href="../../02-architecture-innovations/01-positional-encoding/README.zh.html">RoPE（2.3）</a>。</li>
+<li>R1 的训练故事深入讲解：<a href="../../04-training-and-alignment/04-reasoning/README.zh.html">推理（4.4）</a>。</li>
+<li>GLM 所采用的模板：<a href="../06-glm/README.zh.html">GLM-4.5（3.6）</a>。</li>
+</ul>
+</body>
+</html>

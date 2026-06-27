@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README.zh</title>
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
+  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
+  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
+  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
+  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
+  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
+  --quote-bg: #15191f; --quote-border: #30363d;
+  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 72px 24px 96px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; transition: color .12s; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
+h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: .3em 0; }
+blockquote {
+  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
+  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
+}
+blockquote p { margin: .35em 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
+}
+pre {
+  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
+}
+pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
+th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
+th { background: var(--quote-bg); font-weight: 680; }
+tr:nth-child(2n) td { background: var(--accent-soft); }
+img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+strong { font-weight: 680; }
+/* sticky header: breadcrumb + toggles */
+.sitebar {
+  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
+  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sitebar .crumbs a { color: var(--muted); }
+.sitebar .crumbs a:hover { color: var(--accent); }
+.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
+.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
+.sitebar .tbtn {
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
+}
+.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
+
+pre code { background: none; }
+.codehilite .err { color: #f97583; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
+.codehilite .n, .codehilite .nx { color: #e6edf3; }
+.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
+.codehilite .o { color: #ff7b72; }
+.codehilite .mi, .codehilite .mf { color: #79c0ff; }
+.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
+.codehilite .nf { color: #d2a8ff; }
+.codehilite .p { color: #e6edf3; }
+</style>
+<script>
+window.MathJax = {{
+  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
+  svg: {{ fontCache: 'global' }},
+  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
+}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<header class="sitebar">
+  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">04-training-and-alignment</span><span class="sep">/</span><a href="README.zh.html">01-scaling-laws</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
+  <button class="tbtn lang" id="langbtn">中文</button>
+</header>
+<script>
+(function(){
+  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
+  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
+  var root = document.documentElement;
+  var stored = localStorage.getItem('mllm_theme');
+  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var tb = document.getElementById('themebtn');
+  tb.textContent = dark ? '☀' : '☾';
+  tb.onclick = function(){
+    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tb.textContent = dark ? '☀' : '☾';
+    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
+  };
+  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
+  var lb = document.getElementById('langbtn');
+  function sibling(url){
+    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
+    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
+    return null;
+  }
+  lb.textContent = curZh ? 'EN' : '中文';
+  lb.onclick = function(e){
+    e.preventDefault();
+    var sib = sibling(window.location.href);
+    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
+  };
+  if (location.protocol.indexOf('http') === 0) {
+    var pref = localStorage.getItem('mllm_lang');
+    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
+      var sib = sibling(window.location.href);
+      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
+    }
+  }
+  /* PDF / external links open in a new tab */
+  document.querySelectorAll('a').forEach(function(a){
+    var h = a.getAttribute('href') || '';
+    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    }
+  });
+})();
+</script>
+
+<span class="badge">📄 由 04-training-and-alignment/01-scaling-laws/README.zh.md 渲染</span>
+<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+<h1 id="kaplan-2020-chinchilla-2022">缩放定律 — Kaplan (2020) 与 Chinchilla (2022)</h1>
+<blockquote>
+<p><strong>模块 4.1 ⭐</strong> · 告诉你<em>如何</em>花费固定算力预算的经验框架：多大的模型、多少数据、训多久。Kaplan 奠基了该领域；Chinchilla 纠正了它；2024+ 的"过训练"转向将其从训练最优重新定义为服务最优。</p>
+</blockquote>
+<p><strong>论文（本地位于 <code>./papers/</code>）：</strong>
+- Kaplan, McCandlish, Henighan, … — <em>Scaling Laws for Neural Language Models</em>, 2020.
+  ArXiv <a href="https://arxiv.org/abs/2001.08361">2001.08361</a>
+- Hoffmann, Borgeaud, Mensch, … — <em>Training Compute-Optimal Large Language Models</em>
+  (Chinchilla), 2022. ArXiv <a href="https://arxiv.org/abs/2203.15556">2203.15556</a></p>
+<p><strong>图示：</strong><a href="../../assets/svg/chinchilla-scaling.svg"><code>chinchilla-scaling.svg</code></a></p>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>训练一个 Transformer 的算力成本为 <code>C ≈ 6·N·D</code>（FLOPs，其中 <code>N</code> = 参数量，<code>D</code> = 训练 token 数）。缩放定律的核心问题：在固定 <code>C</code> 下，你应如何在 <code>N</code>（更大的模型）和 <code>D</code>（更多数据）之间分配？</p>
+<ul>
+<li><strong>Kaplan (2020)</strong>：损失是平滑的幂律 <code>L(N, D)</code>。他们的解读：<code>N</code> 比 <code>D</code> 扩展得更快。这催生了 GPT-3（175B 参数，仅约 1.7 tokens/param）。</li>
+<li><strong>Chinchilla (2022)</strong>：用正确的逐 <code>(N,D)</code> 学习率调度和修正后的 FLOP 核算重新实验。发现：<strong><code>N</code> 和 <code>D</code> 应同等扩展</strong> —— 计算最优点约为<strong>每参数 20 个 token</strong>。GPT-3 严重欠训练；Chinchilla 70B 以更少算力击败 GPT-3 175B。</li>
+<li><strong>2024+（过训练转向）</strong>：Chinchilla 优化的是<em>训练</em>算力，但部署的模型会被<em>服务</em>数十亿次 → 推理主导成本。因此各实验室现在把更小的模型<strong>过训练到远超 Chinchilla</strong>（Llama-3-8B 在约 1875 tokens/param 上训练！），以更便宜的推理换取接近前沿的质量。定律没破；优化目标变了。</li>
+</ul>
+<h2 id="_1">此前的问题</h2>
+<p>2020 年前，"我的模型该多大 / 多少数据"靠直觉和小型研究来回答。Kaplan 的贡献是表明损失作为 <code>(N, D, C)</code> 的函数是<em>可预测的</em> —— 你可以从 small-scale 外推来规划一次训练运行。正是这一点使 GPT-3→Chinchilla→Llama-3 的进程成为理性的而非瞎猜。</p>
+<h2 id="_2">它达成了什么</h2>
+<h3 id="kaplan-2020">Kaplan (2020)</h3>
+<ul>
+<li>确立测试损失 <code>L</code> 在 <code>N</code>、<code>D</code>、<code>C</code> 上随许多个数量级呈幂律衰减，无饱和迹象。这是"只管扩大规模"的绿灯。</li>
+<li>提供了一份配方（按其解读）：固定算力下，分配给 <code>N</code> 的比 <code>D</code> 多。直接催生了 GPT-3 的 175B 参数 / 约 300B token 配置。</li>
+</ul>
+<h3 id="chinchilla-2022">Chinchilla (2022)</h3>
+<ul>
+<li>从 70M 到 16B 参数、5B 到 400B token 训练了约 400 个模型，<strong>每个 (N, D) 目标都配以调优过的学习率调度</strong>（Kaplan 用单一调度，这偏置了结果）。</li>
+<li>找到计算最优分配：<code>N* ∝ C^{0.5}</code>、<code>D* ∝ C^{0.5}</code> —— 即<strong>同等扩展</strong>，约 20 tokens/param。</li>
+<li>训练了 <strong>Chinchilla</strong>（70B 参数，1.4T token，约 20 tok/param）以验证：它在多数基准上以更少算力击败 GPT-3（175B，约 1.7 tok/param）。这是 GPT-3 欠训练、更小且训练良好的模型胜出的存在性证明。</li>
+</ul>
+<h2 id="_3">工作原理 —— 公式</h2>
+<h3 id="kaplan">Kaplan 的联合缩放定律</h3>
+<p>$$L(N, D) = \left(\frac{N_c}{N}\right)^{\alpha_N} + \left(\frac{D_c}{D}\right)^{\alpha_D} + L_\infty$$</p>
+<p>其中 <code>L_∞</code> 是不可约损失（自然文本的熵），<code>N_c, D_c</code> 是常数，指数 <code>α_N ≈ 0.076</code>、<code>α_D ≈ 0.095</code>（Kaplan 的拟合）。损失分解为一个"参数受限"项和一个"数据受限"项。</p>
+<p>算力预算为 <code>C = 6·N·D</code>（6 = 每 token 每参数 2 前向 + 4 反向）。在固定 <code>C</code> 下最小化 <code>L</code> 给出最优 <code>N*(C), D*(C)</code> —— Kaplan 的拟合说 <code>N*</code> 增长比 <code>D*</code> 快。</p>
+<h3 id="chinchilla">Chinchilla 的修正定律</h3>
+<p>$$L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}, \quad \alpha \approx 0.34,\ \beta \approx 0.28,\ \alpha/\beta \approx 1.22$$</p>
+<p>在 <code>C = 6·N·D</code> 下最小化：</p>
+<p>$$N^<em>(C) \propto C^{0.5}, \quad D^</em>(C) \propto C^{0.5}, \quad \Rightarrow \quad D^<em>/N^</em> \approx 20$$</p>
+<p>与 Kaplan 的差异源于 逐 <code>(N,D)</code> 的学习率调度（Kaplan 的单一调度惩罚了数据受限的 regime，使 <code>D</code> 看起来比实际更不值），以及 修正后的 FLOP 核算。方法论上的教训 —— <em>在拟合缩放定律时，让学习率调度匹配你的 (N, D) 目标</em> —— 与数值结果同样重要。</p>
+<h3 id="2024">2024 过训练转向</h3>
+<p>Chinchilla 最小化的是<em>训练</em>算力以达目标损失。但一个部署模型的总成本是：</p>
+<p>$$\text{TotalCost} \approx \underbrace{C_\text{train}}<em>{\text{一次性}} + \underbrace{N \cdot D</em>\text{serve}}_{\text{每次查询，对数十亿次查询求和}}$$</p>
+<p>当 <code>D_serve</code>（模型生命周期内生成的总 token 数）巨大时，第二项主导，且它<em>正比于 <code>N</code></em>。因此你想要<strong>小 <code>N</code></strong> 以获得廉价服务，即使代价是更多训练。策略：</p>
+<ul>
+<li>选一个比 Chinchilla 最优更小的 <code>N</code>。</li>
+<li>在远超 20 tokens/param 上训练它（过训练）以恢复损失的质量。</li>
+<li>结果：一个易于服务、质量接近前沿的小模型。</li>
+</ul>
+<p>示例（来自开放模型卡）：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>参数</th>
+<th>训练 token</th>
+<th>token/参数</th>
+<th>对比 Chinchilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-3</td>
+<td>175B</td>
+<td>~300B</td>
+<td>~1.7</td>
+<td>欠训练（Kaplan 时代）</td>
+</tr>
+<tr>
+<td>Chinchilla</td>
+<td>70B</td>
+<td>1.4T</td>
+<td>~20</td>
+<td>计算最优</td>
+</tr>
+<tr>
+<td>Llama-2-70B</td>
+<td>70B</td>
+<td>2T</td>
+<td>~29</td>
+<td>略过</td>
+</tr>
+<tr>
+<td>Llama-3-70B</td>
+<td>70B</td>
+<td>15T</td>
+<td>~214</td>
+<td>~10× 过训练</td>
+</tr>
+<tr>
+<td>Llama-3-8B</td>
+<td>8B</td>
+<td>15T</td>
+<td>~1875</td>
+<td>~90× 过训练</td>
+</tr>
+</tbody>
+</table>
+<p>8B 的数字最惊人：在 15T token 上训练一个 8B 模型远超 Chinchilla，但所得模型服务便宜，且与大得多的计算最优模型有竞争力。这是 2024 年"小型高效旗舰"模型的默认做法。</p>
+<h3 id="vs-chinchilla-vs">计算最优 vs. Chinchilla vs. 过训练 —— 决策</h3>
+<table>
+<thead>
+<tr>
+<th>Regime</th>
+<th>何时用</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算最优（Chinchilla）</td>
+<td>一次性训练、不服务、研究</td>
+<td>最小化达目标损失的训练成本</td>
+</tr>
+<tr>
+<td>过训练小模型</td>
+<td>高查询量的部署模型</td>
+<td>服务成本主导；小 <code>N</code> 胜出</td>
+</tr>
+<tr>
+<td>欠训练大模型（GPT-3 式）</td>
+<td>2024+ 永不</td>
+<td>被 Chinchilla 严格支配</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">为何重要 / 遗产</h2>
+<ul>
+<li><strong>缩放定律使 LLM 训练变得理性。</strong> 2020 年以来每个训练预算决策都援引这些曲线。没有 Kaplan，没人会押注 GPT-3 的规模；没有 Chinchilla，没人会转向数据密集的训练。</li>
+<li><strong>"20 tokens/param"的经验法则</strong>是该时代被引用最多的训练启发式，即使过训练取代它成为<em>目标</em>（它仍是<em>下界</em> —— 2024+ 你不会在少于 20/param 上训练）。</li>
+<li><strong>方法论可推广。</strong> "在小运行上拟合平滑定律、外推以规划大运行"现在是计算、数据配比、上下文长度、MoE 规模化等的标准 —— 不仅仅是 <code>(N, D)</code>。</li>
+<li><strong>过训练转向重新定义了"最优"。</strong> 一个反复出现的教训：优化目标与定律同样重要。Chinchilla 对<em>训练</em>最优；Llama-3 对<em>服务</em>"最优"。两者在其各自目标下都正确。</li>
+</ul>
+<h2 id="_5">复现 / 验证说明</h2>
+<ul>
+<li>两个定律在公开的重新拟合中可复现；Chinchilla 处方（约 20 tok/param）在许多研究中稳健。确切指数随模型家族和数据变化，但<em>定性</em>发现（平滑幂律；同等扩展；过训练有助服务）是扎实的。</li>
+<li>"能力随 <code>N</code> 涌现"的框架（常与缩放定律关联）后来被 Schaeffer 等人 2023（<a href="https://arxiv.org/abs/2310.13523">2310.13523</a>）复杂化，他们表明一些"涌现"是不连续指标的假象。请把"能力随规模平滑涌现"视作近似而非精确。</li>
+<li>Llama-3 的 token 计数来自开放模型卡，可间接验证（发布的模型匹配所声称的能力）。</li>
+</ul>
+<h2 id="_6">图示</h2>
+<ul>
+<li><a href="../../assets/svg/chinchilla-scaling.svg"><code>chinchilla-scaling.svg</code></a> —— Kaplan 对比 Chinchilla 对比 2024 过训练转向，含 tokens/param 数字。</li>
+</ul>
+<h2 id="_7">本仓库中的相关内容</h2>
+<ul>
+<li>Chinchilla 告诉你如何花预算：<a href="../02-pretraining/README.zh.html">预训练 (4.2)</a>。</li>
+<li>Google 贡献的架构侧：<a href="../../03-lab-architectures/01-google/README.zh.html">Google (3.2)</a>。</li>
+<li>GPT-3，欠训练的基线：<a href="../../01-foundations/04-gpt-family/README.zh.html">GPT 家族 (1.3)</a>。</li>
+</ul>
+</body>
+</html>
