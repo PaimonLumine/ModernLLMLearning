@@ -1,543 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modern LLM Learning — Interactive Knowledge Graph</title>
-<style>
-  :root {
-    --bg: #0f172a; --panel: #1e293b; --node: #334155; --accent: #38bdf8;
-    --text: #e2e8f0; --muted: #94a3b8; --edge: #475569; --found:#fbbf24;
-    --arch:#34d399; --lab:#f472b6; --train:#a78bfa;
-    --node-stroke:#0f172a; --legend-bg:#0f172a; --modal-bg:#ffffff; --modal-bar:#1e293b;
-  }
-  [data-theme="light"] {
-    --bg: #f6f8fa; --panel: #ffffff; --node: #d0d7de; --accent: #0969da;
-    --text: #1f2328; --muted: #57606a; --edge: #afb8c1; --found:#bf8700;
-    --arch:#1a7f37; --lab:#bf3989; --train:#8250df;
-    --node-stroke:#ffffff; --legend-bg:#f6f8fa; --modal-bg:#ffffff; --modal-bar:#f6f8fa;
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-         background:var(--bg); color:var(--text); display:flex; height:100vh; overflow:hidden; }
-  #sidebar { width:360px; min-width:360px; background:var(--panel); padding:20px; overflow-y:auto;
-             border-right:1px solid var(--edge); }
-  #sidebar h1 { font-size:18px; margin:0 0 4px; color:var(--accent); font-weight:700; }
-  #sidebar .sub { font-size:12px; color:var(--muted); margin-bottom:16px; line-height:1.5; }
-  #legend { font-size:11px; line-height:1.9; margin-bottom:16px; padding:10px; background:var(--legend-bg); border-radius:8px; }
-  #legend .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; }
-  #info { margin-top:16px; }
-  #info h2 { font-size:15px; color:var(--accent); margin:0 0 8px; }
-  #info .type { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; }
-  #info .desc { font-size:13px; line-height:1.65; }
-  #info .desc strong { color:var(--accent); }
-  #info .links { margin-top:14px; }
-  #info .links h3 { font-size:12px; color:var(--muted); margin:0 0 6px; text-transform:uppercase; letter-spacing:0.5px;}
-  #info .links a { display:block; color:var(--text); font-size:12px; text-decoration:none; padding:3px 0; }
-  #info .links a:hover { color:var(--accent); }
-  #info .empty { color:var(--muted); font-size:13px; font-style:italic; }
-  #graph { flex:1; position:relative; }
-  svg { width:100%; height:100%; display:block; cursor:grab; }
-  svg:active { cursor:grabbing; }
-  .node circle { stroke:var(--node-stroke); stroke-width:2; cursor:pointer; transition: r 0.15s, stroke-width .12s; }
-  .node:hover circle { stroke:var(--accent); stroke-width:3; }
-  .node text { fill:var(--text); font-size:11px; text-anchor:middle; pointer-events:none; font-weight:600; }
-  .node.dimmed { opacity:0.15; }
-  .edge { stroke:var(--edge); stroke-width:1.2; fill:none; transition: stroke .12s, stroke-width .12s; }
-  .edge.highlight { stroke:var(--accent); stroke-width:2.5; }
-  .edge.dimmed { opacity:0.08; }
-  .controls { position:absolute; top:12px; right:12px; display:flex; gap:6px; }
-  .controls button { background:var(--panel); color:var(--text); border:1px solid var(--edge);
-                     border-radius:999px; padding:5px 12px; font-size:12px; font-weight:600; cursor:pointer;
-                     transition: border-color .12s, color .12s; }
-  .controls button:hover { border-color:var(--accent); color:var(--accent); }
-  .controls button.lang { background:var(--accent); color:var(--bg); border-color:transparent; }
-  #hint { position:absolute; bottom:12px; left:12px; font-size:11px; color:var(--muted); background:var(--panel);
-          padding:6px 10px; border-radius:8px; border:1px solid var(--edge); }
-  /* ---- module viewer modal ---- */
-  #modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:100; }
-  #modal.open { display:block; }
-  #modal-inner { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-    width:min(96vw, 1100px); height:min(92vh, 980px); background:var(--modal-bg); border-radius:12px;
-    overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.5); display:flex; flex-direction:column; }
-  #modal-bar { display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--modal-bar);
-    border-bottom:1px solid var(--edge); flex:0 0 auto; }
-  #modal-title { flex:1; font-size:13px; color:var(--text); font-weight:600; overflow:hidden;
-    text-overflow:ellipsis; white-space:nowrap; }
-  #modal-bar a, #modal-bar button { color:var(--text); background:var(--node); border:1px solid var(--edge);
-    border-radius:5px; padding:5px 10px; font-size:12px; cursor:pointer; text-decoration:none; }
-  #modal-bar a:hover, #modal-bar button:hover { background:var(--accent); color:var(--bg); }
-  #modal-frame { flex:1 1 auto; border:0; width:100%; background:#fff; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>LLM Constellation — Modern LLM Learning</title>
+<meta name="description" content="An interactive constellation of modern LLM ideas: attention, MoE, MLA, DSA, MSA2, GRPO, PagedAttention and the seven labs that built them.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=20261210">
+<link rel="stylesheet" href="graph.css?v=20261210">
+<script src="data/innovations.js?v=20261210" defer></script>
+<script src="site.js?v=20261210" defer></script>
+<script src="graph.js?v=20261210" defer></script>
 </head>
-<body>
-<div id="sidebar">
-  <h1 id="gh-title">LLM Knowledge Graph</h1>
-  <div class="sub" id="gh-sub">Click a node to see what it is, why it matters, and what it connects to. Drag to pan, scroll to zoom.</div>
-  <div id="legend">
-    <div><span class="dot" style="background:var(--found)"></span>Foundation paper (Phase 1)</div>
-    <div><span class="dot" style="background:var(--arch)"></span>Architecture component (Phase 2)</div>
-    <div><span class="dot" style="background:var(--lab)"></span>Lab model (Phase 3)</div>
-    <div><span class="dot" style="background:var(--train)"></span>Training / alignment (Phase 4)</div>
-    <div><span class="dot" style="background:var(--lab)"></span>Serving framework (Phase 5, pink)</div>
-  </div>
-  <div id="info"><div class="empty" id="gh-empty">Click a node to begin.</div></div>
-</div>
-<div id="graph">
-  <div class="controls">
-    <button id="themebtn" onclick="toggleTheme()" title="Toggle theme">☾</button>
-    <button class="lang" id="langbtn" onclick="toggleLang()">中文</button>
-    <button onclick="resetView()" id="btn-reset">Reset</button>
-    <button onclick="filterPhase('all')" id="btn-all">All</button>
-    <button onclick="filterPhase('found')" id="btn-found">Found</button>
-    <button onclick="filterPhase('arch')" id="btn-arch">Arch</button>
-    <button onclick="filterPhase('lab')" id="btn-labs">Labs</button>
-    <button onclick="filterPhase('train')" id="btn-train">Train</button>
-  </div>
-  <svg id="svg" viewBox="0 0 1200 820"></svg>
-  <div id="hint">Tip: hover a node to highlight connections · click a node then “Open module” to read the rendered explainer.</div>
-</div>
+<body data-page="graph" data-root="../">
+<a class="skip-link" href="#graph-svg">Skip to the graph</a>
 
-<!-- module viewer modal: renders the module's README.html in-page -->
-<div id="modal" onclick="if(event.target===this)closeModal()">
-  <div id="modal-inner">
-    <div id="modal-bar">
-      <span id="modal-title">Module</span>
-      <a id="modal-newtab" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
-      <button id="modal-close" onclick="closeModal()">Close ✕</button>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>constellation · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.html">Atlas</a>
+    <a href="../innovations/index.html">Innovations</a>
+    <a href="../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="interactive-graph.html" class="active">Graph</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
+</header>
+
+<main class="graph-shell">
+  <section class="graph-stage" aria-label="LLM idea constellation">
+    <svg id="graph-svg" viewBox="0 0 1200 960" role="img" aria-label="Interactive graph of LLM models, components and ideas">
+      <g id="graph-layer" class="graph-layer"></g>
+    </svg>
+
+    <div class="graph-top">
+      <label class="graph-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="graph-search" type="search" placeholder="Find a model, lab or idea…" autocomplete="off" aria-label="Filter graph nodes">
+      </label>
+      <div class="graph-controls">
+        <button id="graph-fit" type="button" title="Fit / reset view">⤢</button>
+        <button id="graph-reset" type="button" title="Clear filters and selection">↺</button>
+      </div>
+      <div class="lab-chips" id="graph-labs"></div>
     </div>
-    <iframe id="modal-frame" title="module reader"></iframe>
-  </div>
-</div>
 
-<script>
-// ===== DATA: nodes and edges. Grounded in the curriculum modules. =====
-const NODES = [
-  // Foundations (Phase 1) — gold
-  {id:'attn', label:'Attention\nIs All You Need', type:'found', x:160, y:120,
-   desc:'<strong>Vaswani 2017.</strong> The seed. Scaled dot-product attention + multi-head attention + sinusoidal PE + encoder-decoder. Every modern LLM descends from this.',
-   links:['Transformer → every Phase-2 component replaces one of its parts']},
-  {id:'gpt', label:'GPT family', type:'found', x:300, y:60,
-   desc:'<strong>Radford 2018 / Brown 2020.</strong> Decoder-only + next-token CLM. GPT-3 introduced in-context learning. This is the shape EVERY flagship uses.',
-   links:['Objective: CLM','Shape: decoder-only (encoder+cross-attn deleted)']},
-  {id:'bert', label:'BERT', type:'found', x:80, y:60,
-   desc:'<strong>Devlin 2018.</strong> Encoder-only + MLM. The "understanding" branch. Lost to GPT for LLMs but survives in embedding models (NV-Embed).',
-   links:['Encoder-only shape → NV-Embed']},
+    <div class="graph-legend" id="graph-legend"></div>
+    <div class="graph-hint">drag to pan · scroll / pinch to zoom · click a node</div>
+  </section>
 
-  // Architecture components (Phase 2) — green
-  {id:'rmsnorm', label:'RMSNorm\n+ Pre-LN', type:'arch', x:160, y:260,
-   desc:'<strong>Ba 2016 / Zhang 2019 / Xiong 2020.</strong> Pre-LN keeps the residual path clean (stable at depth); RMSNorm drops the mean (faster). Universal default.',
-   links:['Used by: every 2022+ LLM']},
-  {id:'swiglu', label:'SwiGLU', type:'arch', x:300, y:200,
-   desc:'<strong>Shazeer 2020.</strong> Learned data-dependent gate in the FFN. Universal default since PaLM.',
-   links:['(xW₁ ⊙ silu(xW_gate)) W_down','d_ff = 2.67·d for FLOP parity']},
-  {id:'rope', label:'RoPE', type:'arch', x:80, y:200,
-   desc:'<strong>Su 2021.</strong> Rotate Q,K by position; relative position emerges from inner product. + YaRN for long context. Universal PE.',
-   links:['Used by: Llama, Qwen, DeepSeek, GLM...','Extended by YaRN → 1M context']},
-  {id:'gqa', label:'GQA /\nFlashAttn', type:'arch', x:300, y:340,
-   desc:'<strong>Shazeer 2019 (MQA) / Ainslie 2023 (GQA) / Dao 2022 (FlashAttn).</strong> GQA shares K/V heads (memory); FlashAttention fuses the kernel (bandwidth). Both universal.',
-   links:['GQA: KV-cache cut','FlashAttn: O(T²) compute but no HBM materialization']},
-  {id:'moe', label:'MoE', type:'arch', x:80, y:340,
-   desc:'<strong>Shazeer 2017 / Switch 2021 / DeepSeekMoE 2024.</strong> Router sends each token to top-k of N experts. Scale params without scaling FLOPs. DeepSeek added shared experts + aux-loss-free balancing.',
-   links:['DeepSeek-V3: 671B/37B active','Kimi K2: 1T/32B active']},
-  {id:'mamba', label:'Mamba /\nSSM', type:'arch', x:160, y:440,
-   desc:'<strong>Gu & Dao 2023.</strong> Selective state-space model: input-dependent recurrence, O(T) compute, fixed decode memory. Loses on exact retrieval → hybridize.',
-   links:['→ hybrid attention (see labs)']},
+  <aside class="graph-drawer" id="graph-drawer" aria-label="Node details">
+    <div class="drawer-empty" id="drawer-empty">
+      <b>Click a node</b>
+      See what it is, why it matters, and what it connects to. Drag to pan; scroll or pinch to zoom.
+    </div>
+  </aside>
+</main>
 
-  // Lab models (Phase 3) — pink
-  {id:'ds-v2', label:'DeepSeek-V2', type:'lab', x:520, y:120,
-   desc:'<strong>2024.</strong> ★ MLA (Multi-head Latent Attention): cache a tiny low-rank KV latent. ~10-20× KV-cache cut. The biggest attention change since GQA.',
-   links:['Innovation: MLA','Adopted by: Kimi Linear (hybrid)']},
-  {id:'ds-v3', label:'DeepSeek-V3', type:'lab', x:660, y:80,
-   desc:'<strong>2024.</strong> ★ Aux-loss-free MoE balancing + MTP (Multi-Token Prediction). 671B/37B active, trained cheaply. The open-flagship template.',
-   links:['Innovation: aux-loss-free MoE','Innovation: MTP','Template adopted by GLM-4.5']},
-  {id:'ds-r1', label:'DeepSeek-R1', type:'lab', x:660, y:180,
-   desc:'<strong>2025.</strong> ★ GRPO RL (no critic) → emergent reasoning WITHOUT human CoT. Then distill into small models. Reset the reasoning field.',
-   links:['Innovation: GRPO','Concurrent with: Kimi K1.5','→ unified thinking mode (Qwen3/GLM-4.5)']},
-  {id:'ds-v32', label:'DeepSeek-V3.2', type:'lab', x:800, y:120,
-   desc:'<strong>2025.</strong> ★ DSA (DeepSeek Sparse Attention) — compute-axis complement to MLA. Scaled RL → GPT-5-comparable (V3.2-Speciale = IMO/IOI gold).',
-   links:['Innovation: DSA sparse attention','MLA=memory axis, DSA=compute axis','DSA adopted by GLM-5']},
-  {id:'ds-v4', label:'DeepSeek-V4', type:'lab', x:920, y:60,
-   desc:'<strong>2026.</strong> ★ Hybrid CSA+HCA attention + Manifold-Constrained Hyper-Connections (mHC) + Muon optimizer. V4-Pro 1.6T/49B, V4-Flash 284B/13B. 1M context at 10% of V3.2 KV cache, 27% FLOPs. [abstract-verified]',
-   links:['Innovation: CSA+HCA hybrid attention','Innovation: mHC (enhanced residual)','Adopts: Muon optimizer (cf. Kimi K2)','Attention line: MLA→DSA→CSA+HCA']},
-  {id:'qwen3', label:'Qwen3', type:'lab', x:520, y:240,
-   desc:'<strong>2025.</strong> ★ Unified thinking/non-thinking mode + thinking budget. One model serves both chat and reasoning. 119 languages, 0.6-235B.',
-   links:['Innovation: unified think-mode','Innovation: thinking budget','Same pattern: Llama-Nemotron, GLM-4.5']},
-  {id:'nemotron-h', label:'Nemotron-H', type:'lab', x:520, y:340,
-   desc:'<strong>2025.</strong> ★ Mamba-Transformer hybrid (mostly SSM + periodic attention) + depth-up-scaling. NVIDIA\'s hybrid bet.',
-   links:['Innovation: hybrid + DUS','Same pattern: MiniMax-01, Kimi Linear, GLM-4.5']},
-  {id:'minimax', label:'MiniMax-01', type:'lab', x:380, y:400,
-   desc:'<strong>2025.</strong> ★ Lightning Attention (linear attention) + softmax hybrid. First production-scale linear-attention LLM. 1M+ context.',
-   links:['Innovation: Lightning Attention','Linear attention = O(T) compute, fixed decode mem','Pivots to sparse (M3) in 2026']},
-  {id:'minimax-m3', label:'MiniMax-M3', type:'lab', x:520, y:460,
-   desc:'<strong>2026.</strong> ★ MSA (MiniMax Sparse Attention) — blockwise sparse softmax on GQA. Index Branch selects top-k KV blocks per group; Main Branch attends exactly. 28.4× compute cut at 1M ctx, 7.6× decode. [abstract-verified]',
-   links:['Innovation: MSA (Index+Main branch)','Pivot: linear (M-01) → sparse softmax (M3)','Pattern: sparse attn for 1M ctx (cf. V4 CSA+HCA)']},
-  {id:'glm5', label:'GLM-5', type:'lab', x:920, y:240,
-   desc:'<strong>2026.</strong> ★ Adopts DSA (from DeepSeek-V3.2) + asynchronous RL infrastructure (decouples generation from training) + agent RL algorithms. "Vibe coding → agentic engineering." [abstract-verified]',
-   links:['Adopts: DSA from DeepSeek-V3.2','Innovation: async RL infrastructure','Innovation: async agent RL algorithms','No GLM-5.2 paper exists (June 2026)']},
-  {id:'glm45', label:'GLM-4.5', type:'lab', x:800, y:240,
-   desc:'<strong>2025.</strong> MoE 355B/32B, hybrid reasoning (thinking+direct), 23T tokens, RL post-training. ARC (Agentic/Reasoning/Coding). [abstract-verified]',
-   links:['Pattern: unified thinking mode','Pattern: agentic-RL post-training','Note: attention internals not in abstract']},
-  {id:'kimi-k2', label:'Kimi K2', type:'lab', x:940, y:180,
-   desc:'<strong>2025.</strong> 1T/32B MoE. ★ MuonClip optimizer (Muon + QK-clip) → "zero loss spike" on 15.5T tokens. Agentic data synth + joint RL.',
-   links:['Innovation: MuonClip / QK-clip (optimizer-level!)','Pattern: agentic-RL post-training']},
-  {id:'kimi-lin', label:'Kimi Linear', type:'lab', x:940, y:300,
-   desc:'<strong>2025.</strong> ★ KDA (Kimi Delta Attention) — linear attention extending Gated DeltaNet. Hybrid with MLA. Claims to OUTPERFORM full attention; 75% KV cut, 6× decode at 1M ctx.',
-   links:['Innovation: KDA','Adopts: MLA from DeepSeek-V2','Pattern: hybrid attention']},
-  {id:'kimi-k15', label:'Kimi K1.5', type:'lab', x:800, y:380,
-   desc:'<strong>2025.</strong> ★ RL scaling for reasoning (concurrent with R1). No MCTS/value/PRM. long2short methods. Matches o1.',
-   links:['Innovation: minimalist RL for reasoning','Concurrent with: DeepSeek-R1']},
-
-  // Training (Phase 4) — purple
-  {id:'chinchilla', label:'Chinchilla\nscaling', type:'train', x:160, y:560,
-   desc:'<strong>Hoffmann 2022.</strong> Compute-optimal = ~20 tokens/param. GPT-3 was undertrained. → 2024+ overtrains small models (Llama-3 8B: ~1875 tok/param!).',
-   links:['Law: N and D scale equally','→ overtraining turn']},
-  {id:'rlhf', label:'RLHF', type:'train', x:300, y:620,
-   desc:'<strong>Ouyang 2022 (InstructGPT).</strong> SFT → reward model → PPO. The ChatGPT recipe. Needs humans + unstable PPO.',
-   links:['→ Constitutional AI (AI feedback)','→ DPO (closed-form, no RL)']},
-  {id:'dpo', label:'DPO', type:'train', x:160, y:680,
-   desc:'<strong>Rafailov 2023.</strong> Derive optimal RLHF policy in closed form → train directly on preferences, no reward model, no PPO. Default for instruction-following.',
-   links:['Limitation: off-policy (no exploration)','→ GRPO returns for reasoning']},
-  {id:'cot', label:'Chain-of-\nThought', type:'train', x:380, y:680,
-   desc:'<strong>Wei 2022.</strong> Prompt with step-by-step examples → model reasons. In-context, no training. Proved LLMs CAN reason.',
-   links:['→ R1/K1.5 train them to reason better via RL']},
-  // Phase 5 — serving (use 'lab' type color for visibility, pink)
-  {id:'vllm', label:'vLLM /\nPagedAttention', type:'lab', x:560, y:730,
-   desc:'<strong>Kwon 2023 (SOSP).</strong> OS-paging for the KV cache: non-contiguous blocks + page table. Near-zero fragmentation, zero-copy prefix sharing. 2-4× throughput. The default serving backend. [abstract-verified]',
-   links:['Innovation: PagedAttention (OS paging analogy)','Manages the KV cache from 1.0/2.4','Base for SGLang']},
-  {id:'sglang', label:'SGLang /\nRadixAttention', type:'lab', x:720, y:730,
-   desc:'<strong>Zheng 2023.</strong> KV cache as a radix tree of shared prefixes → reuse, not recompute. + frontend DSL for structured LM programs. Up to 6.4× throughput on prefix-heavy workloads. [abstract-verified]',
-   links:['Innovation: RadixAttention (shared-prefix reuse)','Complementary to PagedAttention','Uses FlashInfer kernels']},
-  {id:'specdec', label:'Speculative\nDecoding', type:'lab', x:880, y:700,
-   desc:'<strong>Medusa (Cai 2024) + EAGLE (Li 2024) + DSpark (Cheng 2026).</strong> Predict k future tokens, verify in one forward pass. Medusa: extra heads. EAGLE: feature-level draft. DSpark: semi-autoregressive drafter (parallel backbone + light sequential head) + confidence-scheduled, load-aware verification; 60-85% per-user speedup in DeepSeek-V4 production. 2.2-3.6× speedup, lossless. [Medusa/EAGLE abstract-verified; DSpark PDF-sourced, not arXiv-listed]',
-   links:['Medusa: extra decoding heads','EAGLE: feature-level draft','DSpark: semi-AR draft + load-aware verify (V4 serving)','Connects to MTP (3.1) — the training-time version!']},
-];
-
-const EDGES = [
-  // foundation → components (what each component replaces)
-  ['attn','rmsnorm'], ['attn','swiglu'], ['attn','rope'], ['attn','gqa'], ['attn','moe'],
-  ['gpt','rmsnorm'], ['gpt','swiglu'], ['gpt','rope'], ['gpt','gqa'], ['gpt','moe'],
-  // mamba as alternative to attention
-  ['mamba','gqa'],
-  // components → lab models (which labs use what)
-  ['rmsnorm','ds-v3'], ['swiglu','ds-v3'], ['rope','ds-v2'], ['gqa','qwen3'], ['moe','ds-v3'],
-  ['moe','kimi-k2'], ['moe','glm45'], ['rope','qwen3'],
-  // MLA lineage (DeepSeek-V2 → Kimi Linear adopts MLA)
-  ['ds-v2','kimi-lin'],
-  // hybrid attention convergence
-  ['mamba','nemotron-h'], ['mamba','minimax'], ['mamba','kimi-lin'],
-  // DeepSeek internal lineage
-  ['ds-v2','ds-v3'], ['ds-v3','ds-r1'], ['ds-v3','ds-v32'],
-  // reasoning RL convergence
-  ['ds-r1','qwen3'], ['ds-r1','glm45'], ['kimi-k15','ds-r1'],
-  // training lineage
-  ['chinchilla','ds-v3'], ['chinchilla','glm45'],
-  ['rlhf','dpo'], ['dpo','ds-r1'], ['cot','ds-r1'], ['cot','kimi-k15'],
-  // Kimi internal lineage
-  ['kimi-k15','kimi-k2'], ['kimi-k15','kimi-lin'],
-  // 2026 additions: V4, M3, GLM-5
-  ['ds-v32','ds-v4'], ['ds-v4','minimax-m3'],           // DeepSeek line + sparse-attn convergence
-  ['ds-v32','glm5'],                                      // DSA adopted by GLM-5
-  ['kimi-k2','ds-v4'],                                    // Muon optimizer (K2 → V4)
-  ['minimax','minimax-m3'],                               // MiniMax pivot linear→sparse
-  ['glm45','glm5'],                                       // GLM line
-  ['gqa','minimax-m3'],                                   // MSA builds on GQA
-  // Phase 5 serving connections
-  ['gqa','vllm'],                                         // vLLM manages the GQA-compressed KV cache
-  ['vllm','sglang'],                                      // SGLang builds on paged-KV primitives
-  ['ds-v3','specdec'],                                    // MTP (3.1) → speculative decoding link
-  ['ds-v4','specdec'],                                    // DSpark is the V4 production spec-decode drafter
-  ['specdec','sglang'],                                   // specdec integrates into serving stacks
-];
-
-const TYPE_COLOR = {found:'var(--found)', arch:'var(--arch)', lab:'var(--lab)', train:'var(--train)'};
-const TYPE_RADIUS = {found:26, arch:22, lab:30, train:24};
-
-// ===== i18n: EN is canonical; ZH is a translation (papers are in English; EN prevails on conflict).
-let LANG = (localStorage.getItem('mllm_lang') === 'zh') ? 'zh' : 'en';
-const I18N = {
-  en: { title:'LLM Knowledge Graph', sub:'Click a node to see what it is, why it matters, and what it connects to. Drag to pan, scroll to zoom.',
-        legend:['Foundation paper (Phase 1)','Architecture component (Phase 2)','Lab model (Phase 3)','Training / alignment (Phase 4)','Serving framework (Phase 5, pink)'],
-        empty:'Click a node to begin.', reset:'Reset', all:'All', found:'Found', arch:'Arch', labs:'Labs', train:'Train',
-        hint:'Tip: hover a node to highlight connections · click a node then “Open module” to read the rendered explainer.',
-        typeNames:{found:'Foundation paper',arch:'Architecture component',lab:'Lab model / serving',train:'Training / alignment'},
-        connectedTo:'Connected to', module:'Module', openModule:'Open module (rendered) →', openTab:'Open in new tab ↗', close:'Close ✕',
-        modalTitle:'Module' },
-  zh: { title:'LLM 知识图谱', sub:'点击节点查看它是什么、为何重要、与什么相连。拖动平移，滚动缩放。',
-        legend:['基础论文（阶段 1）','架构组件（阶段 2）','实验室模型（阶段 3）','训练 / 对齐（阶段 4）','服务框架（阶段 5，粉色）'],
-        empty:'点击一个节点开始。', reset:'重置', all:'全部', found:'基础', arch:'架构', labs:'实验室', train:'训练',
-        hint:'提示：悬停节点高亮连接 · 点击节点后选“打开模块”阅读渲染好的讲解。',
-        typeNames:{found:'基础论文',arch:'架构组件',lab:'实验室模型 / 服务',train:'训练 / 对齐'},
-        connectedTo:'连接到', module:'模块', openModule:'打开模块（已渲染）→', openTab:'在新标签页打开 ↗', close:'关闭 ✕',
-        modalTitle:'模块' }
-};
-// Per-node ZH translations (desc_zh / links_zh). Falls back to EN desc/links if a field is absent.
-const NODES_ZH = {
-  attn:{desc:'<strong>Vaswani 2017。</strong> 起点。缩放点积注意力 + 多头注意力 + 正弦位置编码 + 编码器-解码器。每个现代 LLM 都源自此处。',
-        links:['Transformer → 每个阶段 2 组件都替换了它的某一部分']},
-  gpt:{desc:'<strong>Radford 2018 / Brown 2020。</strong> 仅解码器 + 下一 token 的 CLM。GPT-3 引入上下文学习。这是每个旗舰模型使用的形态。',
-        links:['目标：CLM','形态：仅解码器（删除了编码器 + 交叉注意力）']},
-  bert:{desc:'<strong>Devlin 2018。</strong> 仅编码器 + MLM。"理解"分支。在 LLM 上输给 GPT，但在嵌入模型（NV-Embed）中存活。',
-        links:['仅编码器形态 → NV-Embed']},
-  rmsnorm:{desc:'<strong>Ba 2016 / Zhang 2019 / Xiong 2020。</strong> Pre-LN 保持残差路径干净（深度稳定）；RMSNorm 去掉均值（更快）。通用默认。',
-        links:['被每个 2022+ LLM 使用']},
-  swiglu:{desc:'<strong>Shazeer 2020。</strong> FFN 中可学习的数据依赖门控。自 PaLM 起的通用默认。',
-        links:['(xW₁ ⊙ silu(xW_gate)) W_down','d_ff = 2.67·d 以持平 FLOP']},
-  rope:{desc:'<strong>Su 2021。</strong> 按位置旋转 Q、K；相对位置由内积产生。+ YaRN 用于长上下文。通用 PE。',
-        links:['被 Llama、Qwen、DeepSeek、GLM…… 使用','由 YaRN 扩展 → 1M 上下文']},
-  gqa:{desc:'<strong>Shazeer 2019 (MQA) / Ainslie 2023 (GQA) / Dao 2022 (FlashAttn)。</strong> GQA 共享 K/V 头（省显存）；FlashAttention 融合内核（省带宽）。两者皆通用。',
-        links:['GQA：KV 缓存削减','FlashAttn：O(T²) 计算但不物化到 HBM']},
-  moe:{desc:'<strong>Shazeer 2017 / Switch 2021 / DeepSeekMoE 2024。</strong> 路由器把每个 token 送到 N 个专家中的 top-k。扩展参数而不增加 FLOPs。DeepSeek 加了共享专家 + 无辅助损失均衡。',
-        links:['DeepSeek-V3：671B/37B 激活','Kimi K2：1T/32B 激活']},
-  mamba:{desc:'<strong>Gu & Dao 2023。</strong> 选择性状态空间模型：输入依赖的递归、O(T) 计算、固定解码显存。精确检索上吃亏 → 混合化。',
-        links:['→ 混合注意力（见实验室）']},
-  'ds-v2':{desc:'<strong>2024。</strong> ★ MLA（多头潜在注意力）：缓存一个微小的低秩 KV 潜变量。约 10-20× KV 缓存削减。自 GQA 以来最大的注意力变革。',
-        links:['创新：MLA','被 Kimi Linear 采用（混合）']},
-  'ds-v3':{desc:'<strong>2024。</strong> ★ 无辅助损失的 MoE 均衡 + MTP（多 token 预测）。671B/37B 激活，训练成本低廉。开放旗舰模板。',
-        links:['创新：无辅助损失 MoE','创新：MTP','模板被 GLM-4.5 采用']},
-  'ds-r1':{desc:'<strong>2025。</strong> ★ GRPO RL（无 critic）→ 无需人类 CoT 即涌现推理。再蒸馏进小模型。重置了推理领域。',
-        links:['创新：GRPO','与 Kimi K1.5 并行','→ 统一思考模式（Qwen3/GLM-4.5）']},
-  'ds-v32':{desc:'<strong>2025。</strong> ★ DSA（DeepSeek 稀疏注意力）—— MLA 的计算轴互补。规模化 RL → 与 GPT-5 相当（V3.2-Speciale = IMO/IOI 金牌）。',
-        links:['创新：DSA 稀疏注意力','MLA=内存轴，DSA=计算轴','DSA 被 GLM-5 采用']},
-  'ds-v4':{desc:'<strong>2026。</strong> ★ 混合 CSA+HCA 注意力 + 流形约束超连接（mHC）+ Muon 优化器。V4-Pro 1.6T/49B、V4-Flash 284B/13B。1M 上下文仅需 V3.2 的 10% KV 缓存、27% FLOPs。[摘要验证]',
-        links:['创新：CSA+HCA 混合注意力','创新：mHC（增强残差）','采用：Muon 优化器（参 Kimi K2）','注意力线：MLA→DSA→CSA+HCA']},
-  qwen3:{desc:'<strong>2025。</strong> ★ 统一思考/非思考模式 + 思考预算。一个模型同时服务聊天与推理。119 种语言，0.6-235B。',
-        links:['创新：统一思考模式','创新：思考预算','同模式：Llama-Nemotron、GLM-4.5']},
-  'nemotron-h':{desc:'<strong>2025。</strong> ★ Mamba-Transformer 混合（多为 SSM + 周期性注意力）+ 深度上扩。NVIDIA 的混合押注。',
-        links:['创新：混合 + DUS','同模式：MiniMax-01、Kimi Linear、GLM-4.5']},
-  minimax:{desc:'<strong>2025。</strong> ★ 闪电注意力（线性注意力）+ softmax 混合。首个生产级线性注意力 LLM。1M+ 上下文。',
-        links:['创新：闪电注意力','线性注意力 = O(T) 计算、固定解码显存','2026 转向稀疏（M3）']},
-  'minimax-m3':{desc:'<strong>2026。</strong> ★ MSA（MiniMax 稀疏注意力）—— 在 GQA 上的块稀疏 softmax。索引分支为每组选 top-k KV 块；主分支精确attend。1M 上下文 28.4× 计算削减、7.6× 解码。[摘要验证]',
-        links:['创新：MSA（索引+主分支）','转向：线性（M-01）→ 稀疏 softmax（M3）','模式：1M 上下文稀疏注意力（参 V4 CSA+HCA）']},
-  glm5:{desc:'<strong>2026。</strong> ★ 采用 DSA（来自 DeepSeek-V3.2）+ 异步 RL 基础设施（解耦生成与训练）+ 智能体 RL 算法。"vibe coding → agentic engineering。" [摘要验证]',
-        links:['采用：来自 DeepSeek-V3.2 的 DSA','创新：异步 RL 基础设施','创新：异步智能体 RL 算法','无 GLM-5.2 论文（2026 年 6 月）']},
-  glm45:{desc:'<strong>2025。</strong> MoE 355B/32B，混合推理（思考+直答），23T tokens，RL 后训练。ARC（Agentic/Reasoning/Coding）。[摘要验证]',
-        links:['模式：统一思考模式','模式：智能体-RL 后训练','注：注意力内部细节不在摘要中']},
-  'kimi-k2':{desc:'<strong>2025。</strong> 1T/32B MoE。★ MuonClip 优化器（Muon + QK-clip）→ 15.5T tokens 上"零 loss spike"。智能体数据合成 + 联合 RL。',
-        links:['创新：MuonClip / QK-clip（优化器级！）','模式：智能体-RL 后训练']},
-  'kimi-lin':{desc:'<strong>2025。</strong> ★ KDA（Kimi Delta Attention）—— 扩展 Gated DeltaNet 的线性注意力。与 MLA 混合。声称优于全注意力；75% KV 削减、1M 上下文 6× 解码。',
-        links:['创新：KDA','采用：来自 DeepSeek-V2 的 MLA','模式：混合注意力']},
-  'kimi-k15':{desc:'<strong>2025。</strong> ★ 用于推理的 RL 规模化（与 R1 并行）。无 MCTS/value/PRM。long2short 方法。匹配 o1。',
-        links:['创新：用于推理的极简 RL','与 DeepSeek-R1 并行']},
-  chinchilla:{desc:'<strong>Hoffmann 2022。</strong> 计算最优 ≈ 20 tokens/参数。GPT-3 训练不足。→ 2024+ 过训练小模型（Llama-3 8B：约 1875 token/参数！）。',
-        links:['定律：N 与 D 等比缩放','→ 过训练转向']},
-  rlhf:{desc:'<strong>Ouyang 2022 (InstructGPT)。</strong> SFT → 奖励模型 → PPO。ChatGPT 配方。需要人类 + 不稳定的 PPO。',
-        links:['→ Constitutional AI（AI 反馈）','→ DPO（闭式，无需 RL）']},
-  dpo:{desc:'<strong>Rafailov 2023。</strong> 闭式推导最优 RLHF 策略 → 直接在偏好上训练，无需奖励模型、无需 PPO。指令跟随的默认。',
-        links:['局限：离策略（无探索）','→ GRPO 为推理回归']},
-  cot:{desc:'<strong>Wei 2022。</strong> 用逐步示例提示 → 模型推理。上下文内，无需训练。证明 LLM 能推理。',
-        links:['→ R1/K1.5 通过 RL 把它训练得更好']},
-  vllm:{desc:'<strong>Kwon 2023 (SOSP)。</strong> 为 KV 缓存引入操作系统式分页：非连续块 + 页表。近零碎片、零拷贝前缀共享。2-4× 吞吐。默认服务后端。[摘要验证]',
-        links:['创新：PagedAttention（OS 分页类比）','管理来自 1.0/2.4 的 KV 缓存','SGLang 的基础']},
-  sglang:{desc:'<strong>Zheng 2023。</strong> 把 KV 缓存做成共享前缀的基数树 → 复用而非重算。+ 用于结构化 LM 程序的前端 DSL。前缀密集负载下最高 6.4× 吞吐。[摘要验证]',
-        links:['创新：RadixAttention（共享前缀复用）','与 PagedAttention 互补','使用 FlashInfer 内核']},
-  specdec:{desc:'<strong>Medusa (Cai 2024) + EAGLE (Li 2024) + DSpark (Cheng 2026)。</strong> 预测 k 个未来 token，一次前向传播验证。Medusa：额外头。EAGLE：特征级草稿。DSpark：半自回归草稿器（并行骨干 + 轻量序列头）+ 置信度调度、负载感知验证；DeepSeek-V4 生产中 60-85% 单用户加速。2.2-3.6× 加速，无损。[Medusa/EAGLE 摘要验证；DSpark PDF 来源，未上 arXiv]',
-        links:['Medusa：额外解码头','EAGLE：特征级草稿','DSpark：半自回归草稿 + 负载感知验证（V4 服务）','连接到 MTP (3.1) —— 训练时版本！']}
-};
-function zhDesc(n){ const z=NODES_ZH[n.id]; return (LANG==='zh' && z && z.desc) ? z.desc : n.desc; }
-function zhLinks(n){ const z=NODES_ZH[n.id]; return (LANG==='zh' && z && z.links) ? z.links : n.links; }
-
-const svg = document.getElementById('svg');
-let g, linkLayer, nodeLayer;
-let transform = {x:0, y:0, k:1};
-
-function init() {
-  linkLayer = document.createElementNS('http://www.w3.org/2000/svg','g');
-  nodeLayer = document.createElementNS('http://www.w3.org/2000/svg','g');
-  svg.appendChild(linkLayer); svg.appendChild(nodeLayer);
-  // edges
-  EDGES.forEach(([a,b]) => {
-    const na = NODES.find(n=>n.id===a), nb = NODES.find(n=>n.id===b);
-    const ln = document.createElementNS('http://www.w3.org/2000/svg','line');
-    ln.setAttribute('x1',na.x); ln.setAttribute('y1',na.y);
-    ln.setAttribute('x2',nb.x); ln.setAttribute('y2',nb.y);
-    ln.setAttribute('class','edge'); ln.dataset.from=a; ln.dataset.to=b;
-    linkLayer.appendChild(ln);
-  });
-  // nodes
-  NODES.forEach(n => {
-    const g2 = document.createElementNS('http://www.w3.org/2000/svg','g');
-    g2.setAttribute('class','node'); g2.dataset.id=n.id; g2.dataset.type=n.type;
-    g2.setAttribute('transform',`translate(${n.x},${n.y})`);
-    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    c.setAttribute('r', TYPE_RADIUS[n.type]);
-    c.setAttribute('fill', TYPE_COLOR[n.type]);
-    g2.appendChild(c);
-    const t = document.createElementNS('http://www.w3.org/2000/svg','text');
-    t.setAttribute('dy','0.3em');
-    const lines = n.label.split('\n');
-    lines.forEach((ln,i) => {
-      const ts = document.createElementNS('http://www.w3.org/2000/svg','tspan');
-      ts.setAttribute('x',0); ts.setAttribute('dy', i===0?0:14);
-      ts.textContent = ln; t.appendChild(ts);
-    });
-    g2.appendChild(t);
-    g2.addEventListener('click', () => selectNode(n.id));
-    g2.addEventListener('mouseenter', () => hoverNode(n.id));
-    g2.addEventListener('mouseleave', () => unhover());
-    nodeLayer.appendChild(g2);
-  });
-  setupPanZoom();
-}
-
-function selectNode(id) {
-  selectedId = id;
-  const n = NODES.find(x=>x.id===id);
-  const info = document.getElementById('info');
-  const t = I18N[LANG];
-  const typeName = t.typeNames[n.type];
-  const moduleMap = {
-    attn:'01-foundations/01-attention-is-all-you-need', gpt:'01-foundations/04-gpt-family', bert:'01-foundations/03-bert',
-    rmsnorm:'02-architecture-innovations/02-normalization', swiglu:'02-architecture-innovations/04-activation-functions',
-    rope:'02-architecture-innovations/01-positional-encoding', gqa:'02-architecture-innovations/03-attention-efficiency',
-    moe:'02-architecture-innovations/05-mixture-of-experts', mamba:'02-architecture-innovations/06-alternative-architectures',
-    'ds-v2':'03-lab-architectures/02-deepseek','ds-v3':'03-lab-architectures/02-deepseek','ds-r1':'03-lab-architectures/02-deepseek',
-    'ds-v32':'03-lab-architectures/02-deepseek', qwen3:'03-lab-architectures/04-qwen','nemotron-h':'03-lab-architectures/03-nvidia',
-    'ds-v4':'03-lab-architectures/02-deepseek',
-    minimax:'03-lab-architectures/05-minimax','minimax-m3':'03-lab-architectures/05-minimax', glm45:'03-lab-architectures/06-glm',glm5:'03-lab-architectures/06-glm','kimi-k2':'03-lab-architectures/07-moonshot',
-    'kimi-lin':'03-lab-architectures/07-moonshot','kimi-k15':'03-lab-architectures/07-moonshot',
-    chinchilla:'04-training-and-alignment/01-scaling-laws', rlhf:'04-training-and-alignment/03-alignment',
-    dpo:'04-training-and-alignment/03-alignment', cot:'04-training-and-alignment/04-reasoning',
-    vllm:'05-inference-and-serving/01-vllm-pagedattention', sglang:'05-inference-and-serving/02-sglang-radixattention',
-    specdec:'05-inference-and-serving/04-speculative-decoding'
-  };
-  const modPath = moduleMap[id];
-  const readmeFile = LANG === 'zh' ? 'README.zh.html' : 'README.html';
-  // connected nodes
-  const connected = new Set();
-  EDGES.forEach(([a,b]) => { if(a===id) connected.add(b); if(b===id) connected.add(a); });
-  const connLinks = [...connected].map(cid => {
-    const cn = NODES.find(x=>x.id===cid);
-    return `<a href="#" onclick="selectNode('${cid}');return false;">→ ${cn.label.replace('\n',' ')}</a>`;
-  }).join('');
-  const linksList = zhLinks(n).map(l => `<div style="font-size:12px;color:var(--muted);padding:2px 0;">· ${l}</div>`).join('');
-  const pointsHdr = LANG === 'zh' ? '要点' : 'Key points';
-  info.innerHTML = `
-    <div class="type">${typeName}</div>
-    <h2>${n.label.replace('\n',' ')}</h2>
-    <div class="desc">${zhDesc(n)}</div>
-    ${linksList ? `<div class="links"><h3>${pointsHdr}</h3>${linksList}</div>` : ''}
-    ${connLinks ? `<div class="links"><h3>${t.connectedTo}</h3>${connLinks}</div>` : ''}
-    ${modPath ? `<div class="links"><h3>${t.module}</h3><a href="../${modPath}/${readmeFile}" onclick="openModule('${modPath}','${n.label.replace('\n',' ')}');return false;">${t.openModule}</a></div>` : ''}
-  `;
-  highlight(id, connected);
-}
-
-function hoverNode(id) {
-  const connected = new Set();
-  EDGES.forEach(([a,b]) => { if(a===id) connected.add(b); if(b===id) connected.add(a); });
-  highlight(id, connected);
-}
-function unhover() { /* keep last selection highlighted; do nothing */ }
-
-function highlight(id, connected) {
-  nodeLayer.querySelectorAll('.node').forEach(g2 => {
-    if(g2.dataset.id===id || connected.has(g2.dataset.id)) g2.classList.remove('dimmed');
-    else g2.classList.add('dimmed');
-  });
-  linkLayer.querySelectorAll('.edge').forEach(e => {
-    if(e.dataset.from===id || e.dataset.to===id) { e.classList.add('highlight'); e.classList.remove('dimmed'); }
-    else { e.classList.remove('highlight'); e.classList.add('dimmed'); }
-  });
-}
-
-let activeFilter = 'all';
-let selectedId = null;
-function filterPhase(phase) {
-  activeFilter = phase;
-  nodeLayer.querySelectorAll('.node').forEach(g2 => {
-    g2.style.display = (phase==='all' || g2.dataset.type===phase) ? '' : 'none';
-  });
-  linkLayer.querySelectorAll('.edge').forEach(e => {
-    const na = NODES.find(n=>n.id===e.dataset.from), nb = NODES.find(n=>n.id===e.dataset.to);
-    const vis = (phase==='all' || na.type===phase || nb.type===phase);
-    e.style.display = vis ? '' : 'none';
-  });
-}
-
-function setupPanZoom() {
-  let dragging=false, sx=0, sy=0, stx=0, sty=0;
-  svg.addEventListener('mousedown', e => { if(e.target.tagName==='circle'||e.target.tagName==='text') return; dragging=true; sx=e.clientX; sy=e.clientY; stx=transform.x; sty=transform.y; });
-  window.addEventListener('mousemove', e => { if(!dragging) return; transform.x=stx+(e.clientX-sx); transform.y=sty+(e.clientY-sy); applyTransform(); });
-  window.addEventListener('mouseup', ()=>dragging=false);
-  svg.addEventListener('wheel', e => { e.preventDefault(); const f=e.deltaY>0?0.9:1.1; transform.k*=f; transform.k=Math.max(0.3,Math.min(3,transform.k)); applyTransform(); }, {passive:false});
-}
-function applyTransform() {
-  svg.setAttribute('viewBox', `${-transform.x/transform.k} ${-transform.y/transform.k} ${1200/transform.k} ${820/transform.k}`);
-}
-function resetView() { transform={x:0,y:0,k:1}; svg.setAttribute('viewBox','0 0 1200 820'); }
-
-// ---- module viewer modal ----
-function openModule(modPath, label) {
-  const readmeFile = LANG === 'zh' ? 'README.zh.html' : 'README.html';
-  const url = '../' + modPath + '/' + readmeFile;
-  document.getElementById('modal-title').textContent = label || modPath;
-  document.getElementById('modal-newtab').href = url;
-  const frame = document.getElementById('modal-frame');
-  frame.src = url;
-  document.getElementById('modal').classList.add('open');
-}
-function closeModal() {
-  document.getElementById('modal').classList.remove('open');
-  document.getElementById('modal-frame').src = 'about:blank';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-// ---- i18n: apply language to chrome + re-render current selection ----
-function applyLang() {
-  const t = I18N[LANG];
-  document.documentElement.lang = (LANG === 'zh') ? 'zh-CN' : 'en';
-  document.getElementById('gh-title').textContent = t.title;
-  document.getElementById('gh-sub').textContent = t.sub;
-  document.getElementById('gh-empty').textContent = t.empty;
-  document.getElementById('hint').textContent = t.hint;
-  document.getElementById('btn-reset').textContent = t.reset;
-  document.getElementById('btn-all').textContent = t.all;
-  document.getElementById('btn-found').textContent = t.found;
-  document.getElementById('btn-arch').textContent = t.arch;
-  document.getElementById('btn-labs').textContent = t.labs;
-  document.getElementById('btn-train').textContent = t.train;
-  document.getElementById('langbtn').textContent = (LANG === 'zh') ? 'EN' : '中文';
-  const legend = document.getElementById('legend');
-  legend.innerHTML = [
-    `<div><span class="dot" style="background:var(--found)"></span>${t.legend[0]}</div>`,
-    `<div><span class="dot" style="background:var(--arch)"></span>${t.legend[1]}</div>`,
-    `<div><span class="dot" style="background:var(--lab)"></span>${t.legend[2]}</div>`,
-    `<div><span class="dot" style="background:var(--train)"></span>${t.legend[3]}</div>`,
-    `<div><span class="dot" style="background:var(--lab)"></span>${t.legend[4]}</div>`
-  ].join('');
-  document.getElementById('modal-newtab').textContent = t.openTab;
-  document.getElementById('modal-close').textContent = t.close;
-  // re-render the info panel in the new language if a node is selected
-  if (selectedId) selectNode(selectedId);
-}
-function toggleLang() {
-  LANG = (LANG === 'zh') ? 'en' : 'zh';
-  localStorage.setItem('mllm_lang', LANG);
-  applyLang();
-}
-
-// ---- theme: persist mllm_theme; default to prefers-color-scheme ----
-let THEME_DARK;
-function applyTheme() {
-  document.documentElement.setAttribute('data-theme', THEME_DARK ? 'dark' : 'light');
-  document.documentElement.lang = (LANG === 'zh') ? 'zh-CN' : 'en';
-  const tb = document.getElementById('themebtn');
-  if (tb) tb.textContent = THEME_DARK ? '☀' : '☾';
-}
-function toggleTheme() {
-  THEME_DARK = !THEME_DARK;
-  localStorage.setItem('mllm_theme', THEME_DARK ? 'dark' : 'light');
-  applyTheme();
-}
-
-THEME_DARK = (function(){
-  var stored = localStorage.getItem('mllm_theme');
-  return stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-})();
-applyTheme();
-init();
-applyLang();
-</script>
+<div class="graph-tip" id="graph-tip" role="status" aria-live="polite"></div>
 </body>
 </html>

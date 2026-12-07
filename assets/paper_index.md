@@ -1,6 +1,6 @@
 # Master Paper Index
 
-All 40 papers mirrored in this curriculum, in roadmap order. Each row gives the ArXiv ID, the
+All 43 papers mirrored in this curriculum, in roadmap order. Each row gives the ArXiv ID, the
 short citation, the module that covers it, and the local path (relative to repo root). Master
 copies live in `assets/papers/`; per-module copies in each `<module>/papers/`.
 
@@ -46,6 +46,7 @@ copies live in `assets/papers/`; per-module copies in each `<module>/papers/`.
 | 2501.12948 | DeepSeek-AI 2025 — DeepSeek-R1 | [3.1](../03-lab-architectures/02-deepseek/), [4.4](../04-training-and-alignment/04-reasoning/) | `03-lab-architectures/02-deepseek/papers/deepseek-ai2025-deepseek-r1-incentivizing-reasoning-capability.pdf` |
 | 2512.02556 | DeepSeek-AI 2025 — DeepSeek-V3.2 | [3.1](../03-lab-architectures/02-deepseek/) | `03-lab-architectures/02-deepseek/papers/deepseek-ai2025-deepseek-v3.2-pushing-the-frontier-of-open-llms.pdf` |
 | 2606.19348 | DeepSeek-AI 2026 — DeepSeek-V4 | [3.1](../03-lab-architectures/02-deepseek/) | `03-lab-architectures/02-deepseek/papers/deepseek-ai2026-deepseek-v4-towards-highly-efficient-million-token-context-intelligence.pdf` |
+| 2609.19969 | DeepSeek-AI 2026 — DeepSeek-V4.1-Flash | [3.1](../03-lab-architectures/02-deepseek/) | `03-lab-architectures/02-deepseek/papers/deepseek-ai2026-deepseek-v4.1-flash-pushing-the-limits-of-kv-cache-compression.pdf` |
 | 2504.21801 | Ren et al. 2025 — DeepSeek-Prover-V2 | [3.1](../03-lab-architectures/02-deepseek/) | `03-lab-architectures/02-deepseek/papers/ren2025-deepseek-prover-v2-advancing-formal-mathematical-reasoning.pdf` |
 | 2406.11704 | NVIDIA 2024 — Nemotron-4 340B | [3.4](../03-lab-architectures/03-nvidia/) | `03-lab-architectures/03-nvidia/papers/nvidia2024-nemotron-4-340b-technical-report.pdf` |
 | 2504.03624 | NVIDIA 2025 — Nemotron-H (hybrid) | [3.4](../03-lab-architectures/03-nvidia/) | `03-lab-architectures/03-nvidia/papers/nvidia2025-nemotron-h-hybrid-mamba-transformer-models.pdf` |
@@ -56,6 +57,7 @@ copies live in `assets/papers/`; per-module copies in each `<module>/papers/`.
 | 2505.09388 | Yang et al. 2025 — Qwen3 Technical Report | [3.3](../03-lab-architectures/04-qwen/) | `03-lab-architectures/04-qwen/papers/yang2025-qwen3-technical-report.pdf` |
 | 2501.08313 | MiniMax 2025 — MiniMax-01 | [3.5](../03-lab-architectures/05-minimax/) | `03-lab-architectures/05-minimax/papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf` |
 | 2606.13392 | MiniMax 2026 — MiniMax Sparse Attention (M3) | [3.5](../03-lab-architectures/05-minimax/) | `03-lab-architectures/05-minimax/papers/minimax2026-minimax-sparse-attention.pdf` |
+| *(PDF-only)* | MiniMax 2026 — MiniMax-M4: Scaling Model Intelligence Under Compute Constraints | [3.5](../03-lab-architectures/05-minimax/) | `03-lab-architectures/05-minimax/papers/minimax2026-minimax-m4-scaling-intelligence-under-compute-constraints.pdf` |
 | 2406.12793 | GLM Team 2024 — ChatGLM/GLM-4 | [3.6](../03-lab-architectures/06-glm/) | `03-lab-architectures/06-glm/papers/glm-team2024-glm-4-a-capable-multilingual-multimodal-model.pdf` |
 | 2508.06471 | GLM-4.5 Team 2025 — GLM-4.5 (ARC) | [3.6](../03-lab-architectures/06-glm/) | `03-lab-architectures/06-glm/papers/glm-4.5-team2025-glm-4.5-agentic-reasoning-and-coding-foundation-models.pdf` |
 | 2602.15763 | GLM-5 Team 2026 — GLM-5 | [3.6](../03-lab-architectures/06-glm/) | `03-lab-architectures/06-glm/papers/glm-5-team2026-glm-5-from-vibe-coding-to-agentic-engineering.pdf` |
@@ -63,6 +65,7 @@ copies live in `assets/papers/`; per-module copies in each `<module>/papers/`.
 | 2507.20534 | Kimi Team 2025 — Kimi K2 | [3.7](../03-lab-architectures/07-moonshot/) | `03-lab-architectures/07-moonshot/papers/kimi-team2025-kimi-k2-open-agentic-intelligence.pdf` |
 | 2510.26692 | Kimi Team 2025 — Kimi Linear | [3.7](../03-lab-architectures/07-moonshot/) | `03-lab-architectures/07-moonshot/papers/kimi-team2025-kimi-linear-an-expressive-efficient-attention-architecture.pdf` |
 | 2602.02276 | Kimi Team 2026 — Kimi K2.5 | [3.7](../03-lab-architectures/07-moonshot/) | `03-lab-architectures/07-moonshot/papers/kimi-team2026-kimi-k2.5-visual-agentic-intelligence.pdf` |
+| 2607.24653 | Kimi Team 2026 — Kimi K3: Open Frontier Intelligence | [3.7](../03-lab-architectures/07-moonshot/) | `03-lab-architectures/07-moonshot/papers/kimi-team2026-kimi-k3-open-frontier-intelligence.pdf` |
 
 ## Phase 4 — Training & Alignment
 
@@ -100,9 +103,15 @@ copies live in `assets/papers/`; per-module copies in each `<module>/papers/`.
 
 ## Notes on the corpus
 
-- All **58 primary papers** are **downloaded locally** (verify with
-  `find . -path "*/papers/*.pdf" | wc -l` — should be 58 in module folders + 58 in
+- All **61 primary papers** are **downloaded locally** (verify with
+  `find . -path "*/papers/*.pdf" | wc -l` — should be 122 in module folders + 61 in
   `assets/papers/` master mirror).
+- **Kimi K3.1 Pro** has **no paper** in this index; it is documented from its HuggingFace model
+  card and marked lab-reported in module 3.7. **Kimi K3** is arXiv `2607.24653`.
+- **Qwen4-35B-A3B** has **no paper** in this index; it is documented from its HuggingFace model
+  card and is marked lab-reported in module 3.3. **MiniMax-M4** has a technical-report PDF but no
+  arXiv ID, so its index row is marked PDF-only; **DeepSeek-V4.1-Flash** is arXiv
+  `2609.19969`.
 - ArXiv IDs were verified against the arXiv API at build time. Two were corrected from
   commonly-mis-cited values: Nemotron-4 340B is `2406.11704` (not 2410.19012), MiniMax-01 is
   `2501.08313` (not 2501.08661).

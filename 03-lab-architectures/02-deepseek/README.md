@@ -1,11 +1,13 @@
-# DeepSeek — V2 (MLA), V3 (MoE+MTP), R1 (reasoning RL), V3.2 (DSA), V4 (CSA/HCA)
+# DeepSeek — V2 (MLA), V3 (MoE+MTP), R1 (reasoning RL), V3.2 (DSA), V4 (CSA/HCA), V4.1-Flash (CED/CSA2)
 
 > **Module 3.1 ⭐** · The lab that contributed the most-copied architectural ideas of 2024–2026.
 > **MLA** (V2) is the biggest attention redesign since GQA; the **aux-loss-free MoE + MTP** combo
 > (V3) is the modern MoE recipe; **R1** showed pure RL (GRPO, no SFT CoT) can teach reasoning;
 > **V3.2** adds **DeepSeek Sparse Attention (DSA)**; **V4** introduces a hybrid
 > **CSA + HCA** attention plus **Manifold-Constrained Hyper-Connections** and the **Muon**
-> optimizer, with 1M-token context at 10% of V3.2's KV cache.
+> optimizer, with 1M-token context at 10% of V3.2's KV cache; **V4.1-Flash** pushes KV-cache
+> compression further with a **Causal Encoder–Decoder (CED)**, **CSA2 cross-layer reuse**,
+> **FP4 KV caching**, and **SWA Bounded Replay** — 890 bytes/token of global KV cache.
 
 **Papers (local in `./papers/`):**
 - DeepSeek-AI — *DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language
@@ -18,6 +20,10 @@
   ArXiv [2512.02556](https://arxiv.org/abs/2512.02556)
 - DeepSeek-AI — *DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence*,
   2026. ArXiv [2606.19348](https://arxiv.org/abs/2606.19348)
+- DeepSeek-AI — *DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression*, 2026.
+  ArXiv [2609.19969](https://arxiv.org/abs/2609.19969)
+  Local: [`papers/deepseek-ai2026-deepseek-v4.1-flash-pushing-the-limits-of-kv-cache-compression.pdf`](./papers/deepseek-ai2026-deepseek-v4.1-flash-pushing-the-limits-of-kv-cache-compression.pdf)
+  *(verified via arXiv API: submitted 17 Sep 2026)*
 - Z. Z. Ren et al. — *DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via
   Reinforcement Learning for Subgoal Decomposition*, 2025. ArXiv
   [2504.21801](https://arxiv.org/abs/2504.21801)
@@ -28,7 +34,7 @@
 
 ---
 
-## TL;DR — three papers, three ideas that spread everywhere
+## TL;DR — the DeepSeek line, and the ideas that spread everywhere
 
 | Paper | Headline idea | Why it mattered |
 |---|---|---|
@@ -37,10 +43,12 @@
 | **R1** (Jan 2025) | **GRPO** RL *without* any SFT-on-human-CoT → emergent reasoning; then distill into small dense models | Proved reasoning can be elicited by pure RL, not imitation; reset the field's approach to reasoning |
 | **V3.2** (Dec 2025) | **DeepSeek Sparse Attention (DSA)** + scaled RL framework + large-scale agentic task synthesis | First DeepSeek attention redesign since MLA; RL scaled to GPT-5-comparable reasoning (V3.2-Speciale = IMO/IOI gold) |
 | **V4** (Jun 2026) | **Hybrid CSA + HCA attention** + **Manifold-Constrained Hyper-Connections (mHC)** + **Muon optimizer**; 1M context at 10% of V3.2 KV cache | Two MoEs (V4-Pro 1.6T/49B, V4-Flash 284B/13B); 32T+ tokens; routine 1M-token serving. *Serving layer: DSpark spec-decode drafter (→ 5.4)* |
+| **V4.1-Flash** (Sep 2026) | **CED** (encoder computes prefill, decoder reuses its KV) + **CSA2 cross-layer KV/index reuse** + **FP4 KV cache** + **SWA Bounded Replay** | 552B backbone + 196B Engram; 8B active prefill / 16B active decode; 890 B/token global KV (~1/4 of V4-Flash), 1/8 persistent KV; 45T multimodal tokens |
 
 Read V2 first (MLA), then V3 (which builds on V2's architecture + adds MoE + MTP), then R1 (which
 is about *training*, not architecture, and is covered in more depth in module 4.4), then V3.2
-(the Dec 2025 attention + RL-scale update), then V4 (the Jun 2026 efficiency + 1M-context update).
+(the Dec 2025 attention + RL-scale update), then V4 (the Jun 2026 efficiency + 1M-context update),
+then V4.1-Flash (the Sep 2026 KV-cache/prefill follow-up).
 
 ---
 
@@ -360,6 +368,211 @@ saturating.
 > co-deployed *with* the V4 base models. It is covered in [module 5.4 (Speculative Decoding)](../../05-inference-and-serving/04-speculative-decoding/).
 
 ---
+
+---
+
+## DeepSeek-V4.1-Flash — CED, CSA2, FP4 KV, SWA Bounded Replay
+
+> **Source.** Abstract and PDF of [2609.19969](https://arxiv.org/abs/2609.19969), read in full
+> (arXiv API verified: submitted 17 Sep 2026). This is a *follow-up to V4-Flash*, not a new
+> flagship generation; its contribution is almost entirely **KV-cache and prefill economics**.
+
+### What it accomplished (per the abstract)
+
+- A **multimodal MoE** with **552B backbone parameters** and **196B Engram parameters**, supporting
+  contexts up to **one million tokens**.
+- Its **Causal Encoder–Decoder (CED)** activates **16B parameters per token during decode but only
+  8B during prefill** — the input-heavy agentic workload gets the cheaper path.
+- **CSA2 cross-layer KV reuse + FP4 KV caching** reduce the **global KV cache** (always in HBM) to
+  **890 bytes per token**, roughly **1/4 of DeepSeek-V4-Flash**.
+- **SWA Bounded Replay** reduces the **persistent KV cache** (always on SSD or in host memory) to
+  roughly **1/8 of V4-Flash**.
+- Pretrained on **45T multimodal tokens**, then post-trained; checkpoints are released at
+  `huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash`.
+- The abstract claims the model "delivers substantially better performance than the baseline"
+  (V4-Flash) despite the smaller cache. The conclusion adds that, despite a much smaller parameter
+  footprint than GLM-5.3 and Kimi-K3, it is comparable and on several tasks superior — a
+  **lab-reported** comparison.
+
+### CED — compute only half the layers during prefill
+
+The backbone is **40 layers: a 20-layer causal encoder followed by a 20-layer decoder**. All FFN
+layers use standard DeepSeekMoE. The first two encoder layers use sliding-window attention (SWA);
+the rest use CSA2.
+
+For **global attention**, the decoder (`l > L/2`) does *not* derive KV from its own hidden states.
+Instead, its KV entries `C_l` and compression weights `Z_l` are projected directly from the
+encoder's final hidden state `H_{L/2}` with layer-dependent weights:
+
+```
+C_l = H_{L/2} W_KV_l,      Z_l = H_{L/2} W_Z_l,      l > L/2
+```
+
+So **prefill only runs the first 20 layers**; the upper-layer global KV is obtained cheaply from
+the encoder output. This is the YOCO idea (Sun et al., 2024), extended with layer-dependent
+projections.
+
+**SWA is the exception:** local keys/values still come from each layer's own hidden state `H_l`,
+because that preserves the computational depth of local KV generation. That requires an SWA
+replay step, but the paper bounds it: **Decoder SWA Bounded Replay** prefills only the last
+`n_win` prompt tokens for the SWA computation, based on prior evidence that SWA's effective
+receptive field is much smaller than `n_win × L/2`.
+
+For `N ≫ n_win`, prefill complexity goes from `O(NL)` to:
+
+```
+O(NL/2 + n_win × L/2) ≈ O(NL/2)
+```
+
+i.e. **nearly halves prefill compute**. This is the source of the 8B-vs-16B active-parameter
+asymmetry: prefill touches the encoder half, decode touches the full model.
+
+### CSA2 — compress along three dimensions at once
+
+The paper frames KV cost as three *multiplicative* dimensions:
+
+1. **Entry size** — GQA (fewer KV heads) and MLA (one small latent shared across heads).
+2. **Sequence** — compress every `m` tokens into one entry (CSA/HCA in V4).
+3. **Layer** — reuse another layer's cache and/or selection instead of keeping your own.
+
+Prior work covered one or two; CSA2's claim is that it **exploits all three jointly**:
+
+- It **shares main KV and indexer K across layers**, and lets layers **reuse Top-K indices** —
+  with cache sharing and index reuse *decoupled*.
+- It simplifies the compressor: CSA's overlapping source entries and absolute positional embedding
+  are removed; **indexer K is projected from the main KV entries** rather than a separate
+  compression path from hidden states.
+- It keeps the uncompressed case as a special case (`m=1`).
+
+Each CSA2 layer is statically assigned one of **three modes**:
+
+| Mode | Main KV / indexer K | Indexer | Top-K indices |
+|---|---|---|---|
+| **Full** | computed in this layer | runs | fresh |
+| **Reindex** | reused from the most recent Full layer | runs on reused keys | fresh |
+| **Reuse** | reused | **not run** | reused from the latest Full/Reindex layer |
+
+All three modes still compute their **own query and SWA KV**. Sharing main KV + indexer K cuts
+storage; Reindex preserves the ability of the selection to change across layers; Reuse eliminates
+indexer computation entirely for that layer. When combined with CED, the decoder's Full-mode layer
+computes its global KV from `H_{L/2}`; Reindex/Reuse are unchanged.
+
+### Hierarchical Sparse Indexer — make deep indexers constant-cost
+
+Cross-layer reuse reduces the *number* of indexer evaluations, but each remaining indexer still
+scores the full causally visible context. The **Hierarchical Sparse Indexer** (decoder only)
+exploits the fact that shallower indexers already carry useful information:
+
+- The first decoder layer in **Full** mode selects its own **Top-512** indices and builds a
+  **shared candidate pool** from the selected blocks.
+- Later **Reindex** layers select their **Top-512 from that pool**, not from the full context.
+
+For a fixed pool size, the per-query cost of deeper indexers changes from **linear in context
+length to constant**. The paper says the mechanism is **training-aware and introduced in
+post-training**.
+
+### FP4 main KV cache
+
+The main KV cache is compressed to **FP4**, in addition to the CSA2 layer/sequence compression.
+Together with 890 bytes/token, this is what makes the global cache fit in HBM across long agent
+sessions. (The paper does not present FP4 as a standalone quality-neutral trick; it is part of the
+joint architecture–precision–deployment optimization.)
+
+### SWA Bounded Replay — stop persisting SWA KV
+
+V4 stored both global KV and SWA KV in the persistent cache, with SWA KV accounting for nearly
+half of capacity. The V4.1 paper argues this is a bad match: global KV has long-tail reuse, but
+SWA KV is reused only within a narrow, minute-scale window and is dead once the session ends or
+the next turn begins. V4's "Zero SWA Caching" avoided storage but required a full `L × n_win`
+forward pass to recover exactly — too expensive in production.
+
+V4.1's redesign:
+
+1. **SWA KV is removed from the persistent cache** and stored in a **distributed host-DRAM pool**
+   provisioned from 10% of each machine's DRAM. Its short TTL lets expired entries be recycled
+   immediately. **Global KV stays in the persistent cache** with a guaranteed lifetime of at least
+   **72 hours**.
+2. Misses are handled by **SWA Bounded Replay**: replay only the most recent `n_win` tokens and
+   truncate SWA to the replay segment, accepting **approximate** states. A query at position `i`
+   attends to SWA keys in `[max(s, i−W+1), i]` for replay start `s`.
+
+Two variants:
+
+- **Encoder SWA Bounded Replay** makes prefix caching depend only on global KV, allowing SWA KV to
+  leave the persistent cache. Missing SWA KV is regenerated from the last `n_win` tokens while
+  reusing cached global KV.
+- **Decoder SWA Bounded Replay** bounds the decoder forward pass to `n_win` tokens, nearly halving
+  total prefill. It replays the last `n_win` prompt tokens through the decoder under the same SWA
+  truncation and uses the result only for decoding, not for prefix caching.
+
+The paper states both reconstructed states are **not mathematically identical** to a full forward
+pass, but that the impact on response quality is negligible in its experiments; it also
+**simulates the same replay during post-training** for train-aware adaptation.
+
+### The other V4.1 changes (per the paper)
+
+- **Single-Pass mHC** — revises residual-stream mixing so the kernel can be fused more efficiently.
+- **Engram** — "sparsely accessed conditional memory" with **196B parameters**; a separate
+  lookup-style memory axis alongside the 552B backbone.
+- **DSpark** — speculative-decoding drafter trained *after* backbone pretraining; V4.1 omits the
+  MTP module during backbone pretraining and uses DSpark for serving.
+- **Modality-specific MoE balancing** — separate expert-wise correction biases for text and image
+  tokens, so one modality's routing preferences do not obscure the other's balance.
+- **DeepSeek-ViT** — 2D-RoPE instead of absolute positional embeddings, linear patch embedding
+  (Muon-compatible), RMSNorm + SwiGLU, and a **3×3 pixel-unshuffle** that cuts visual tokens by
+  **9×** (supports up to ~1344×1344).
+- **EPD disaggregation** — encoder, prefill, and decode scale independently and overlap.
+
+### Architecture diff (V4-Flash → V4.1-Flash)
+
+| Aspect | **V4-Flash (Jun 2026)** | **V4.1-Flash (Sep 2026)** |
+|---|---|---|
+| Backbone | 284B total / 13B active | **552B backbone + 196B Engram** |
+| Active params | ~13B | **8B prefill / 16B decode** |
+| Context | 1M | 1M |
+| Global KV | baseline | **890 B/token (~1/4)** |
+| Persistent KV | baseline | **~1/8** |
+| Prefill structure | full-depth forward | **CED: only 20 of 40 layers** |
+| KV compression | CSA/HCA | **CSA2: cross-layer KV + index reuse, 3 modes** |
+| KV precision | — | **FP4 main KV** |
+| SWA persistence | SWA KV in persistent cache | **SWA KV in host DRAM; bounded replay** |
+| Indexer | CSA indexer | **Hierarchical Sparse Indexer (candidate pool)** |
+| Serving | DSpark drafter | **DSpark trained separately + EPD disaggregation** |
+
+### Where it sits in the curriculum
+
+V4.1-Flash is the clearest statement of the **layer dimension** of KV compression:
+
+```
+MLA (V2)          → entry-size axis (low-rank latent)
+DSA (V3.2)        → sequence/sparsity axis (compute)
+CSA + HCA (V4)    → sequence compression + sparsity
+CSA2 (V4.1)       → + layer-dimension reuse + FP4 + hierarchical indexing
+```
+
+It converges with two other 2026 designs in this repo:
+
+- **MiniMax-M4 (3.5)** — also treats KV as a memory-hierarchy problem (MFlashKV SSD offload,
+  4 KiB page-aligned blocks, indexer lookahead), but keeps a sparse-attention Main Branch rather
+  than a causal encoder–decoder.
+- **Qwen4 (3.3)** — also combines cheap attention with sparse attention for 1M native context,
+  but uses Gated DeltaNet + Qwen Sparse Attention rather than CSA2.
+
+The shared 2026 lesson: **prefill cost, KV capacity, and KV bandwidth are separate bottlenecks**,
+and the strongest designs attack them separately (CED for prefill, CSA2/FP4 for capacity,
+bounded replay for persistence, DSpark/EPD for serving).
+
+### Reproduction / verification notes
+
+- **Open weights** are stated in the abstract (`huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash`).
+- All efficiency numbers (890 B/token, 1/4, 1/8) are **lab-reported**. They are architectural
+  accounting claims, not independently measured on third-party workloads.
+- The paper explicitly flags robustness boundaries: **CSA2 selection errors** and **SWA Bounded
+  Replay's approximate state reconstruction** "may still cause capability degradation in untested
+  boundary cases." It says internal evaluations found no systematic degradation, but no finite
+  test suite covers every extreme input.
+- The paper also concedes benchmark saturation and a remaining gap to frontier proprietary models
+  on the hardest reasoning/edge cases.
 
 ## DeepSeek-Prover-V2 — RL for formal theorem proving (sidebar)
 

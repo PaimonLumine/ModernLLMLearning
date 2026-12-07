@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>Attention Residuals — Innovation explainer | Modern LLM Learning</title>
+<meta name="description" content="Each layer attention-weights the embedding and preceding layer outputs instead of a single residual stream.">
+<meta property="og:title" content="Attention Residuals">
+<meta property="og:description" content="Each layer attention-weights the embedding and preceding layer outputs instead of a single residual stream.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/doc.css?v=20261210">
+<link rel="stylesheet" href="../assets/innovation.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+</head>
+<body data-page="innovation" data-root="../" data-lang-switch="attn-res.zh.html">
+<a class="skip-link" href="#article">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.html">Atlas</a>
+    <a href="../innovations/index.html" class="active">Innovations</a>
+    <a href="../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../assets/interactive-graph.html">Graph</a>
+    <a href="../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
+</header>
+<main class="ix-shell">
+  <nav class="ix-crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Atlas</a><span class="sep">/</span>
+    <a href="index.html">Innovations</a><span class="sep">/</span>
+    <span class="cur">Attention Residuals</span>
+  </nav>
+
+  <header class="ix-hero">
+    <div class="ix-kicker">
+      <span class="labpill"><i style="background:#f472b6"></i>Moonshot / Kimi</span>
+      <span>·</span><span>2026</span>
+      <span>·</span><span>Component</span>
+    </div>
+    <h1>Attention Residuals</h1>
+    <p class="ix-lede">Each layer attention-weights the embedding and preceding layer outputs instead of a single residual stream.</p>
+    <div class="ix-meta">
+      <span class="tag lab">Architecture</span>
+      <span class="badge source-arxiv-pdf">Paper + PDF</span>
+      <span class="tag">Kimi K3</span>
+    </div>
+    <div class="ix-actions">
+      <a class="btn btn-primary" href="../03-lab-architectures/07-moonshot/README.html">Read in module →</a>
+      <a class="btn" href="../assets/interactive-graph.html?node=kimi-k3">Open in graph</a>
+      <a class="btn btn-ghost" href="index.html">All innovations</a>
+    </div>
+  </header>
+
+  <div class="ix-layout">
+    <article class="doc ix-article" id="article">
+      <h2 id="why">Why it matters</h2>
+      <p>Extends selective information flow from the sequence axis to the depth axis.</p>
+
+      <h2 id="how">How it works</h2>
+      <ol class="ix-steps"><li><p>Each layer has a learnable pseudo-query w_l that scores the embedding and preceding layer outputs.</p></li><li><p>A softmax over RMSNorm&#x27;d keys produces data-dependent weights; the layer output is their weighted sum.</p></li><li><p>Block AttnRes groups layers into 8x12 blocks to reduce memory from O(Ld) to O(Nd).</p></li></ol>
+      <h2 id="context">In context</h2><p>Full AttnRes is O(L²d); Block AttnRes (8 blocks × 12 layers) reduces memory to O(Nd).</p>
+
+      <h2 id="tradeoffs">Trade-offs and open questions</h2><ul class="ix-tradeoffs"><li>Full AttnRes is O(L2d); block approximation is needed at depth.</li><li>Keeping layer outputs alive increases cross-stage communication.</li></ul>
+
+      <h2 id="evidence">Evidence and sourcing</h2>
+      <div class="ix-evidence">
+        <p><span class="badge source-arxiv-pdf">Paper + PDF</span> &nbsp; The module's paper list contains the arXiv ID and the local PDF; the source badge above records how this page is grounded.</p>
+        <p><a href="../03-lab-architectures/07-moonshot/README.html">Read in module →</a> &nbsp;·&nbsp; <a href="../assets/interactive-graph.html?node=kimi-k3">Open in graph</a></p>
+      </div>
+      <p class="ix-note">Generated from the curriculum's innovation data. English is canonical; 中文为翻译。</p>
+    </article>
+
+    <aside class="ix-rail">
+      <div class="ix-panel">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Lab</dt><dd>Moonshot / Kimi</dd>
+          <dt>Model</dt><dd>Kimi K3</dd>
+          <dt>Year</dt><dd>2026</dd>
+          <dt>Type</dt><dd>Component</dd>
+          <dt>Category</dt><dd>Architecture</dd>
+          <dt>Source</dt><dd>Paper + PDF</dd>
+        </dl>
+      </div>
+      <div class="ix-panel">
+        <h3>Related ideas</h3>
+        <div class="ix-related"><a href="kimi-k3.html">Kimi K3</a><a href="transformer.html">Transformer block</a></div>
+      </div>
+      <div class="ix-panel">
+        <h3>Continue</h3>
+        <div class="pager"><a href="mflashkv.html"><span>Previous innovation</span>MFlashKV</a><a href="stable-latentmoe.html"><span>Next innovation</span>Stable LatentMoE</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

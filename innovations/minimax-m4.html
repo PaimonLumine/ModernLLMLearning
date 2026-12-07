@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>MiniMax-M4 / MSA2 — Innovation explainer | Modern LLM Learning</title>
+<meta name="description" content="2.74T/66B MoE with MSA2, MFlashKV SSD offload, Muon, QAT, and 28 RL experts → MOPD.">
+<meta property="og:title" content="MiniMax-M4 / MSA2">
+<meta property="og:description" content="2.74T/66B MoE with MSA2, MFlashKV SSD offload, Muon, QAT, and 28 RL experts → MOPD.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/doc.css?v=20261210">
+<link rel="stylesheet" href="../assets/innovation.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+</head>
+<body data-page="innovation" data-root="../" data-lang-switch="minimax-m4.zh.html">
+<a class="skip-link" href="#article">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.html">Atlas</a>
+    <a href="../innovations/index.html" class="active">Innovations</a>
+    <a href="../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../assets/interactive-graph.html">Graph</a>
+    <a href="../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
+</header>
+<main class="ix-shell">
+  <nav class="ix-crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Atlas</a><span class="sep">/</span>
+    <a href="index.html">Innovations</a><span class="sep">/</span>
+    <span class="cur">MiniMax-M4 / MSA2</span>
+  </nav>
+
+  <header class="ix-hero">
+    <div class="ix-kicker">
+      <span class="labpill"><i style="background:#fbbf24"></i>MiniMax</span>
+      <span>·</span><span>2026</span>
+      <span>·</span><span>Model</span>
+    </div>
+    <h1>MiniMax-M4 / MSA2</h1>
+    <p class="ix-lede">2.74T/66B MoE with MSA2, MFlashKV SSD offload, Muon, QAT, and 28 RL experts → MOPD.</p>
+    <div class="ix-meta">
+      <span class="tag lab">Attention</span>
+      <span class="badge source-technical-report-pdf">Technical report</span>
+      <span class="tag">MiniMax-M4</span>
+    </div>
+    <div class="ix-actions">
+      <a class="btn btn-primary" href="../03-lab-architectures/05-minimax/README.html">Read in module →</a>
+      <a class="btn" href="../assets/interactive-graph.html?node=minimax-m4">Open in graph</a>
+      <a class="btn btn-ghost" href="index.html">All innovations</a>
+    </div>
+  </header>
+
+  <div class="ix-layout">
+    <article class="doc ix-article" id="article">
+      <h2 id="why">Why it matters</h2>
+      <p>Treats efficient attention as a memory-hierarchy problem: 4 KiB page-aligned blocks, index lookahead, SSD-backed KV.</p>
+
+      <h2 id="how">How it works</h2>
+      <ol class="ix-steps"><li><p>A 2.74T-total / 66B-active natively multimodal MoE with a 1M-token context.</p></li><li><p>MSA2 runs in all attention layers: shared-KV MQA, 16-token blocks, a compressed 16-head indexer and 2-layer lookahead.</p></li><li><p>MFlashKV offloads cold KV history to SSD and overlaps reads with computation; QAT matches FP4/FP8 serving precision.</p></li><li><p>Post-training trains 28 domain-specialized RL experts in parallel, then consolidates them with MOPD.</p></li></ol>
+      <h2 id="context">In context</h2><p>MSA2 uses 128 Q heads per shared KV head, 16-token blocks, a compressed 16-head indexer, and 2-layer lookahead.</p>
+
+      <h2 id="tradeoffs">Trade-offs and open questions</h2><ul class="ix-tradeoffs"><li>Serving claims are measured on specific accelerators (Ascend 950DT, Zhenwu M890).</li><li>The report says expert consolidation does not always match the best expert&#x27;s performance or token efficiency.</li></ul>
+
+      <h2 id="evidence">Evidence and sourcing</h2>
+      <div class="ix-evidence">
+        <p><span class="badge source-technical-report-pdf">Technical report</span> &nbsp; The module's paper list contains the arXiv ID and the local PDF; the source badge above records how this page is grounded.</p>
+        <p><a href="../03-lab-architectures/05-minimax/README.html">Read in module →</a> &nbsp;·&nbsp; <a href="../assets/interactive-graph.html?node=minimax-m4">Open in graph</a></p>
+      </div>
+      <p class="ix-note">Generated from the curriculum's innovation data. English is canonical; 中文为翻译。</p>
+    </article>
+
+    <aside class="ix-rail">
+      <div class="ix-panel">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Lab</dt><dd>MiniMax</dd>
+          <dt>Model</dt><dd>MiniMax-M4</dd>
+          <dt>Year</dt><dd>2026</dd>
+          <dt>Type</dt><dd>Model</dd>
+          <dt>Category</dt><dd>Attention</dd>
+          <dt>Source</dt><dd>Technical report</dd>
+        </dl>
+      </div>
+      <div class="ix-panel">
+        <h3>Related ideas</h3>
+        <div class="ix-related"><a href="msa2.html">MSA2</a><a href="mflashkv.html">MFlashKV</a><a href="gqa.html">GQA / MQA</a><a href="minimax-m3.html">MiniMax-M3 / MSA</a></div>
+      </div>
+      <div class="ix-panel">
+        <h3>Continue</h3>
+        <div class="pager"><a href="minimax-m3.html"><span>Previous innovation</span>MiniMax-M3 / MSA</a><a href="glm45.html"><span>Next innovation</span>GLM-4.5</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

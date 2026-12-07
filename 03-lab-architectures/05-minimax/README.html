@@ -1,182 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>MiniMax — MiniMax-01 (Lightning Attention), MiniMax-M3 (MSA), MiniMax-M4 (MSA2)</title>
+<meta name="description" content="Module 3.5 ⭐ · MiniMax&#x27;s three flagship generations take three different routes to long-context efficiency. MiniMax-01 (2025) uses Lightning Attention (a linear-attention + soft…">
+<meta property="og:title" content="MiniMax — MiniMax-01 (Lightning Attention), MiniMax-M3 (MSA), MiniMax-M4 (MSA2)">
+<meta property="og:description" content="Module 3.5 ⭐ · MiniMax&#x27;s three flagship generations take three different routes to long-context efficiency. MiniMax-01 (2025) uses Lightning Attention (a linear-attention + soft…">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.html">05-minimax</a><span class="sep">/</span><span class="cur">README.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.zh.html" data-module="03-lab-architectures/05-minimax">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.html">Atlas</a>
+    <a href="../../innovations/index.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 rendered from 03-lab-architectures/05-minimax/README.md</span>
-
-<h1 id="minimax-minimax-01-lightning-attention-minimax-m3-sparse-attention">MiniMax — MiniMax-01 (Lightning Attention), MiniMax-M3 (Sparse Attention)</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.html">05-minimax</a><span class="sep">/</span><span class="cur">README.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 rendered from 03-lab-architectures/05-minimax/README.md</span></div>
+    
+    <article class="doc" id="article"><h1 id="minimax-minimax-01-lightning-attention-minimax-m3-msa-minimax-m4-msa2">MiniMax — MiniMax-01 (Lightning Attention), MiniMax-M3 (MSA), MiniMax-M4 (MSA2)</h1>
 <blockquote>
-<p><strong>Module 3.5 ⭐</strong> · MiniMax's two flagship generations take two <em>different</em> routes to
+<p><strong>Module 3.5 ⭐</strong> · MiniMax's three flagship generations take three <em>different</em> routes to
 long-context efficiency. <strong>MiniMax-01</strong> (2025) uses <strong>Lightning Attention</strong> (a linear-attention
 + softmax hybrid) for <code>O(T)</code> compute. <strong>MiniMax-M3</strong> (2026) pivots to <strong>MiniMax Sparse Attention
 (MSA)</strong> — a <em>blockwise sparse</em> attention on top of GQA, with an Index Branch that selects
-top-k KV blocks per group. The pivot is itself instructive: MiniMax tried linear attention
-first, then moved to sparse softmax attention for M3.</p>
+top-k KV blocks per group. <strong>MiniMax-M4</strong> (2026) scales MSA into <strong>MSA2</strong>: MQA-shared KV,
+16-token blocks, a compressed multi-head indexer, and indexer <em>lookahead</em>, plus <strong>MFlashKV</strong>
+SSD offload and a <strong>scale-out-then-scale-in</strong> RL recipe. The sequence is instructive: MiniMax
+tried linear attention first, moved to sparse softmax for M3, then made sparse attention
+hardware-co-designed for M4.</p>
 </blockquote>
-<p><strong>Papers (local in <code>./papers/</code>):</strong>
-- MiniMax — <em>MiniMax-01: Scaling Foundation Models with Lightning Attention</em>, 2025.
+<p><strong>Papers (local in <code>./papers/</code>):</strong></p>
+<ul>
+<li>
+<p>MiniMax — <em>MiniMax-01: Scaling Foundation Models with Lightning Attention</em>, 2025.
   ArXiv <a href="https://arxiv.org/abs/2501.08313">2501.08313</a>
-  Local: <a href="./papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf"><code>papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf</code></a>
-- MiniMax — <em>MiniMax Sparse Attention</em>, 2026. ArXiv
+  Local: <a href="./papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf"><code>papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf</code></a></p>
+</li>
+<li>
+<p>MiniMax — <em>MiniMax Sparse Attention</em>, 2026. ArXiv
   <a href="https://arxiv.org/abs/2606.13392">2606.13392</a>
   Local: <a href="./papers/minimax2026-minimax-sparse-attention.pdf"><code>papers/minimax2026-minimax-sparse-attention.pdf</code></a>
   <em>(This paper describes MSA, the attention mechanism in the released MiniMax-M3 model; per the
   abstract, "A production-grade natively multimodal model powered by MSA has been publicly
   released at huggingface.co/MiniMaxAI/MiniMax-M3." There is no separate "MiniMax-M3 technical
   report" on arXiv — MSA is the published paper for M3's architecture.)</em></p>
+</li>
+<li>
+<p>MiniMax — <em>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</em>, 2026.
+  Technical report (no arXiv ID printed on the PDF; treated as the primary source).
+  Local: <a href="./papers/minimax2026-minimax-m4-scaling-intelligence-under-compute-constraints.pdf"><code>papers/minimax2026-minimax-m4-scaling-intelligence-under-compute-constraints.pdf</code></a></p>
+</li>
+</ul>
 <p><strong>Diagram:</strong> <a href="../../assets/svg/minimax-lightning-attention.svg"><code>minimax-lightning-attention.svg</code></a></p>
 <hr />
 <h2 id="tldr">TL;DR</h2>
@@ -226,10 +137,12 @@ attention pattern matters less), and drop in a softmax attention layer every 8th
 provide the exact-recall path.</p>
 <h3 id="lightning-attention-the-kernel">Lightning Attention — the kernel</h3>
 <p>The naive linear-attention recurrence is sequential. Lightning Attention is a <strong>tiled,
-hardware-efficient</strong> kernel (analogous to FlashAttention's tiling, 2.4) that:
-- keeps the recurrent state <code>S</code> in SRAM,
-- fuses the <code>φ</code> projections and the state update into one kernel,
-- uses a chunked / prefix-scan formulation to parallelize across <code>T</code> during training.</p>
+hardware-efficient</strong> kernel (analogous to FlashAttention's tiling, 2.4) that:</p>
+<ul>
+<li>keeps the recurrent state <code>S</code> in SRAM,</li>
+<li>fuses the <code>φ</code> projections and the state update into one kernel,</li>
+<li>uses a chunked / prefix-scan formulation to parallelize across <code>T</code> during training.</li>
+</ul>
 <p>This makes linear attention train at ~FlashAttention throughput and decode at
 fixed-memory cost. Without this kernel, linear attention is too slow in practice despite its
 asymptotic advantage — the kernel is the contribution that makes the idea deployable.</p>
@@ -244,11 +157,17 @@ This is the same "mostly-linear + periodic softmax" template as Nemotron-H (3.4,
 and GLM-4.5 (3.6); MiniMax's distinguishing choice is <em>linear attention</em> specifically (vs.
 Mamba's selective SSM).</p>
 <h3 id="why-this-matters-for-long-context">Why this matters for long context</h3>
-<p>At <code>T = 1M</code>:
-- Pure softmax Transformer: <code>T×T</code> is <code>10¹²</code> entries (FlashAttention helps but compute is still
-  <code>O(T²)</code>), and KV cache is ~hundreds of GB.
-- MiniMax-01: 87.5% of layers are <code>O(T)</code> compute and fixed <code>O(d²)</code> memory; only the 12.5%
+<p>At <code>T = 1M</code>:</p>
+<ul>
+<li>
+<p>Pure softmax Transformer: <code>T×T</code> is <code>10¹²</code> entries (FlashAttention helps but compute is still
+  <code>O(T²)</code>), and KV cache is ~hundreds of GB.</p>
+</li>
+<li>
+<p>MiniMax-01: 87.5% of layers are <code>O(T)</code> compute and fixed <code>O(d²)</code> memory; only the 12.5%
   softmax layers carry a KV cache. The model can actually <em>serve</em> million-token context.</p>
+</li>
+</ul>
 <h2 id="architecture-diff">Architecture diff</h2>
 <table>
 <thead>
@@ -307,28 +226,38 @@ same goal (cheap long-context) via a different mechanism, and the pivot is itsel
 linear attention had tradeoffs (cf. 2.6 — weaker exact recall) that sparse softmax may avoid.</p>
 <h3 id="what-it-accomplished-per-the-abstract">What it accomplished (per the abstract)</h3>
 <ul>
-<li>MSA is "a blockwise sparse attention built upon Grouped Query Attention (GQA)" — so it layers
-  sparsity on top of the GQA base (2.4), composing the two efficiency axes.</li>
-<li>Concrete efficiency: "On a 109B-parameter model with native multimodal training, MSA performs
-  on par with GQA while <strong>reducing per-token attention compute by 28.4× at 1M context</strong>."</li>
-<li>With the co-designed kernel: "<strong>14.2× prefill and 7.6× decoding wall-clock speedups on H800</strong>."</li>
+<li>
+<p>MSA is "a blockwise sparse attention built upon Grouped Query Attention (GQA)" — so it layers
+  sparsity on top of the GQA base (2.4), composing the two efficiency axes.</p>
+</li>
+<li>
+<p>Concrete efficiency: "On a 109B-parameter model with native multimodal training, MSA performs
+  on par with GQA while <strong>reducing per-token attention compute by 28.4× at 1M context</strong>."</p>
+</li>
+<li>
+<p>With the co-designed kernel: "<strong>14.2× prefill and 7.6× decoding wall-clock speedups on H800</strong>."</p>
+</li>
 <li>The released MiniMax-M3 is "a production-grade natively multimodal model."</li>
 <li>Inference kernel open-sourced at <code>github.com/MiniMax-AI/MSA</code>.</li>
 </ul>
 <h3 id="how-it-works-per-the-abstract">How it works (per the abstract)</h3>
 <p>MSA has a <strong>two-branch</strong> design:</p>
 <ol>
-<li><strong>Index Branch</strong> — "A lightweight Index Branch scores key-value blocks and independently
+<li>
+<p><strong>Index Branch</strong> — "A lightweight Index Branch scores key-value blocks and independently
    selects a Top-k subset for each GQA group, enabling group-specific sparse retrieval while
    maintaining efficient block-level execution." So: a small scorer looks at the KV blocks and,
    <em>per GQA group</em>, picks which blocks matter for this query. Different GQA groups can select
    different blocks — "group-specific sparse retrieval" — which is finer-grained than a single
-   shared sparsity pattern.</li>
-<li><strong>Main Branch</strong> — "then performs exact block-sparse attention over only the selected blocks."
+   shared sparsity pattern.</p>
+</li>
+<li>
+<p><strong>Main Branch</strong> — "then performs exact block-sparse attention over only the selected blocks."
    So the actual attention computation is standard softmax attention, but restricted to the
    Index-Branch-selected blocks. "Exact" matters: within a selected block, attention is full
    (no approximation), so retrieval quality is preserved — only <em>which blocks</em> are attended to
-   is sparse.</li>
+   is sparse.</p>
+</li>
 </ol>
 <p>The abstract emphasizes a design philosophy: "Designed around a principle of simplicity and
 scalability, MSA is deliberately streamlined, making it straightforward to deploy efficiently
@@ -381,37 +310,355 @@ the sparse attention matmul.</p>
 </table>
 <h3 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h3>
 <p>M3 is MiniMax's entry in the 2026 <strong>sparse-attention</strong> wave (distinct from the 2025
-linear/hybrid-attention wave). It sits alongside:
-- <strong>DeepSeek-V4's CSA+HCA</strong> (3.1) — also a hybrid of sparse/compressed attention for 1M context.
-- <strong>DeepSeek-V3.2's DSA</strong> (3.1) — the earlier sparse-attention entry.</p>
+linear/hybrid-attention wave). It sits alongside:</p>
+<ul>
+<li><strong>DeepSeek-V4's CSA+HCA</strong> (3.1) — also a hybrid of sparse/compressed attention for 1M context.</li>
+<li><strong>DeepSeek-V3.2's DSA</strong> (3.1) — the earlier sparse-attention entry.</li>
+</ul>
 <p>The 2026 pattern: <strong>blockwise sparse softmax attention</strong> (keep exact attention where it matters,
 skip blocks that don't) is displacing the 2025 linear-attention bet for million-token context.
 MSA's "Index Branch selects blocks, Main Branch attends exactly to them" is a clean, deployable
 instance of this, and MiniMax's pivot from linear (M-01) to sparse (M3) is the clearest
 within-lab evidence of the shift.</p>
+<hr />
+<h2 id="minimax-m4-msa2-mflashkv-and-rl-at-274t">MiniMax-M4 — MSA2, MFlashKV, and RL at 2.74T</h2>
+<blockquote>
+<p><strong>Source.</strong> The MiniMax-M4 technical report (78 pages, read in full; no arXiv ID is printed on
+the PDF). Every claim below is attributed to the report. Benchmark and throughput numbers are
+<strong>lab-reported</strong>, not independently reproduced.</p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-report">What it accomplished (per the report)</h3>
+<ul>
+<li>
+<p>An <strong>open-weight, natively multimodal MoE</strong> with <strong>2.74T total parameters, 66B active per
+  token, and a 1M-token context window</strong>.</p>
+</li>
+<li>
+<p>The report claims M4 "sets a new open-weight state of the art across six core agentic
+  benchmarks" (FrontierCode-AA 2.0, Code Arena WebDev, Agent Arena, Posttrain Bench v1.2,
+  Finance Agent v2.1, Design Arena HTML) while "closely approaching frontier proprietary models
+  and surpassing them in certain domains" (Figure 1).</p>
+</li>
+<li>
+<p>The efficiency headline is hardware co-design: on a <strong>Huawei Ascend 950DT</strong>, with <strong>0.50×
+  GB300's HBM capacity/bandwidth and 0.13× its FP4 peak</strong>, the report measures <strong>1,589 tps per
+  chip at 100 tps per user</strong>, matching GB300 peers and beating all GB200 baselines in its
+  evaluated configurations. (NVIDIA comparison data are sourced by the report from SemiAnalysis
+  InferenceX.)</p>
+</li>
+<li>
+<p>Training is framed as a <strong>model–system–hardware co-design</strong> across heterogeneous accelerators,
+  including Chinese silicon (Zhenwu M890, Ascend 950DT), rather than a single-vendor cluster.</p>
+</li>
+</ul>
+<h3 id="msa2-the-four-changes-over-msa">MSA2 — the four changes over MSA</h3>
+<p>M4 uses <strong>MiniMax Sparse Attention 2 (MSA2) in all attention layers</strong>. It keeps MSA's two-branch
+design — a lightweight <strong>Index Branch</strong> selects top-k KV blocks per query, and a <strong>Main Branch</strong>
+computes exact softmax attention over only the selected tokens — and changes four things:</p>
+<ol>
+<li><strong>Shared-KV MQA with rotary-free values.</strong> The Main Branch uses <strong>128 query heads sharing one
+   KV head</strong> (<code>H_q=128</code>, <code>H_kv=1</code>), caching a single shared vector <code>c_j ∈ ℝ^256</code> per layer for
+   both key and value. RoPE is applied to <strong>64 of the 256 dimensions</strong>; the value is the
+   <strong>192-dimensional non-rotary subspace</strong> <code>c_N</code>, while the key keeps the full 256-dimensional
+   vector <code>[R_j c_R ; c_N]</code>.</li>
+</ol>
+<ul>
+<li>
+<p>Why the rotary-free value matters: if the value reused the rotated vector, attention output
+     would inherit absolute position. DeepSeek-V4 cancels this with VO-RoPE (inverse-rotating the
+     output rotary subspace), but the report argues that cancellation is exact only in exact
+     arithmetic — BF16/FP8 rounding with outlier channels causes irreversible error, especially
+     on self-attended positions. Restricting <code>v</code> to the non-rotary dimensions avoids the inverse
+     rotation entirely while keeping the full key.</p>
+</li>
+<li>
+<p>Effect: <strong>4× smaller per-token KV footprint than MSA</strong>, and much higher kernel arithmetic
+     intensity (128 query heads amortize each KV read).</p>
+</li>
+</ul>
+<ol start="2">
+<li>
+<p><strong>Fine-grained block-sparse attention.</strong> The context is split into contiguous blocks of
+   <strong><code>B_k=16</code> tokens</strong>, and each query selects <strong><code>k=128</code> blocks</strong>, preserving a <strong>2,048-token
+   attention budget</strong>. MSA used large blocks (<code>B_k=128</code>, <code>k=16</code>); MSA2's shared-KV MQA makes
+   compute density independent of block size, so it can use <strong>8× finer selection granularity</strong>
+   to capture dispersed relevant tokens. The 16-token block is also deliberately aligned with
+   storage: at 256 head dims and 8-bit KV, one block is exactly a <strong>4 KiB SSD page</strong>.</p>
+</li>
+<li>
+<p><strong>Compressed multi-head indexer.</strong> All 128 query heads share one block selection, so the Index
+   Branch uses <strong>16 index query heads</strong> with a <strong>single shared index key head</strong> (<code>d_I=128</code>).
+   Every <strong>4 consecutive index keys</strong> are pooled into one representative key by a learned
+   per-layer query (a softmax-weighted sum), cutting indexer computation and index-key cache
+   <strong>4×</strong>. Blocks are scored by the max dot product over index heads and compressed windows; the
+   first block and local blocks are always included. The Index Branch is detached from the
+   backbone and trained with a KL loss that aligns each index head with the average attention
+   distribution of its group of <strong>8 query heads</strong>.</p>
+</li>
+<li>
+<p><strong>Indexer lookahead.</strong> To move index scoring and KV-block transfer off the decode critical
+   path, MSA2 computes the block selection for layer <code>n</code> at layer <strong><code>n−2</code></strong>, tapping the
+   pre-MoE residual stream <code>x'_{n−2}</code>. That gives a scheduling window of <strong>two MoE blocks and one
+   attention block</strong> to overlap the indexer with expert-parallel communication and asynchronously
+   prefetch selected KV from host memory or SSD. The first two layers select on their own inputs
+   on the critical path.</p>
+</li>
+</ol>
+<p>The report measures MSA2's attention-kernel throughput relative to MSA (attention kernels only,
+excluding indexer and TopK): <strong>3.98× BF16 forward, 1.54× BF16 backward, 4.48× FP8 prefill, and
+8.00× FP8 decode</strong>.</p>
+<h3 id="mflashkv-kv-cache-on-ssd">MFlashKV — KV cache on SSD</h3>
+<p>Even a compact KV representation is not enough for long-horizon agents: multi-turn sessions must
+retain complete histories while sparse selections keep changing. <strong>MFlashKV</strong> is the report's
+model–storage co-design:</p>
+<ul>
+<li>
+<p>Complete histories live on <strong>local or remote SSDs</strong>; HBM holds only active sessions' compressed
+  indices, pinned sink/local blocks, and a cache of historical KV.</p>
+</li>
+<li>
+<p>MSA2's <strong>lookahead selections plan the reads before the target-layer attention</strong>: the planner
+  deduplicates selections across query positions, resolves cache hits, and reserves HBM slots for
+  missing historical blocks. Prefill selections warm the decode cache.</p>
+</li>
+<li>
+<p>A <strong>GPU-driven asynchronous I/O</strong> path uses a submission kernel (issues planned reads and
+  returns) plus a separate completion kernel (validates completion and establishes visibility in
+  the reserved HBM slots) — no continuously resident I/O-polling kernel. Reads overlap preceding
+  computation; attention starts only once all selected blocks are ready.</p>
+</li>
+<li>
+<p>Because the 16-token block is page-aligned, SSD reads avoid read amplification. The report
+  defers full cache-management and I/O-protocol details to a companion <strong>MFlashKV</strong> paper.</p>
+</li>
+</ul>
+<h3 id="the-rest-of-the-m4-stack-per-the-report">The rest of the M4 stack (per the report)</h3>
+<ul>
+<li>
+<p><strong>Vision.</strong> A <strong>631M-parameter, 32-layer MiniMax ViT</strong> with <strong>3D RoPE</strong> (26 rotary dims per
+  temporal/height/width axis), <code>2×14×14</code> spatio-temporal patches, <strong>2-frame temporal merging</strong>
+  at the encoder input and <strong>2×2 spatial merging</strong> at the output: <strong>4× token reduction for
+  images, 8× for video frame pairs</strong>. It is trained jointly with the LLM from the start of
+  pretraining.</p>
+</li>
+<li>
+<p><strong>MoE.</strong> 68 layers (first 4 dense), hidden size <strong>7,168</strong>; each MoE layer has <strong>384 routed
+  experts with top-4 routing + 1 shared expert</strong>, expert intermediate size <strong>5,120</strong>. Load
+  balancing is <strong>modality-separated</strong>: text tokens use bias-based stateful balancing, while
+  visual tokens use <strong>block-wise expert-choice routing</strong> to prevent visual-token similarity from
+  creating expert hotspots and to avoid causal leakage.</p>
+</li>
+<li>
+<p><strong>Optimizer.</strong> <strong>Muon</strong> for all 2-D matrix parameters except embeddings, LM head, and ViT
+  (those use AdamW). The report adapts update scaling to <code>0.2·√max(m,n)</code>, splits QKV/MLP/MTP
+  matrices at semantic boundaries, combines Muon with per-head <strong>QK-Norm</strong>, and introduces a
+  <strong>10-step Newton–Schulz schedule</strong> that maps singular values as small as <code>10⁻⁵</code> close to 1.</p>
+</li>
+<li>
+<p><strong>Quantization-aware training (QAT).</strong> Starting at the 1M-token mid-training stage and running
+  through SFT and RL: block-scaled <strong>FP4</strong> for routed-expert linears, <strong>FP8</strong> for attention
+  projections and shared-expert linears, <strong>FP4</strong> for indexer queries/keys. Training forward
+  passes, RL rollouts, and deployment share the same quantization scheme.</p>
+</li>
+<li>
+<p><strong>Draft model.</strong> A single MTP module is trained jointly with the main model, then replaced by a
+  <strong>five-layer dense DSpark draft model</strong> trained from the 1M-context stage through post-training.
+  Following DeepSeek-V4.1-Flash, DSpark gradients are <strong>not</strong> backpropagated into the main model.</p>
+</li>
+<li>
+<p><strong>Position encoding.</strong> Unified 1D RoPE across text and visual tokens, extended with <strong>YaRN</strong>;
+  M4 omits YaRN's attention-temperature scaling because the number of tokens selected by MSA2
+  does not grow with sequence length.</p>
+</li>
+</ul>
+<h3 id="training-recipe-scale-out-then-scale-in">Training recipe — scale out, then scale in</h3>
+<ul>
+<li>
+<p><strong>Pre-training</strong> at 24K context on a multimodal corpus (web, books, papers, PDFs, code, video,
+  domain-specific visual data), with image-aware filtering/dedup/relevance scoring.</p>
+</li>
+<li>
+<p><strong>Mid-training</strong> in three stages: <strong>24K → 192K → 1M</strong> context, introducing agentic trajectories
+  at scale, then <strong>SFT</strong> on a trajectory-dominated mixture. The report says mid-training and RL
+  consume <strong>20% and 21% of the pre-training compute budget</strong>, respectively, with no loss spikes.</p>
+</li>
+<li>
+<p><strong>Post-training</strong> uses a <strong>scale-out-then-scale-in</strong> strategy:</p>
+</li>
+<li>
+<p><strong>Scale out:</strong> train <strong>28 domain-specialized RL experts in parallel</strong> across multiple
+    clusters, covering coding, cowork, computer-use, design, RSI, cyber, and more.</p>
+</li>
+<li>
+<p><strong>Scale in:</strong> consolidate them into one model via <strong>multi-teacher on-policy distillation
+    (MOPD)</strong>. The student samples on-policy trajectories; the domain expert scores the <em>same</em>
+    tokens under the same context; the clipped expert–student log-probability gap becomes a dense
+    token-level advantage optimized with CISPO. No expert rollouts or full-vocabulary logits are
+    needed. The report lowers Muon's momentum coefficient from <code>0.95</code> to <code>0.80</code> for MOPD
+    stability (measured 100-step noise displacement ratio <code>0.464×</code>, vs <code>0.466×</code> predicted).</p>
+</li>
+<li>
+<p><strong>Data:</strong> <strong>MSynth</strong> synthesizes verifiable tasks as standardized <strong><code>(Query, World,
+    Verifier)</code></strong> triplets in Harbor format, with a <strong>Mill</strong> <code>Author → Solver → Reviewer</code> loop
+    that reduces false negatives and reward-hacking false positives. Three targeted pipelines
+    mine weak categories, online failure patterns, and opt-in workspace snapshots.</p>
+</li>
+<li>
+<p><strong>Infrastructure:</strong> <strong>Forge</strong> handles million-token multi-turn rollouts, 28 experts,
+    in-place prefill/decode hot-switching, Fast MegaEngine long-tail decoding, and delta-based
+    expert hot-switching. M4 is trained to operate at <strong>five explicit reasoning effort levels</strong>
+    (<code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>).</p>
+</li>
+</ul>
+<h3 id="architecture-diff-m3-m4">Architecture diff (M3 → M4)</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th><strong>MiniMax-M3 (2026)</strong></th>
+<th><strong>MiniMax-M4 (2026)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attention</td>
+<td>MSA: block-sparse softmax on GQA; Index Branch per GQA group</td>
+<td><strong>MSA2</strong>: two-branch block-sparse, now <strong>shared-KV MQA</strong> (128 Q : 1 KV)</td>
+</tr>
+<tr>
+<td>Block / budget</td>
+<td>large blocks (<code>B_k=128</code>, <code>k=16</code>)</td>
+<td><strong><code>B_k=16</code>, <code>k=128</code></strong> (2,048-token budget, 8× finer)</td>
+</tr>
+<tr>
+<td>KV representation</td>
+<td>GQA KV per group</td>
+<td><strong>one shared 256-d vector/layer; values use 192 non-rotary dims</strong></td>
+</tr>
+<tr>
+<td>Indexer</td>
+<td>group-specific selection</td>
+<td><strong>16 index heads, 4× key compression, indexer lookahead <code>n−2</code></strong></td>
+</tr>
+<tr>
+<td>KV storage</td>
+<td>HBM</td>
+<td><strong>MFlashKV: SSD/host-backed history, GPU-driven async I/O</strong></td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>109B (MSA paper's test model)</td>
+<td><strong>2.74T total / 66B active</strong>, 1M context</td>
+</tr>
+<tr>
+<td>Multimodality</td>
+<td>natively multimodal</td>
+<td><strong>natively multimodal</strong> (631M ViT, 3D RoPE, 4×/8× token compression)</td>
+</tr>
+<tr>
+<td>Optimization</td>
+<td>—</td>
+<td><strong>Muon + QK-Norm + 10-step Newton–Schulz</strong></td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>—</td>
+<td><strong>QAT: FP4 routed experts, FP8 attention/shared experts</strong></td>
+</tr>
+<tr>
+<td>Post-training</td>
+<td>—</td>
+<td><strong>28 domain RL experts → MOPD consolidation</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-it-sits-in-the-curriculum_1">Where it sits in the curriculum</h3>
+<p>M4 is the clearest 2026 example of the <strong>sparse-attention + KV-compression + serving co-design</strong>
+convergence. It sits alongside:</p>
+<ul>
+<li>
+<p><strong>DeepSeek-V4.1-Flash (3.1)</strong> — also compresses KV along the layer dimension (CSA2 cross-layer
+  reuse) and pushes FP4 KV caching, but via a causal encoder–decoder rather than MSA2.</p>
+</li>
+<li>
+<p><strong>Qwen4 (3.3)</strong> — also hybridizes cheap attention (Gated DeltaNet) with sparse attention
+  (Qwen Sparse Attention) and adds n-gram embeddings.</p>
+</li>
+<li>
+<p><strong>DeepSeek-V4 (3.1)</strong> — MSA2 explicitly compares its kernel against V4-Pro's CSA and V4's
+  VO-RoPE value handling.</p>
+</li>
+</ul>
+<p>The 2026 pattern is no longer just "make attention sparse." It is <strong>co-design the sparse pattern
+with the memory hierarchy</strong>: block size chosen for SSD pages, index lookahead chosen to hide
+prefetch latency, KV precision chosen for HBM capacity, and RL infrastructure chosen to keep a
+2.7T model's post-training fed with verifiable tasks.</p>
+<h3 id="reproduction-verification-notes">Reproduction / verification notes</h3>
+<ul>
+<li>
+<p>M4 is described as <strong>open-weight</strong>; the report does not print an arXiv ID, so this module treats
+  the PDF as the primary source (not an abstract-verified arXiv paper).</p>
+</li>
+<li>
+<p>Throughput claims are <strong>hardware- and configuration-specific</strong> (Ascend 950DT, Zhenwu M890). The
+  NVIDIA peer numbers are sourced by the report from SemiAnalysis InferenceX, not measured by
+  MiniMax.</p>
+</li>
+<li>
+<p>The report's own limitations section is unusually candid: a remaining gap to frontier
+  proprietary models; reasoning-effort/token allocation still imperfect; real-world computer use
+  slower than human operation on routine tasks; limited realism in code-driven 3D/video; early
+  stage scientific coverage; and <strong>expert consolidation does not always match the best expert's
+  performance or token efficiency</strong>.</p>
+</li>
+<li>
+<p>MSA2's quality claims (sparse selection preserving long-context retrieval) are lab-reported;
+  the report notes that selection errors in sparse attention and approximate replay remain
+  robustness boundaries to characterize further (the same caveat DeepSeek raises for CSA2).</p>
+</li>
+</ul>
 <h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
 <ul>
-<li><strong>The production-scale proof for linear attention.</strong> Linear attention had been "promising but
+<li>
+<p><strong>The production-scale proof for linear attention.</strong> Linear attention had been "promising but
   not quite there" for years; MiniMax-01 shows it can ship in a frontier-class model with
-  multi-million-token context. This validates the broader hybrid thesis (2.6) at scale.</li>
-<li><strong>Linear attention ≈ SSM ≈ linear RNN — unification.</strong> The recognition that linear attention,
+  multi-million-token context. This validates the broader hybrid thesis (2.6) at scale.</p>
+</li>
+<li>
+<p><strong>Linear attention ≈ SSM ≈ linear RNN — unification.</strong> The recognition that linear attention,
   selective SSMs (Mamba), and linear RNNs (RWKV) are facets of the same family is a 2024
   intellectual consolidation. MiniMax-01 (linear attention) and Nemotron-H (Mamba) are thus
-  <em>the same architectural idea</em> with different kernels.</li>
-<li><strong>The "mostly linear + periodic softmax" template</strong> is now a recognizable 2025 design pattern,
+  <em>the same architectural idea</em> with different kernels.</p>
+</li>
+<li>
+<p><strong>The "mostly linear + periodic softmax" template</strong> is now a recognizable 2025 design pattern,
   shared by MiniMax-01, Nemotron-H, GLM-4.5 (partial), and Jamba. If a 2025 model advertises
-  "linear attention" or "hybrid" and very long context, this is the family.</li>
+  "linear attention" or "hybrid" and very long context, this is the family.</p>
+</li>
+<li>
+<p><strong>M4 shows that efficient attention is now a memory-hierarchy problem, not just a FLOP-count
+  problem.</strong> MSA2's 16-token blocks are chosen to match a 4 KiB SSD page; the indexer lookahead
+  exists to hide SSD prefetch latency; MFlashKV keeps cold history off HBM; and QAT matches the
+  FP4/FP8 precision actually used at serving time. The attention math and the storage system are
+  designed together — the 2026 successor to "just use FlashAttention."</p>
+</li>
 </ul>
-<h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
+<h2 id="reproduction-verification-notes_1">Reproduction / verification notes</h2>
 <ul>
-<li>MiniMax-01 (Text-01) is <strong>open weights</strong>; capabilities and the long-context claims are
+<li>
+<p>MiniMax-01 (Text-01) is <strong>open weights</strong>; capabilities and the long-context claims are
   verifiable directly. The 4M-context claim is the most aggressive — verify on your own
-  needle-in-haystack workload before relying on it.</li>
-<li>Linear attention's per-layer quality drop vs softmax reproduces in ablations; the hybrid's
+  needle-in-haystack workload before relying on it.</p>
+</li>
+<li>
+<p>Linear attention's per-layer quality drop vs softmax reproduces in ablations; the hybrid's
   recovery of quality via periodic softmax layers also reproduces. The specific 7:1 ratio is a
-  tuned recipe, not a universal optimum.</li>
-<li>Lightning Attention's speed claims are hardware-specific; the asymptotic <code>O(T)</code> advantage is
-  real but the constant factors matter at practical <code>T</code>.</li>
+  tuned recipe, not a universal optimum.</p>
+</li>
+<li>
+<p>Lightning Attention's speed claims are hardware-specific; the asymptotic <code>O(T)</code> advantage is
+  real but the constant factors matter at practical <code>T</code>.</p>
+</li>
 </ul>
 <h2 id="figures">Figures</h2>
 <ul>
@@ -421,11 +668,22 @@ within-lab evidence of the shift.</p>
 </ul>
 <h2 id="related-in-this-repo">Related in this repo</h2>
 <ul>
-<li>The hybrid family: <a href="../../02-architecture-innovations/06-alternative-architectures/README.html">Mamba/SSM (2.6)</a>,
-  <a href="../03-nvidia/README.html">Nemotron-H (3.4)</a>, <a href="../06-glm/README.html">GLM-4.5 (3.6)</a>.</li>
-<li>The attention it linearizes: <a href="../../01-foundations/01-attention-is-all-you-need/README.html">Attention (1.1)</a>,
-  <a href="../../02-architecture-innovations/03-attention-efficiency/README.html">FlashAttention (2.4)</a>.</li>
-<li>The MoE FFN it pairs with: <a href="../../02-architecture-innovations/05-mixture-of-experts/README.html">MoE (2.5)</a>.</li>
-</ul>
+<li>
+<p>The hybrid family: <a href="../../02-architecture-innovations/06-alternative-architectures/README.html">Mamba/SSM (2.6)</a>,
+  <a href="../03-nvidia/README.html">Nemotron-H (3.4)</a>, <a href="../06-glm/README.html">GLM-4.5 (3.6)</a>.</p>
+</li>
+<li>
+<p>The attention it linearizes: <a href="../../01-foundations/01-attention-is-all-you-need/README.html">Attention (1.1)</a>,
+  <a href="../../02-architecture-innovations/03-attention-efficiency/README.html">FlashAttention (2.4)</a>.</p>
+</li>
+<li>
+<p>The MoE FFN it pairs with: <a href="../../02-architecture-innovations/05-mixture-of-experts/README.html">MoE (2.5)</a>.</p>
+</li>
+<li>M4's KV-compression peers: <a href="../02-deepseek/README.html">DeepSeek-V4.1-Flash (3.1)</a> (CED + CSA2 + FP4 KV)
+  and <a href="../04-qwen/README.html">Qwen4 (3.3)</a> (Gated DeltaNet + Qwen Sparse Attention + n-gram embedding).</li>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

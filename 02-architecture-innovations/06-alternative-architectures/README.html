@@ -1,163 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>Alternative Architectures — Mamba / Selective State-Space Models</title>
+<meta name="description" content="Module 2.6 · The first serious challenge to attention since 2017. Mamba (2023) showed a recurrent, input-dependent state-space model can match Transformers on language at O(T) c…">
+<meta property="og:title" content="Alternative Architectures — Mamba / Selective State-Space Models">
+<meta property="og:description" content="Module 2.6 · The first serious challenge to attention since 2017. Mamba (2023) showed a recurrent, input-dependent state-space model can match Transformers on language at O(T) c…">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">02-architecture-innovations</span><span class="sep">/</span><a href="README.html">06-alternative-architectures</a><span class="sep">/</span><span class="cur">README.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.zh.html" data-module="02-architecture-innovations/06-alternative-architectures">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.html">Atlas</a>
+    <a href="../../innovations/index.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 rendered from 02-architecture-innovations/06-alternative-architectures/README.md</span>
-
-<h1 id="alternative-architectures-mamba-selective-state-space-models">Alternative Architectures — Mamba / Selective State-Space Models</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">02-architecture-innovations</span><span class="sep">/</span><a href="README.html">06-alternative-architectures</a><span class="sep">/</span><span class="cur">README.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 rendered from 02-architecture-innovations/06-alternative-architectures/README.md</span></div>
+    
+    <article class="doc" id="article"><h1 id="alternative-architectures-mamba-selective-state-space-models">Alternative Architectures — Mamba / Selective State-Space Models</h1>
 <blockquote>
 <p><strong>Module 2.6</strong> · The first serious challenge to attention since 2017. Mamba (2023) showed a
 recurrent, <strong>input-dependent</strong> state-space model can match Transformers on language at
@@ -194,16 +91,24 @@ couldn't: their dynamics were input-independent, so they couldn't do the "look a
 earlier token" behavior that attention excels at.</p>
 <h2 id="what-it-accomplished">What it accomplished</h2>
 <ul>
-<li><strong>Mamba-3B</strong> matched a 3B Transformer on language modeling perplexity and several zero-shot
-  benchmarks, at <code>O(T)</code> compute and <code>O(1)</code> decode memory.</li>
-<li>Showed <strong>selectivity</strong> is the missing ingredient: input-dependent dynamics are what let an SSM
-  compete with attention on language, where fixed-dynamics SSMs (S4) could not.</li>
-<li>Established a <strong>hardware-efficient parallel scan</strong> algorithm so Mamba trains as fast as
+<li>
+<p><strong>Mamba-3B</strong> matched a 3B Transformer on language modeling perplexity and several zero-shot
+  benchmarks, at <code>O(T)</code> compute and <code>O(1)</code> decode memory.</p>
+</li>
+<li>
+<p>Showed <strong>selectivity</strong> is the missing ingredient: input-dependent dynamics are what let an SSM
+  compete with attention on language, where fixed-dynamics SSMs (S4) could not.</p>
+</li>
+<li>
+<p>Established a <strong>hardware-efficient parallel scan</strong> algorithm so Mamba trains as fast as
   FlashAttention-equivalent Transformers on GPUs (the recurrence is parallelized via prefix-scan,
-  not unrolled sequentially).</li>
-<li>Spawned the hybrid wave: <strong>Jamba</strong> (1 SSM : 7 attention), <strong>MiniMax-01</strong> (3.5),
+  not unrolled sequentially).</p>
+</li>
+<li>
+<p>Spawned the hybrid wave: <strong>Jamba</strong> (1 SSM : 7 attention), <strong>MiniMax-01</strong> (3.5),
   <strong>Nemotron-H</strong> (3.4), <strong>GLM-4.5</strong> (3.6), <strong>Zamba</strong> — all interleave Mamba-style SSM layers with
-  (sparse) attention.</li>
+  (sparse) attention.</p>
+</li>
 </ul>
 <h2 id="how-it-works">How it works</h2>
 <h3 id="the-classical-ssm-continuous-discrete">The classical SSM (continuous → discrete)</h3>
@@ -226,12 +131,20 @@ h_t = Ā_t · h_{t-1} + B̄_t · x_t
 y_t = C_t · h_t
 </code></pre></div>
 
-<p>Now the model can:
-- <strong>Selectively forget</strong> — if <code>Δ_t</code> is small, <code>Ā_t ≈ I</code> and the state barely changes (ignore this
-  token).
-- <strong>Selectively write</strong> — if <code>Δ_t</code> is large, <code>Ā_t ≈ 0</code> and the state is <em>replaced</em> by <code>B̄_t·x_t</code>
-  (reset to this token's content).
-- <strong>Selectively read</strong> — <code>C_t</code> decides <em>what part of the state</em> to read out as the output.</p>
+<p>Now the model can:</p>
+<ul>
+<li>
+<p><strong>Selectively forget</strong> — if <code>Δ_t</code> is small, <code>Ā_t ≈ I</code> and the state barely changes (ignore this
+  token).</p>
+</li>
+<li>
+<p><strong>Selectively write</strong> — if <code>Δ_t</code> is large, <code>Ā_t ≈ 0</code> and the state is <em>replaced</em> by <code>B̄_t·x_t</code>
+  (reset to this token's content).</p>
+</li>
+<li>
+<p><strong>Selectively read</strong> — <code>C_t</code> decides <em>what part of the state</em> to read out as the output.</p>
+</li>
+</ul>
 <p>This is structurally analogous to attention's softmax: attention decides <em>where to look</em>
 (input-dependent); Mamba decides <em>what to remember</em> (input-dependent). Different mechanism, same
 "data-dependent routing" intuition (cf. SwiGLU 2.2, MoE 2.5).</p>
@@ -302,30 +215,42 @@ exact-recall path. The attention layers are the "memory registers"; the SSM laye
 </table>
 <h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
 <ul>
-<li><strong>Selectivity is the conceptual breakthrough.</strong> The reason S4 couldn't beat attention is that
+<li>
+<p><strong>Selectivity is the conceptual breakthrough.</strong> The reason S4 couldn't beat attention is that
   its dynamics were input-independent; Mamba's <code>Δ_t(x_t)</code> fixes exactly that. This generalizes:
   any fixed-dynamics sequence model is likely to lose to a data-dependent one — a principle that
-  shows up across modern architecture design.</li>
-<li><strong>Hybrids are the practical legacy.</strong> Pure Mamba is a research result; <strong>MiniMax-01 (3.5),
+  shows up across modern architecture design.</p>
+</li>
+<li>
+<p><strong>Hybrids are the practical legacy.</strong> Pure Mamba is a research result; <strong>MiniMax-01 (3.5),
   Nemotron-H (3.4), GLM-4.5 (3.6)</strong> are products. They ship Mamba-style SSM layers interleaved
   with attention, getting most of the <code>O(T)</code> efficiency with attention's retrieval capability.
   When a 2025 model card says "linear attention hybrid" or "SSM-Transformer hybrid," this is
-  the family.</li>
-<li><strong>Linear-attention as the middle ground.</strong> MiniMax-01's "Lightning Attention" (3.5) is a
+  the family.</p>
+</li>
+<li>
+<p><strong>Linear-attention as the middle ground.</strong> MiniMax-01's "Lightning Attention" (3.5) is a
   <em>linearized</em> attention (kernelized so the <code>T×T</code> matrix never forms) rather than an SSM, but the
   goal is identical: <code>O(T)</code> compute, fixed-size state. The two approaches (selective SSM,
-  linearized attention) are converging on the same niche.</li>
+  linearized attention) are converging on the same niche.</p>
+</li>
 </ul>
 <h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
 <ul>
-<li>Mamba-3B's perplexity match to a 3B Transformer reproduces in open re-implementations
-  (the official <code>mamba</code> repo and <code>mamba2</code>).</li>
-<li>The "pure SSM underperforms on retrieval" finding reproduces cleanly on needle-in-haystack and
+<li>
+<p>Mamba-3B's perplexity match to a 3B Transformer reproduces in open re-implementations
+  (the official <code>mamba</code> repo and <code>mamba2</code>).</p>
+</li>
+<li>
+<p>The "pure SSM underperforms on retrieval" finding reproduces cleanly on needle-in-haystack and
   in-context-learning benchmarks — this is now well-established and is the empirical reason
-  everyone hybridizes.</li>
-<li>Hybrid recipes are still maturing; the exact SSM:attention ratio and where to place attention
+  everyone hybridizes.</p>
+</li>
+<li>
+<p>Hybrid recipes are still maturing; the exact SSM:attention ratio and where to place attention
   layers are active research, not settled. Treat specific hybrid model numbers as "lab recipe"
-  rather than "fundamental truth."</li>
+  rather than "fundamental truth."</p>
+</li>
 </ul>
 <h2 id="figures">Figures</h2>
 <ul>
@@ -334,10 +259,17 @@ exact-recall path. The attention layers are the "memory registers"; the SSM laye
 </ul>
 <h2 id="related-in-this-repo">Related in this repo</h2>
 <ul>
-<li>The attention Mamba challenges: <a href="../../01-foundations/01-attention-is-all-you-need/README.html">Attention (1.1)</a>,
-  <a href="../03-attention-efficiency/README.html">FlashAttention (2.4)</a>.</li>
-<li>Where Mamba landed in production: <a href="../../03-lab-architectures/05-minimax/README.html">MiniMax-01 (3.5)</a>,
-  <a href="../../03-lab-architectures/03-nvidia/README.html">Nemotron-H (3.4)</a>, <a href="../../03-lab-architectures/06-glm/README.html">GLM-4.5 (3.6)</a>.</li>
-</ul>
+<li>
+<p>The attention Mamba challenges: <a href="../../01-foundations/01-attention-is-all-you-need/README.html">Attention (1.1)</a>,
+  <a href="../03-attention-efficiency/README.html">FlashAttention (2.4)</a>.</p>
+</li>
+<li>
+<p>Where Mamba landed in production: <a href="../../03-lab-architectures/05-minimax/README.html">MiniMax-01 (3.5)</a>,
+  <a href="../../03-lab-architectures/03-nvidia/README.html">Nemotron-H (3.4)</a>, <a href="../../03-lab-architectures/06-glm/README.html">GLM-4.5 (3.6)</a>.</p>
+</li>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

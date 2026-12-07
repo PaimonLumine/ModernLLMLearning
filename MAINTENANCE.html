@@ -1,163 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAINTENANCE</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>Maintenance &amp; Update Guide</title>
+<meta name="description" content="This curriculum tracks a fast-moving field. New models and papers appear monthly. This guide tells a future maintainer (human or AI) exactly how to add a new paper or model whil…">
+<meta property="og:title" content="Maintenance &amp; Update Guide">
+<meta property="og:description" content="This curriculum tracks a fast-moving field. New models and papers appear monthly. This guide tells a future maintainer (human or AI) exactly how to add a new paper or model whil…">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=20261210">
+<link rel="stylesheet" href="assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="assets/data/innovations.js?v=20261210" defer></script>
+<script src="assets/site.js?v=20261210" defer></script>
+<script src="assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">MAINTENANCE.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="" data-lang-switch="MAINTENANCE.zh.html" data-module="">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="index.html">Atlas</a>
+    <a href="innovations/index.html">Innovations</a>
+    <a href="00-roadmap/roadmap.html">Roadmap</a>
+    <a href="assets/interactive-graph.html">Graph</a>
+    <a href="assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 rendered from MAINTENANCE.md</span>
-
-<h1 id="maintenance-update-guide">Maintenance &amp; Update Guide</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">MAINTENANCE.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 rendered from MAINTENANCE.md</span></div>
+    
+    <article class="doc" id="article"><h1 id="maintenance-update-guide">Maintenance &amp; Update Guide</h1>
 <blockquote>
 <p>This curriculum tracks a fast-moving field. New models and papers appear monthly. This guide
 tells a future maintainer (human or AI) <strong>exactly how to add a new paper or model</strong> while
@@ -179,25 +76,37 @@ mode this curriculum exists to avoid.</strong></p>
 <p>Update when any of these happen:</p>
 <ol>
 <li><strong>A covered lab releases a new flagship</strong> (e.g. DeepSeek-V4, Qwen4, GLM-6, Kimi K3).</li>
-<li><strong>A new lab with a distinct architectural contribution emerges</strong> (the bar for a new
+<li>
+<p><strong>A new lab with a distinct architectural contribution emerges</strong> (the bar for a new
    <code>03-lab-architectures/0X-&lt;lab&gt;/</code> module is: a genuinely novel component or training recipe, not
-   just "another good model").</li>
-<li><strong>A Phase-2 component paper</strong> introduces a new default (e.g. a successor to FlashAttention, a
-   new PE, a new normalizer).</li>
-<li><strong>A Phase-4 training/alignment result</strong> reshapes practice (e.g. a DPO successor, a new
-   reasoning-RL method).</li>
-<li><strong>A claimed innovation is later verified or refuted</strong> by independent reproduction — update the
-   "Reproduction / verification notes" section.</li>
+   just "another good model").</p>
+</li>
+<li>
+<p><strong>A Phase-2 component paper</strong> introduces a new default (e.g. a successor to FlashAttention, a
+   new PE, a new normalizer).</p>
+</li>
+<li>
+<p><strong>A Phase-4 training/alignment result</strong> reshapes practice (e.g. a DPO successor, a new
+   reasoning-RL method).</p>
+</li>
+<li>
+<p><strong>A claimed innovation is later verified or refuted</strong> by independent reproduction — update the
+   "Reproduction / verification notes" section.</p>
+</li>
 </ol>
 <h2 id="how-to-add-a-new-paper-step-by-step">How to add a new paper (step-by-step)</h2>
 <h3 id="1-verify-the-paper-exists-and-get-the-right-arxiv-id">1. Verify the paper exists and get the right ArXiv ID</h3>
 <ul>
-<li><strong>Always query the arXiv API</strong> (<code>https://export.arxiv.org/api/query?id_list=&lt;ID&gt;</code> or
+<li>
+<p><strong>Always query the arXiv API</strong> (<code>https://export.arxiv.org/api/query?id_list=&lt;ID&gt;</code> or
   <code>?search_query=ti:"&lt;title&gt;"</code>) to confirm the ID, title, and authors. Do not trust memory or
   blog posts — IDs are frequently mis-cited (this revision corrected two: Nemotron-4 340B is
-  <code>2406.11704</code> not <code>2410.19012</code>; MiniMax-01 is <code>2501.08313</code> not <code>2501.08661</code>).</li>
-<li>For HuggingFace-only releases (no arXiv), note this explicitly and treat the model card as the
-  primary source, flagging claims as "lab-reported, not paper-verified."</li>
+  <code>2406.11704</code> not <code>2410.19012</code>; MiniMax-01 is <code>2501.08313</code> not <code>2501.08661</code>).</p>
+</li>
+<li>
+<p>For HuggingFace-only releases (no arXiv), note this explicitly and treat the model card as the
+  primary source, flagging claims as "lab-reported, not paper-verified."</p>
+</li>
 </ul>
 <h3 id="2-read-the-abstract-in-full">2. Read the abstract in full</h3>
 <ul>
@@ -218,14 +127,24 @@ the abstract or PDF. Use inline phrases like <em>"per the abstract,"</em> <em>"t
 <h3 id="5-update-the-cross-references">5. Update the cross-references</h3>
 <ul>
 <li><strong>Roadmap</strong> (<code>00-roadmap/roadmap.md</code>): add the paper to the relevant phase table.</li>
-<li><strong>Lab evolution paths</strong> (<code>00-roadmap/lab-evolution-paths.md</code>): add the model to its lab's
+<li>
+<p><strong>Lab evolution paths</strong> (<code>00-roadmap/lab-evolution-paths.md</code>): add the model to its lab's
   lineage with its ★ innovation; add/update cross-lab adoption arrows if the paper adopts or
-  originates a spreading idea.</li>
-<li><strong>Lineage SVG</strong> (<code>assets/svg/lab-lineage.svg</code>): add a node in the right swimlane at the right
-  time position; redraw adoption arrows if needed.</li>
-<li><strong>Interactive graph</strong> (<code>assets/interactive-graph.html</code>): add a node to the <code>NODES</code> array and
-  edges to the <code>EDGES</code> array.</li>
-<li><strong>Paper index</strong> (<code>assets/paper_index.md</code>): add a row.</li>
+  originates a spreading idea.</p>
+</li>
+<li>
+<p><strong>Lineage SVG</strong> (<code>assets/svg/lab-lineage.svg</code>): add a node in the right swimlane at the right
+  time position; redraw adoption arrows if needed.</p>
+</li>
+<li>
+<p><strong>Innovation data</strong> (<code>assets/data/innovations.json</code>): add/update the innovation record
+  (<code>id</code>, <code>term</code>, aliases, <code>oneLine</code>/<code>why</code>/<code>how</code>/<code>tradeoffs</code> in EN+ZH, module, source, related)
+  and, for graph visibility, a <code>graph.nodes</code> entry + <code>graph.edges</code>. The build then regenerates
+  <code>assets/data/innovations.js</code> and the explainer pages under <code>innovations/</code>.</p>
+</li>
+<li>
+<p><strong>Paper index</strong> (<code>assets/paper_index.md</code>): add a row.</p>
+</li>
 <li><strong>Glossary</strong> (<code>assets/glossary.md</code>): add any new term the paper introduces.</li>
 <li><strong>Main README</strong> (<code>README.md</code>): update the repository map if a new directory was added.</li>
 </ul>
@@ -235,43 +154,122 @@ the abstract or PDF. Use inline phrases like <em>"per the abstract,"</em> <em>"t
 <li>Validate all SVGs are well-formed XML.</li>
 <li>Confirm every new PDF is in both the module folder and <code>assets/papers/</code>.</li>
 <li><strong>Re-run the HTML render build</strong> (see "Rendering modules to HTML" below) so the new module
-  gets a rendered <code>README.html</code> and appears in the interactive graph's modal viewer.</li>
+  gets a rendered <code>README.html</code> with the current TOC/pager/annotation runtime.</li>
 </ul>
 <h2 id="rendering-modules-to-html">Rendering modules to HTML</h2>
-<p>The curriculum ships rendered, standalone HTML pages for every <code>.md</code> doc, plus an <code>index.html</code>
-landing page and a modal viewer in <code>assets/interactive-graph.html</code>. These are <strong>generated</strong> —
-never hand-edit the <code>.html</code>; edit the <code>.md</code> and re-run the build.</p>
+<p>The curriculum ships a modern multi-page site:</p>
+<ul>
+<li>
+<p><strong>Generated:</strong> every <code>README.html</code> / <code>README.zh.html</code> sibling of a <code>.md</code> source, plus the
+  <code>innovations/&lt;id&gt;.html</code> explainer pages and <code>assets/data/innovations.js</code>. These are produced by
+  <code>assets/build_rendered.py</code> (which calls <code>assets/build_innovations.py</code>); <strong>never hand-edit the
+  generated HTML or JS</strong>.</p>
+</li>
+<li>
+<p><strong>Hand-written:</strong> <code>index.html</code> / <code>index.zh.html</code> (the Atlas), <code>assets/interactive-graph.html</code>
+  (the constellation), <code>404.html</code>, and the shared runtime (<code>assets/site.js</code>, <code>assets/doc.js</code>,
+  <code>assets/atlas.js</code>, <code>assets/graph.js</code>, the CSS files, and <code>assets/data/innovations.json</code>).</p>
+</li>
+</ul>
 <h3 id="the-build-step">The build step</h3>
 <div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/path/to/ModernLLMLearning
 python<span class="w"> </span>assets/build_rendered.py
 </code></pre></div>
 
-<p>This:
-- renders every <code>.md</code> (README.md, roadmap.md, glossary.md, paper_index.md, MAINTENANCE.md, etc.)
-  to a sibling <code>&lt;name&gt;.html</code> with GitHub-like CSS, MathJax (for <code>$...$</code> and <code>$$...$$</code> math),
-  Pygments syntax highlighting, and inline SVG diagrams;
-- rewrites directory links (<code>path/to/dir/</code>) to <code>path/to/dir/README.html</code> and <code>.md</code> links to
-  <code>.html</code>, so navigating between modules stays in the rendered-viewer ecosystem;
-- makes PDF and external links open in a new tab.</p>
-<p><strong>Dependencies:</strong> <code>pip install markdown pygments</code> (the <code>markdown</code> library; Pygments is usually
-already present).</p>
+<p>This:</p>
+<ul>
+<li>
+<p>renders every <code>.md</code> to a sibling <code>&lt;name&gt;.html</code> with the shared <code>site.css</code> / <code>doc.css</code> design
+  system, MathJax for <code>$...$</code> and <code>$$...$$</code>, Pygments highlighting, and a proper <code>&lt;main&gt;</code>;</p>
+</li>
+<li>
+<p>adds a sticky topbar (Atlas / Roadmap / Graph / Glossary, search, theme, language), a runtime
+  TOC, reading progress, heading permalinks, copy-code buttons and a prev/next module pager;</p>
+</li>
+<li>
+<p>injects <code>assets/data/innovations.js</code>, <code>assets/site.js</code> and <code>assets/doc.js</code>. <code>doc.js</code> wraps
+  canonical innovation terms in <code>.ix-chip</code> buttons that open floating cards/pinned margin notes
+  from the data file;</p>
+</li>
+<li>
+<p>rewrites directory links (<code>path/to/dir/</code>) to <code>path/to/dir/README.html</code> and <code>.md</code> links to
+  <code>.html</code>, so navigation stays inside the rendered site;</p>
+</li>
+<li>
+<p>gives external/PDF links <code>target="_blank"</code> via <code>doc.js</code> after the body exists.</p>
+</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>pip install -r requirements.txt</code> (or <code>pip install markdown pygments</code>).</p>
 <h3 id="when-to-re-run">When to re-run</h3>
 <ul>
 <li>After editing <strong>any</strong> <code>.md</code> file (the corresponding <code>.html</code> is regenerated).</li>
 <li>After adding a new module (run it once to generate the new <code>README.html</code>).</li>
-<li>After adding a new SVG referenced by a module (the <code>&lt;img src&gt;</code> is already correct; re-render
-  only if you changed the markdown around it).</li>
+<li>
+<p>After adding a new SVG referenced by a module (the <code>&lt;img src&gt;</code> is already correct; re-render
+  only if you changed the markdown around it).</p>
+</li>
+<li>
+<p>After changing <code>.md</code> front matter, headings, or a module’s <code>module</code> path, because the runtime
+  TOC, pager and annotation anchors are derived from the rendered body.</p>
+</li>
 </ul>
-<h3 id="the-interactive-graph-modal-viewer">The interactive graph + modal viewer</h3>
-<p><code>assets/interactive-graph.html</code> opens modules in an <strong>in-page modal iframe</strong> (click a node →
-"Open module (rendered)"). The modal loads the module's <code>README.html</code>. If you add a new module:
-1. add its node to the <code>NODES</code> array and an edge to <code>EDGES</code>;
-2. add its path to the <code>moduleMap</code> object;
-3. re-run <code>python assets/build_rendered.py</code> so <code>README.html</code> exists for the iframe to load.</p>
-<h3 id="the-landing-page">The landing page</h3>
-<p><code>index.html</code> (repo root) is the human-friendly entry point — a dark-themed grid of all modules
-linking to their rendered <code>README.html</code>. It's hand-written (not generated) and should be updated
-when a new phase or lab is added.</p>
+<h3 id="the-innovation-data-layer">The innovation data layer</h3>
+<p><code>assets/data/innovations.json</code> is the <strong>single source of truth</strong> for the Atlas cards, the
+constellation graph, the in-reader annotations, and the dedicated explainer pages. Each record
+has:</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;term&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;aliases&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;lab&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;year&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2026</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;module&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;oneLine&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;en&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;zh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;why&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;en&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;zh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;detail&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;en&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;zh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;related&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">&quot;how&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;en&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;...&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;zh&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;...&quot;</span><span class="p">]},</span><span class="w"> </span><span class="nt">&quot;tradeoffs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;en&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;...&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;zh&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;...&quot;</span><span class="p">]}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p><code>how</code> and <code>tradeoffs</code> are optional; when absent, the explainer page falls back to <code>detail</code>.
+<code>graphNode</code> is optional and maps an innovation to a graph node ID when they differ.</p>
+<p><code>source</code> is one of <code>arxiv-abstract</code>, <code>arxiv-pdf</code>, <code>technical-report-pdf</code>, <code>model-card</code>,
+<code>documentation</code>; the UI renders it as a badge. When adding a model/paper, add or update the
+record <strong>and</strong> its <code>related</code> edges; keep the description grounded in the same paper/PDF/model
+card as the module. The graph data (<code>graph.nodes</code> / <code>graph.edges</code>) uses the same IDs.</p>
+<p><code>assets/build_innovations.py</code> reads the JSON and regenerates:</p>
+<ul>
+<li><code>assets/data/innovations.js</code> (the browser data bundle);</li>
+<li><code>innovations/&lt;id&gt;.html</code> and <code>&lt;id&gt;.zh.html</code> — the dedicated explainer pages;</li>
+<li><code>innovations/index.html</code> / <code>index.zh.html</code> — the filterable all-innovations index.</li>
+</ul>
+<p>The main build calls this automatically.</p>
+<h3 id="the-atlas-landing-page">The Atlas landing page</h3>
+<p><code>index.html</code> / <code>index.zh.html</code> are hand-written shells, but their cards, timeline, lab lanes and
+learning path are rendered at runtime from the generated <code>assets/data/innovations.js</code> by
+<code>assets/atlas.js</code>.
+When adding a lab or module, update <code>labs</code> / <code>modules</code> in the data file; most of the landing page
+then updates itself. Update the static hero/CTA copy only when positioning changes.</p>
+<h3 id="the-constellation-graph">The constellation graph</h3>
+<p><code>assets/interactive-graph.html</code> is now an SVG constellation driven by <code>assets/graph.js</code> and
+<code>assets/data/innovations.json</code> (via the generated <code>innovations.js</code>). It supports
+pan/zoom/pinch, hover highlights, a detail drawer, lab filters, search, deep links
+(<code>?node=id</code>) and language switching. To add a model/idea:</p>
+<ol>
+<li>add an innovation record in <code>assets/data/innovations.json</code>;</li>
+<li>add a <code>{id, x, y, type}</code> node in <code>graph.nodes</code> and edges in <code>graph.edges</code>;</li>
+<li>keep the node id equal to the innovation id (or set <code>graphNode</code>);</li>
+<li>run <code>python assets/build_rendered.py</code> to regenerate the data bundle, explainer pages and
+   module HTML.</li>
+</ol>
+<h3 id="github-pages">GitHub Pages</h3>
+<p>The repo is GitHub-Pages-ready:</p>
+<ul>
+<li><code>.nojekyll</code> ensures files/folders are served as-is.</li>
+<li><code>404.html</code> is a styled fallback.</li>
+<li>
+<p><code>.github/workflows/pages.yml</code> installs <code>requirements.txt</code>, runs the build, and deploys the
+  artifact to Pages on every push to <code>master</code>. Enable <strong>Settings → Pages → Build and deployment →
+  GitHub Actions</strong> once in the repository.</p>
+</li>
+<li>
+<p>All site paths are relative, so the project works at <code>/ModernLLMLearning/</code> as well as at a
+  custom domain root. Test with <code>python -m http.server 8000</code> before pushing.</p>
+</li>
+</ul>
 <h2 id="module-template-copy-this-structure">Module template (copy this structure)</h2>
 <div class="codehilite"><pre><span></span><code><span class="gh"># &lt;Model/Paper name&gt;</span>
 
@@ -347,35 +345,60 @@ python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;<
 "on ambiguity, English prevails."</p>
 <p><strong>When adding or editing a module/paper, do BOTH languages</strong> in the same update:</p>
 <ol>
-<li>Write the English <code>&lt;name&gt;.md</code> first (it is the source of truth, grounded in the paper per the
-   integrity contract above).</li>
-<li>Create/update the sibling <code>&lt;name&gt;.zh.md</code> to match. Translation conventions:
+<li>
+<p>Write the English <code>&lt;name&gt;.md</code> first (it is the source of truth, grounded in the paper per the
+   integrity contract above).</p>
+</li>
+<li>
+<p>Create/update the sibling <code>&lt;name&gt;.zh.md</code> to match. Translation conventions:
    - <strong>Technical terms</strong>: Chinese + English/acronym in parens on first use, e.g.
-     "多头潜在注意力（MLA）". The acronym or Chinese may be used thereafter.
-   - <strong>Keep unchanged across languages</strong>: ArXiv IDs, equations, code blocks, URLs, filenames,
-     benchmark numbers, and paper English titles (a Chinese gloss may follow in parens).
-   - <strong>Links</strong>: keep the link <em>target</em> (path/URL) exactly as in the English source — do <strong>not</strong>
+     "多头潜在注意力（MLA）". The acronym or Chinese may be used thereafter.</p>
+</li>
+</ol>
+<ul>
+<li>
+<p><strong>Keep unchanged across languages</strong>: ArXiv IDs, equations, code blocks, URLs, filenames,
+     benchmark numbers, and paper English titles (a Chinese gloss may follow in parens).</p>
+</li>
+<li>
+<p><strong>Links</strong>: keep the link <em>target</em> (path/URL) exactly as in the English source — do <strong>not</strong>
      pre-rewrite paths to <code>.zh.html</code>. The build script rewrites links in-language automatically
      (a ZH source's links resolve to <code>.zh.html</code> when the <code>.zh.md</code> exists, else fall back to <code>.html</code>
-     — so links to not-yet-translated modules degrade gracefully rather than 404).
-   - <strong>Sourcing phrases</strong> translate consistently: "per the abstract"→"据摘要";
+     — so links to not-yet-translated modules degrade gracefully rather than 404).</p>
+</li>
+<li>
+<p><strong>Sourcing phrases</strong> translate consistently: "per the abstract"→"据摘要";
      "the paper states"→"论文指出"; "the abstract does not specify X; consult the PDF"→
      "摘要未说明 X；请参阅 PDF"; "self-reported"→"自述（未经第三方验证）";
-     "verified via arXiv API"→"经 arXiv API 验证".
-   - Do <strong>not</strong> add a translation disclaimer by hand — <code>build_rendered.py</code> injects one into every
-     rendered ZH page.</li>
+     "verified via arXiv API"→"经 arXiv API 验证".</p>
+</li>
+<li>
+<p>Do <strong>not</strong> add a translation disclaimer by hand — <code>build_rendered.py</code> injects one into every
+     rendered ZH page.</p>
+</li>
+</ul>
+<ol start="3">
 <li>Re-run <code>python assets/build_rendered.py</code> — it renders every <code>.md</code> <strong>and</strong> every <code>.zh.md</code> to a
    sibling <code>.html</code>/<code>.zh.html</code> with <code>&lt;html lang="zh-CN"&gt;</code>, a localized badge, the toggle, and the
    disclaimer.</li>
 </ol>
-<p><strong>The language toggle</strong> (<code>EN | 中文</code>, top-right) is injected into every rendered page, the landing
-page (<code>index.html</code> ↔ <code>index.zh.html</code>), and the interactive graph. It swaps the current page's
-<code>.html</code>↔<code>.zh.html</code> suffix and persists the choice in <code>localStorage['mllm_lang']</code> (with a
-best-effort auto-redirect under http(s); on <code>file://</code> it is toggle-only).</p>
-<p><strong>Hand-written HTML</strong> (<code>index.html</code>, <code>assets/interactive-graph.html</code>) is not generated — maintain
-both languages there by hand. The interactive graph stores per-node ZH translations in a
-<code>NODES_ZH</code> map (with EN fallback for any untranslated node), so adding a graph node means adding
-both an EN <code>desc</code>/<code>links</code> and a <code>NODES_ZH[id]</code> entry.</p>
+<p><strong>The language toggle</strong> (<code>EN | 中文</code>, top-right) is present on every rendered page, the Atlas
+(<code>index.html</code> ↔ <code>index.zh.html</code>) and the graph. On document/Atlas pages it navigates to the
+sibling page (<code>data-lang-switch</code>); on the graph it switches in place via the
+<code>mllm:lang</code> event. The choice is persisted in <code>localStorage['mllm_lang']</code>.</p>
+<p><strong>Bilingual content lives in two places:</strong></p>
+<ul>
+<li>
+<p>Markdown/HTML: each <code>.md</code> has a <code>.zh.md</code> sibling (rendered to <code>.zh.html</code>); the Atlas has
+  <code>index.zh.html</code>.</p>
+</li>
+<li>
+<p>Structured data: every <code>oneLine</code> / <code>why</code> / <code>detail</code> in <code>assets/data/innovations.js</code> has an
+  <code>{en, zh}</code> pair; <code>assets/atlas.js</code> and <code>assets/graph.js</code> read the current language at runtime.
+  Adding a graph node or atlas card therefore means adding both EN and ZH fields to the data
+  record — not editing a separate <code>NODES_ZH</code> map.</p>
+</li>
+</ul>
 <blockquote>
 <p><strong>Translation is a fidelity boundary.</strong> A mistranslated technical claim violates the integrity
 contract as much as an invented one. If unsure how to render a term, keep the English. The
@@ -419,32 +442,51 @@ disclaimer makes clear the English is authoritative.</p>
 </table>
 <h2 id="what-not-to-do">What NOT to do</h2>
 <ul>
-<li><strong>Do not infer architectural details</strong> the paper doesn't state (e.g. "it probably uses RoPE"
-  when the abstract is silent). State the gap instead.</li>
-<li><strong>Do not trust ArXiv IDs from memory or secondary sources</strong> — always verify via the API.</li>
-<li><strong>Do not add a model just because it's new</strong> — the bar is a <em>distinct architectural or training
-  contribution</em>. A "same recipe, bigger" model gets a line in the lineage, not a full module.</li>
-<li><strong>Do not remove the "Reproduction / verification notes"</strong> sections — they're the curriculum's
-  honesty mechanism.</li>
-<li><strong>Do not present benchmark numbers without attribution</strong> — always "the paper reports X" or
-  "self-reported", never bare "X%".</li>
+<li>
+<p><strong>Do not infer architectural details</strong> the paper doesn't state (e.g. "it probably uses RoPE"
+  when the abstract is silent). State the gap instead.</p>
+</li>
+<li>
+<p><strong>Do not trust ArXiv IDs from memory or secondary sources</strong> — always verify via the API.</p>
+</li>
+<li>
+<p><strong>Do not add a model just because it's new</strong> — the bar is a <em>distinct architectural or training
+  contribution</em>. A "same recipe, bigger" model gets a line in the lineage, not a full module.</p>
+</li>
+<li>
+<p><strong>Do not remove the "Reproduction / verification notes"</strong> sections — they're the curriculum's
+  honesty mechanism.</p>
+</li>
+<li>
+<p><strong>Do not present benchmark numbers without attribution</strong> — always "the paper reports X" or
+  "self-reported", never bare "X%".</p>
+</li>
 </ul>
 <h2 id="cadence-suggestion">Cadence suggestion</h2>
 <ul>
-<li><strong>Quarterly</strong> review: check each covered lab's HuggingFace + arXiv for new flagship papers;
-  add new modules/sections per the bar above.</li>
-<li><strong>On major releases</strong> (new DeepSeek/Qwen/GLM/Kimi/Gemini generation): update within 1–2 weeks,
+<li>
+<p><strong>Quarterly</strong> review: check each covered lab's HuggingFace + arXiv for new flagship papers;
+  add new modules/sections per the bar above.</p>
+</li>
+<li>
+<p><strong>On major releases</strong> (new DeepSeek/Qwen/GLM/Kimi/Gemini generation): update within 1–2 weeks,
   following the step-by-step above. <strong>Update both EN and ZH</strong> in the same window (see "Bilingual
-  content") so the two languages don't drift.</li>
-<li><strong>Annually</strong>: re-verify all ArXiv IDs (papers get version-bumped), re-check that "lab-reported"
+  content") so the two languages don't drift.</p>
+</li>
+<li>
+<p><strong>Annually</strong>: re-verify all ArXiv IDs (papers get version-bumped), re-check that "lab-reported"
   claims haven't gained paper backing (and update if so), and spot-audit a few ZH modules against
-  their EN source for translation drift.</li>
+  their EN source for translation drift.</p>
+</li>
 </ul>
 <h2 id="the-curriculums-integrity-contract">The curriculum's integrity contract</h2>
 <p>This curriculum is useful <em>only insofar as</em> its explanations are faithful to the papers. A
 reader trusts that "the paper states X" means the paper actually states X. Every inference, gap,
 or correction must be visible. <strong>When in doubt, under-claim and flag the gap.</strong> A module that
 says "the abstract does not specify this; read the PDF" is more valuable than one that guesses
-and is wrong.</p>
+and is wrong.</p></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

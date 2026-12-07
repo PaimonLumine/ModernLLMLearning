@@ -8,7 +8,7 @@
 
 ## 如何使用本仓库
 
-> **想要渲染后、可点击的视图？** 在浏览器中打开 **[`index.zh.html`](./index.zh.html)** —— 这是一个深色主题的落地页，链接到每个模块的渲染版 HTML。或者打开 **[交互式图谱](./assets/interactive-graph.html)**，点击任意节点 → "Open module"（打开模块），即可在页面内的模态查看器中阅读讲解（支持渲染后的 markdown、MathJax 公式和内联 SVG 图解）。这些 `.html` 页面由 `python assets/build_rendered.py` 从 `.md` 源文件生成 —— 编辑 `.md` 后重新运行构建即可。页面右上角有 **EN | 中文** 语言切换。
+> **想要渲染后、可点击的视图？** 打开 **[`index.zh.html`](./index.zh.html)** —— 交互式 **Atlas**：搜索 70+ 项创新、按实验室/年份/类型筛选、沿 2017→2026 时间线浏览，并进入任意模块。在模块页中，悬停或点击带下划线的技术术语，会打开浮动创新卡片：一句话解释、为何重要、来源标识与相关概念。也可以打开 **[星座图](./assets/interactive-graph.html)**，获得可平移/缩放、带详情抽屉与深链接的知识地图。这些 `.html` 页面由 `python assets/build_rendered.py` 从 `.md` 源文件生成 —— 编辑 `.md` 后重新运行构建即可。页面右上角有 **EN | 中文** 语言切换。
 
 1. **从路线图开始** → [`00-roadmap/roadmap.zh.md`](./00-roadmap/roadmap.zh.md)。它按依赖顺序排列各篇论文（你必须先理解 RoPE 才能看懂 DeepSeek-V2 的 MLA；必须先理解 MoE 才能看懂 DeepSeek-V3 / Qwen-MoE）。
 2. **先看全局** → [`00-roadmap/lab-evolution-paths.zh.md`](./00-roadmap/lab-evolution-paths.zh.md) 追溯每个实验室的模型谱系，标注创新点（★）并绘制跨实验室采纳的箭头。也可以交互式地探索 → [`assets/interactive-graph.html`](./assets/interactive-graph.html)（在浏览器中打开；点击节点查看每个想法是什么以及它与什么相连）。
@@ -48,12 +48,12 @@ ModernLLMLearning/
 │   └── 06-alternative-architectures/ Mamba / SSM、线性注意力、混合架构
 ├── 03-lab-architectures/           各实验室如何将上述内容组装成旗舰模型
 │   ├── 01-google/                  PaLM、Gemini、Chinchilla
-│   ├── 02-deepseek/                V2 (MLA)、V3、R1、V3.2 (DSA)
+│   ├── 02-deepseek/                V2 (MLA)、V3、R1、V3.2 (DSA)、V4、V4.1-Flash (CED/CSA2)
 │   ├── 03-nvidia/                  Nemotron-4、Nemotron-H、Llama-Nemotron、NV-Embed
-│   ├── 04-qwen/                    Qwen → Qwen2.5 → Qwen3（统一思考模式）
-│   ├── 05-minimax/                 MiniMax-01（线性注意力混合架构）
+│   ├── 04-qwen/                    Qwen → Qwen2.5 → Qwen3 → Qwen4（线性+稀疏混合）
+│   ├── 05-minimax/                 MiniMax-01（线性）、M3（MSA）、M4（MSA2 + MFlashKV）
 │   ├── 06-glm/                     ChatGLM → GLM-4 → GLM-4.5 → GLM-5
-│   └── 07-moonshot/                Kimi K1.5、K2、Kimi Linear (KDA)、K2.5
+│   └── 07-moonshot/                Kimi K1.5、K2、Kimi Linear (KDA)、K2.5、K3、K3.1 Pro（Gated DSA）
 ├── 04-training-and-alignment/      模型如何被*制造* —— 数据、规模与对齐
 │   ├── 01-scaling-laws/            Kaplan、Chinchilla
 │   ├── 02-pretraining/             分词、数据混合、课程
@@ -65,10 +65,15 @@ ModernLLMLearning/
 │   ├── 03-scheduling-chunked-prefill/ SARATHI、DistServe（预填充/解码调度）
 │   ├── 04-speculative-decoding/    Medusa、EAGLE（预测 k 个 token，一遍验证）
 │   └── 05-attention-kernels/       FlashInfer、TensorRT-LLM（服务内核）
+├── innovations/                     每项创新一个生成的详解页（EN + 中文）
 ├── assets/
+│   ├── data/innovations.json        创新/实验室/模块/图谱的规范数据（EN+ZH）
+│   ├── data/innovations.js          由 JSON 生成的浏览器数据包
+│   ├── site.css / doc.css / atlas.css / graph.css   共享设计系统
+│   ├── site.js / doc.js / atlas.js / graph.js       Atlas + 阅读器 + 图谱运行时
 │   ├── papers/                     所有 PDF 的主镜像
 │   ├── svg/                        所有图解（也内联嵌入每个模块）
-│   ├── interactive-graph.html      交互式知识图谱（在浏览器中打开）
+│   ├── interactive-graph.html      交互式星座图（在浏览器中打开）
 │   ├── download_papers.sh          （重新）下载所有 PDF 的脚本
 │   ├── paper_index.md              所有论文的主清单，含 ArXiv ID + 路径
 │   └── glossary.md                 跨章节术语（MLA、MTP、GRPO、YaRN 等）
@@ -92,7 +97,7 @@ ModernLLMLearning/
 
 ## 关于范围与时效性的说明
 
-本课程以**架构**创新为锚点（这是用户明确的要求），而非基准排行榜。我们偏爱其想法被多个实验室*复用*的论文，胜过一次性的 SOTA 报告。截止时间反映用户的日期（2026 年中）；当某个实验室发布了多代模型时，我们追溯其主线（例如 DeepSeek V2→V3→R1、Qwen→Qwen2.5→…）。
+本课程以**架构**创新为锚点（这是用户明确的要求），而非基准排行榜。我们偏爱其想法被多个实验室*复用*的论文，胜过一次性的 SOTA 报告。截止时间反映用户的日期（2026 年末）；当某个实验室发布了多代模型时，我们追溯其主线（例如 DeepSeek V2→V3→R1→V4→V4.1-Flash、Qwen→Qwen2.5→Qwen3→Qwen4、MiniMax-01→M3→M4）。
 
 当一个模型的完整细节仅见于技术报告（而非经同行评审的论文）时，我们引用该报告，并明确区分哪些是*声称的*、哪些是*复现/验证过的*。
 

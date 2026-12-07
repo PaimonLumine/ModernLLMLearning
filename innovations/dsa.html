@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>DSA — Innovation explainer | Modern LLM Learning</title>
+<meta name="description" content="A sparse attention that reduces long-context compute while preserving quality.">
+<meta property="og:title" content="DSA">
+<meta property="og:description" content="A sparse attention that reduces long-context compute while preserving quality.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/doc.css?v=20261210">
+<link rel="stylesheet" href="../assets/innovation.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+</head>
+<body data-page="innovation" data-root="../" data-lang-switch="dsa.zh.html">
+<a class="skip-link" href="#article">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.html">Atlas</a>
+    <a href="../innovations/index.html" class="active">Innovations</a>
+    <a href="../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../assets/interactive-graph.html">Graph</a>
+    <a href="../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
+</header>
+<main class="ix-shell">
+  <nav class="ix-crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Atlas</a><span class="sep">/</span>
+    <a href="index.html">Innovations</a><span class="sep">/</span>
+    <span class="cur">DSA</span>
+  </nav>
+
+  <header class="ix-hero">
+    <div class="ix-kicker">
+      <span class="labpill"><i style="background:#fb923c"></i>DeepSeek</span>
+      <span>·</span><span>2025</span>
+      <span>·</span><span>Component</span>
+    </div>
+    <h1>DSA</h1>
+    <p class="ix-lede">A sparse attention that reduces long-context compute while preserving quality.</p>
+    <div class="ix-meta">
+      <span class="tag lab">Attention</span>
+      <span class="badge source-arxiv-abstract">arXiv abstract</span>
+      <span class="tag">DeepSeek-V3.2</span>
+    </div>
+    <div class="ix-actions">
+      <a class="btn btn-primary" href="../03-lab-architectures/02-deepseek/README.html">Read in module →</a>
+      <a class="btn" href="../assets/interactive-graph.html?node=deepseek-v32">Open in graph</a>
+      <a class="btn btn-ghost" href="index.html">All innovations</a>
+    </div>
+  </header>
+
+  <div class="ix-layout">
+    <article class="doc ix-article" id="article">
+      <h2 id="why">Why it matters</h2>
+      <p>DeepSeek&#x27;s compute-axis complement to MLA, later adopted by GLM-5 and Kimi K3.1 Pro.</p>
+
+      <h2 id="how">How it works</h2>
+      <ol class="ix-steps"><li><p>A lightweight indexer scores KV blocks and selects a sparse subset for each query.</p></li><li><p>The main attention runs exact softmax only over the selected blocks.</p></li><li><p>DSA was introduced with V3.2&#x27;s scaled RL and agentic task-synthesis pipeline.</p></li></ol>
+      <h2 id="context">In context</h2><p>The abstract names DSA and its effect but not the exact sparse pattern; consult the PDF for the mechanism.</p>
+
+      <h2 id="tradeoffs">Trade-offs and open questions</h2><ul class="ix-tradeoffs"><li>The V3.2 abstract names DSA but does not define its exact sparse pattern; consult the PDF.</li><li>Sparse selection can miss context; quality depends on the indexer.</li></ul>
+
+      <h2 id="evidence">Evidence and sourcing</h2>
+      <div class="ix-evidence">
+        <p><span class="badge source-arxiv-abstract">arXiv abstract</span> &nbsp; The module's paper list contains the arXiv ID and the local PDF; the source badge above records how this page is grounded.</p>
+        <p><a href="../03-lab-architectures/02-deepseek/README.html">Read in module →</a> &nbsp;·&nbsp; <a href="../assets/interactive-graph.html?node=deepseek-v32">Open in graph</a></p>
+      </div>
+      <p class="ix-note">Generated from the curriculum's innovation data. English is canonical; 中文为翻译。</p>
+    </article>
+
+    <aside class="ix-rail">
+      <div class="ix-panel">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Lab</dt><dd>DeepSeek</dd>
+          <dt>Model</dt><dd>DeepSeek-V3.2</dd>
+          <dt>Year</dt><dd>2025</dd>
+          <dt>Type</dt><dd>Component</dd>
+          <dt>Category</dt><dd>Attention</dd>
+          <dt>Source</dt><dd>arXiv abstract</dd>
+        </dl>
+      </div>
+      <div class="ix-panel">
+        <h3>Related ideas</h3>
+        <div class="ix-related"><a href="deepseek-v32.html">DeepSeek-V3.2</a><a href="glm5.html">GLM-5</a><a href="kimi-k31.html">Kimi K3.1 Pro</a></div>
+      </div>
+      <div class="ix-panel">
+        <h3>Continue</h3>
+        <div class="pager"><a href="mla.html"><span>Previous innovation</span>MLA</a><a href="csa-hca.html"><span>Next innovation</span>CSA + HCA</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

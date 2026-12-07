@@ -1,186 +1,105 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README.zh</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>DeepSeek — V2（MLA）、V3（MoE+MTP）、R1（推理 RL）、V3.2（DSA）、V4（CSA/HCA）、V4.1-Flash（CED/CSA2）</title>
+<meta name="description" content="模块 3.1 ⭐ · 贡献了 2024–2026 年被复制最多的架构思想的实验室。 多头潜在注意力（MLA） （V2）是自 GQA 以来最大的注意力重设计； 无辅助损失的 MoE + MTP 组合（V3）是现代 MoE 方案； R1 表明纯 RL（GRPO，无 SFT CoT）可以教会推理； V3.2 引入 DeepSeek Sparse Attent…">
+<meta property="og:title" content="DeepSeek — V2（MLA）、V3（MoE+MTP）、R1（推理 RL）、V3.2（DSA）、V4（CSA/HCA）、V4.1-Flash（CED/CSA2）">
+<meta property="og:description" content="模块 3.1 ⭐ · 贡献了 2024–2026 年被复制最多的架构思想的实验室。 多头潜在注意力（MLA） （V2）是自 GQA 以来最大的注意力重设计； 无辅助损失的 MoE + MTP 组合（V3）是现代 MoE 方案； R1 表明纯 RL（GRPO，无 SFT CoT）可以教会推理； V3.2 引入 DeepSeek Sparse Attent…">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.zh.html">02-deepseek</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.html" data-module="03-lab-architectures/02-deepseek">
+<a class="skip-link" href="#article">跳到正文</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.zh.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.zh.html">Atlas</a>
+    <a href="../../innovations/index.zh.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.zh.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.zh.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">EN</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 由 03-lab-architectures/02-deepseek/README.zh.md 渲染</span>
-<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
-<h1 id="deepseek-v2mlav3moemtpr1-rlv32dsav4csahca">DeepSeek — V2（MLA）、V3（MoE+MTP）、R1（推理 RL）、V3.2（DSA）、V4（CSA/HCA）</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.zh.html">02-deepseek</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 由 03-lab-architectures/02-deepseek/README.zh.md 渲染</span></div>
+    <blockquote class="zh-disclaimer"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+    <article class="doc" id="article"><h1 id="deepseek-v2mlav3moemtpr1-rlv32dsav4csahcav41-flashcedcsa2">DeepSeek — V2（MLA）、V3（MoE+MTP）、R1（推理 RL）、V3.2（DSA）、V4（CSA/HCA）、V4.1-Flash（CED/CSA2）</h1>
 <blockquote>
 <p><strong>模块 3.1 ⭐</strong> · 贡献了 2024–2026 年被复制最多的架构思想的实验室。
 <strong>多头潜在注意力（MLA）</strong>（V2）是自 GQA 以来最大的注意力重设计；<strong>无辅助损失的 MoE + MTP</strong> 组合（V3）是现代 MoE 方案；<strong>R1</strong> 表明纯 RL（GRPO，无 SFT CoT）可以教会推理；
 <strong>V3.2</strong> 引入 <strong>DeepSeek Sparse Attention（DSA）</strong>；<strong>V4</strong> 引入混合的
 <strong>CSA + HCA</strong> 注意力，加上 <strong>Manifold-Constrained Hyper-Connections（mHC）</strong> 以及 <strong>Muon</strong>
-优化器，在 V3.2 的 KV 缓存的 10% 开销下实现 1M-token 上下文。</p>
+优化器，在 V3.2 的 KV 缓存的 10% 开销下实现 1M-token 上下文；<strong>V4.1-Flash</strong> 以
+<strong>因果编码器–解码器（CED）</strong>、<strong>CSA2 跨层复用</strong>、<strong>FP4 KV 缓存</strong>与 <strong>SWA Bounded Replay</strong>
+进一步推进 KV 缓存压缩——全局 KV 缓存仅 890 字节/token。</p>
 </blockquote>
-<p><strong>论文（本地存放于 <code>./papers/</code>）：</strong>
-- DeepSeek-AI — <em>DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</em>（《DeepSeek-V2：一个强大、经济且高效的混合专家语言模型》），2024。ArXiv <a href="https://arxiv.org/abs/2405.04434">2405.04434</a>
-- DeepSeek-AI — <em>DeepSeek-V3 Technical Report</em>（《DeepSeek-V3 技术报告》），2024。ArXiv
-  <a href="https://arxiv.org/abs/2412.19437">2412.19437</a>
-- DeepSeek-AI — <em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</em>（《DeepSeek-R1：通过强化学习激励 LLM 的推理能力》），2025。ArXiv <a href="https://arxiv.org/abs/2501.12948">2501.12948</a>
-- DeepSeek-AI — <em>DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</em>（《DeepSeek-V3.2：推动开源大语言模型的前沿》），2025。
-  ArXiv <a href="https://arxiv.org/abs/2512.02556">2512.02556</a>
-- DeepSeek-AI — <em>DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence</em>（《DeepSeek-V4：迈向高效的百万 token 上下文智能》），
-  2026。ArXiv <a href="https://arxiv.org/abs/2606.19348">2606.19348</a>
-- Z. Z. Ren et al. — <em>DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition</em>（《DeepSeek-Prover-V2：通过面向子目标分解的强化学习推进形式化数学推理》），2025。ArXiv
+<p><strong>论文（本地存放于 <code>./papers/</code>）：</strong></p>
+<ul>
+<li>DeepSeek-AI — <em>DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</em>（《DeepSeek-V2：一个强大、经济且高效的混合专家语言模型》），2024。ArXiv <a href="https://arxiv.org/abs/2405.04434">2405.04434</a></li>
+<li>
+<p>DeepSeek-AI — <em>DeepSeek-V3 Technical Report</em>（《DeepSeek-V3 技术报告》），2024。ArXiv
+  <a href="https://arxiv.org/abs/2412.19437">2412.19437</a></p>
+</li>
+<li>
+<p>DeepSeek-AI — <em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</em>（《DeepSeek-R1：通过强化学习激励 LLM 的推理能力》），2025。ArXiv <a href="https://arxiv.org/abs/2501.12948">2501.12948</a></p>
+</li>
+<li>
+<p>DeepSeek-AI — <em>DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</em>（《DeepSeek-V3.2：推动开源大语言模型的前沿》），2025。
+  ArXiv <a href="https://arxiv.org/abs/2512.02556">2512.02556</a></p>
+</li>
+<li>
+<p>DeepSeek-AI — <em>DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence</em>（《DeepSeek-V4：迈向高效的百万 token 上下文智能》），
+  2026。ArXiv <a href="https://arxiv.org/abs/2606.19348">2606.19348</a></p>
+</li>
+<li>
+<p>DeepSeek-AI — <em>DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression</em>（《DeepSeek-V4.1-Flash：推进 KV 缓存压缩的极限》），2026。
+  ArXiv <a href="https://arxiv.org/abs/2609.19969">2609.19969</a>
+  本地：<a href="./papers/deepseek-ai2026-deepseek-v4.1-flash-pushing-the-limits-of-kv-cache-compression.pdf"><code>papers/deepseek-ai2026-deepseek-v4.1-flash-pushing-the-limits-of-kv-cache-compression.pdf</code></a>
+  <em>（经 arXiv API 验证：2026 年 9 月 17 日提交）</em></p>
+</li>
+<li>
+<p>Z. Z. Ren et al. — <em>DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition</em>（《DeepSeek-Prover-V2：通过面向子目标分解的强化学习推进形式化数学推理》），2025。ArXiv
   <a href="https://arxiv.org/abs/2504.21801">2504.21801</a></p>
-<p><strong>示意图：</strong>
-- <a href="../../assets/svg/deepseek-mla.svg">MLA</a> —— 低秩 KV 压缩机制
-- <a href="../../assets/svg/deepseek-mtp.svg">MTP</a> —— 多 token 预测</p>
+</li>
+</ul>
+<p><strong>示意图：</strong></p>
+<ul>
+<li><a href="../../assets/svg/deepseek-mla.svg">MLA</a> —— 低秩 KV 压缩机制</li>
+<li><a href="../../assets/svg/deepseek-mtp.svg">MTP</a> —— 多 token 预测</li>
+</ul>
 <hr />
-<h2 id="tldr">TL;DR —— 三篇论文，三个四处传播的思想</h2>
+<h2 id="tldr-deepseek">TL;DR —— DeepSeek 主线，以及四处传播的思想</h2>
 <table>
 <thead>
 <tr>
@@ -215,9 +134,14 @@ window.MathJax = {{
 <td><strong>混合 CSA + HCA 注意力</strong> + <strong>Manifold-Constrained Hyper-Connections（mHC）</strong> + <strong>Muon 优化器</strong>；1M 上下文为 V3.2 KV 缓存的 10%</td>
 <td>两个 MoE（V4-Pro 1.6T/49B，V4-Flash 284B/13B）；32T+ token；常规 1M-token 服务。<em>服务层：DSpark spec-decode drafter（→ 5.4）</em></td>
 </tr>
+<tr>
+<td><strong>V4.1-Flash</strong>（2026 年 9 月）</td>
+<td><strong>CED</strong>（编码器负责预填充，解码器复用其 KV）+ <strong>CSA2 跨层 KV/索引复用</strong> + <strong>FP4 KV 缓存</strong> + <strong>SWA Bounded Replay</strong></td>
+<td>552B 主干 + 196B Engram；预填充 8B 激活 / 解码 16B 激活；全局 KV 890 B/token（约为 V4-Flash 的 1/4），持久 KV 为 1/8；45T 多模态 token</td>
+</tr>
 </tbody>
 </table>
-<p>先读 V2（MLA），然后是 V3（在 V2 的架构之上 + 增加 MoE + MTP），接着是 R1（关于<em>训练</em>而非架构，在模块 4.4 中更深入讲解），然后是 V3.2（2025 年 12 月的注意力 + RL 规模更新），最后是 V4（2026 年 6 月的效率 + 1M 上下文更新）。</p>
+<p>先读 V2（MLA），然后是 V3（在 V2 的架构之上 + 增加 MoE + MTP），接着是 R1（关于<em>训练</em>而非架构，在模块 4.4 中更深入讲解），然后是 V3.2（2025 年 12 月的注意力 + RL 规模更新），接着是 V4（2026 年 6 月的效率 + 1M 上下文更新），最后是 V4.1-Flash（2026 年 9 月的 KV 缓存压缩跟进）。</p>
 <hr />
 <h2 id="deepseek-v2-multi-head-latent-attentionmla">DeepSeek-V2 — Multi-head Latent Attention（MLA）</h2>
 <h3 id="_1">它的成果</h3>
@@ -309,12 +233,16 @@ up-project:     K = W_UK · c_KV,  V = W_UV · c_KV            (在计算时重�
 </code></pre></div>
 
 <p>每个 MTP 头是一个<em>单</em> transformer 层 + 共享的 LM 头，所以相对于主干它很便宜。这些头是<strong>串行</strong>的（深度 <code>d</code> 消费深度 <code>d-1</code> 的输出和预测的 token <code>t+d</code>），这是关键设计选择——它不是 <code>D</code> 个独立的头，而是一条链，迫使每个深度以前一个预测为条件。</p>
-<p><strong>为何有用（训练）：</strong>
-- 每次主干前向传播获得 <code>D+1</code>× 的监督信号 → 更好的数据效率。
-- 迫使主干的隐藏状态 <code>h_t</code> 包含足够信息去预测后<em>两</em>个 token，而非仅一个 → 更丰富、更有规划性的表示。</p>
-<p><strong>为何有用（推理）：</strong>
-- MTP 头是用于推测解码的<em>内置草稿模型</em>——提议 <code>D</code> 个 token，用主干在一次前向中验证。或者，正如 DeepSeek 在标准服务中所做，直接丢掉 MTP 头，只用深度 0 的头（无推理开销）。
-- 这种双重用途（训练信号 + 推测解码）正是 MTP 不仅仅是一个训练技巧的原因。</p>
+<p><strong>为何有用（训练）：</strong></p>
+<ul>
+<li>每次主干前向传播获得 <code>D+1</code>× 的监督信号 → 更好的数据效率。</li>
+<li>迫使主干的隐藏状态 <code>h_t</code> 包含足够信息去预测后<em>两</em>个 token，而非仅一个 → 更丰富、更有规划性的表示。</li>
+</ul>
+<p><strong>为何有用（推理）：</strong></p>
+<ul>
+<li>MTP 头是用于推测解码的<em>内置草稿模型</em>——提议 <code>D</code> 个 token，用主干在一次前向中验证。或者，正如 DeepSeek 在标准服务中所做，直接丢掉 MTP 头，只用深度 0 的头（无推理开销）。</li>
+<li>这种双重用途（训练信号 + 推测解码）正是 MTP 不仅仅是一个训练技巧的原因。</li>
+</ul>
 <p>MTP 起源于 Gloeckle 等人 2024 年的工作（<a href="https://arxiv.org/abs/2404.19737">2404.19737</a>，Meta）；DeepSeek-V3 在旗舰规模上普及了它，GLM-4.5（3.6）也采用了它。</p>
 <h3 id="v3">V3 架构一览</h3>
 <ul>
@@ -353,10 +281,12 @@ up-project:     K = W_UK · c_KV,  V = W_UV · c_KV            (在计算时重�
 </ol>
 <h3 id="_6">它如何工作（据摘要）</h3>
 <p>摘要点名了 DSA 并描述了其<em>效果</em>（降低复杂度、保留长上下文性能），但<strong>未</strong>给出稀疏模式的定义（例如它是滑动窗口、块稀疏、学习式稀疏，还是混合）。这是一种刻意的来源边界：本模块报告摘要所述内容，不对确切的稀疏机制进行推测。DSA 的定义请参阅已下载的 PDF。</p>
-<p>摘要<em>确实</em>讲清楚的是其与 MLA 的概念关系：
-- <strong>MLA（V2）</strong> 攻击<strong>内存</strong>轴（通过低秩潜在向量降低 KV 缓存大小）。
-- <strong>DSA（V3.2）</strong> 攻击<strong>算力</strong>轴（通过稀疏性降低注意力 FLOPs）。
-- 两者都保留质量——而 V3.2 对"长上下文场景"的强调表明，DSA 正是让模型即使在被 RL 扩展的推理增加 token 预算时，仍能廉价地服务长上下文的关键。</p>
+<p>摘要<em>确实</em>讲清楚的是其与 MLA 的概念关系：</p>
+<ul>
+<li><strong>MLA（V2）</strong> 攻击<strong>内存</strong>轴（通过低秩潜在向量降低 KV 缓存大小）。</li>
+<li><strong>DSA（V3.2）</strong> 攻击<strong>算力</strong>轴（通过稀疏性降低注意力 FLOPs）。</li>
+<li>两者都保留质量——而 V3.2 对"长上下文场景"的强调表明，DSA 正是让模型即使在被 RL 扩展的推理增加 token 预算时，仍能廉价地服务长上下文的关键。</li>
+</ul>
 <h3 id="_7">它在课程中的位置</h3>
 <p>V3.2 是 DeepSeek 自身注意力演化路线的下一步：</p>
 <div class="codehilite"><pre><span></span><code>MLA (V2, 2024) ── 低秩 KV 压缩（内存轴）
@@ -396,14 +326,214 @@ up-project:     K = W_UK · c_KV,  V = W_UV · c_KV            (在计算时重�
 </li>
 </ol>
 <h3 id="_10">它在课程中的位置</h3>
-<p>V4 是 DeepSeek 注意力效率路线（MLA → DSA → CSA/HCA）的集大成，并证实了两项 2026 年的跨实验室趋同：
-- <strong>Muon 优化器的采用</strong>（DeepSeek V4 + Kimi K2 的 MuonClip）——优化器层面的创新是 2026 年的一个真实趋势，而非仅仅是 Moonshot 的一次性举措。
-- <strong>面向 1M 上下文的混合稀疏/压缩注意力</strong> —— V4 的 CSA+HCA、MiniMax-M3 的 MSA（见下文），以及 Kimi Linear 的 KDA+MLA（3.7），都是"组合两种廉价注意力机制来服务百万 token 上下文"的变体。三家实验室，同一目标，不同机制。</p>
+<p>V4 是 DeepSeek 注意力效率路线（MLA → DSA → CSA/HCA）的集大成，并证实了两项 2026 年的跨实验室趋同：</p>
+<ul>
+<li><strong>Muon 优化器的采用</strong>（DeepSeek V4 + Kimi K2 的 MuonClip）——优化器层面的创新是 2026 年的一个真实趋势，而非仅仅是 Moonshot 的一次性举措。</li>
+<li><strong>面向 1M 上下文的混合稀疏/压缩注意力</strong> —— V4 的 CSA+HCA、MiniMax-M3 的 MSA（见下文），以及 Kimi Linear 的 KDA+MLA（3.7），都是"组合两种廉价注意力机制来服务百万 token 上下文"的变体。三家实验室，同一目标，不同机制。</li>
+</ul>
 <p>10%-of-V3.2 KV 缓存这一数字是最惊人的具体结果：它意味着 V4 在 V3.2 已经压缩的缓存之上又削减了约 10×——长上下文效率的故事尚未饱和。</p>
 <blockquote>
 <p><strong>服务交叉引用。</strong> V4 服务系统搭载了 <strong>DSpark</strong>——DeepSeek 的生产级推测解码草稿器（Cheng 等人，2026）——它取代了 MTP-1 服务基线，并在真实流量下将每用户生成加速 60–85%（V4-Flash）/ 57–78%（V4-Pro）。DSpark 是一项<em>服务系统</em>贡献（一个草稿器），而非 V4 基座架构的改动；<code>DeepSeek-V4-Flash-DSpark</code> / <code>DeepSeek-V4-Pro-DSpark</code> 检查点是<em>与</em> V4 基座模型协同部署的 DSpark 草稿器。其在<a href="../../05-inference-and-serving/04-speculative-decoding/README.zh.html">模块 5.4（推测解码）</a>中讲解。</p>
 </blockquote>
 <hr />
+<hr />
+<h2 id="deepseek-v41-flash-cedcsa2fp4-kvswa-bounded-replay">DeepSeek-V4.1-Flash —— CED、CSA2、FP4 KV、SWA Bounded Replay</h2>
+<blockquote>
+<p><strong>来源。</strong> <a href="https://arxiv.org/abs/2609.19969">2609.19969</a> 的摘要与 PDF，撰写前已全文阅读
+（经 arXiv API 验证：2026 年 9 月 17 日提交）。这是 <em>V4-Flash 的后续跟进</em>，而非新的旗舰代际；
+其贡献几乎完全集中在 <strong>KV 缓存与预填充经济学</strong>。</p>
+</blockquote>
+<h3 id="_11">取得了什么（据摘要）</h3>
+<ul>
+<li>一个<strong>多模态 MoE</strong>，具有 <strong>552B 主干参数</strong>与 <strong>196B Engram 参数</strong>，支持最长 <strong>一百万 token</strong> 的上下文。</li>
+<li><strong>因果编码器–解码器（CED）</strong> 在<strong>解码时每 token 激活 16B 参数，而预填充时仅激活 8B</strong>——输入密集的 agentic 工作负载走更便宜的路径。</li>
+<li><strong>CSA2 跨层 KV 复用 + FP4 KV 缓存</strong>把<strong>全局 KV 缓存</strong>（始终位于 HBM）降到 <strong>890 字节/token</strong>，约为 <strong>DeepSeek-V4-Flash 的 1/4</strong>。</li>
+<li><strong>SWA Bounded Replay</strong> 把<strong>持久 KV 缓存</strong>（始终位于 SSD 或 host 内存）降到约为 <strong>V4-Flash 的 1/8</strong>。</li>
+<li>
+<p>在 <strong>45T 多模态 token</strong> 上预训练，随后做全面后训练；检查点发布于
+  <code>huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash</code>。</p>
+</li>
+<li>
+<p>摘要声称，尽管缓存更小，模型"比基线（V4-Flash）取得了显著更好的性能"。结论补充说，尽管参数规模远小于 GLM-5.3 与 Kimi-K3，它在若干任务上与之相当甚至更优——这是<strong>实验室自述</strong>的对比。</p>
+</li>
+</ul>
+<h3 id="ced">CED —— 预填充只计算一半层</h3>
+<p>主干为 <strong>40 层：20 层因果编码器 + 20 层解码器</strong>。所有 FFN 层使用标准 DeepSeekMoE。编码器前两层使用滑动窗口注意力（SWA），其余使用 CSA2。</p>
+<p>对于<strong>全局注意力</strong>，解码器（<code>l &gt; L/2</code>）<em>不</em>从自身隐藏状态导出 KV，而是用逐层权重从编码器最终隐藏状态 <code>H_{L/2}</code> 直接投影出 KV 条目 <code>C_l</code> 与压缩权重 <code>Z_l</code>：</p>
+<div class="codehilite"><pre><span></span><code>C_l = H_{L/2} W_KV_l,      Z_l = H_{L/2} W_Z_l,      l &gt; L/2
+</code></pre></div>
+
+<p>因此<strong>预填充只运行前 20 层</strong>；上层全局 KV 以很低成本从编码器输出获得。这是 YOCO 思路（Sun 等，2024）的扩展，加入了逐层投影。</p>
+<p><strong>SWA 是例外：</strong> 局部 key/value 仍来自每层自己的隐藏状态 <code>H_l</code>，以保留局部 KV 生成的计算深度。这需要一个 SWA replay 步骤，但论文把它限定住：<strong>Decoder SWA Bounded Replay</strong> 只用最后 <code>n_win</code> 个 prompt token 做 SWA 计算，依据是此前工作发现 SWA 的有效感受野远小于 <code>n_win × L/2</code>。</p>
+<p>当 <code>N ≫ n_win</code> 时，预填充复杂度从 <code>O(NL)</code> 变为：</p>
+<div class="codehilite"><pre><span></span><code>O(NL/2 + n_win × L/2) ≈ O(NL/2)
+</code></pre></div>
+
+<p>即<strong>预填充计算几乎减半</strong>。这正是 8B 与 16B 激活性不对称的来源：预填充只触及编码器那一半，解码触及完整模型。</p>
+<h3 id="csa2">CSA2 —— 同时沿三个维度压缩</h3>
+<p>论文把 KV 成本拆成三个<em>相乘</em>的维度：</p>
+<ol>
+<li><strong>条目大小</strong> —— GQA（更少 KV 头）与 MLA（跨头共享一个小潜在向量）。</li>
+<li><strong>序列</strong> —— 每 <code>m</code> 个 token 压缩成一个条目（V4 的 CSA/HCA）。</li>
+<li><strong>层</strong> —— 复用其他层的缓存和/或选择，而非保留自己的一份。</li>
+</ol>
+<p>此前工作覆盖了一到两个维度；CSA2 的主张是它<strong>同时利用三个维度</strong>：</p>
+<ul>
+<li>它<strong>跨层共享主 KV 与索引器 K</strong>，并允许层<strong>复用 Top-K 索引</strong>——缓存共享与索引复用<em>解耦</em>。</li>
+<li>它简化了压缩器：去掉 CSA 的重叠源条目与绝对位置嵌入；<strong>索引器 K 从主 KV 条目投影</strong>，而非从隐藏状态走单独的压缩路径。</li>
+<li>它把未压缩情形保留为特例（<code>m=1</code>）。</li>
+</ul>
+<p>每个 CSA2 层被静态指定为<strong>三种模式</strong>之一：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>主 KV / 索引器 K</th>
+<th>索引器</th>
+<th>Top-K 索引</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full</strong></td>
+<td>本层计算</td>
+<td>运行</td>
+<td>新算</td>
+</tr>
+<tr>
+<td><strong>Reindex</strong></td>
+<td>复用最近一个 Full 层</td>
+<td>在复用的 key 上运行</td>
+<td>新算</td>
+</tr>
+<tr>
+<td><strong>Reuse</strong></td>
+<td>复用</td>
+<td><strong>不运行</strong></td>
+<td>复用最近 Full/Reindex 层的结果</td>
+</tr>
+</tbody>
+</table>
+<p>三种模式仍都计算<strong>自己的 query 与 SWA KV</strong>。共享主 KV + 索引器 K 降低存储；Reindex 保留选择跨层变化的能力；Reuse 则完全省去该层的索引器计算。与 CED 结合时，解码器的 Full 模式层从 <code>H_{L/2}</code> 计算全局 KV；Reindex/Reuse 不变。</p>
+<h3 id="_12">分层稀疏索引器 —— 让深层索引器成本恒定</h3>
+<p>跨层复用减少了索引器评估的<em>次数</em>，但剩下的每个索引器仍要对完整因果可见上下文打分。<strong>分层稀疏索引器（Hierarchical Sparse Indexer）</strong>（仅解码器）利用一个事实：更浅的索引器已经携带了有用信息：</p>
+<ul>
+<li>解码器第一个 <strong>Full</strong> 模式层选出自己的 <strong>Top-512</strong> 索引，并用被选中的块构建一个<strong>共享候选池</strong>。</li>
+<li>后续 <strong>Reindex</strong> 层从这个池中选 <strong>Top-512</strong>，而非从完整上下文选。</li>
+</ul>
+<p>在候选池大小固定时，深层索引器的每查询成本从<strong>随上下文长度线性</strong>变为<strong>常数</strong>。论文指出该机制是<strong>训练感知的，并在后训练阶段引入</strong>。</p>
+<h3 id="fp4-kv">FP4 主 KV 缓存</h3>
+<p>主 KV 缓存被压缩到 <strong>FP4</strong>，叠加在 CSA2 的层/序列压缩之上。与 890 字节/token 一起，这使全局缓存在长 agent 会话中能放进 HBM。（论文并未把 FP4 描述为独立的质量无损技巧；它是架构–精度–部署联合优化的一部分。）</p>
+<h3 id="swa-bounded-replay-swa-kv">SWA Bounded Replay —— 不再持久化 SWA KV</h3>
+<p>V4 把全局 KV 与 SWA KV 都放在持久缓存中，SWA KV 占了近一半容量。V4.1 论文认为这是错配：全局 KV 有长尾复用，而 SWA KV 只在狭窄的分钟级窗口内被复用，会话结束或下一轮开始后即失效。V4 的 "Zero SWA Caching" 避免了存储，但精确恢复需要完整的 <code>L × n_win</code> 前向，生产成本过高。</p>
+<p>V4.1 的重设计：</p>
+<ol>
+<li><strong>SWA KV 移出持久缓存</strong>，存入由每台机器 <strong>10% host DRAM</strong> 构成的<strong>分布式 DRAM 池</strong>。其短 TTL 让过期条目可立即回收给新会话。<strong>全局 KV 仍留在持久缓存</strong>，保证至少 <strong>72 小时</strong>生命周期。</li>
+<li>未命中由 <strong>SWA Bounded Replay</strong> 处理：只 replay 最近 <code>n_win</code> 个 token，并把 SWA 截断到该 replay 段，接受<strong>近似</strong>状态。位置 <code>i</code> 的查询在 replay 起点 <code>s</code> 下关注 <code>[max(s, i−W+1), i]</code> 范围内的 SWA key。</li>
+</ol>
+<p>两种变体：</p>
+<ul>
+<li><strong>Encoder SWA Bounded Replay</strong> 让前缀缓存只依赖全局 KV，从而允许 SWA KV 离开持久缓存。缺失的 SWA KV 由最后 <code>n_win</code> 个 token 重新生成，同时复用已缓存的全局 KV。</li>
+<li><strong>Decoder SWA Bounded Replay</strong> 把解码器前向限制在 <code>n_win</code> 个 token，使总预填充几乎减半。它把最后 <code>n_win</code> 个 prompt token 在相同 SWA 截断下过一遍解码器，结果只用于解码，不用于前缀缓存。</li>
+</ul>
+<p>论文指出两种重建状态与完整前向<strong>在数学上并不相同</strong>，但其实验中对回答质量的影响可忽略；它还在<strong>后训练中模拟同样的 replay</strong>，做训练感知适配。</p>
+<h3 id="v41">V4.1 的其他改动（据论文）</h3>
+<ul>
+<li><strong>Single-Pass mHC</strong> —— 修改残差流混合，使内核能更高效地融合。</li>
+<li><strong>Engram</strong> —— "稀疏访问的条件记忆"，有 <strong>196B 参数</strong>；在 552B 主干之外提供一条查找式记忆轴。</li>
+<li><strong>DSpark</strong> —— 在主干预训练<em>之后</em>单独训练的推测解码草稿器；V4.1 在主干预训练中去掉 MTP 模块，服务时使用 DSpark。</li>
+<li><strong>按模态的 MoE 均衡</strong> —— 文本与图像 token 各自维护一套专家级修正偏置，避免一个模态的路由偏好掩盖另一个的均衡。</li>
+<li><strong>DeepSeek-ViT</strong> —— 用 2D-RoPE 替代绝对位置嵌入，线性 patch embedding（兼容 Muon），RMSNorm + SwiGLU，并用 <strong>3×3 pixel-unshuffle</strong> 把视觉 token 削减 <strong>9×</strong>（支持约 1344×1344）。</li>
+<li><strong>EPD 分离</strong> —— 编码、预填充、解码独立扩展并重叠执行。</li>
+</ul>
+<h3 id="v4-flash-v41-flash">架构对比（V4-Flash → V4.1-Flash）</h3>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th><strong>V4-Flash（2026 年 6 月）</strong></th>
+<th><strong>V4.1-Flash（2026 年 9 月）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主干</td>
+<td>284B 总量 / 13B 激活</td>
+<td><strong>552B 主干 + 196B Engram</strong></td>
+</tr>
+<tr>
+<td>激活参数</td>
+<td>~13B</td>
+<td><strong>预填充 8B / 解码 16B</strong></td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>1M</td>
+<td>1M</td>
+</tr>
+<tr>
+<td>全局 KV</td>
+<td>基线</td>
+<td><strong>890 B/token（约 1/4）</strong></td>
+</tr>
+<tr>
+<td>持久 KV</td>
+<td>基线</td>
+<td><strong>约 1/8</strong></td>
+</tr>
+<tr>
+<td>预填充结构</td>
+<td>全深度前向</td>
+<td><strong>CED：40 层中只跑 20 层</strong></td>
+</tr>
+<tr>
+<td>KV 压缩</td>
+<td>CSA/HCA</td>
+<td><strong>CSA2：跨层 KV + 索引复用，三种模式</strong></td>
+</tr>
+<tr>
+<td>KV 精度</td>
+<td>—</td>
+<td><strong>FP4 主 KV</strong></td>
+</tr>
+<tr>
+<td>SWA 持久化</td>
+<td>SWA KV 在持久缓存</td>
+<td><strong>SWA KV 在 host DRAM；bounded replay</strong></td>
+</tr>
+<tr>
+<td>索引器</td>
+<td>CSA 索引器</td>
+<td><strong>分层稀疏索引器（候选池）</strong></td>
+</tr>
+<tr>
+<td>服务</td>
+<td>DSpark 草稿器</td>
+<td><strong>单独训练的 DSpark + EPD 分离</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_13">在课程中的位置</h3>
+<p>V4.1-Flash 是 KV 压缩<strong>层维度</strong>最清晰的表述：</p>
+<div class="codehilite"><pre><span></span><code>MLA (V2)          → 条目大小轴（低秩潜在向量）
+DSA (V3.2)        → 序列/稀疏轴（计算）
+CSA + HCA (V4)    → 序列压缩 + 稀疏
+CSA2 (V4.1)       → + 层维度复用 + FP4 + 分层索引
+</code></pre></div>
+
+<p>它与本仓库另外两个 2026 设计趋同：</p>
+<ul>
+<li><strong>MiniMax-M4（3.5）</strong> —— 同样把 KV 当作内存层次问题（MFlashKV SSD 卸载、4 KiB 页对齐块、索引器前瞻），但保留稀疏注意力主分支，而非因果编码器–解码器。</li>
+<li><strong>Qwen4（3.3）</strong> —— 同样把廉价注意力与稀疏注意力结合以支持 1M 原生上下文，但使用 Gated DeltaNet + Qwen Sparse Attention，而非 CSA2。</li>
+</ul>
+<p>共同的 2026 教训：<strong>预填充成本、KV 容量与 KV 带宽是三个独立瓶颈</strong>，最强的设计分别攻击它们（CED 管预填充，CSA2/FP4 管容量，bounded replay 管持久化，DSpark/EPD 管服务）。</p>
+<h3 id="_14">复现 / 验证说明</h3>
+<ul>
+<li>摘要声明为<strong>开放权重</strong>（<code>huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash</code>）。</li>
+<li>所有效率数字（890 B/token、1/4、1/8）均为<strong>实验室自述</strong>。它们是架构核算声明，并非在第三方工作负载上独立测量。</li>
+<li>论文明确指出了鲁棒性边界：<strong>CSA2 的选择误差</strong>与 <strong>SWA Bounded Replay 的近似状态重建</strong>"在未测试的边界情形下仍可能导致能力退化"。论文称内部评测未发现系统性退化，但没有有限测试集能覆盖所有极端输入。</li>
+<li>论文也承认基准饱和，以及在最难推理/边缘情形上与前沿专有模型仍有差距。</li>
+</ul>
 <h2 id="deepseek-prover-v2-rl">DeepSeek-Prover-V2 —— 用于形式化定理证明的 RL（侧栏）</h2>
 <blockquote>
 <p>来源：摘要可获取（经 arXiv API 验证，<a href="https://arxiv.org/abs/2504.21801">2504.21801</a>）。作为 DeepSeek RL 方案的一个专门应用收录。</p>
@@ -416,22 +546,25 @@ up-project:     K = W_UK · c_KV,  V = W_UV · c_KV            (在计算时重�
 <li><strong>V3 方案是开放旗舰模板。</strong> MLA + 共享/细粒度 MoE + 无辅助损失均衡 + MTP，在约 1/10 预期算力下训练。GLM-4.5（3.6）明确遵循该模板；Qwen2.5-MoE 和 Llama-4 是邻近的。</li>
 <li><strong>R1 重置了推理领域。</strong> "纯 RL → 涌现式推理，再蒸馏"如今是默认的推理训练叙事，取代了"收集海量人类 CoT 语料 + SFT"的做法。每个实验室 2025 年的推理模型都是 R1 谱系的工作。</li>
 </ul>
-<h2 id="_11">复现 / 验证说明</h2>
+<h2 id="_15">复现 / 验证说明</h2>
 <ul>
 <li>MLA 的缓存减少按构造即可验证（它是一个维度论证）。质量匹配 MHA 的声明在公开的消融中可复现。</li>
 <li>V3 的训练成本数字（约 2.788M H800 小时）是<em>自述（未经第三方验证）</em>的，且引人注目；请将其视为可信但未经第三方验证。其能力可通过开放权重验证。</li>
 <li>R1-Zero 的"推理从纯 RL 中涌现"在开源复现中精神上可复现，尽管确切的涌现行为对奖励设计和基座模型敏感。蒸馏模型的能力可直接验证（开放权重）。</li>
 </ul>
-<h2 id="_12">图</h2>
+<h2 id="_16">图</h2>
 <ul>
 <li><a href="../../assets/svg/deepseek-mla.svg"><code>deepseek-mla.svg</code></a> —— MHA/GQA 对比 MLA：降投影、缓存、吸收技巧、解耦 RoPE 的解法。</li>
 <li><a href="../../assets/svg/deepseek-mtp.svg"><code>deepseek-mtp.svg</code></a> —— NTP 对比 MTP：深度堆叠的头与训练/推理的双重用途。</li>
 </ul>
-<h2 id="_13">本仓库中的相关内容</h2>
+<h2 id="_17">本仓库中的相关内容</h2>
 <ul>
 <li>前置知识：<a href="../../02-architecture-innovations/03-attention-efficiency/README.zh.html">GQA/MQA（2.4）</a>、<a href="../../02-architecture-innovations/05-mixture-of-experts/README.zh.html">MoE（2.5）</a>、<a href="../../02-architecture-innovations/01-positional-encoding/README.zh.html">RoPE（2.3）</a>。</li>
 <li>R1 的训练故事深入讲解：<a href="../../04-training-and-alignment/04-reasoning/README.zh.html">推理（4.4）</a>。</li>
 <li>GLM 所采用的模板：<a href="../06-glm/README.zh.html">GLM-4.5（3.6）</a>。</li>
-</ul>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

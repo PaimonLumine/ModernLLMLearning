@@ -1,163 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>Modern LLM Learning — A Paper-First, Diagram-Deep Curriculum</title>
+<meta name="description" content="A self-contained, opinionated curriculum that traces modern Large Language Models from the original Transformer (2017) down to the architectural innovations shipped by DeepSeek,…">
+<meta property="og:title" content="Modern LLM Learning — A Paper-First, Diagram-Deep Curriculum">
+<meta property="og:description" content="A self-contained, opinionated curriculum that traces modern Large Language Models from the original Transformer (2017) down to the architectural innovations shipped by DeepSeek,…">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=20261210">
+<link rel="stylesheet" href="assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="assets/data/innovations.js?v=20261210" defer></script>
+<script src="assets/site.js?v=20261210" defer></script>
+<script src="assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">README.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="" data-lang-switch="README.zh.html" data-module="">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="index.html">Atlas</a>
+    <a href="innovations/index.html">Innovations</a>
+    <a href="00-roadmap/roadmap.html">Roadmap</a>
+    <a href="assets/interactive-graph.html">Graph</a>
+    <a href="assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 rendered from README.md</span>
-
-<h1 id="modern-llm-learning-a-paper-first-diagram-deep-curriculum">Modern LLM Learning — A Paper-First, Diagram-Deep Curriculum</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">README.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 rendered from README.md</span></div>
+    
+    <article class="doc" id="article"><h1 id="modern-llm-learning-a-paper-first-diagram-deep-curriculum">Modern LLM Learning — A Paper-First, Diagram-Deep Curriculum</h1>
 <blockquote>
 <p>A self-contained, opinionated curriculum that traces modern Large Language Models from the
 original Transformer (2017) down to the architectural innovations shipped by DeepSeek,
@@ -173,31 +70,44 @@ and the engineering tricks that made it train. Each concept is illustrated with 
 <hr />
 <h2 id="how-to-use-this-repository">How to use this repository</h2>
 <blockquote>
-<p><strong>Prefer a rendered, clickable view?</strong> Open <strong><a href="./index.html"><code>index.html</code></a></strong> in your browser —
-it's a dark-themed landing page linking to every module's rendered HTML. Or open the
-<strong><a href="./assets/interactive-graph.html">interactive graph</a></strong> and click any node → "Open module" to
-read the explainer in an in-page modal viewer (with rendered markdown, MathJax equations, and
-inline SVG diagrams). The <code>.html</code> pages are generated by <code>python assets/build_rendered.py</code>
-from the <code>.md</code> sources — edit the <code>.md</code>, re-run the build.</p>
+<p><strong>Prefer a rendered, clickable view?</strong> Open <strong><a href="./index.html"><code>index.html</code></a></strong> — the interactive
+<strong>Atlas</strong>: search 70+ innovations, filter by lab/year/type, follow the 2017→2026 timeline, and
+open any module. In module pages, hover or tap an underlined technical term to open a floating
+innovation card with a one-line explanation, why it matters, its source badge, and related
+ideas. Or open the <strong><a href="./assets/interactive-graph.html">constellation graph</a></strong> for a pan/zoom
+map with a detail drawer and deep links. The <code>.html</code> pages are generated by
+<code>python assets/build_rendered.py</code> from the <code>.md</code> sources — edit the <code>.md</code>, re-run the build.</p>
 </blockquote>
 <ol>
-<li><strong>Start at the roadmap</strong> → <a href="./00-roadmap/roadmap.html"><code>00-roadmap/roadmap.md</code></a>. It sequences the
+<li>
+<p><strong>Start at the roadmap</strong> → <a href="./00-roadmap/roadmap.html"><code>00-roadmap/roadmap.md</code></a>. It sequences the
    papers in dependency order (you must understand RoPE before DeepSeek-V2's MLA; you must
-   understand MoE before DeepSeek-V3 / Qwen-MoE).</li>
-<li><strong>See the big picture first</strong> → <a href="./00-roadmap/lab-evolution-paths.html"><code>00-roadmap/lab-evolution-paths.md</code></a>
+   understand MoE before DeepSeek-V3 / Qwen-MoE).</p>
+</li>
+<li>
+<p><strong>See the big picture first</strong> → <a href="./00-roadmap/lab-evolution-paths.html"><code>00-roadmap/lab-evolution-paths.md</code></a>
    traces every lab's model lineage with innovations (★) marked and cross-lab adoption arrows
    drawn. Or explore it interactively → <a href="./assets/interactive-graph.html"><code>assets/interactive-graph.html</code></a>
-   (open in a browser; click nodes to see what each idea is and what it connects to).</li>
-<li><strong>Read top-down.</strong> Each module folder contains a <code>README.md</code> (the explainer) plus a <code>papers/</code>
-   subfolder with the downloaded PDFs. Diagrams live in <code>assets/svg/</code> and are embedded inline.</li>
-<li><strong>Treat the SVGs as the spine.</strong> They are designed to be readable on their own — open them in
-   a browser. The markdown text is the commentary on the diagram.</li>
-<li><strong>Papers are mirrored locally</strong> in each module's <code>papers/</code> directory (and a master copy in
+   (open in a browser; click nodes to see what each idea is and what it connects to).</p>
+</li>
+<li>
+<p><strong>Read top-down.</strong> Each module folder contains a <code>README.md</code> (the explainer) plus a <code>papers/</code>
+   subfolder with the downloaded PDFs. Diagrams live in <code>assets/svg/</code> and are embedded inline.</p>
+</li>
+<li>
+<p><strong>Treat the SVGs as the spine.</strong> They are designed to be readable on their own — open them in
+   a browser. The markdown text is the commentary on the diagram.</p>
+</li>
+<li>
+<p><strong>Papers are mirrored locally</strong> in each module's <code>papers/</code> directory (and a master copy in
    <code>assets/papers/</code>) so the material is usable offline. ArXiv IDs are cited everywhere so you can
-   always fetch the latest revision.</li>
-<li><strong>Maintaining/updating this repo</strong> → <a href="./MAINTENANCE.html"><code>MAINTENANCE.md</code></a> gives the exact
+   always fetch the latest revision.</p>
+</li>
+<li>
+<p><strong>Maintaining/updating this repo</strong> → <a href="./MAINTENANCE.html"><code>MAINTENANCE.md</code></a> gives the exact
    process for adding new papers/models while preserving the curriculum's key property: every
-   explanation is grounded in the actual paper.</li>
+   explanation is grounded in the actual paper.</p>
+</li>
 </ol>
 <h2 id="integrity-principle">Integrity principle</h2>
 <p><strong>Every explanation in this curriculum is grounded in the paper it describes</strong> — abstracts are
@@ -206,18 +116,26 @@ explicitly rather than inferring. Modules use inline sourcing phrases ("per the 
 paper states," "the abstract does not specify X; consult the PDF"). Where an earlier version made
 an unsupported claim, a visible <strong>Correction note</strong> marks the fix (see the GLM-4.5 section of
 <a href="./03-lab-architectures/06-glm/README.html">module 3.6</a>).</p>
-<p><strong>Sourcing status by phase:</strong>
-- <strong>Phase 1 (foundations)</strong> and <strong>Phase 2 (components)</strong> modules describe well-established papers
+<p><strong>Sourcing status by phase:</strong></p>
+<ul>
+<li>
+<p><strong>Phase 1 (foundations)</strong> and <strong>Phase 2 (components)</strong> modules describe well-established papers
   whose mechanisms (the RoPE rotation identity, the DPO closed-form derivation, the FlashAttention
   tiling, etc.) are reproduced from the paper equations and have been stable in the literature for
   years. These are grounded in the canonical PDFs (downloaded locally) and standard textbook
-  treatments; inline equations are the papers' own.
-- <strong>Phase 3 (labs)</strong> and <strong>Phase 4 (training)</strong> modules added or revised in the 2025–2026 update
+  treatments; inline equations are the papers' own.</p>
+</li>
+<li>
+<p><strong>Phase 3 (labs)</strong> and <strong>Phase 4 (training)</strong> modules added or revised in the 2025–2026 update
   carry explicit per-section "Source: abstract of [arXiv id]" notes and verbatim quotes where
   load-bearing. These are the highest-recency modules and the ones where grounding discipline
-  matters most (claims move fast).
-- Where any module states something the paper does not support, it is the curriculum's policy to
+  matters most (claims move fast).</p>
+</li>
+<li>
+<p>Where any module states something the paper does not support, it is the curriculum's policy to
   flag it (see the GLM-4.5 correction) rather than leave it implicit.</p>
+</li>
+</ul>
 <h2 id="repository-map">Repository map</h2>
 <div class="codehilite"><pre><span></span><code>ModernLLMLearning/
 ├── 00-roadmap/                      The learning path + lab evolution/lineage map
@@ -238,12 +156,12 @@ an unsupported claim, a visible <strong>Correction note</strong> marks the fix (
 │   └── 06-alternative-architectures/ Mamba / SSMs, linear attention, hybrids
 ├── 03-lab-architectures/            How each lab assembles the above into a flagship model
 │   ├── 01-google/                   PaLM, Gemini, Chinchilla
-│   ├── 02-deepseek/                 V2 (MLA), V3, R1, V3.2 (DSA)
+│   ├── 02-deepseek/                 V2 (MLA), V3, R1, V3.2 (DSA), V4, V4.1-Flash (CED/CSA2)
 │   ├── 03-nvidia/                   Nemotron-4, Nemotron-H, Llama-Nemotron, NV-Embed
-│   ├── 04-qwen/                     Qwen → Qwen2.5 → Qwen3 (unified thinking mode)
-│   ├── 05-minimax/                  MiniMax-01 (linear-attention hybrid)
+│   ├── 04-qwen/                     Qwen → Qwen2.5 → Qwen3 → Qwen4 (linear+sparse hybrid)
+│   ├── 05-minimax/                  MiniMax-01 (linear), M3 (MSA), M4 (MSA2 + MFlashKV)
 │   ├── 06-glm/                      ChatGLM → GLM-4 → GLM-4.5 → GLM-5
-│   └── 07-moonshot/                 Kimi K1.5, K2, Kimi Linear (KDA), K2.5
+│   └── 07-moonshot/                 Kimi K1.5, K2, Kimi Linear (KDA), K2.5, K3, K3.1 Pro (Gated DSA)
 ├── 04-training-and-alignment/       How models are *made* — data, scale, and alignment
 │   ├── 01-scaling-laws/             Kaplan, Chinchilla
 │   ├── 02-pretraining/              tokenization, data mixing, curricula
@@ -255,10 +173,15 @@ an unsupported claim, a visible <strong>Correction note</strong> marks the fix (
 │   ├── 03-scheduling-chunked-prefill/ SARATHI, DistServe (prefill/decode scheduling)
 │   ├── 04-speculative-decoding/     Medusa, EAGLE (predict k tokens, verify in one pass)
 │   └── 05-attention-kernels/        FlashInfer, TensorRT-LLM (serving kernels)
+├── innovations/                     Generated explainer page per innovation (EN + 中文)
 ├── assets/
+│   ├── data/innovations.json        Canonical innovation/lab/module/graph data (EN+ZH)
+│   ├── data/innovations.js          Browser bundle generated from the JSON
+│   ├── site.css / doc.css / atlas.css / graph.css   Shared design system
+│   ├── site.js / doc.js / atlas.js / graph.js       Atlas + reader + graph runtime
 │   ├── papers/                      Master mirror of all PDFs
 │   ├── svg/                         All diagrams (also embedded inline in each module)
-│   ├── interactive-graph.html       Interactive knowledge graph (open in browser)
+│   ├── interactive-graph.html       Interactive constellation (open in browser)
 │   ├── download_papers.sh           Script to (re)download all PDFs
 │   ├── paper_index.md               Master list of all papers, with ArXiv IDs + paths
 │   └── glossary.md                  Cross-cutting terms (MLA, MTP, GRPO, YaRN, etc.)
@@ -312,11 +235,15 @@ an unsupported claim, a visible <strong>Correction note</strong> marks the fix (
 <h2 id="a-note-on-scope-and-recency">A note on scope and recency</h2>
 <p>This curriculum is anchored to <strong>architectural</strong> innovations (the user's explicit ask), not to
 benchmark leaderboards. We favor papers whose ideas are <em>reused</em> across many labs over
-one-shot SOTA reports. The cut-off reflects the user's date (mid-2026); where a lab has shipped
-multiple generations we trace the through-line (e.g. DeepSeek V2→V3→R1, Qwen→Qwen2.5→…).</p>
+one-shot SOTA reports. The cut-off reflects the user's date (late 2026); where a lab has shipped
+multiple generations we trace the through-line (e.g. DeepSeek V2→V3→R1→V4→V4.1-Flash,
+Qwen→Qwen2.5→Qwen3→Qwen4, MiniMax-01→M3→M4).</p>
 <p>When a model's full details are only in a technical report (not a peer-reviewed paper), we cite
 the report and are explicit about what is <em>claimed</em> vs. <em>reproduced/verified</em>.</p>
 <hr />
-<p><strong>Start here →</strong> <a href="./00-roadmap/roadmap.html"><code>00-roadmap/roadmap.md</code></a></p>
+<p><strong>Start here →</strong> <a href="./00-roadmap/roadmap.html"><code>00-roadmap/roadmap.md</code></a></p></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

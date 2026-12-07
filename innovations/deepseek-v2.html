@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>DeepSeek-V2 — Innovation explainer | Modern LLM Learning</title>
+<meta name="description" content="Introduced MLA and a fine-grained shared-expert MoE: 236B total / 21B active.">
+<meta property="og:title" content="DeepSeek-V2">
+<meta property="og:description" content="Introduced MLA and a fine-grained shared-expert MoE: 236B total / 21B active.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/doc.css?v=20261210">
+<link rel="stylesheet" href="../assets/innovation.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+</head>
+<body data-page="innovation" data-root="../" data-lang-switch="deepseek-v2.zh.html">
+<a class="skip-link" href="#article">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.html">Atlas</a>
+    <a href="../innovations/index.html" class="active">Innovations</a>
+    <a href="../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../assets/interactive-graph.html">Graph</a>
+    <a href="../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
+</header>
+<main class="ix-shell">
+  <nav class="ix-crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Atlas</a><span class="sep">/</span>
+    <a href="index.html">Innovations</a><span class="sep">/</span>
+    <span class="cur">DeepSeek-V2</span>
+  </nav>
+
+  <header class="ix-hero">
+    <div class="ix-kicker">
+      <span class="labpill"><i style="background:#fb923c"></i>DeepSeek</span>
+      <span>·</span><span>2024</span>
+      <span>·</span><span>Model</span>
+    </div>
+    <h1>DeepSeek-V2</h1>
+    <p class="ix-lede">Introduced MLA and a fine-grained shared-expert MoE: 236B total / 21B active.</p>
+    <div class="ix-meta">
+      <span class="tag lab">MoE</span>
+      <span class="badge source-arxiv-abstract">arXiv abstract</span>
+      <span class="tag">DeepSeek-V2</span>
+    </div>
+    <div class="ix-actions">
+      <a class="btn btn-primary" href="../03-lab-architectures/02-deepseek/README.html">Read in module →</a>
+      <a class="btn" href="../assets/interactive-graph.html?node=deepseek-v2">Open in graph</a>
+      <a class="btn btn-ghost" href="index.html">All innovations</a>
+    </div>
+  </header>
+
+  <div class="ix-layout">
+    <article class="doc ix-article" id="article">
+      <h2 id="why">Why it matters</h2>
+      <p>Cut KV cache ~10–20× vs MHA at matched quality and became the DeepSeek template.</p>
+
+      <h2 id="how">How it works</h2>
+      <ol class="ix-steps"><li><p>Compress K/V into a low-rank latent with MLA and reconstruct per-head K/V on the fly.</p></li><li><p>Pair it with a fine-grained shared-expert MoE: 236B total / 21B active.</p></li></ol>
+      <h2 id="context">In context</h2><p>MLA caches a low-rank latent and reconstructs K/V on the fly; a decoupled RoPE key path carries position.</p>
+
+      <h2 id="tradeoffs">Trade-offs and open questions</h2><ul class="ix-tradeoffs"><li>MLA adds projection and RoPE-decoupling complexity.</li><li>MoE routing and balancing add systems overhead.</li></ul>
+
+      <h2 id="evidence">Evidence and sourcing</h2>
+      <div class="ix-evidence">
+        <p><span class="badge source-arxiv-abstract">arXiv abstract</span> &nbsp; The module's paper list contains the arXiv ID and the local PDF; the source badge above records how this page is grounded.</p>
+        <p><a href="../03-lab-architectures/02-deepseek/README.html">Read in module →</a> &nbsp;·&nbsp; <a href="../assets/interactive-graph.html?node=deepseek-v2">Open in graph</a></p>
+      </div>
+      <p class="ix-note">Generated from the curriculum's innovation data. English is canonical; 中文为翻译。</p>
+    </article>
+
+    <aside class="ix-rail">
+      <div class="ix-panel">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Lab</dt><dd>DeepSeek</dd>
+          <dt>Model</dt><dd>DeepSeek-V2</dd>
+          <dt>Year</dt><dd>2024</dd>
+          <dt>Type</dt><dd>Model</dd>
+          <dt>Category</dt><dd>MoE</dd>
+          <dt>Source</dt><dd>arXiv abstract</dd>
+        </dl>
+      </div>
+      <div class="ix-panel">
+        <h3>Related ideas</h3>
+        <div class="ix-related"><a href="mla.html">MLA</a><a href="moe.html">Sparse MoE</a><a href="deepseek-v3.html">DeepSeek-V3</a></div>
+      </div>
+      <div class="ix-panel">
+        <h3>Continue</h3>
+        <div class="pager"><a href="gemini.html"><span>Previous innovation</span>Gemini</a><a href="deepseek-v3.html"><span>Next innovation</span>DeepSeek-V3</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

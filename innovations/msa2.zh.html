@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>MSA2 — 创新详解 | 现代大模型学习</title>
+<meta name="description" content="共享 KV MQA、16-token 块、压缩索引器与 2 层前瞻。">
+<meta property="og:title" content="MSA2">
+<meta property="og:description" content="共享 KV MQA、16-token 块、压缩索引器与 2 层前瞻。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/doc.css?v=20261210">
+<link rel="stylesheet" href="../assets/innovation.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+</head>
+<body data-page="innovation" data-root="../" data-lang-switch="msa2.html">
+<a class="skip-link" href="#article">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.zh.html" aria-label="现代大模型学习 home">
+    <span class="brand-mark">M</span>
+    <span>现代大模型学习<small>研究地图 · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.zh.html">Atlas</a>
+    <a href="../innovations/index.zh.html" class="active">创新详解</a>
+    <a href="../00-roadmap/roadmap.zh.html">路线图</a>
+    <a href="../assets/interactive-graph.html">图谱</a>
+    <a href="../assets/glossary.zh.html">术语表</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="搜索">
+      <span aria-hidden="true">⌕</span><span>搜索</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">EN</button>
+  </div>
+</header>
+<main class="ix-shell">
+  <nav class="ix-crumbs" aria-label="Breadcrumb">
+    <a href="../index.zh.html">Atlas</a><span class="sep">/</span>
+    <a href="index.zh.html">创新详解</a><span class="sep">/</span>
+    <span class="cur">MSA2</span>
+  </nav>
+
+  <header class="ix-hero">
+    <div class="ix-kicker">
+      <span class="labpill"><i style="background:#fbbf24"></i>MiniMax</span>
+      <span>·</span><span>2026</span>
+      <span>·</span><span>组件</span>
+    </div>
+    <h1>MSA2</h1>
+    <p class="ix-lede">共享 KV MQA、16-token 块、压缩索引器与 2 层前瞻。</p>
+    <div class="ix-meta">
+      <span class="tag lab">注意力</span>
+      <span class="badge source-technical-report-pdf">技术报告</span>
+      <span class="tag">MiniMax-M4</span>
+    </div>
+    <div class="ix-actions">
+      <a class="btn btn-primary" href="../03-lab-architectures/05-minimax/README.zh.html">在模块中阅读 →</a>
+      <a class="btn" href="../assets/interactive-graph.html?node=minimax-m4">在图谱中打开</a>
+      <a class="btn btn-ghost" href="index.zh.html">全部创新</a>
+    </div>
+  </header>
+
+  <div class="ix-layout">
+    <article class="doc ix-article" id="article">
+      <h2 id="why">为何重要</h2>
+      <p>硬件协同设计的稀疏注意力：KV 比 MSA 小 4×，FP8 解码内核吞吐最高 8×。</p>
+
+      <h2 id="how">工作原理</h2>
+      <ol class="ix-steps"><li><p>从瓶颈出发：长程 agent 的 KV 缓存持续增长，而 HBM 容量与带宽固定。MSA2 被当作内存层次机制设计，而不只是更小的注意力矩阵。</p></li><li><p>共享 KV 的 MQA：128 个查询头共享每层一个 256 维 KV 向量。RoPE 只施加在 64 维上；value 使用 192 个非旋转维，避免低精度下的逆旋转舍入误差。</p></li><li><p>细粒度块稀疏：每个查询选择 128 个 16-token 块（2,048-token 预算），比 MSA 的 128-token 块细 8x。16 token x 256 维 x 8-bit 恰好是一个 4 KiB SSD 页。</p></li><li><p>压缩多头索引器：16 个索引查询头共享一个 key 头（维 128）；每 4 个连续索引 key 由可学习查询池化为一个代表 key，把索引计算与缓存削减 4x。</p></li><li><p>索引器前瞻：层 n 的块选择在层 n-2 用 MoE 前残差计算，形成两个 MoE 块的窗口，让索引打分与 KV 预取和计算重叠。</p></li><li><p>系统协同设计：MFlashKV 把冷 KV 历史放在 SSD，HBM 保留压缩索引与固定块，GPU 驱动异步 I/O 让读取与主分支注意力重叠。</p></li></ol>
+      <h2 id="context">背景</h2><p>MSA2 是 2.74T MiniMax-M4 模型中的注意力机制，并与 MFlashKV 搭配，把 KV 历史放到 SSD。它延续 MSA（M3 的机制），把同一双分支思路推向共享 KV 的 MQA 与更细的块。</p>
+
+      <h2 id="tradeoffs">权衡与未决问题</h2><ul class="ix-tradeoffs"><li>选择在块粒度上是近似的：索引器误差可能漏掉相关 token，报告也把稀疏选择的鲁棒性列为仍需刻画的边界。</li><li>额外的索引器与前瞻增加实现复杂度；测得的吞吐收益与报告中的硬件和内核强相关。</li><li>MSA2 记录在一份没有 arXiv ID 的技术报告 PDF 中；3.98x/1.54x/4.48x/8.00x 的内核数字为实验室自述，未经独立复现。</li></ul>
+
+      <h2 id="evidence">证据与来源</h2>
+      <div class="ix-evidence">
+        <p><span class="badge source-technical-report-pdf">技术报告</span> &nbsp; 模块的论文列表包含 arXiv ID 与本地 PDF；上方来源标识记录本页的依据类型。</p>
+        <p><a href="../03-lab-architectures/05-minimax/README.zh.html">在模块中阅读 →</a> &nbsp;·&nbsp; <a href="../assets/interactive-graph.html?node=minimax-m4">在图谱中打开</a></p>
+      </div>
+      <p class="ix-note">由课程的创新数据生成。英文为权威版本，中文为翻译。</p>
+    </article>
+
+    <aside class="ix-rail">
+      <div class="ix-panel">
+        <h3>速览</h3>
+        <dl>
+          <dt>实验室</dt><dd>MiniMax</dd>
+          <dt>模型</dt><dd>MiniMax-M4</dd>
+          <dt>年份</dt><dd>2026</dd>
+          <dt>类型</dt><dd>组件</dd>
+          <dt>类别</dt><dd>注意力</dd>
+          <dt>来源</dt><dd>技术报告</dd>
+        </dl>
+      </div>
+      <div class="ix-panel">
+        <h3>相关概念</h3>
+        <div class="ix-related"><a href="minimax-m4.zh.html">MiniMax-M4 / MSA2</a><a href="mflashkv.zh.html">MFlashKV</a><a href="minimax-m3.zh.html">MiniMax-M3 / MSA</a></div>
+      </div>
+      <div class="ix-panel">
+        <h3>继续</h3>
+        <div class="pager"><a href="swa-replay.zh.html"><span>上一项创新</span>SWA Bounded Replay</a><a href="mflashkv.zh.html"><span>下一项创新</span>MFlashKV</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

@@ -1,174 +1,82 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README.zh</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>MiniMax — MiniMax-01（闪电注意力），MiniMax-M3（MSA），MiniMax-M4（MSA2）</title>
+<meta name="description" content="模块 3.5 ⭐ · MiniMax 的三代旗舰模型走上了长上下文效率的三条 不同 路线。 MiniMax-01 （2025）采用 闪电注意力（Lightning Attention） （一种线性注意力 + softmax 混合）实现 O(T) 计算。 MiniMax-M3 （2026）转向 MiniMax 稀疏注意力（MiniMax Sparse A…">
+<meta property="og:title" content="MiniMax — MiniMax-01（闪电注意力），MiniMax-M3（MSA），MiniMax-M4（MSA2）">
+<meta property="og:description" content="模块 3.5 ⭐ · MiniMax 的三代旗舰模型走上了长上下文效率的三条 不同 路线。 MiniMax-01 （2025）采用 闪电注意力（Lightning Attention） （一种线性注意力 + softmax 混合）实现 O(T) 计算。 MiniMax-M3 （2026）转向 MiniMax 稀疏注意力（MiniMax Sparse A…">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.zh.html">05-minimax</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.html" data-module="03-lab-architectures/05-minimax">
+<a class="skip-link" href="#article">跳到正文</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.zh.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.zh.html">Atlas</a>
+    <a href="../../innovations/index.zh.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.zh.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.zh.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">EN</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 由 03-lab-architectures/05-minimax/README.zh.md 渲染</span>
-<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
-<h1 id="minimax-minimax-01minimax-m3">MiniMax — MiniMax-01（闪电注意力），MiniMax-M3（稀疏注意力）</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.zh.html">05-minimax</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 由 03-lab-architectures/05-minimax/README.zh.md 渲染</span></div>
+    <blockquote class="zh-disclaimer"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+    <article class="doc" id="article"><h1 id="minimax-minimax-01minimax-m3msaminimax-m4msa2">MiniMax — MiniMax-01（闪电注意力），MiniMax-M3（MSA），MiniMax-M4（MSA2）</h1>
 <blockquote>
-<p><strong>模块 3.5 ⭐</strong> · MiniMax 的两代旗舰模型走上了长上下文效率的两条<em>不同</em>路线。<strong>MiniMax-01</strong>（2025）采用<strong>闪电注意力（Lightning Attention）</strong>（一种线性注意力 + softmax 混合）实现 <code>O(T)</code> 计算。<strong>MiniMax-M3</strong>（2026）转向 <strong>MiniMax 稀疏注意力（MiniMax Sparse Attention，MSA）</strong>——一种基于 GQA 之上的<em>分块稀疏</em>注意力，带有一个为每个分组选择 top-k KV 块的索引分支（Index Branch）。这一转向本身就很有教益：MiniMax 先尝试了线性注意力，随后在 M3 中转向了稀疏 softmax 注意力。</p>
+<p><strong>模块 3.5 ⭐</strong> · MiniMax 的三代旗舰模型走上了长上下文效率的三条<em>不同</em>路线。<strong>MiniMax-01</strong>（2025）采用<strong>闪电注意力（Lightning Attention）</strong>（一种线性注意力 + softmax 混合）实现 <code>O(T)</code> 计算。<strong>MiniMax-M3</strong>（2026）转向 <strong>MiniMax 稀疏注意力（MiniMax Sparse Attention，MSA）</strong>——一种基于 GQA 之上的<em>分块稀疏</em>注意力，带有一个为每个分组选择 top-k KV 块的索引分支（Index Branch）。<strong>MiniMax-M4</strong>（2026）把 MSA 扩展为 <strong>MSA2</strong>：共享 KV 的 MQA、16-token 块、压缩多头索引器，以及索引器<em>前瞻</em>（lookahead）；再加上 <strong>MFlashKV</strong> 的 SSD 卸载与"先横向扩展、再纵向收敛"的 RL 配方。这一序列很有教益：MiniMax 先尝试线性注意力，M3 转向稀疏 softmax，M4 则把稀疏注意力做成与硬件协同设计。</p>
 </blockquote>
-<p><strong>论文（本地位于 <code>./papers/</code>）：</strong>
-- MiniMax — <em>MiniMax-01: Scaling Foundation Models with Lightning Attention</em>, 2025。
+<p><strong>论文（本地位于 <code>./papers/</code>）：</strong></p>
+<ul>
+<li>
+<p>MiniMax — <em>MiniMax-01: Scaling Foundation Models with Lightning Attention</em>, 2025。
   ArXiv <a href="https://arxiv.org/abs/2501.08313">2501.08313</a>
-  本地：<a href="./papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf"><code>papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf</code></a>
-- MiniMax — <em>MiniMax Sparse Attention</em>, 2026。ArXiv
+  本地：<a href="./papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf"><code>papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf</code></a></p>
+</li>
+<li>
+<p>MiniMax — <em>MiniMax Sparse Attention</em>, 2026。ArXiv
   <a href="https://arxiv.org/abs/2606.13392">2606.13392</a>
   本地：<a href="./papers/minimax2026-minimax-sparse-attention.pdf"><code>papers/minimax2026-minimax-sparse-attention.pdf</code></a>
   <em>（该论文描述了 MSA，即已发布 MiniMax-M3 模型中的注意力机制；据摘要，"一个由 MSA 驱动的生产级原生多模态模型已在 huggingface.co/MiniMaxAI/MiniMax-M3 公开发布"。arXiv 上没有单独的 "MiniMax-M3 技术报告"——MSA 即 M3 架构的已发表论文。）</em></p>
+</li>
+<li>
+<p>MiniMax — <em>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</em>, 2026。
+  技术报告（PDF 上未印 arXiv ID；以该 PDF 作为一手来源）。
+  本地：<a href="./papers/minimax2026-minimax-m4-scaling-intelligence-under-compute-constraints.pdf"><code>papers/minimax2026-minimax-m4-scaling-intelligence-under-compute-constraints.pdf</code></a></p>
+</li>
+</ul>
 <p><strong>示意图：</strong> <a href="../../assets/svg/minimax-lightning-attention.svg"><code>minimax-lightning-attention.svg</code></a></p>
 <hr />
 <h2 id="tldr">TL;DR</h2>
@@ -193,10 +101,12 @@ $$O = \phi(Q) \cdot (\phi(K)^\top V)$$</p>
 <p>Softmax 的 <code>exp(·)</code> 正是使注意力尖锐且依赖内容的关键：一个查询会强烈地关注其最匹配的键。用廉价的 <code>φ</code>（如 <code>elu(x)+1</code>，或每个头学习一个特征映射）替换 <code>exp</code> 会丢失这种尖锐性——"注意力"退化为一种被特征映射调制的、近乎均匀的软加权平均。逐层质量随之下降。</p>
 <p>这<em>正是</em>纯线性注意力在检索任务上输给 softmax 的原因，也<em>正是</em> MiniMax-01 采用混合方案的原因：用线性注意力承担廉价的主体部分（长程混合，此处精确的注意力模式不那么重要），并在每第 8 个位置插入一个 softmax 注意力层以提供精确召回路径。</p>
 <h3 id="_5">闪电注意力——内核</h3>
-<p>朴素的线性注意力递推是串行的。闪电注意力是一个<strong>分块、硬件高效</strong>的内核（类似 FlashAttention 的分块，2.4），它：
-- 将循环状态 <code>S</code> 保留在 SRAM 中，
-- 把 <code>φ</code> 投影与状态更新融合进一个内核，
-- 在训练时采用分块 / 前缀扫描形式以沿 <code>T</code> 并行化。</p>
+<p>朴素的线性注意力递推是串行的。闪电注意力是一个<strong>分块、硬件高效</strong>的内核（类似 FlashAttention 的分块，2.4），它：</p>
+<ul>
+<li>将循环状态 <code>S</code> 保留在 SRAM 中，</li>
+<li>把 <code>φ</code> 投影与状态更新融合进一个内核，</li>
+<li>在训练时采用分块 / 前缀扫描形式以沿 <code>T</code> 并行化。</li>
+</ul>
 <p>这使得线性注意力训练吞吐接近 FlashAttention，解码为固定内存成本。没有这个内核，线性注意力虽有渐近优势但在实践中太慢——内核正是使该思路可部署的贡献所在。</p>
 <h3 id="minimax-01">MiniMax-01 的混合布局</h3>
 <p>（据报告）80 层的堆栈交错排列：</p>
@@ -205,9 +115,11 @@ $$O = \phi(Q) \cdot (\phi(K)^\top V)$$</p>
 
 <p>因此 7/8 = 87.5% 的注意力层为线性（廉价、固定内存），1/8 = 12.5% 为 softmax（精确、带 KV 缓存）。再配合 MoE FFN（2.5），模型为 456B 总参 / 45.9B 激活。这与 Nemotron-H（3.4，基于 SSM）和 GLM-4.5（3.6）是同一"以线性为主 + 周期性 softmax"模板；MiniMax 的区分性选择具体在于<em>线性注意力</em>（而非 Mamba 的选择性 SSM）。</p>
 <h3 id="_6">这对长上下文为何重要</h3>
-<p>在 <code>T = 1M</code> 时：
-- 纯 softmax Transformer：<code>T×T</code> 为 <code>10¹²</code> 个元素（FlashAttention 有所帮助，但计算量仍为 <code>O(T²)</code>），KV 缓存约为数百 GB。
-- MiniMax-01：87.5% 的层为 <code>O(T)</code> 计算且固定 <code>O(d²)</code> 内存；仅 12.5% 的 softmax 层携带 KV 缓存。该模型真正能<em>服务</em>百万 token 上下文。</p>
+<p>在 <code>T = 1M</code> 时：</p>
+<ul>
+<li>纯 softmax Transformer：<code>T×T</code> 为 <code>10¹²</code> 个元素（FlashAttention 有所帮助，但计算量仍为 <code>O(T²)</code>），KV 缓存约为数百 GB。</li>
+<li>MiniMax-01：87.5% 的层为 <code>O(T)</code> 计算且固定 <code>O(d²)</code> 内存；仅 12.5% 的 softmax 层携带 KV 缓存。该模型真正能<em>服务</em>百万 token 上下文。</li>
+</ul>
 <h2 id="_7">架构对比</h2>
 <table>
 <thead>
@@ -315,31 +227,165 @@ $$O = \phi(Q) \cdot (\phi(K)^\top V)$$</p>
 </tbody>
 </table>
 <h3 id="_10">在课程中的位置</h3>
-<p>M3 是 MiniMax 在 2026 <strong>稀疏注意力</strong>浪潮中提出的方案（区别于 2025 线性/混合注意力浪潮）。它与以下并列：
-- <strong>DeepSeek-V4 的 CSA+HCA</strong>（3.1）——同样是为 1M 上下文的稀疏/压缩注意力混合。
-- <strong>DeepSeek-V3.2 的 DSA</strong>（3.1）——更早的稀疏注意力方案。</p>
+<p>M3 是 MiniMax 在 2026 <strong>稀疏注意力</strong>浪潮中提出的方案（区别于 2025 线性/混合注意力浪潮）。它与以下并列：</p>
+<ul>
+<li><strong>DeepSeek-V4 的 CSA+HCA</strong>（3.1）——同样是为 1M 上下文的稀疏/压缩注意力混合。</li>
+<li><strong>DeepSeek-V3.2 的 DSA</strong>（3.1）——更早的稀疏注意力方案。</li>
+</ul>
 <p>2026 的模式：<strong>分块稀疏 softmax 注意力</strong>（在要紧处保留精确注意力，跳过不要紧的块）正在取代 2025 对线性注意力的押注，以应对百万 token 上下文。MSA 的"索引分支选块、主分支精确关注"是这一模式的干净、可部署实例，而 MiniMax 从线性（M-01）到稀疏（M3）的转向是该转变在同一实验室内最清晰的证据。</p>
-<h2 id="_11">为何重要 / 遗产</h2>
+<hr />
+<h2 id="minimax-m4-msa2mflashkv-274t-rl">MiniMax-M4 — MSA2、MFlashKV 与 2.74T 规模上的 RL</h2>
+<blockquote>
+<p><strong>来源。</strong> MiniMax-M4 技术报告（78 页，撰写前已全文阅读；PDF 上未印 arXiv ID）。以下每项声明均归因于该报告。基准与吞吐数字为<strong>实验室自述</strong>，未经独立复现。</p>
+</blockquote>
+<h3 id="_11">取得了什么（据报告）</h3>
+<ul>
+<li>一个<strong>开放权重、原生多模态的 MoE</strong>，具有 <strong>2.74T 总参数、每 token 66B 激活参数、1M token 上下文窗口</strong>。</li>
+<li>报告声称 M4 "在六个核心 agentic 基准上刷新了开放权重的最优水平"（FrontierCode-AA 2.0、Code Arena WebDev、Agent Arena、Posttrain Bench v1.2、Finance Agent v2.1、Design Arena HTML），同时"接近前沿专有模型，并在某些领域超越它们"（图 1）。</li>
+<li>效率方面的头条是硬件协同设计：在 <strong>Huawei Ascend 950DT</strong> 上，面对 <strong>GB300 0.50× 的 HBM 容量/带宽与 0.13× 的 FP4 峰值算力</strong>，报告测得<strong>每芯片 1,589 tps、每用户 100 tps</strong>，在其评测配置中与 GB300 同级模型相当，并击败所有 GB200 基线。（NVIDIA 对比数据由报告取自 SemiAnalysis InferenceX。）</li>
+<li>训练被表述为跨异构加速器（包括中国芯片 Zhenwu M890、Ascend 950DT）的<strong>模型–系统–硬件协同设计</strong>，而非单一厂商集群。</li>
+</ul>
+<h3 id="msa2-msa">MSA2 — 相对 MSA 的四项改动</h3>
+<p>M4 <strong>在所有注意力层使用 MiniMax Sparse Attention 2（MSA2）</strong>。它保留 MSA 的双分支设计——轻量<strong>索引分支（Index Branch）</strong>为每个查询选择 top-k KV 块，<strong>主分支（Main Branch）</strong>仅在被选中的 token 上计算精确 softmax 注意力——并改动了四点：</p>
+<ol>
+<li><strong>共享 KV 的 MQA 与免旋转 value。</strong> 主分支使用 <strong>128 个查询头共享 1 个 KV 头</strong>（<code>H_q=128</code>，<code>H_kv=1</code>），每层为 key 与 value 缓存一个共享向量 <code>c_j ∈ ℝ^256</code>。RoPE 只施加在 <strong>256 维中的 64 维</strong>；value 取<strong>非旋转的 192 维子空间</strong> <code>c_N</code>，而 key 保留完整的 256 维向量 <code>[R_j c_R ; c_N]</code>。
+   - 为何 value 要免旋转：若 value 复用旋转后的向量，注意力输出会继承绝对位置。DeepSeek-V4 用 VO-RoPE（对输出旋转子空间做逆旋转）抵消这一项，但报告认为该抵消只在精确算术下成立——BF16/FP8 中间表示遇到离群通道时会产生不可逆的舍入误差，在自关注位置（<code>j=i</code>）尤其严重。把 <code>v</code> 限制在非旋转维度，就完全避免了逆旋转，同时保留完整的 key。
+   - 效果：<strong>每 token KV footprint 比 MSA 小 4×</strong>，且内核算术强度大幅提升（128 个查询头摊销每次 KV 读取）。</li>
+<li><strong>细粒度块稀疏注意力。</strong> 上下文被切成 <strong><code>B_k=16</code> 个 token</strong> 的连续块，每个查询选择 <strong><code>k=128</code> 个块</strong>，保持 <strong>2,048 token 的注意力预算</strong>。MSA 使用大块（<code>B_k=128</code>，<code>k=16</code>）；MSA2 的共享 KV MQA 使计算密度不再依赖块大小，因此可以用<strong>细 8× 的选择粒度</strong>捕捉分散的相关 token。16-token 块还刻意对齐存储：在 256 头维、8-bit KV 下，一个块恰好是一个 <strong>4 KiB SSD 页</strong>。</li>
+<li><strong>压缩多头索引器。</strong> 128 个查询头共享同一个块选择，因此索引分支使用 <strong>16 个索引查询头</strong>与<strong>单个共享索引 key 头</strong>（<code>d_I=128</code>）。每 <strong>4 个连续索引 key</strong> 由一个可学习的逐层查询（softmax 加权和）池化为一个代表 key，把索引器计算与索引 key 缓存都削减 <strong>4×</strong>。块的分数取索引头与压缩窗口上的最大点积；第一个块与查询附近的局部块始终包含在内。索引分支与主干解耦，并用 KL 损失训练：让每个索引头对齐其 <strong>8 个查询头</strong>分组的平均注意力分布。</li>
+<li><strong>索引器前瞻（lookahead）。</strong> 为把索引打分与 KV 块传输移出解码关键路径，MSA2 在层 <strong><code>n−2</code></strong> 计算层 <code>n</code> 的块选择，读取的是 MoE 前的残差流 <code>x'_{n−2}</code>。这为索引计算提供了<strong>两个 MoE 块加一个注意力块</strong>的调度窗口，使其与专家并行通信重叠，并异步地从 host 内存或 SSD 预取被选中的 KV。前两层仍在关键路径上用自己的输入做选择。</li>
+</ol>
+<p>报告测量了 MSA2 相对 MSA 的注意力内核吞吐（仅注意力内核，不含索引器与 TopK）：<strong>BF16 前向 3.98×、BF16 反向 1.54×、FP8 预填充 4.48×、FP8 解码 8.00×</strong>。</p>
+<h3 id="mflashkv-kv-ssd">MFlashKV — 把 KV 缓存放到 SSD</h3>
+<p>即使 KV 表示很紧凑，对长程 agent 仍不够：多轮会话必须保留完整历史，而稀疏选择又不断变化。<strong>MFlashKV</strong> 是报告给出的模型–存储协同设计：</p>
+<ul>
+<li>完整历史存放在<strong>本地或远程 SSD</strong>；HBM 只保留活跃会话的压缩索引、固定的 sink/局部块，以及历史 KV 的缓存。</li>
+<li>MSA2 的<strong>前瞻选择会在目标层注意力之前规划读取</strong>：规划器对查询位置间的选择去重、解析缓存命中，并为缺失的历史块预留 HBM 槽位。预填充阶段的选择会预热解码缓存。</li>
+<li><strong>GPU 驱动的异步 I/O</strong> 路径包含一个提交内核（发出计划读取后立即返回）与一个独立的完成内核（校验完成并在预留 HBM 槽位建立可见性）——没有常驻的 I/O 轮询内核。读取与前序计算重叠；只有所有被选块就绪后才开始注意力。</li>
+<li>由于 16-token 块页对齐，SSD 读取不会产生读放大。报告把完整的缓存管理策略与 I/O 协议细节留给配套的 <strong>MFlashKV</strong> 论文。</li>
+</ul>
+<h3 id="m4">M4 技术栈的其余部分（据报告）</h3>
+<ul>
+<li><strong>视觉。</strong> <strong>631M 参数、32 层 MiniMax ViT</strong>，使用 <strong>3D RoPE</strong>（时间/高/宽轴各 26 个旋转维）、<code>2×14×14</code> 时空 patch、编码器输入的<strong>2 帧时间合并</strong>与输出的 <strong>2×2 空间合并</strong>：图像 <strong>4×</strong>、视频帧对 <strong>8×</strong> 的 token 缩减。ViT 从预训练一开始就与 LLM 联合训练。</li>
+<li><strong>MoE。</strong> 68 层（前 4 层为稠密），hidden size <strong>7,168</strong>；每个 MoE 层有 <strong>384 个路由专家、top-4 路由 + 1 个共享专家</strong>，专家中间维 <strong>5,120</strong>。负载均衡<strong>按模态分离</strong>：文本 token 使用基于偏置的有状态均衡，视觉 token 使用<strong>块级 expert-choice 路由</strong>，避免视觉 token 相似性造成专家热点并防止因果泄漏。</li>
+<li><strong>优化器。</strong> 除 embedding、LM head 与 ViT 外，所有二维矩阵参数使用 <strong>Muon</strong>（其余用 AdamW）。报告把更新缩放适配为 <code>0.2·√max(m,n)</code>，在语义边界处切分 QKV/MLP/MTP 矩阵，把 Muon 与逐头 <strong>QK-Norm</strong> 结合，并引入 <strong>10 步 Newton–Schulz 调度</strong>，把小至 <code>10⁻⁵</code> 的奇异值映射到接近 1。</li>
+<li><strong>量化感知训练（QAT）。</strong> 从 1M-token 中训练阶段开始，贯穿 SFT 与 RL：路由专家线性层使用块缩放 <strong>FP4</strong>，注意力投影与共享专家线性层使用 <strong>FP8</strong>，索引器查询/key 使用 <strong>FP4</strong>。训练前向、RL rollout 与部署共享同一量化方案。</li>
+<li><strong>草稿模型。</strong> 先与主模型联合训练一个 MTP 模块，再替换为<strong>五层稠密 DSpark 草稿模型</strong>，从 1M 上下文阶段一直训练到后训练结束。遵循 DeepSeek-V4.1-Flash 的做法，DSpark 损失的梯度<strong>不</strong>回传到主模型。</li>
+<li><strong>位置编码。</strong> 文本与视觉 token 统一使用 1D RoPE，并用 <strong>YaRN</strong> 扩展；M4 省略了 YaRN 的注意力温度缩放，因为 MSA2 选中的 token 数不随序列长度增长。</li>
+</ul>
+<h3 id="_12">训练配方 — 先横向扩展，再纵向收敛</h3>
+<ul>
+<li><strong>预训练</strong>在 24K 上下文上进行，语料为多模态（网页、书籍、论文、PDF、代码、视频、领域特定视觉数据），并做图像感知的过滤/去重/相关性打分。</li>
+<li><strong>中训练</strong>分三阶段：上下文 <strong>24K → 192K → 1M</strong>，大规模引入 agentic 轨迹，然后在一个以轨迹为主的混合数据上做 <strong>SFT</strong>。报告称中训练与 RL 分别消耗预训练算力预算的 <strong>20% 与 21%</strong>，训练全程无 loss spike。</li>
+<li><strong>后训练</strong>采用<strong>先横向扩展、再纵向收敛</strong>的策略：</li>
+<li><strong>横向扩展：</strong> 跨多个集群并行训练 <strong>28 个领域专用 RL 专家</strong>，覆盖 coding、cowork、computer-use、design、RSI、cyber 等。</li>
+<li><strong>纵向收敛：</strong> 通过<strong>多教师同策略蒸馏（MOPD）</strong>把它们合并成一个模型。学生在策略上采样轨迹；对应领域专家在相同上下文下为<em>同一批</em> token 打分；被裁剪的专家–学生 log-prob 差作为稠密 token 级优势，用 CISPO 优化。无需专家 rollout，也无需物化全词表 logits。为稳定 MOPD，报告把 Muon 动量系数从 <code>0.95</code> 降到 <code>0.80</code>（实测 100 步噪声位移比 <code>0.464×</code>，预测为 <code>0.466×</code>）。</li>
+<li><strong>数据：</strong> <strong>MSynth</strong> 把可验证任务合成为 Harbor 格式的标准 <strong><code>(Query, World, Verifier)</code></strong> 三元组，并用 <strong>Mill</strong> 的 <code>Author → Solver → Reviewer</code> 循环降低假阴性与 reward hacking 导致的假阳性。三条定向流水线分别挖掘弱能力类别、线上失败模式，以及用户主动提供的 workspace 快照。</li>
+<li><strong>基础设施：</strong> <strong>Forge</strong> 负责百万 token 多轮 rollout、28 个专家、原地 prefill/decode 热切换、Fast MegaEngine 长尾解码，以及基于增量的专家热切换。M4 被训练为在 <strong>五个显式推理努力等级</strong>（<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>）下工作。</li>
+</ul>
+<h3 id="m3-m4">架构对比（M3 → M4）</h3>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th><strong>MiniMax-M3（2026）</strong></th>
+<th><strong>MiniMax-M4（2026）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注意力</td>
+<td>MSA：GQA 上的块稀疏 softmax；索引分支按 GQA 分组选择</td>
+<td><strong>MSA2</strong>：双分支块稀疏，改为<strong>共享 KV 的 MQA</strong>（128 Q : 1 KV）</td>
+</tr>
+<tr>
+<td>块 / 预算</td>
+<td>大块（<code>B_k=128</code>，<code>k=16</code>）</td>
+<td><strong><code>B_k=16</code>，<code>k=128</code></strong>（2,048 token 预算，粒度细 8×）</td>
+</tr>
+<tr>
+<td>KV 表示</td>
+<td>每个分组各自的 GQA KV</td>
+<td><strong>每层一个共享 256 维向量；value 使用 192 个非旋转维</strong></td>
+</tr>
+<tr>
+<td>索引器</td>
+<td>分组特定选择</td>
+<td><strong>16 个索引头、4× key 压缩、<code>n−2</code> 索引器前瞻</strong></td>
+</tr>
+<tr>
+<td>KV 存储</td>
+<td>HBM</td>
+<td><strong>MFlashKV：历史放在 SSD/host，GPU 驱动异步 I/O</strong></td>
+</tr>
+<tr>
+<td>规模</td>
+<td>109B（MSA 论文的测试模型）</td>
+<td><strong>2.74T 总参 / 66B 激活</strong>，1M 上下文</td>
+</tr>
+<tr>
+<td>多模态</td>
+<td>原生多模态</td>
+<td><strong>原生多模态</strong>（631M ViT、3D RoPE、4×/8× token 压缩）</td>
+</tr>
+<tr>
+<td>优化</td>
+<td>—</td>
+<td><strong>Muon + QK-Norm + 10 步 Newton–Schulz</strong></td>
+</tr>
+<tr>
+<td>精度</td>
+<td>—</td>
+<td><strong>QAT：路由专家 FP4、注意力/共享专家 FP8</strong></td>
+</tr>
+<tr>
+<td>后训练</td>
+<td>—</td>
+<td><strong>28 个领域 RL 专家 → MOPD 合并</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_13">在课程中的位置</h3>
+<p>M4 是 2026 年<strong>稀疏注意力 + KV 压缩 + 服务协同设计</strong> convergence 最清晰的例子。它与以下并列：</p>
+<ul>
+<li><strong>DeepSeek-V4.1-Flash（3.1）</strong>——同样沿层维度压缩 KV（CSA2 跨层复用）并推进 FP4 KV 缓存，但走的是因果编码器–解码器路线，而非 MSA2。</li>
+<li><strong>Qwen4（3.3）</strong>——同样把廉价注意力（Gated DeltaNet）与稀疏注意力（Qwen Sparse Attention）混合，并加入 n-gram embedding。</li>
+<li><strong>DeepSeek-V4（3.1）</strong>——MSA2 明确把其内核与 V4-Pro 的 CSA、V4 的 VO-RoPE value 处理做了对比。</li>
+</ul>
+<p>2026 年的模式已不只是"把注意力做稀疏"，而是<strong>让稀疏模式与内存层次协同设计</strong>：块大小按 SSD 页选择，索引前瞻用来隐藏预取延迟，KV 精度按 HBM 容量选择，RL 基础设施用来持续为 2.7T 模型的后训练供给可验证任务。</p>
+<h3 id="_14">复现 / 验证说明</h3>
+<ul>
+<li>M4 被描述为<strong>开放权重</strong>；报告未印 arXiv ID，故本模块把 PDF 作为一手来源（而非经 arXiv 摘要验证的论文）。</li>
+<li>吞吐声明与<strong>硬件和配置强相关</strong>（Ascend 950DT、Zhenwu M890）。NVIDIA 同级数字由报告取自 SemiAnalysis InferenceX，并非 MiniMax 实测。</li>
+<li>报告的局限性部分相当坦率：与前沿专有模型仍有差距；推理努力/token 分配仍不完美；真实计算机使用在常规任务上比人工操作更慢；代码驱动的 3D/视频真实感有限；科学能力覆盖尚早；以及<strong>专家合并并不总能达到最佳专家的性能或 token 效率</strong>。</li>
+<li>MSA2 的质量声明（稀疏选择保持长上下文检索）为实验室自述；报告指出稀疏注意力的选择误差与近似 replay 仍是需要进一步刻画的鲁棒性边界（与 DeepSeek 对 CSA2 提出的告诫相同）。</li>
+</ul>
+<h2 id="_15">为何重要 / 遗产</h2>
 <ul>
 <li><strong>线性注意力的生产规模证明。</strong>线性注意力多年来"前景看好但尚不到位"；MiniMax-01 表明它能在具备数百万 token 上下文的前沿级模型中落地。这在规模上验证了更广义的混合论题（2.6）。</li>
 <li><strong>线性注意力 ≈ SSM ≈ 线性 RNN——统一。</strong>认识到线性注意力、选择性 SSM（Mamba）与线性 RNN（RWKV）是同一族的不同侧面，是 2024 年的一次智识整合。因此 MiniMax-01（线性注意力）与 Nemotron-H（Mamba）实为<em>同一架构思路</em>，只是内核不同。</li>
 <li><strong>"以线性为主 + 周期性 softmax"模板</strong>如今已成为可辨识的 2025 设计模式，为 MiniMax-01、Nemotron-H、GLM-4.5（部分）和 Jamba 共享。若某 2025 模型宣称"线性注意力"或"混合"且上下文极长，多半即此家族。</li>
+<li><strong>M4 表明高效注意力如今是内存层次问题，而不只是 FLOP 计数问题。</strong> MSA2 的 16-token 块按 4 KiB SSD 页选择；索引器前瞻的存在是为了隐藏 SSD 预取延迟；MFlashKV 把冷历史留在 HBM 之外；QAT 让训练精度与服务时真正使用的 FP4/FP8 对齐。注意力数学与存储系统被放在一起设计——这是"用 FlashAttention 就行"的 2026 继任思路。</li>
 </ul>
-<h2 id="_12">复现 / 验证说明</h2>
+<h2 id="_16">复现 / 验证说明</h2>
 <ul>
 <li>MiniMax-01（Text-01）为<strong>开放权重</strong>；能力与长上下文声明可直接验证。4M 上下文声明最为激进——在依赖它之前，先在自己的大海捞针工作负载上验证。</li>
 <li>线性注意力相对 softmax 的逐层质量下降在消融中可复现；混合方案通过周期性 softmax 层恢复质量亦可复现。具体的 7:1 比例是调参配方，而非通用最优。</li>
 <li>闪电注意力的速度声明与硬件相关；渐近的 <code>O(T)</code> 优势是真实的，但在实用 <code>T</code> 下常数因子不可忽视。</li>
 </ul>
-<h2 id="_13">图示</h2>
+<h2 id="_17">图示</h2>
 <ul>
 <li><a href="../../assets/svg/minimax-lightning-attention.svg"><code>minimax-lightning-attention.svg</code></a>——softmax 与线性注意力（结合律技巧）、<code>φ</code> 核、闪电注意力内核说明，以及混合堆栈布局。</li>
 </ul>
-<h2 id="_14">本仓库中的相关内容</h2>
+<h2 id="_18">本仓库中的相关内容</h2>
 <ul>
 <li>混合家族：<a href="../../02-architecture-innovations/06-alternative-architectures/README.zh.html">Mamba/SSM (2.6)</a>、<a href="../03-nvidia/README.zh.html">Nemotron-H (3.4)</a>、<a href="../06-glm/README.zh.html">GLM-4.5 (3.6)</a>。</li>
 <li>它所线性化的注意力：<a href="../../01-foundations/01-attention-is-all-you-need/README.zh.html">Attention (1.1)</a>、<a href="../../02-architecture-innovations/03-attention-efficiency/README.zh.html">FlashAttention (2.4)</a>。</li>
 <li>与之搭配的 MoE FFN：<a href="../../02-architecture-innovations/05-mixture-of-experts/README.zh.html">MoE (2.5)</a>。</li>
-</ul>
+<li>M4 的 KV 压缩同类：<a href="../02-deepseek/README.zh.html">DeepSeek-V4.1-Flash (3.1)</a>（CED + CSA2 + FP4 KV）与 <a href="../04-qwen/README.zh.html">Qwen4 (3.3)</a>（Gated DeltaNet + Qwen Sparse Attention + n-gram embedding）。</li>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

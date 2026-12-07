@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>全部创新 — 现代大模型学习</title>
+<meta name="description" content="浏览课程中记录的全部技术革新。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/atlas.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+<script src="../assets/atlas.js?v=20261210" defer></script>
+</head>
+<body data-page="atlas" data-root="../" data-lang-switch="index.html">
+<a class="skip-link" href="#explore">跳到创新列表</a>
+<header class="topbar">
+  <a class="brand" href="../index.zh.html" aria-label="现代大模型学习 home">
+    <span class="brand-mark">M</span>
+    <span>现代大模型学习<small>研究地图 · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.zh.html">Atlas</a>
+    <a href="../innovations/index.zh.html" class="active">创新详解</a>
+    <a href="../00-roadmap/roadmap.zh.html">路线图</a>
+    <a href="../assets/interactive-graph.html">图谱</a>
+    <a href="../assets/glossary.zh.html">术语表</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="搜索">
+      <span aria-hidden="true">⌕</span><span>搜索</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">EN</button>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" style="padding-bottom:12px">
+    <p class="eyebrow">创新详解 · 2026</p>
+    <h1 style="font-size:clamp(36px,5vw,58px);max-width:900px">每个想法，一张可深读的页面。</h1>
+    <p class="lede">按实验室、年份或栈层筛选。点开任意卡片，阅读问题、机制、权衡与来源。</p>
+  </section>
+  <section id="explore" aria-labelledby="explore-title">
+    <div class="explorer-toolbar">
+      <div class="filter-group" id="filter-labs"><span class="filter-label">实验室</span></div>
+      <div class="filter-group" id="filter-years"><span class="filter-label">年份</span></div>
+      <div class="filter-group" id="filter-types"><span class="filter-label">类型</span></div>
+      <label class="explorer-search"><span aria-hidden="true">⌕</span>
+        <input id="explorer-search" type="search" placeholder="按术语、模型或想法筛选……" autocomplete="off">
+      </label>
+      <span class="explorer-count" id="explorer-count"></span>
+    </div>
+    <div class="ix-grid" id="ix-grid" aria-live="polite"></div>
+  </section>
+</main>
+</body>
+</html>

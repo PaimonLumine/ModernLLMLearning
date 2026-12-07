@@ -65,8 +65,10 @@ the abstract or PDF. Use inline phrases like *"per the abstract,"* *"the paper s
   originates a spreading idea.
 - **Lineage SVG** (`assets/svg/lab-lineage.svg`): add a node in the right swimlane at the right
   time position; redraw adoption arrows if needed.
-- **Interactive graph** (`assets/interactive-graph.html`): add a node to the `NODES` array and
-  edges to the `EDGES` array.
+- **Innovation data** (`assets/data/innovations.json`): add/update the innovation record
+  (`id`, `term`, aliases, `oneLine`/`why`/`how`/`tradeoffs` in EN+ZH, module, source, related)
+  and, for graph visibility, a `graph.nodes` entry + `graph.edges`. The build then regenerates
+  `assets/data/innovations.js` and the explainer pages under `innovations/`.
 - **Paper index** (`assets/paper_index.md`): add a row.
 - **Glossary** (`assets/glossary.md`): add any new term the paper introduces.
 - **Main README** (`README.md`): update the repository map if a new directory was added.
@@ -76,13 +78,19 @@ the abstract or PDF. Use inline phrases like *"per the abstract,"* *"the paper s
 - Validate all SVGs are well-formed XML.
 - Confirm every new PDF is in both the module folder and `assets/papers/`.
 - **Re-run the HTML render build** (see "Rendering modules to HTML" below) so the new module
-  gets a rendered `README.html` and appears in the interactive graph's modal viewer.
+  gets a rendered `README.html` with the current TOC/pager/annotation runtime.
 
 ## Rendering modules to HTML
 
-The curriculum ships rendered, standalone HTML pages for every `.md` doc, plus an `index.html`
-landing page and a modal viewer in `assets/interactive-graph.html`. These are **generated** —
-never hand-edit the `.html`; edit the `.md` and re-run the build.
+The curriculum ships a modern multi-page site:
+
+- **Generated:** every `README.html` / `README.zh.html` sibling of a `.md` source, plus the
+  `innovations/<id>.html` explainer pages and `assets/data/innovations.js`. These are produced by
+  `assets/build_rendered.py` (which calls `assets/build_innovations.py`); **never hand-edit the
+  generated HTML or JS**.
+- **Hand-written:** `index.html` / `index.zh.html` (the Atlas), `assets/interactive-graph.html`
+  (the constellation), `404.html`, and the shared runtime (`assets/site.js`, `assets/doc.js`,
+  `assets/atlas.js`, `assets/graph.js`, the CSS files, and `assets/data/innovations.json`).
 
 ### The build step
 
@@ -92,15 +100,18 @@ python assets/build_rendered.py
 ```
 
 This:
-- renders every `.md` (README.md, roadmap.md, glossary.md, paper_index.md, MAINTENANCE.md, etc.)
-  to a sibling `<name>.html` with GitHub-like CSS, MathJax (for `$...$` and `$$...$$` math),
-  Pygments syntax highlighting, and inline SVG diagrams;
+- renders every `.md` to a sibling `<name>.html` with the shared `site.css` / `doc.css` design
+  system, MathJax for `$...$` and `$$...$$`, Pygments highlighting, and a proper `<main>`;
+- adds a sticky topbar (Atlas / Roadmap / Graph / Glossary, search, theme, language), a runtime
+  TOC, reading progress, heading permalinks, copy-code buttons and a prev/next module pager;
+- injects `assets/data/innovations.js`, `assets/site.js` and `assets/doc.js`. `doc.js` wraps
+  canonical innovation terms in `.ix-chip` buttons that open floating cards/pinned margin notes
+  from the data file;
 - rewrites directory links (`path/to/dir/`) to `path/to/dir/README.html` and `.md` links to
-  `.html`, so navigating between modules stays in the rendered-viewer ecosystem;
-- makes PDF and external links open in a new tab.
+  `.html`, so navigation stays inside the rendered site;
+- gives external/PDF links `target="_blank"` via `doc.js` after the body exists.
 
-**Dependencies:** `pip install markdown pygments` (the `markdown` library; Pygments is usually
-already present).
+**Dependencies:** `pip install -r requirements.txt` (or `pip install markdown pygments`).
 
 ### When to re-run
 
@@ -108,20 +119,70 @@ already present).
 - After adding a new module (run it once to generate the new `README.html`).
 - After adding a new SVG referenced by a module (the `<img src>` is already correct; re-render
   only if you changed the markdown around it).
+- After changing `.md` front matter, headings, or a module’s `module` path, because the runtime
+  TOC, pager and annotation anchors are derived from the rendered body.
 
-### The interactive graph + modal viewer
+### The innovation data layer
 
-`assets/interactive-graph.html` opens modules in an **in-page modal iframe** (click a node →
-"Open module (rendered)"). The modal loads the module's `README.html`. If you add a new module:
-1. add its node to the `NODES` array and an edge to `EDGES`;
-2. add its path to the `moduleMap` object;
-3. re-run `python assets/build_rendered.py` so `README.html` exists for the iframe to load.
+`assets/data/innovations.json` is the **single source of truth** for the Atlas cards, the
+constellation graph, the in-reader annotations, and the dedicated explainer pages. Each record
+has:
 
-### The landing page
+```json
+{ "id": "...", "term": "...", "aliases": [], "type": "...", "category": "...",
+  "lab": "...", "model": "...", "year": 2026, "module": "...", "source": "...",
+  "oneLine": {"en": "...", "zh": "..."}, "why": {"en": "...", "zh": "..."},
+  "detail": {"en": "...", "zh": "..."}, "related": [],
+  "how": {"en": ["..."], "zh": ["..."]}, "tradeoffs": {"en": ["..."], "zh": ["..."]} }
+```
 
-`index.html` (repo root) is the human-friendly entry point — a dark-themed grid of all modules
-linking to their rendered `README.html`. It's hand-written (not generated) and should be updated
-when a new phase or lab is added.
+`how` and `tradeoffs` are optional; when absent, the explainer page falls back to `detail`.
+`graphNode` is optional and maps an innovation to a graph node ID when they differ.
+
+`source` is one of `arxiv-abstract`, `arxiv-pdf`, `technical-report-pdf`, `model-card`,
+`documentation`; the UI renders it as a badge. When adding a model/paper, add or update the
+record **and** its `related` edges; keep the description grounded in the same paper/PDF/model
+card as the module. The graph data (`graph.nodes` / `graph.edges`) uses the same IDs.
+
+`assets/build_innovations.py` reads the JSON and regenerates:
+
+- `assets/data/innovations.js` (the browser data bundle);
+- `innovations/<id>.html` and `<id>.zh.html` — the dedicated explainer pages;
+- `innovations/index.html` / `index.zh.html` — the filterable all-innovations index.
+
+The main build calls this automatically.
+
+### The Atlas landing page
+
+`index.html` / `index.zh.html` are hand-written shells, but their cards, timeline, lab lanes and
+learning path are rendered at runtime from the generated `assets/data/innovations.js` by
+`assets/atlas.js`.
+When adding a lab or module, update `labs` / `modules` in the data file; most of the landing page
+then updates itself. Update the static hero/CTA copy only when positioning changes.
+
+### The constellation graph
+
+`assets/interactive-graph.html` is now an SVG constellation driven by `assets/graph.js` and
+`assets/data/innovations.json` (via the generated `innovations.js`). It supports
+pan/zoom/pinch, hover highlights, a detail drawer, lab filters, search, deep links
+(`?node=id`) and language switching. To add a model/idea:
+1. add an innovation record in `assets/data/innovations.json`;
+2. add a `{id, x, y, type}` node in `graph.nodes` and edges in `graph.edges`;
+3. keep the node id equal to the innovation id (or set `graphNode`);
+4. run `python assets/build_rendered.py` to regenerate the data bundle, explainer pages and
+   module HTML.
+
+### GitHub Pages
+
+The repo is GitHub-Pages-ready:
+
+- `.nojekyll` ensures files/folders are served as-is.
+- `404.html` is a styled fallback.
+- `.github/workflows/pages.yml` installs `requirements.txt`, runs the build, and deploys the
+  artifact to Pages on every push to `master`. Enable **Settings → Pages → Build and deployment →
+  GitHub Actions** once in the repository.
+- All site paths are relative, so the project works at `/ModernLLMLearning/` as well as at a
+  custom domain root. Test with `python -m http.server 8000` before pushing.
 
 ## Module template (copy this structure)
 
@@ -225,15 +286,18 @@ The curriculum is bilingual: every translatable `.md` has a sibling `<name>.zh.m
    sibling `.html`/`.zh.html` with `<html lang="zh-CN">`, a localized badge, the toggle, and the
    disclaimer.
 
-**The language toggle** (`EN | 中文`, top-right) is injected into every rendered page, the landing
-page (`index.html` ↔ `index.zh.html`), and the interactive graph. It swaps the current page's
-`.html`↔`.zh.html` suffix and persists the choice in `localStorage['mllm_lang']` (with a
-best-effort auto-redirect under http(s); on `file://` it is toggle-only).
+**The language toggle** (`EN | 中文`, top-right) is present on every rendered page, the Atlas
+(`index.html` ↔ `index.zh.html`) and the graph. On document/Atlas pages it navigates to the
+sibling page (`data-lang-switch`); on the graph it switches in place via the
+`mllm:lang` event. The choice is persisted in `localStorage['mllm_lang']`.
 
-**Hand-written HTML** (`index.html`, `assets/interactive-graph.html`) is not generated — maintain
-both languages there by hand. The interactive graph stores per-node ZH translations in a
-`NODES_ZH` map (with EN fallback for any untranslated node), so adding a graph node means adding
-both an EN `desc`/`links` and a `NODES_ZH[id]` entry.
+**Bilingual content lives in two places:**
+- Markdown/HTML: each `.md` has a `.zh.md` sibling (rendered to `.zh.html`); the Atlas has
+  `index.zh.html`.
+- Structured data: every `oneLine` / `why` / `detail` in `assets/data/innovations.js` has an
+  `{en, zh}` pair; `assets/atlas.js` and `assets/graph.js` read the current language at runtime.
+  Adding a graph node or atlas card therefore means adding both EN and ZH fields to the data
+  record — not editing a separate `NODES_ZH` map.
 
 > **Translation is a fidelity boundary.** A mistranslated technical claim violates the integrity
 > contract as much as an invented one. If unsure how to render a term, keep the English. The

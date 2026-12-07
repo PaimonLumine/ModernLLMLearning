@@ -1,12 +1,14 @@
-# Moonshot / Kimi — K1.5, K2, Kimi Linear, K2.5
+# Moonshot / Kimi — K1.5, K2, Kimi Linear, K2.5, K3, K3.1 Pro
 
-> **Module 3.7** · Moonshot AI's Kimi family. Added to the curriculum in response to the
-> request to cover this lab. **Every claim below is sourced to the paper abstracts (read in
-> full before writing); citations are inline.** The Kimi lineage is notable for three distinct
-> contributions: (1) **RL scaling for reasoning** (K1.5, concurrent with DeepSeek-R1), (2) the
-> **MuonClip optimizer with QK-clip** for stable large-MoE training (K2), and (3) **Kimi Delta
-> Attention (KDA)**, a new linear-attention module that the paper reports *outperforms full
-> attention* under fair comparison (Kimi Linear).
+> **Module 3.7** · Moonshot AI's Kimi family. **Claims are sourced to paper abstracts/PDFs
+> (read in full before writing), with model-card claims marked separately.** The Kimi lineage is
+> notable for: (1) **RL scaling for reasoning** (K1.5, concurrent with DeepSeek-R1), (2) the
+> **MuonClip optimizer with QK-clip** for stable large-MoE training (K2), (3) **Kimi Delta
+> Attention (KDA)**, a linear-attention module the paper reports *outperforms full attention*
+> under fair comparison (Kimi Linear), and (4) **Kimi K3** — a 2.8T/104B MoE that combines KDA,
+> **Attention Residuals (AttnRes)**, and **Stable LatentMoE** for ~2.5× scaling efficiency over
+> K2, with **K3.1 Pro** replacing K3's periodic Gated MLA layers with **Gated DSA** for cheaper
+> long-context attention.
 
 **Papers (local in `./papers/`):**
 - Kimi Team — *Kimi k1.5: Scaling Reinforcement Learning with LLMs*, 2025. ArXiv
@@ -17,11 +19,19 @@
   [2510.26692](https://arxiv.org/abs/2510.26692)
 - Kimi Team — *Kimi K2.5: Visual Agentic Intelligence*, 2026. ArXiv
   [2602.02276](https://arxiv.org/abs/2602.02276)
+- Kimi Team — *Kimi K3: Open Frontier Intelligence*, 2026. ArXiv
+  [2607.24653](https://arxiv.org/abs/2607.24653)
+  Local: [`papers/kimi-team2026-kimi-k3-open-frontier-intelligence.pdf`](./papers/kimi-team2026-kimi-k3-open-frontier-intelligence.pdf)
+  *(verified via arXiv API; v2 submitted 27 Jul 2026)*
+- Moonshot AI — *Kimi K3.1 Pro* model card, 2026.
+  [huggingface.co/moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro)
+  *(No K3.1 Pro paper is linked from the card; the card/tech blog is the primary source, so
+  K3.1 Pro-specific claims are **lab-reported, not paper-verified**.)*
 
-> **Sourcing note.** The explanations below are derived from the verbatim abstracts of these four
-> papers (fetched from the arXiv API). Where the abstract is silent on a detail, this module says
-> so explicitly rather than inferring. For full architectural detail (layer counts, exact
-> hyperparameters), consult the downloaded PDFs.
+> **Sourcing note.** Sections through K2.5 are derived from the verbatim abstracts. **Kimi K3** is
+> grounded in its abstract and full PDF (read in full). **Kimi K3.1 Pro** is grounded only in its
+> model card, and its benchmark numbers are transcribed from that card's tables with attribution.
+> Where a source is silent on a detail, this module says so rather than inferring.
 
 ---
 
@@ -33,6 +43,8 @@
 | **K2** (Jul 2025) | A **1T-total / 32B-active MoE**. Proposes the **MuonClip optimizer** (Muon + a "QK-clip" technique) to address training instability; pretrained on **15.5T tokens with zero loss spike**. Post-training includes a large-scale agentic data synthesis pipeline + joint RL. Strong on agentic/SWE benchmarks (65.8 SWE-Bench Verified). |
 | **Kimi Linear** (Oct 2025) | A hybrid linear-attention architecture whose core is **Kimi Delta Attention (KDA)** — extends Gated DeltaNet with finer-grained gating. The paper reports KDA+MLA hybrid *outperforms full MLA* under identical training recipe, with **75% KV-cache reduction** and **up to 6× decoding throughput at 1M context**. 3B active / 48B total. |
 | **K2.5** (Feb 2026) | A multimodal agentic model emphasizing **joint text-vision optimization** (joint pretraining, "zero-vision SFT", joint text-vision RL). Introduces **Agent Swarm**, a self-directed parallel agent orchestration framework; reports up to 4.5× latency reduction over single-agent baselines. |
+| **K3** (Jul 2026) | A **2.8T-total / 104B-active** native-vision MoE with 1M context. Built on **KDA + Attention Residuals**, plus **Stable LatentMoE** (16 of 896 routed experts active) and **SiTU-GLU**; reports **~2.5× scaling efficiency over K2**. Post-training uses RL across general/agentic/coding domains and multiple reasoning-effort levels. Benchmark claim: frontier-level, trailing only Claude Fable 5 and GPT-5.6 Sol in its suite. |
+| **K3.1 Pro** (late 2026) | Post-trained from K3 with **large-scale joint RL across hundreds of domains**; same 2.8T/104B, 1M context. Architectural delta: **replaces K3's 24 full-attention Gated MLA layers with 24 Gated DSA layers** for cheaper long-context modeling; 69 KDA + 24 Gated DSA. *(Model-card sourced.)* |
 
 ## The Kimi lineage / evolution path
 
@@ -43,12 +55,18 @@ K1.5 (Jan 2025) ── RL scaling for reasoning (no MCTS/value/PRM), long2short
    │      │
    │      └── K2.5 (Feb 2026) ── joint text-vision, Agent Swarm orchestration
    │
-   └── Kimi Linear (Oct 2025) ── KDA linear attention + MLA hybrid (efficiency track)
+   ├── Kimi Linear (Oct 2025) ── KDA linear attention + MLA hybrid (efficiency track)
+   │      │
+   │      └── K3 (Jul 2026) ── 2.8T/104B, KDA + AttnRes + Stable LatentMoE, 1M ctx
+   │             │
+   │             └── K3.1 Pro (late 2026) ── Gated DSA replaces Gated MLA; joint RL over hundreds of domains
 ```
 
-Two tracks diverge from the K1.5 reasoning foundation: a **scale/agentic track** (K2 → K2.5) and
-an **efficiency/attention track** (Kimi Linear). The attention track is the architecturally
-distinctive one and connects directly to the hybrid-attention theme of modules 2.6, 3.4, 3.5.
+Three tracks now: the **scale/agentic track** (K2 → K2.5), the **efficiency/attention track**
+(Kimi Linear), and their **convergence in K3/K3.1 Pro** — KDA from the efficiency track, MLA
+(from DeepSeek) replaced by sparse DSA in K3.1, and the scale/agentic data + RL stack from K2/K2.5.
+This is the clearest example in the curriculum of a lab's separate research lines being merged
+into one flagship.
 
 ---
 
@@ -258,6 +276,202 @@ joint-modal training and the Agent Swarm orchestration.
 
 ---
 
+---
+
+## Kimi K3 — 2.8T MoE, KDA + Attention Residuals + Stable LatentMoE
+
+> **Source.** Abstract and full PDF of [2607.24653](https://arxiv.org/abs/2607.24653), read in
+> full (arXiv API verified; v2, 27 Jul 2026). Benchmark numbers below are **lab-reported**.
+
+### What it accomplished (per the abstract)
+
+- A **2.8T-parameter MoE with 104B activated parameters**, native vision, and a **1M-token
+  context window**.
+- Built on **Kimi Delta Attention (KDA)** and **Attention Residuals (AttnRes)**, "which improve
+  information flow across sequence length and model depth."
+- **Stable LatentMoE** "effectively activates 16 of 896 routed experts per token."
+- Together with refined data/training recipes, these yield **~2.5× overall scaling efficiency
+  over Kimi K2**.
+- Post-training is "reinforcement learning across general, agentic, and coding domains and
+  multiple reasoning-effort levels," enabling compositional generalization and long-horizon
+  execution.
+- At 2.8T, the report highlights infrastructure: algorithm–system co-design for KDA, balanced
+  expert-parallel training with memory management, **million-token agentic RL with persistent
+  rollout and sandbox states**, and deployment innovations.
+- Evaluation claim: frontier-level across coding, agentic, knowledge, reasoning, and vision;
+  overall it still trails **Claude Fable 5** and **GPT-5.6 Sol**, but consistently beats the other
+  open and proprietary models in the report's suite. Weights are released.
+
+### Architecture (per the PDF)
+
+The backbone is **93 layers (1 dense)** with hidden size **7,168**, **96 attention heads**, vocab
+**160K**, and **1M training context**. The block pattern is:
+
+```
+3 × (KDA → Stable LatentMoE) → 1 × (Gated MLA → Stable LatentMoE)
+```
+
+repeated through the backbone, with one extra Gated MLA layer at the end so the final layer is
+always global attention. That gives **69 KDA + 24 Gated MLA layers**.
+
+Four components carry the architectural argument:
+
+1. **KDA (sequence axis).** KDA extends the delta-rule recurrence with a **channel-wise forget
+   gate**. K3 changes the decay parameterization from Kimi Linear's unbounded negative-Softplus
+   to a **lower-bounded scaled sigmoid**,
+   `g_t = g_min · Sigmoid(e^A z_t)` with `g_min = -5`, so every retention factor is `> e^-5` and
+   the cumulative 16-token decay stays within BF16 range. The practical payoff: both diagonal and
+   off-diagonal tiles can use dense Tensor Core matmuls, eliminating the position-pair diagonal
+   path. K3 also uses a **full-rank, input-dependent output gate** and `ShortConv + Swish +
+   L2Norm` projections.
+2. **Gated MLA (global axis).** The periodic global-attention layers keep DeepSeek's MLA
+   low-rank KV cache, but K3 applies **NoPE** to all MLA layers — no explicit positional encoding,
+   because the intervening KDA layers provide position-sensitive mixing. This avoids retuning a
+   RoPE base / YaRN when extending context. MLA also gets a full-rank channel-wise output gate,
+   and attention output is kept in **FP32 during training** to avoid biased rounding.
+3. **Attention Residuals (depth axis).** Instead of a single residual stream, each layer uses a
+   learned **pseudo-query** to attention-weight the outputs of the embedding and preceding layers.
+   The full form is `O(L²d)`; K3 uses **Block AttnRes** (8 blocks × 12 layers, 9 blocks counting
+   the embedding), reducing memory/communication from `O(Ld)` to `O(Nd)` while retaining most of
+   the benefit.
+4. **Stable LatentMoE (width axis).** Routed experts operate in a **3,584-dimensional latent
+   space** (half the model width), while **2 shared experts** keep full width. Three changes make
+   16-of-896 routing stable: **RMSNorm before the up-projection**, **SiTU-GLU** (a bounded
+   `β·tanh(x/β)` soft-cap on both GLU branches; `β1=4` gate, `β2=25` up), and **Quantile
+   Balancing** — set each expert's routing bias from the `1−k/n` quantile of its score margins,
+   estimated from a histogram so it can be computed with one all-reduce over the global batch.
+
+Two further details matter:
+
+- **Per-Head Muon.** K3 keeps Muon but orthogonalizes each attention head's Q/K/V momentum block
+  separately, equalizing update scale across heads and slightly reducing optimizer overhead.
+- **MoonViT-V2.** A **27-layer, ~0.4B** vision transformer trained **from scratch with
+  next-token prediction**, not initialized from SigLIP. The report says the from-scratch encoder
+  has lower, less spiky gradient norms and matches the SigLIP-initialized baseline on vision
+  evaluations. Images and videos share parameters; a **2×2 pixel shuffle** cuts visual tokens 4×,
+  supporting up to 3584×3584 inputs inside the 1M context.
+
+### Pre-training and post-training
+
+- **Data:** four text domains (web, code, math, knowledge) plus a large vision corpus including
+  captions, interleaved documents, OCR, video, and programmatic visual data (SVG, 3D, webpages,
+  games, CAD). Knowledge/math corpora are rephrased with fidelity verification.
+- **Context curriculum:** **8K → 64K** during pre-training, then **256K → 1M** during a cooldown
+  phase, concentrating expensive long-sequence compute in a small fraction of the budget.
+- **Scaling law:** K3 re-tunes batch size, learning rate, tokens-per-parameter, and model shape;
+  the fitted curves show **~2.5× scaling efficiency over K2**. The report also finds **cosine
+  decay beats WSD** when each schedule gets its own hyperparameter search.
+- **Post-training:** SFT cold start → RL across **3 domains × 3 reasoning-effort levels
+  {low, high, max} = 9 experts** → **MOPD** consolidates them into one model. Key mechanisms:
+  partial rollouts with a completion fraction `λ` and resumable sandboxes; per-problem token
+  budgets (`τ·b0(x)`) for effort control; an **Agentic Generative Reward Model** with rubric
+  scoring; and EAGLE-3-style speculative decoding fine-tuned from the pretrained MTP layer.
+- **Deployment-aware QAT:** MoE expert weights in **MXFP4**, activations in **MXFP8**, with all
+  non-expert components in higher precision; QAT runs through both SFT and RL so rollout and
+  training share the same quantization scheme.
+
+### Where K3 sits in the curriculum
+
+K3 is the **convergence point of Moonshot's separate research lines**:
+
+```
+Kimi Linear's KDA (linear attention)
+        +
+DeepSeek's MLA (adopted in K2/K2.5)
+        +
+K2/K2.5's agentic data + RL stack
+        ↓
+K3: KDA + AttnRes + Stable LatentMoE at 2.8T
+```
+
+It is also the largest open model in this curriculum to combine **linear attention for the bulk
+of layers with periodic global attention** — the same "mostly cheap + periodic exact" template as
+MiniMax-01/M4, Nemotron-H, Qwen4, and Kimi Linear itself. K3's distinctive additions are
+**AttnRes** (depth-axis attention) and **Stable LatentMoE** (width-axis sparsity with quantile
+balancing).
+
+---
+
+## Kimi K3.1 Pro — Gated DSA + joint RL over hundreds of domains
+
+> **Source.** [Kimi K3.1 Pro model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), read
+> in full. **No K3.1 Pro paper is linked**; all K3.1-specific claims are **lab-reported, not
+> paper-verified**. Benchmark numbers below are transcribed from the card's tables at
+> `reasoning_effort="max"`.
+
+### What it is (per the model card)
+
+- An **open-weight, natively multimodal agentic model**, "our most capable 3T-class model to
+  date."
+- **Post-trained from Kimi K3** with **large-scale joint reinforcement learning across hundreds
+  of downstream domains**; first model in the K3.1 series.
+- Same **2.8T total / 104B active** MoE, **93 layers (1 dense)**, **1,048,576-token context**.
+- Claims "substantial improvements in coding, 3D creation, financial research, factual accuracy,
+  and other agentic capabilities."
+
+### The architectural delta vs K3
+
+The card's footnote is the key change:
+
+> "Compared with Kimi K3, we replace the full-attention **Gated MLA** layers with **Gated
+> DeepSeek Sparse Attention (Gated DSA)** layers for more efficient long-context modeling."
+
+So K3.1 Pro keeps K3's KDA stack but swaps the **24 global-attention layers** from dense Gated MLA
+to **sparse Gated DSA**:
+
+| Aspect | **Kimi K3** | **Kimi K3.1 Pro** |
+|---|---|---|
+| Total / active | 2.8T / 104B | **2.8T / 104B** |
+| Layers | 93 (1 dense) | **93 (1 dense)** |
+| Attention composition | **69 KDA + 24 Gated MLA** | **69 KDA + 24 Gated DSA** |
+| Global attention | dense MLA, NoPE, full-rank gate | **Gated DSA** (sparse selection) |
+| DSA indexer | — | **32 heads, head dim 128, Top-K 2048** |
+| MoE | Stable LatentMoE, 896 experts, 16 active + 2 shared | same (latent 3584, expert 3072) |
+| Activation | SiTU-GLU | **SiTU-GLU** |
+| Vision | MoonViT-V2 | **MoonViT-V2 (401M)** |
+| Quantization | MXFP4 weights / MXFP8 activations QAT | same |
+| Context | 1M | **1M** |
+| Reasoning control | low / high / max | **low / high / max (default max)** |
+
+This is a direct **cross-lab adoption**: Moonshot replaces its own dense global-attention layers
+with DeepSeek's sparse attention (DSA), the same design GLM-5 adopted from DeepSeek-V3.2. The
+2026 pattern is now explicit — **sparse global attention is becoming the default periodic layer**
+in hybrid stacks.
+
+### Selected benchmark results (per the model card, max effort)
+
+The card reports K3.1 Pro against Claude Fable 5.1, GPT-6 Astra, Claude Opus 5.5,
+DeepSeek-V4.1-Flash-1017, and GLM-5.3. Selected rows:
+
+| Benchmark | K3.1 Pro | Best comparison shown |
+|---|---:|---:|
+| Terminal-Bench 4.0 | **65.7** | Opus 5.5 66.4; Fable 5.1 57.9; GPT-6 Astra 58.2 |
+| SWE Marathon v1.1 | **51.7** | Opus 5.5 46.3; Fable 5.1 45.6; GPT-6 Astra 42.5 |
+| DeepSWE v1.1 | **75.5** | DeepSeek-V4.1 77.0; Opus 5.5 74.2; GPT-6 Astra 74.1 |
+| HLE-Full w/ tools | **70.0** | Opus 5.5 67.7; Fable 5.1 65.6; GPT-6 Astra 57.2 |
+| BrowseComp | **92.1** | GPT-6 Astra 91.5; Opus 5.5 90.8 |
+| BenchCAD w/o tools | **72.8** | Opus 5.5 73.0; Fable 5.1 60.6 |
+| MMMU-Pro w/ python | **90.0** | Opus 5.5 89.8; Fable 5.1 88.4 |
+
+**Read these cautiously.** The card's footnotes state that harnesses, sources, and judge models
+differ across rows (some scores come from official leaderboards, some from release blogs, some
+from internal evaluation on H20 rather than H100). This is a vendor comparison table, not a
+controlled third-party benchmark.
+
+### Where it sits
+
+K3.1 Pro is the **post-training-heavy** counterpart to K3's architecture-heavy release:
+
+- **Architecture:** K3 introduced KDA + AttnRes + Stable LatentMoE at 2.8T.
+- **K3.1 Pro:** keeps that backbone, swaps Gated MLA → **Gated DSA**, and spends the release on
+  **joint RL across hundreds of domains** plus agentic/coding/3D/finance improvements.
+- **Reasoning control:** `low` / `high` / `max` (default `max`), the same effort-control pattern
+  as MiniMax-M4 (five levels), Qwen4 (four), and DeepSeek (controllable reasoning effort).
+
+The K3 → K3.1 Pro pair is a clean illustration of the 2026 split between **architecture scaling**
+(new attention/memory mechanisms) and **post-training scaling** (RL over many domains and effort
+levels), with the same base weights family.
+
 ## Why Moonshot / Kimi matters for this curriculum
 
 - **K1.5** is the *second* independent existence proof (with DeepSeek-R1) that minimalist RL
@@ -270,12 +484,30 @@ joint-modal training and the Agent Swarm orchestration.
   (linear) *with MLA* (DeepSeek's low-rank softmax attention), bridging the two efficiency ideas.
 - The Kimi lineage shows the 2025 bifurcation: a **scale+agentic track** (K2→K2.5) and an
   **efficiency+attention track** (Kimi Linear), both descending from the K1.5 reasoning
-  foundation.
+  foundation — and then **converging in K3/K3.1 Pro**.
+- **K3 is the first open 2.8T-class model in this curriculum**, and it introduces two
+  depth/width-axis ideas that are not just attention tweaks: **Attention Residuals** (attention
+  over preceding layer outputs, not a single residual stream) and **Stable LatentMoE** (latent
+  routed experts + SiTU-GLU + Quantile Balancing at 16-of-896 sparsity).
+- **K3.1 Pro is a clean cross-lab adoption story**: Moonshot replaces its own dense Gated MLA
+  global layers with **DeepSeek's Gated DSA**, the same sparse-attention direction GLM-5 took.
+  Two independent labs adopting DeepSeek sparse attention in 2026 is strong evidence it is
+  becoming the default periodic layer in hybrid stacks.
 
 ## Reproduction / verification notes
 
-- All four papers are **open-access on arXiv** and three ship **open weights** (K2 base+post-
-  trained, Kimi Linear checkpoints, K2.5 post-trained). Capabilities are verifiable.
+- All five papers are **open-access on arXiv** and the released models ship **open weights**
+  (K2 base+post-trained, Kimi Linear checkpoints, K2.5 post-trained, K3 full weights). The K3.1
+  Pro card describes an **open-weight** model under the `kimi-k3.1-pro` license; verify the
+  license terms before commercial use.
+- **K3** is paper-grounded: the architecture and ~2.5× scaling-efficiency claim are from the
+  technical report. The efficiency claim is a fitted scaling-law result, not an independent
+  reproduction. The benchmark comparison (trailing Fable 5 / GPT-5.6 Sol, beating the rest) is
+  lab-reported on the report's own suite.
+- **K3.1 Pro is model-card-sourced only.** Its architecture table is explicit, but its benchmark
+  table mixes official leaderboard numbers, release-blog numbers, and internal runs on different
+  hardware (the card's own footnotes say so). Treat cross-model rankings as vendor-reported, not
+  controlled.
 - The Kimi Linear "outperforms full attention under fair comparisons" claim is the strongest and
   most worth scrutinizing — verify on your own workload, as "fair comparison" definitions vary.
   The 75% KV-cache and 6× throughput claims are mechanical and more directly verifiable.

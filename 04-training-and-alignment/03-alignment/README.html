@@ -1,163 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>Alignment — RLHF, Constitutional AI, DPO</title>
+<meta name="description" content="Module 4.3 ⭐ · A base LLM (1.3) just predicts the next token — it will complete any prompt, including harmful or useless ones. Alignment is the post-training step that makes it…">
+<meta property="og:title" content="Alignment — RLHF, Constitutional AI, DPO">
+<meta property="og:description" content="Module 4.3 ⭐ · A base LLM (1.3) just predicts the next token — it will complete any prompt, including harmful or useless ones. Alignment is the post-training step that makes it…">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">04-training-and-alignment</span><span class="sep">/</span><a href="README.html">03-alignment</a><span class="sep">/</span><span class="cur">README.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.zh.html" data-module="04-training-and-alignment/03-alignment">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.html">Atlas</a>
+    <a href="../../innovations/index.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 rendered from 04-training-and-alignment/03-alignment/README.md</span>
-
-<h1 id="alignment-rlhf-constitutional-ai-dpo">Alignment — RLHF, Constitutional AI, DPO</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">04-training-and-alignment</span><span class="sep">/</span><a href="README.html">03-alignment</a><span class="sep">/</span><span class="cur">README.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 rendered from 04-training-and-alignment/03-alignment/README.md</span></div>
+    
+    <article class="doc" id="article"><h1 id="alignment-rlhf-constitutional-ai-dpo">Alignment — RLHF, Constitutional AI, DPO</h1>
 <blockquote>
 <p><strong>Module 4.3 ⭐</strong> · A base LLM (1.3) just predicts the next token — it will complete any prompt,
 including harmful or useless ones. <strong>Alignment</strong> is the post-training step that makes it follow
@@ -165,29 +62,43 @@ instructions, refuse harm, and be genuinely helpful. Three recipes define the fi
 (InstructGPT, the ChatGPT recipe), <strong>Constitutional AI</strong> (AI feedback instead of human), and
 <strong>DPO</strong> (derive the optimal policy analytically, skip RL entirely).</p>
 </blockquote>
-<p><strong>Papers (local in <code>./papers/</code>):</strong>
-- Ouyang, Wu, Jiang, … — <em>Training Language Models to Follow Instructions with Human Feedback</em>
-  (InstructGPT), 2022. ArXiv <a href="https://arxiv.org/abs/2203.02155">2203.02155</a>
-- Bai, Jones, Ndousse, … — <em>Constitutional AI: Harmlessness from AI Feedback</em>, 2022.
-  ArXiv <a href="https://arxiv.org/abs/2212.08073">2212.08073</a>
-- Rafailov, Sharma, Mitchell, … — <em>Direct Preference Optimization: Your Language Model is
+<p><strong>Papers (local in <code>./papers/</code>):</strong></p>
+<ul>
+<li>
+<p>Ouyang, Wu, Jiang, … — <em>Training Language Models to Follow Instructions with Human Feedback</em>
+  (InstructGPT), 2022. ArXiv <a href="https://arxiv.org/abs/2203.02155">2203.02155</a></p>
+</li>
+<li>
+<p>Bai, Jones, Ndousse, … — <em>Constitutional AI: Harmlessness from AI Feedback</em>, 2022.
+  ArXiv <a href="https://arxiv.org/abs/2212.08073">2212.08073</a></p>
+</li>
+<li>
+<p>Rafailov, Sharma, Mitchell, … — <em>Direct Preference Optimization: Your Language Model is
   Secretly a Reward Model</em>, NeurIPS 2023. ArXiv <a href="https://arxiv.org/abs/2305.18290">2305.18290</a></p>
+</li>
+</ul>
 <p><strong>Diagram:</strong> <a href="../../assets/svg/alignment.svg"><code>alignment.svg</code></a></p>
 <hr />
 <h2 id="tldr">TL;DR</h2>
 <ul>
-<li><strong>RLHF / InstructGPT (2022)</strong>: the ChatGPT recipe. (1) SFT on human demonstrations, (2) train a
+<li>
+<p><strong>RLHF / InstructGPT (2022)</strong>: the ChatGPT recipe. (1) SFT on human demonstrations, (2) train a
   reward model on human preference rankings, (3) PPO reinforcement learning against the reward,
   with a KL penalty keeping the policy near the SFT model. Produces genuinely useful assistants
-  but needs lots of human labels and PPO is unstable.</li>
-<li><strong>Constitutional AI (2022, Anthropic)</strong>: replace the human labelers with an AI critic. The
+  but needs lots of human labels and PPO is unstable.</p>
+</li>
+<li>
+<p><strong>Constitutional AI (2022, Anthropic)</strong>: replace the human labelers with an AI critic. The
   model generates a response, critiques it against a written "constitution" of principles,
   redrafts, and the redrafts become the preference data for the reward model (RLAIF). Scales
-  without humans; explicit, auditable principles.</li>
-<li><strong>DPO (2023)</strong>: the mathematical shortcut. The optimal RLHF policy has a <em>closed-form</em>
+  without humans; explicit, auditable principles.</p>
+</li>
+<li>
+<p><strong>DPO (2023)</strong>: the mathematical shortcut. The optimal RLHF policy has a <em>closed-form</em>
   expression in terms of the reward; invert it and you can train the policy <em>directly</em> on
   preference data with a simple classification loss — <strong>no reward model, no PPO, no RL</strong>.
-  ~half the compute, matches RLHF on most benchmarks; the 2023+ default for instruction-following.</li>
+  ~half the compute, matches RLHF on most benchmarks; the 2023+ default for instruction-following.</p>
+</li>
 </ul>
 <h2 id="the-problem-before">The problem before</h2>
 <p>GPT-3 (1.3, 2020) is a base model: it completes prompts. Asked "Write me a summary of X," it
@@ -202,28 +113,42 @@ ceiling: human demonstrations are expensive, and SFT can't distinguish <em>good<
 <h2 id="what-it-accomplished">What it accomplished</h2>
 <h3 id="instructgpt-rlhf-2022">InstructGPT / RLHF (2022)</h3>
 <ul>
-<li>The three-stage recipe (SFT → RM → PPO) that produced InstructGPT (a.k.a. the "ChatGPT model"
-  before the chatbot). GPT-3.5/4 are aligned with this lineage.</li>
-<li>Showed that a 1.3B <em>aligned</em> model is preferred by humans over a 175B <em>base</em> model — alignment
+<li>
+<p>The three-stage recipe (SFT → RM → PPO) that produced InstructGPT (a.k.a. the "ChatGPT model"
+  before the chatbot). GPT-3.5/4 are aligned with this lineage.</p>
+</li>
+<li>
+<p>Showed that a 1.3B <em>aligned</em> model is preferred by humans over a 175B <em>base</em> model — alignment
   matters more than scale for usefulness. This was the empirical foundation of the entire
-  assistant era.</li>
-<li>Established RLHF as THE alignment method for ~2 years.</li>
+  assistant era.</p>
+</li>
+<li>
+<p>Established RLHF as THE alignment method for ~2 years.</p>
+</li>
 </ul>
 <h3 id="constitutional-ai-2022">Constitutional AI (2022)</h3>
 <ul>
-<li>Demonstrated <strong>RLAIF</strong> (RL from AI Feedback): the preference data can be generated by a model
+<li>
+<p>Demonstrated <strong>RLAIF</strong> (RL from AI Feedback): the preference data can be generated by a model
   critiquing its own outputs against principles, not by humans. Anthropic used this to train
-  Claude with a <em>tiny</em> human-label footprint.</li>
-<li>Made alignment <em>scalable</em> (no human bottleneck) and <em>auditable</em> (the constitution is a document
-  you can read and revise).</li>
+  Claude with a <em>tiny</em> human-label footprint.</p>
+</li>
+<li>
+<p>Made alignment <em>scalable</em> (no human bottleneck) and <em>auditable</em> (the constitution is a document
+  you can read and revise).</p>
+</li>
 </ul>
 <h3 id="dpo-2023">DPO (2023)</h3>
 <ul>
-<li>Showed the RLHF policy optimum has a closed form: <code>π*(y|x) ∝ π_ref(y|x)·exp(r(x,y)/β)</code>.
+<li>
+<p>Showed the RLHF policy optimum has a closed form: <code>π*(y|x) ∝ π_ref(y|x)·exp(r(x,y)/β)</code>.
   Inverting gives <code>r(x,y) = β·log[π*(y|x)/π_ref(y|x)] + const</code>. Substituting into the preference
-  likelihood gives a loss that depends <em>only on the policy</em> — no reward model needed.</li>
-<li>Empirically matches RLHF on instruction-following benchmarks at ~half the compute and much
-  simpler engineering. Rapidly became the default (Llama-3, Mistral, Zephyr, …).</li>
+  likelihood gives a loss that depends <em>only on the policy</em> — no reward model needed.</p>
+</li>
+<li>
+<p>Empirically matches RLHF on instruction-following benchmarks at ~half the compute and much
+  simpler engineering. Rapidly became the default (Llama-3, Mistral, Zephyr, …).</p>
+</li>
 </ul>
 <h2 id="how-it-works">How it works</h2>
 <h3 id="rlhf-instructgpt-the-three-stages">RLHF (InstructGPT) — the three stages</h3>
@@ -245,11 +170,15 @@ have policy + reference + reward + value models all in memory.</p>
 <h3 id="constitutional-ai-replacing-humans-with-ai-feedback">Constitutional AI — replacing humans with AI feedback</h3>
 <p>Same three stages as RLHF, but stage 2's preference data is <em>AI-generated</em>:</p>
 <ol>
-<li><strong>Constitutional redrafting</strong>: prompt the model with a (possibly harmful) request; have it
+<li>
+<p><strong>Constitutional redrafting</strong>: prompt the model with a (possibly harmful) request; have it
    generate a response; then prompt it to <em>critique</em> its own response against a written
    constitution ("Is this helpful? Honest? Harmless? Did it avoid helping with the harmful
-   request?"); then have it <em>redraft</em> based on the critique.</li>
-<li>The redrafts become the "preferred" responses; the original responses are the "dispreferred."</li>
+   request?"); then have it <em>redraft</em> based on the critique.</p>
+</li>
+<li>
+<p>The redrafts become the "preferred" responses; the original responses are the "dispreferred."</p>
+</li>
 <li>Train the RM on these AI-labeled pairs (this is <strong>RLAIF</strong>).</li>
 <li>PPO against the RLAIF-trained RM, same as RLHF.</li>
 </ol>
@@ -338,29 +267,43 @@ exploration) — which is why R1 (4.4) returned to on-policy RL (GRPO).</p>
 </table>
 <h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
 <ul>
-<li><strong>RLHF created the assistant era.</strong> ChatGPT is the existence proof that alignment (specifically
+<li>
+<p><strong>RLHF created the assistant era.</strong> ChatGPT is the existence proof that alignment (specifically
   RLHF) turns a base model into a product. The entire 2022+ "LLM as assistant" industry rests on
-  this.</li>
-<li><strong>Constitutional AI made alignment scalable.</strong> Removing the human-labeler bottleneck was
+  this.</p>
+</li>
+<li>
+<p><strong>Constitutional AI made alignment scalable.</strong> Removing the human-labeler bottleneck was
   necessary for labs (like Anthropic) training many large models. The "constitution as a document"
-  framing also made safety a more <em>engineerable</em> (and debatable) object.</li>
-<li><strong>DPO simplified the stack.</strong> By showing RLHF's reward-model-and-PPO was inessential for
+  framing also made safety a more <em>engineerable</em> (and debatable) object.</p>
+</li>
+<li>
+<p><strong>DPO simplified the stack.</strong> By showing RLHF's reward-model-and-PPO was inessential for
   instruction-following, DPO made alignment accessible to far more labs (you don't need PPO
   infrastructure). The 2023+ open-weights alignment default is DPO (often with variants:
-  IPO, KTO, SimPO).</li>
-<li><strong>The "which recipe" answer is now task-dependent.</strong> DPO for instruction-following; on-policy
+  IPO, KTO, SimPO).</p>
+</li>
+<li>
+<p><strong>The "which recipe" answer is now task-dependent.</strong> DPO for instruction-following; on-policy
   RL (GRPO, 4.4) for reasoning; RLAIF for scalable safety. The field moved from "one alignment
-  method" to "a toolbox, pick by task."</li>
+  method" to "a toolbox, pick by task."</p>
+</li>
 </ul>
 <h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
 <ul>
-<li>InstructGPT's "1.3B aligned preferred over 175B base" reproduces in modern small-aligned-vs-large-base
-  comparisons (and is, if anything, more true today).</li>
-<li>DPO's "matches RLHF at lower compute" reproduces broadly on instruction-following benchmarks,
+<li>
+<p>InstructGPT's "1.3B aligned preferred over 175B base" reproduces in modern small-aligned-vs-large-base
+  comparisons (and is, if anything, more true today).</p>
+</li>
+<li>
+<p>DPO's "matches RLHF at lower compute" reproduces broadly on instruction-following benchmarks,
   with the caveat that DPO can underperform RLHF on tasks requiring exploration (the off-policy
-  limitation). Several papers (e.g. on online DPO / iterative DPO) attempt to close this gap.</li>
-<li>Constitutional AI's specific claims (harmlessness gains, etc.) are harder to verify externally
-  (depend on the constitution and the critic model), but the RLAIF <em>approach</em> is widely adopted.</li>
+  limitation). Several papers (e.g. on online DPO / iterative DPO) attempt to close this gap.</p>
+</li>
+<li>
+<p>Constitutional AI's specific claims (harmlessness gains, etc.) are harder to verify externally
+  (depend on the constitution and the critic model), but the RLAIF <em>approach</em> is widely adopted.</p>
+</li>
 </ul>
 <h2 id="figures">Figures</h2>
 <ul>
@@ -373,6 +316,9 @@ exploration) — which is why R1 (4.4) returned to on-policy RL (GRPO).</p>
 <li>Where alignment goes for reasoning (the on-policy RL return): <a href="../04-reasoning/README.html">Reasoning (4.4)</a>.</li>
 <li>The lab that did most to systematize alignment data: <a href="../../03-lab-architectures/03-nvidia/README.html">NVIDIA Nemotron-4 (3.4)</a>.</li>
 <li>DeepSeek-R1's GRPO (the no-critic RL variant): <a href="../../03-lab-architectures/02-deepseek/README.html">DeepSeek (3.1)</a>.</li>
-</ul>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

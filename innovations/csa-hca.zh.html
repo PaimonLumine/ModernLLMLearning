@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>CSA + HCA — 创新详解 | 现代大模型学习</title>
+<meta name="description" content="压缩稀疏注意力与重度压缩注意力的混合，用于 1M 上下文。">
+<meta property="og:title" content="CSA + HCA">
+<meta property="og:description" content="压缩稀疏注意力与重度压缩注意力的混合，用于 1M 上下文。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/doc.css?v=20261210">
+<link rel="stylesheet" href="../assets/innovation.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+</head>
+<body data-page="innovation" data-root="../" data-lang-switch="csa-hca.html">
+<a class="skip-link" href="#article">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.zh.html" aria-label="现代大模型学习 home">
+    <span class="brand-mark">M</span>
+    <span>现代大模型学习<small>研究地图 · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.zh.html">Atlas</a>
+    <a href="../innovations/index.zh.html" class="active">创新详解</a>
+    <a href="../00-roadmap/roadmap.zh.html">路线图</a>
+    <a href="../assets/interactive-graph.html">图谱</a>
+    <a href="../assets/glossary.zh.html">术语表</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="搜索">
+      <span aria-hidden="true">⌕</span><span>搜索</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">EN</button>
+  </div>
+</header>
+<main class="ix-shell">
+  <nav class="ix-crumbs" aria-label="Breadcrumb">
+    <a href="../index.zh.html">Atlas</a><span class="sep">/</span>
+    <a href="index.zh.html">创新详解</a><span class="sep">/</span>
+    <span class="cur">CSA + HCA</span>
+  </nav>
+
+  <header class="ix-hero">
+    <div class="ix-kicker">
+      <span class="labpill"><i style="background:#fb923c"></i>DeepSeek</span>
+      <span>·</span><span>2026</span>
+      <span>·</span><span>组件</span>
+    </div>
+    <h1>CSA + HCA</h1>
+    <p class="ix-lede">压缩稀疏注意力与重度压缩注意力的混合，用于 1M 上下文。</p>
+    <div class="ix-meta">
+      <span class="tag lab">注意力</span>
+      <span class="badge source-arxiv-abstract">arXiv 摘要</span>
+      <span class="tag">DeepSeek-V4</span>
+    </div>
+    <div class="ix-actions">
+      <a class="btn btn-primary" href="../03-lab-architectures/02-deepseek/README.zh.html">在模块中阅读 →</a>
+      <a class="btn" href="../assets/interactive-graph.html?node=deepseek-v4">在图谱中打开</a>
+      <a class="btn btn-ghost" href="index.zh.html">全部创新</a>
+    </div>
+  </header>
+
+  <div class="ix-layout">
+    <article class="doc ix-article" id="article">
+      <h2 id="why">为何重要</h2>
+      <p>把 V4 的 1M token 推理降到 V3.2 的 27% FLOPs 与 10% KV 缓存。</p>
+
+      <h2 id="how">工作原理</h2>
+      <ol class="ix-steps"><li><p>CSA 把序列压缩为稀疏块；HCA 施加更重的压缩以提升长上下文效率。</p></li><li><p>V4 以混合方式运行两者，使不同层可在检索细节与压缩之间权衡。</p></li><li><p>在 1M token 下，V4-Pro 只需 V3.2 单 token FLOPs 的 27% 与 KV 缓存的 10%。</p></li></ol>
+      <h2 id="context">背景</h2><p>摘要命名了两种机制但未给出精确定义；细节以 V4 PDF 为准。</p>
+
+      <h2 id="tradeoffs">权衡与未决问题</h2><ul class="ix-tradeoffs"><li>摘要命名了机制但未给出精确定义；请参阅 V4 PDF。</li><li>效率数字为实验室自述。</li></ul>
+
+      <h2 id="evidence">证据与来源</h2>
+      <div class="ix-evidence">
+        <p><span class="badge source-arxiv-abstract">arXiv 摘要</span> &nbsp; 模块的论文列表包含 arXiv ID 与本地 PDF；上方来源标识记录本页的依据类型。</p>
+        <p><a href="../03-lab-architectures/02-deepseek/README.zh.html">在模块中阅读 →</a> &nbsp;·&nbsp; <a href="../assets/interactive-graph.html?node=deepseek-v4">在图谱中打开</a></p>
+      </div>
+      <p class="ix-note">由课程的创新数据生成。英文为权威版本，中文为翻译。</p>
+    </article>
+
+    <aside class="ix-rail">
+      <div class="ix-panel">
+        <h3>速览</h3>
+        <dl>
+          <dt>实验室</dt><dd>DeepSeek</dd>
+          <dt>模型</dt><dd>DeepSeek-V4</dd>
+          <dt>年份</dt><dd>2026</dd>
+          <dt>类型</dt><dd>组件</dd>
+          <dt>类别</dt><dd>注意力</dd>
+          <dt>来源</dt><dd>arXiv 摘要</dd>
+        </dl>
+      </div>
+      <div class="ix-panel">
+        <h3>相关概念</h3>
+        <div class="ix-related"><a href="deepseek-v4.zh.html">DeepSeek-V4</a><a href="csa2.zh.html">CSA2</a></div>
+      </div>
+      <div class="ix-panel">
+        <h3>继续</h3>
+        <div class="pager"><a href="dsa.zh.html"><span>上一项创新</span>DSA</a><a href="csa2.zh.html"><span>下一项创新</span>CSA2</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

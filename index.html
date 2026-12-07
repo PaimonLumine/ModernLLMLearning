@@ -1,172 +1,153 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modern LLM Learning — A Paper-First Curriculum</title>
-<style>
-  :root {
-    --bg: #0d1117; --surface: #161b22; --surface-2: #1c2128; --text: #e6edf3; --muted: #8b949e;
-    --border: #30363d; --accent: #58a6ff; --accent-2: #1f6feb; --accent-soft: rgba(56,139,253,.12);
-    --hero-grad: radial-gradient(1200px 400px at 50% -10%, rgba(31,111,235,.22), transparent 70%);
-  }
-  [data-theme="light"] {
-    --bg: #fbfbfa; --surface: #ffffff; --surface-2: #f6f8fa; --text: #1b1b1b; --muted: #5c6670;
-    --border: #e6e7ea; --accent: #2563eb; --accent-2: #1f6feb; --accent-soft: rgba(37,99,235,.08);
-    --hero-grad: radial-gradient(1200px 400px at 50% -10%, rgba(37,99,235,.10), transparent 70%);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-         color:var(--text); background:var(--bg); line-height:1.6; -webkit-font-smoothing:antialiased; }
-  .hero { max-width:980px; margin:0 auto; padding:72px 24px 32px; position:relative; }
-  .hero::before { content:""; position:absolute; inset:0 0 -40px 0; background:var(--hero-grad); pointer-events:none; z-index:-1; }
-  .hero h1 { font-size:2.7em; margin:0 0 8px; font-weight:750; color:var(--text); letter-spacing:-0.025em; }
-  .hero .tag { font-size:1.15em; color:var(--muted); margin-bottom:28px; }
-  .hero .sub { color:var(--muted); font-size:.95em; margin-bottom:32px; max-width:680px; }
-  .cta { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:44px; }
-  .cta a { display:inline-block; padding:12px 22px; border-radius:999px; font-weight:600; font-size:15px; text-decoration:none; transition: transform .12s, background .15s, border-color .15s; }
-  .cta a:hover { transform: translateY(-1px); }
-  .cta .primary { background:var(--accent-2); color:#fff; }
-  .cta .primary:hover { background:var(--accent); }
-  .cta .secondary { background:var(--surface); color:var(--text); border:1px solid var(--border); }
-  .cta .secondary:hover { border-color:var(--accent); }
-  .stats { display:flex; gap:36px; flex-wrap:wrap; margin-bottom:52px; }
-  .stat .n { font-size:1.95em; font-weight:750; color:var(--accent); letter-spacing:-0.02em; }
-  .stat .l { font-size:.82em; color:var(--muted); }
-  .phases { max-width:980px; margin:0 auto; padding:0 24px 80px; }
-  .phases h2 { font-size:1.4em; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:.4em; margin-top:44px; }
-  .phase-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:14px; margin-top:18px; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px; transition: border-color .15s, transform .12s, box-shadow .15s; text-decoration:none; color:var(--text); display:block; }
-  .card:hover { border-color:var(--accent); transform: translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,.12); }
-  .card .num { font-size:.72em; color:var(--muted); font-weight:600; letter-spacing:.06em; }
-  .card .title { font-size:1.06em; font-weight:680; color:var(--text); margin:5px 0 6px; }
-  .card .desc { font-size:.88em; color:var(--muted); line-height:1.55; }
-  .card .papers { font-size:.74em; color:var(--accent); margin-top:9px; }
-  footer { max-width:980px; margin:0 auto; padding:28px 24px; color:var(--muted); font-size:.82em; border-top:1px solid var(--border); }
-  .phase-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
-  .phase-head .pname { font-size:1.15em; font-weight:680; color:var(--text); }
-  .phase-head .pdesc { font-size:.85em; color:var(--muted); }
-  .toggles { position: fixed; top: 14px; right: 18px; z-index: 9999; display:flex; gap:8px; }
-  .toggles button { font-size:13px; font-weight:600; cursor:pointer; background:var(--surface); color:var(--text);
-    border:1px solid var(--border); border-radius:999px; padding:5px 14px; transition: border-color .12s, color .12s; }
-  .toggles button:hover { border-color:var(--accent); color:var(--accent); }
-  .toggles button.lang { background:var(--accent-soft); color:var(--accent); border-color:transparent; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>Modern LLM Learning — an interactive research atlas</title>
+<meta name="description" content="A paper-first, diagram-deep atlas of modern LLMs: 61 papers, 27 modules, 7 labs, and the architectural innovations from Attention Is All You Need to DeepSeek-V4.1, Qwen4, MiniMax-M4 and Kimi K3.1 Pro.">
+<meta property="og:title" content="Modern LLM Learning — an interactive research atlas">
+<meta property="og:description" content="Explore the papers, labs and technical innovations behind modern LLMs.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=20261210">
+<link rel="stylesheet" href="assets/atlas.css?v=20261210">
+<script src="assets/data/innovations.js?v=20261210" defer></script>
+<script src="assets/site.js?v=20261210" defer></script>
+<script src="assets/atlas.js?v=20261210" defer></script>
 </head>
-<body>
-<div class="toggles">
-  <button id="themebtn" title="Toggle theme">☾</button>
-  <button class="lang" id="langbtn">中文</button>
-</div>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('index.zh.html') !== -1;
-  /* theme */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* lang */
-  var lb = document.getElementById('langbtn');
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = curZh ? 'index.html' : 'index.zh.html';
-    localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh');
-    window.location.href = sib;
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = curZh ? 'index.html' : 'index.zh.html';
-      fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-})();
-</script>
-<div class="hero">
-  <h1>Modern LLM Learning</h1>
-  <div class="tag">A paper-first, diagram-deep curriculum — from "Attention Is All You Need" (2017) to DeepSeek-V4, MiniMax-M3 & GLM-5 (2026).</div>
-  <div class="sub">Every explanation grounded in the actual paper (abstracts read in full). 58 papers mirrored locally, 17 hand-drawn SVG diagrams, an interactive knowledge graph, and rendered module readers.</div>
-  <div class="cta">
-    <a class="primary" href="assets/interactive-graph.html">🗺️ Open interactive graph</a>
-    <a class="secondary" href="00-roadmap/roadmap.html">📖 Read the roadmap</a>
-    <a class="secondary" href="00-roadmap/lab-evolution-paths.html">🌿 Lab evolution &amp; innovations</a>
-    <a class="secondary" href="README.html">📚 Full README</a>
+<body data-page="atlas" data-root="" data-lang-switch="index.zh.html">
+<a class="skip-link" href="#explore">Skip to the atlas</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="#explore" class="active">Explore</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#labs">Labs</a>
+    <a href="#path">Path</a>
+    <a href="innovations/index.html">Innovations</a>
+    <a href="assets/interactive-graph.html">Graph</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
   </div>
-  <div class="stats">
-    <div class="stat"><div class="n">58</div><div class="l">papers downloaded</div></div>
-    <div class="stat"><div class="n">29</div><div class="l">module explainers</div></div>
-    <div class="stat"><div class="n">17</div><div class="l">SVG diagrams</div></div>
-    <div class="stat"><div class="n">5</div><div class="l">phases</div></div>
-    <div class="stat"><div class="n">7</div><div class="l">labs tracked</div></div>
-  </div>
-</div>
+</header>
 
-<div class="phases">
+<main class="shell">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">2026 edition · paper-first · bilingual</p>
+        <h1>The architecture of modern <span class="grad">LLMs</span>, made explorable.</h1>
+        <p class="lede">From scaled dot-product attention to million-token sparse attention, follow the ideas that actually shipped — grounded in the papers, annotated for the curious, and connected across seven labs.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#explore">Explore 70+ innovations <span aria-hidden="true">→</span></a>
+          <a class="btn" href="00-roadmap/roadmap.html">Read the roadmap</a>
+          <a class="btn btn-ghost" href="assets/interactive-graph.html">Open the graph</a>
+        </div>
+        <div class="stat-strip">
+          <span class="stat-pill"><b>61</b> papers</span>
+          <span class="stat-pill"><b>27</b> modules</span>
+          <span class="stat-pill"><b>7</b> labs</span>
+          <span class="stat-pill"><b>17</b> diagrams</span>
+          <span class="stat-pill"><b>EN / 中文</b></span>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="How to use this atlas">
+        <div class="hp-label">How to read this atlas</div>
+        <div class="hp-big">Hover a term.</div>
+        <div class="hp-sub">Tap any underlined innovation to open a floating card with a one-line explanation, why it matters, its source status, and a link into the module.</div>
+        <div class="hp-row"><span>Press</span><span>⌘K / /</span></div>
+        <div class="hp-row"><span>Filter by</span><span>lab · year · type</span></div>
+        <div class="hp-row"><span>Follow</span><span>timeline → modules</span></div>
+      </aside>
+    </div>
+  </section>
 
-  <div class="phase-head"><span class="pname">Phase 1 — Foundations</span><span class="pdesc">the substrate every paper assumes</span></div>
-  <div class="phase-grid">
-    <a class="card" href="01-foundations/02-transformer-anatomy/README.html"><div class="num">1.0</div><div class="title">Transformer Anatomy</div><div class="desc">The reference block: residual stream, KV cache, pre-LN — vocabulary for everything else.</div></a>
-    <a class="card" href="01-foundations/01-attention-is-all-you-need/README.html"><div class="num">1.1 ⭐</div><div class="title">Attention Is All You Need</div><div class="desc">Vaswani 2017. The seed. Scaled dot-product attention, multi-head, sinusoidal PE.</div><div class="papers">arXiv 1706.03762</div></a>
-    <a class="card" href="01-foundations/03-bert/README.html"><div class="num">1.2</div><div class="title">BERT</div><div class="desc">Devlin 2018. Encoder-only / MLM branch. Pretrain-then-finetune paradigm.</div><div class="papers">arXiv 1810.04805</div></a>
-    <a class="card" href="01-foundations/04-gpt-family/README.html"><div class="num">1.3 ⭐</div><div class="title">GPT family</div><div class="desc">Radford 2018 / Brown 2020. Decoder-only + CLM. In-context learning. The winning shape.</div><div class="papers">arXiv 2005.14165</div></a>
-    <a class="card" href="01-foundations/05-t5/README.html"><div class="num">1.4</div><div class="title">T5</div><div class="desc">Raffel 2019. Text-to-text / span corruption. The encoder-decoder alternative.</div><div class="papers">arXiv 1910.10683</div></a>
-  </div>
+  <section id="frontier" aria-labelledby="frontier-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Latest frontier</p>
+        <h2 id="frontier-title">What changed in 2026</h2>
+        <p>The newest releases are not just bigger. They are memory-hierarchy designs, sparse-attention adoptions, and post-training consolidations.</p>
+      </div>
+      <a class="btn btn-sm" href="#explore">See all innovations</a>
+    </div>
+    <div class="featured-rail" id="frontier-grid"></div>
+  </section>
 
-  <h2>Phase 2 — Architecture Innovations <span style="font-weight:400;color:#7d8590;font-size:.8em">the component menu modern models mix</span></h2>
-  <div class="phase-grid">
-    <a class="card" href="02-architecture-innovations/02-normalization/README.html"><div class="num">2.1 ⭐</div><div class="title">Normalization</div><div class="desc">LayerNorm → Pre-LN → RMSNorm → DeepNorm. "Keep the residual path clean."</div><div class="papers">4 papers</div></a>
-    <a class="card" href="02-architecture-innovations/04-activation-functions/README.html"><div class="num">2.2 ⭐</div><div class="title">SwiGLU</div><div class="desc">Shazeer 2020. Learned data-dependent FFN gate. Universal default since PaLM.</div><div class="papers">arXiv 2002.05202</div></a>
-    <a class="card" href="02-architecture-innovations/01-positional-encoding/README.html"><div class="num">2.3 ⭐</div><div class="title">RoPE &amp; ALiBi</div><div class="desc">Rotary position embedding (universal) vs linear-bias extrapolation. Relative position.</div><div class="papers">2 papers</div></a>
-    <a class="card" href="02-architecture-innovations/03-attention-efficiency/README.html"><div class="num">2.4 ⭐</div><div class="title">GQA + FlashAttention</div><div class="desc">Share K/V heads (memory) + fuse the kernel (bandwidth). The efficiency foundation.</div><div class="papers">4 papers</div></a>
-    <a class="card" href="02-architecture-innovations/05-mixture-of-experts/README.html"><div class="num">2.5 ⭐</div><div class="title">Mixture of Experts</div><div class="desc">Scale params without scaling FLOPs. Switch → DeepSeekMoE shared experts.</div><div class="papers">3 papers</div></a>
-    <a class="card" href="02-architecture-innovations/06-alternative-architectures/README.html"><div class="num">2.6</div><div class="title">Mamba / SSMs</div><div class="desc">Selective state-space models. O(T) compute. The hybrid-attention seed.</div><div class="papers">arXiv 2312.00752</div></a>
-  </div>
+  <section id="explore" aria-labelledby="explore-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Innovation explorer</p>
+        <h2 id="explore-title">Every idea, one card away</h2>
+        <p>Filter by lab, year, or layer of the stack. Every card carries its source badge — paper, PDF, model card, or documentation.</p>
+      </div>
+    </div>
+    <div class="explorer-toolbar">
+      <div class="filter-group" id="filter-labs"><span class="filter-label">Lab</span></div>
+      <div class="filter-group" id="filter-years"><span class="filter-label">Year</span></div>
+      <div class="filter-group" id="filter-types"><span class="filter-label">Type</span></div>
+      <label class="explorer-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="explorer-search" type="search" placeholder="Filter by term, model or idea…" autocomplete="off">
+      </label>
+      <span class="explorer-count" id="explorer-count"></span>
+    </div>
+    <div class="ix-grid" id="ix-grid" aria-live="polite"></div>
+  </section>
 
-  <h2>Phase 3 — Lab Architectures <span style="font-weight:400;color:#7d8590;font-size:.8em">how each lab assembles the components</span></h2>
-  <div class="phase-grid">
-    <a class="card" href="03-lab-architectures/01-google/README.html"><div class="num">3.2 ⭐</div><div class="title">Google</div><div class="desc">PaLM, Chinchilla (20 tok/param), Gemini (native multimodal, 1M ctx).</div><div class="papers">3 papers</div></a>
-    <a class="card" href="03-lab-architectures/02-deepseek/README.html"><div class="num">3.1 ⭐</div><div class="title">DeepSeek</div><div class="desc">V2 MLA, V3 MoE+MTP, R1 GRPO, V3.2 DSA, V4 CSA+HCA+Muon. Most-copied lab.</div><div class="papers">5 papers</div></a>
-    <a class="card" href="03-lab-architectures/03-nvidia/README.html"><div class="num">3.4</div><div class="title">NVIDIA</div><div class="desc">Nemotron-4 synth-data, Nemotron-H Mamba hybrid, Llama-Nemotron, NV-Embed.</div><div class="papers">4 papers</div></a>
-    <a class="card" href="03-lab-architectures/04-qwen/README.html"><div class="num">3.3</div><div class="title">Qwen</div><div class="desc">The consensus-stack reference. Qwen3 unified thinking mode + thinking budget.</div><div class="papers">3 papers</div></a>
-    <a class="card" href="03-lab-architectures/05-minimax/README.html"><div class="num">3.5 ⭐</div><div class="title">MiniMax</div><div class="desc">M-01 Lightning Attention (linear) → M3 MSA (blockwise sparse). The pivot.</div><div class="papers">2 papers</div></a>
-    <a class="card" href="03-lab-architectures/06-glm/README.html"><div class="num">3.6</div><div class="title">GLM</div><div class="desc">Blank-filling → CLM. GLM-4.5 hybrid reasoning. GLM-5 adopts DSA + async RL.</div><div class="papers">3 papers</div></a>
-    <a class="card" href="03-lab-architectures/07-moonshot/README.html"><div class="num">3.7 ⭐</div><div class="title">Moonshot / Kimi</div><div class="desc">K1.5 RL, K2 MuonClip, Kimi Linear KDA, K2.5 Agent Swarm.</div><div class="papers">4 papers</div></a>
-  </div>
+  <section id="timeline" aria-labelledby="timeline-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Timeline</p>
+        <h2 id="timeline-title">2017 → 2026</h2>
+        <p>Click a year to filter the explorer. The count is the number of tracked innovations in that year.</p>
+      </div>
+    </div>
+    <div class="timeline-wrap"><div class="timeline-track" id="timeline-track"></div></div>
+  </section>
 
-  <h2>Phase 4 — Training &amp; Alignment <span style="font-weight:400;color:#7d8590;font-size:.8em">how the assembly is made</span></h2>
-  <div class="phase-grid">
-    <a class="card" href="04-training-and-alignment/01-scaling-laws/README.html"><div class="num">4.1 ⭐</div><div class="title">Scaling Laws</div><div class="desc">Kaplan → Chinchilla (~20 tok/param) → 2024 overtraining turn.</div><div class="papers">2 papers</div></a>
-    <a class="card" href="04-training-and-alignment/02-pretraining/README.html"><div class="num">4.2</div><div class="title">Pretraining</div><div class="desc">Tokenization (BPE/SentencePiece), data mixing, curricula, MTP.</div></a>
-    <a class="card" href="04-training-and-alignment/03-alignment/README.html"><div class="num">4.3 ⭐</div><div class="title">Alignment</div><div class="desc">RLHF (InstructGPT) → Constitutional AI → DPO (closed-form, no RL).</div><div class="papers">3 papers</div></a>
-    <a class="card" href="04-training-and-alignment/04-reasoning/README.html"><div class="num">4.4 ⭐</div><div class="title">Reasoning</div><div class="desc">Chain-of-Thought → DeepSeek-R1 (GRPO, emergent reasoning, distill).</div><div class="papers">2 papers</div></a>
-  </div>
+  <section id="labs" aria-labelledby="labs-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Seven labs</p>
+        <h2 id="labs-title">Follow a lab’s through-line</h2>
+        <p>Each lab is a different bet on the same problems: attention cost, memory, MoE capacity, and post-training.</p>
+      </div>
+    </div>
+    <div class="lab-grid" id="labs-grid"></div>
+  </section>
 
-  <h2>Phase 5 — Inference &amp; Serving <span style="font-weight:400;color:#7d8590;font-size:.8em">how models become services — vLLM, SGLang, TensorRT-LLM</span></h2>
-  <div class="phase-grid">
-    <a class="card" href="05-inference-and-serving/01-vllm-pagedattention/README.html"><div class="num">5.1 ⭐</div><div class="title">vLLM / PagedAttention</div><div class="desc">OS-paging for the KV cache. 2–4× throughput. The default backend.</div><div class="papers">arXiv 2309.06180</div></a>
-    <a class="card" href="05-inference-and-serving/02-sglang-radixattention/README.html"><div class="num">5.2 ⭐</div><div class="title">SGLang / RadixAttention</div><div class="desc">KV cache as a shared radix tree. Up to 6.4× throughput on prefix-heavy workloads.</div><div class="papers">arXiv 2312.07104</div></a>
-    <a class="card" href="05-inference-and-serving/03-scheduling-chunked-prefill/README.html"><div class="num">5.3</div><div class="title">Scheduling</div><div class="desc">SARATHI chunked prefill + DistServe disaggregation. Fix the prefill/decode mismatch.</div><div class="papers">2 papers</div></a>
-    <a class="card" href="05-inference-and-serving/04-speculative-decoding/README.html"><div class="num">5.4</div><div class="title">Speculative Decoding</div><div class="desc">Medusa (extra heads) + EAGLE (feature-level) + DSpark (semi-AR + load-aware verify). 2.2–3.6× speedup, lossless.</div><div class="papers">3 papers</div></a>
-    <a class="card" href="05-inference-and-serving/05-attention-kernels/README.html"><div class="num">5.5</div><div class="title">Attention Kernels</div><div class="desc">FlashInfer (composable block-sparse) + TensorRT-LLM (fused + FP8).</div><div class="papers">1 paper</div></a>
-  </div>
+  <section id="path" aria-labelledby="path-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Learning path</p>
+        <h2 id="path-title">Five phases, one dependency order</h2>
+        <p>Start at the substrate, assemble the components, watch the labs combine them, then study how models are trained and served.</p>
+      </div>
+      <a class="btn btn-sm" href="00-roadmap/roadmap.html">Open the full roadmap</a>
+    </div>
+    <div class="path-grid" id="path-grid"></div>
+  </section>
 
-</div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Modern LLM Learning · paper-first, diagram-deep, bilingual. English is canonical; 中文为翻译。</span>
+      <span><a href="README.html">README</a> · <a href="assets/paper_index.html">Paper index</a> · <a href="assets/glossary.html">Glossary</a> · <a href="MAINTENANCE.html">Maintenance</a></span>
+    </div>
+  </footer>
+</main>
 
-<footer>
-  Modern LLM Learning · a paper-first curriculum · every explanation grounded in the actual paper abstract (read in full before writing) ·
-  <a href="MAINTENANCE.html" style="color:#58a6ff">maintenance guide</a> ·
-  <a href="assets/paper_index.html" style="color:#58a6ff">paper index</a> ·
-  <a href="assets/glossary.html" style="color:#58a6ff">glossary</a>
-</footer>
+<noscript><p style="max-width:760px;margin:40px auto;padding:20px;border:1px solid #334155;border-radius:12px">This atlas uses JavaScript for filtering and innovation cards. The full curriculum is still readable as static HTML — start with <a href="README.html">the README</a>.</p></noscript>
 </body>
 </html>

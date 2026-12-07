@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>Nemotron-H — Innovation explainer | Modern LLM Learning</title>
+<meta name="description" content="Mostly Mamba/SSM layers with periodic attention, plus depth-up-scaling.">
+<meta property="og:title" content="Nemotron-H">
+<meta property="og:description" content="Mostly Mamba/SSM layers with periodic attention, plus depth-up-scaling.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/doc.css?v=20261210">
+<link rel="stylesheet" href="../assets/innovation.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+</head>
+<body data-page="innovation" data-root="../" data-lang-switch="nemotron-h.zh.html">
+<a class="skip-link" href="#article">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.html">Atlas</a>
+    <a href="../innovations/index.html" class="active">Innovations</a>
+    <a href="../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../assets/interactive-graph.html">Graph</a>
+    <a href="../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
+</header>
+<main class="ix-shell">
+  <nav class="ix-crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Atlas</a><span class="sep">/</span>
+    <a href="index.html">Innovations</a><span class="sep">/</span>
+    <span class="cur">Nemotron-H</span>
+  </nav>
+
+  <header class="ix-hero">
+    <div class="ix-kicker">
+      <span class="labpill"><i style="background:#a78bfa"></i>NVIDIA</span>
+      <span>·</span><span>2025</span>
+      <span>·</span><span>Model</span>
+    </div>
+    <h1>Nemotron-H</h1>
+    <p class="ix-lede">Mostly Mamba/SSM layers with periodic attention, plus depth-up-scaling.</p>
+    <div class="ix-meta">
+      <span class="tag lab">Efficiency</span>
+      <span class="badge source-arxiv-abstract">arXiv abstract</span>
+      <span class="tag">Nemotron-H</span>
+    </div>
+    <div class="ix-actions">
+      <a class="btn btn-primary" href="../03-lab-architectures/03-nvidia/README.html">Read in module →</a>
+      <a class="btn" href="../assets/interactive-graph.html?node=nemotron-h">Open in graph</a>
+      <a class="btn btn-ghost" href="index.html">All innovations</a>
+    </div>
+  </header>
+
+  <div class="ix-layout">
+    <article class="doc ix-article" id="article">
+      <h2 id="why">Why it matters</h2>
+      <p>NVIDIA&#x27;s production bet on hybrid sequence mixing for cheaper long-context inference.</p>
+
+      <h2 id="how">How it works</h2>
+      <ol class="ix-steps"><li><p>Interleave Mamba/SSM layers with periodic attention layers.</p></li><li><p>Use depth-up-scaling to extend a pretrained model instead of training from scratch.</p></li></ol>
+      <h2 id="context">In context</h2><p>The hybrid keeps exact attention where retrieval matters and uses SSM layers for the cheap bulk.</p>
+
+      <h2 id="tradeoffs">Trade-offs and open questions</h2><ul class="ix-tradeoffs"><li>Hybrid scheduling is complex.</li><li>SSM layers trade exact recall for efficiency.</li></ul>
+
+      <h2 id="evidence">Evidence and sourcing</h2>
+      <div class="ix-evidence">
+        <p><span class="badge source-arxiv-abstract">arXiv abstract</span> &nbsp; The module's paper list contains the arXiv ID and the local PDF; the source badge above records how this page is grounded.</p>
+        <p><a href="../03-lab-architectures/03-nvidia/README.html">Read in module →</a> &nbsp;·&nbsp; <a href="../assets/interactive-graph.html?node=nemotron-h">Open in graph</a></p>
+      </div>
+      <p class="ix-note">Generated from the curriculum's innovation data. English is canonical; 中文为翻译。</p>
+    </article>
+
+    <aside class="ix-rail">
+      <div class="ix-panel">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Lab</dt><dd>NVIDIA</dd>
+          <dt>Model</dt><dd>Nemotron-H</dd>
+          <dt>Year</dt><dd>2025</dd>
+          <dt>Type</dt><dd>Model</dd>
+          <dt>Category</dt><dd>Efficiency</dd>
+          <dt>Source</dt><dd>arXiv abstract</dd>
+        </dl>
+      </div>
+      <div class="ix-panel">
+        <h3>Related ideas</h3>
+        <div class="ix-related"><a href="mamba.html">Mamba / SSM</a><a href="linear-attn.html">Linear attention</a><a href="minimax-01.html">MiniMax-01</a></div>
+      </div>
+      <div class="ix-panel">
+        <h3>Continue</h3>
+        <div class="pager"><a href="nemotron4.html"><span>Previous innovation</span>Nemotron-4 340B</a><a href="llama-nemotron.html"><span>Next innovation</span>Llama-Nemotron</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

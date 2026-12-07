@@ -1,172 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>Normalization — LayerNorm, Pre-LN, RMSNorm, DeepNorm</title>
+<meta name="description" content="Module 2.1 ⭐ · Four papers, one question: where do you put the normalizer, and what statistic does it use? The answer determines whether your model trains at depth.">
+<meta property="og:title" content="Normalization — LayerNorm, Pre-LN, RMSNorm, DeepNorm">
+<meta property="og:description" content="Module 2.1 ⭐ · Four papers, one question: where do you put the normalizer, and what statistic does it use? The answer determines whether your model trains at depth.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">02-architecture-innovations</span><span class="sep">/</span><a href="README.html">02-normalization</a><span class="sep">/</span><span class="cur">README.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.zh.html" data-module="02-architecture-innovations/02-normalization">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.html">Atlas</a>
+    <a href="../../innovations/index.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 rendered from 02-architecture-innovations/02-normalization/README.md</span>
-
-<h1 id="normalization-layernorm-pre-ln-rmsnorm-deepnorm">Normalization — LayerNorm, Pre-LN, RMSNorm, DeepNorm</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">02-architecture-innovations</span><span class="sep">/</span><a href="README.html">02-normalization</a><span class="sep">/</span><span class="cur">README.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 rendered from 02-architecture-innovations/02-normalization/README.md</span></div>
+    
+    <article class="doc" id="article"><h1 id="normalization-layernorm-pre-ln-rmsnorm-deepnorm">Normalization — LayerNorm, Pre-LN, RMSNorm, DeepNorm</h1>
 <blockquote>
 <p><strong>Module 2.1 ⭐</strong> · Four papers, one question: <em>where do you put the normalizer, and what
 statistic does it use?</em> The answer determines whether your model trains at depth.</p>
 </blockquote>
-<p><strong>Papers (all local in <code>./papers/</code>):</strong>
-- Ba, Kiros, Hinton — <em>Layer Normalization</em>, 2016. ArXiv <a href="https://arxiv.org/abs/1607.06450">1607.06450</a>
-- Zhang &amp; Sennrich — <em>Root Mean Square Layer Normalization</em>, NeurIPS 2019. ArXiv <a href="https://arxiv.org/abs/1910.07467">1910.07467</a>
-- Xiong et al. — <em>On Layer Normalization in the Transformer Architecture</em>, ICML 2020. ArXiv <a href="https://arxiv.org/abs/2002.04745">2002.04745</a>
-- Wang et al. — <em>DeepNet: Scaling Transformers to 1,000 Layers</em>, ICLR 2022. ArXiv <a href="https://arxiv.org/abs/2203.00555">2203.00555</a></p>
+<p><strong>Papers (all local in <code>./papers/</code>):</strong></p>
+<ul>
+<li>Ba, Kiros, Hinton — <em>Layer Normalization</em>, 2016. ArXiv <a href="https://arxiv.org/abs/1607.06450">1607.06450</a></li>
+<li>Zhang &amp; Sennrich — <em>Root Mean Square Layer Normalization</em>, NeurIPS 2019. ArXiv <a href="https://arxiv.org/abs/1910.07467">1910.07467</a></li>
+<li>Xiong et al. — <em>On Layer Normalization in the Transformer Architecture</em>, ICML 2020. ArXiv <a href="https://arxiv.org/abs/2002.04745">2002.04745</a></li>
+<li>Wang et al. — <em>DeepNet: Scaling Transformers to 1,000 Layers</em>, ICLR 2022. ArXiv <a href="https://arxiv.org/abs/2203.00555">2203.00555</a></li>
+</ul>
 <p><img alt="diagram" src="../../assets/svg/normalization.svg" /></p>
 <hr />
 <h2 id="tldr">TL;DR</h2>
@@ -195,29 +94,41 @@ default until ~2019.</p>
 </ul>
 <h3 id="pre-ln-xiong-et-al-2020">Pre-LN (Xiong et al. 2020)</h3>
 <ul>
-<li>Proved theoretically and empirically that <strong>pre-LN</strong> (<code>x + Sublayer(LN(x))</code>) has a cleaner
+<li>
+<p>Proved theoretically and empirically that <strong>pre-LN</strong> (<code>x + Sublayer(LN(x))</code>) has a cleaner
   gradient flow: the residual path is a pure identity, so gradients to early layers aren't
   attenuated by LN's variance. Showed pre-LN enables training <em>without</em> learning-rate warmup,
-  at greater depth.</li>
-<li>This single architectural change is arguably the most important "invisible" enabler of modern
-  deep LLMs (32–120 layers).</li>
+  at greater depth.</p>
+</li>
+<li>
+<p>This single architectural change is arguably the most important "invisible" enabler of modern
+  deep LLMs (32–120 layers).</p>
+</li>
 </ul>
 <h3 id="rmsnorm-zhang-sennrich-2019">RMSNorm (Zhang &amp; Sennrich 2019)</h3>
 <ul>
-<li>Observed that the <strong>mean-subtraction</strong> in LayerNorm is empirically unnecessary — the re-scaling
-  is what does the work. RMSNorm keeps only the RMS (root mean square) denominator.</li>
-<li>~7–9% faster than LayerNorm, identical or marginally better downstream. Adopted by Llama,
-  Qwen, DeepSeek, GLM, … — i.e. essentially <strong>every 2022+ LLM</strong>.</li>
+<li>
+<p>Observed that the <strong>mean-subtraction</strong> in LayerNorm is empirically unnecessary — the re-scaling
+  is what does the work. RMSNorm keeps only the RMS (root mean square) denominator.</p>
+</li>
+<li>
+<p>~7–9% faster than LayerNorm, identical or marginally better downstream. Adopted by Llama,
+  Qwen, DeepSeek, GLM, … — i.e. essentially <strong>every 2022+ LLM</strong>.</p>
+</li>
 </ul>
 <h3 id="deepnorm-wang-et-al-2022">DeepNorm (Wang et al. 2022)</h3>
 <ul>
-<li>For <em>extreme</em> depth (they train 1000-layer Transformers), pre-LN's "weak final representation"
+<li>
+<p>For <em>extreme</em> depth (they train 1000-layer Transformers), pre-LN's "weak final representation"
   problem matters: because every sublayer sees a normalized (unit-variance) input, the residual
-  stream doesn't grow in magnitude with depth, capping expressivity.</li>
-<li>DeepNorm keeps <strong>post-LN</strong> but multiplies the residual by a constant <code>α &gt; 1</code> and downscales the
+  stream doesn't grow in magnitude with depth, capping expressivity.</p>
+</li>
+<li>
+<p>DeepNorm keeps <strong>post-LN</strong> but multiplies the residual by a constant <code>α &gt; 1</code> and downscales the
   sublayer init by <code>β</code> so that <code>α·x + Sub(x) ≈ x</code> at init — the residual dominates, stability is
   preserved, but post-LN's stronger gradient signal is retained. Trained 1000-layer models
-  stably, setting depth records.</li>
+  stably, setting depth records.</p>
+</li>
 </ul>
 <h2 id="how-it-works-the-math">How it works — the math</h2>
 <h3 id="layernorm">LayerNorm</h3>
@@ -294,24 +205,34 @@ training signal + pre-LN-like stability.</p>
 </table>
 <h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
 <ul>
-<li><strong>Pre-LN + RMSNorm is the invisible default.</strong> Every model in Phase 3 uses it. When a model
-  card says "we use RMSNorm" with no further comment, it means pre-LN + RMSNorm.</li>
-<li>The deeper lesson — <strong>"keep the residual path clean"</strong> — recurs throughout modern LLM design.
+<li>
+<p><strong>Pre-LN + RMSNorm is the invisible default.</strong> Every model in Phase 3 uses it. When a model
+  card says "we use RMSNorm" with no further comment, it means pre-LN + RMSNorm.</p>
+</li>
+<li>
+<p>The deeper lesson — <strong>"keep the residual path clean"</strong> — recurs throughout modern LLM design.
   It's the same principle that motivates the residual stream mental model (1.0), and the same
-  reason MTP heads (3.1) and MoE routers (2.5) are designed to add to, not replace, the residual.</li>
-<li>DeepNorm's <code>(α, β)</code> trick is a precursor idea to a broader 2022–2024 theme: <strong>fixing
+  reason MTP heads (3.1) and MoE routers (2.5) are designed to add to, not replace, the residual.</p>
+</li>
+<li>
+<p>DeepNorm's <code>(α, β)</code> trick is a precursor idea to a broader 2022–2024 theme: <strong>fixing
   initialization and residual scaling</strong> to stabilize extreme configurations (e.g. DeepSeek-V3's
   auxiliary-loss-free MoE balancing, 3.1, has the same flavor — make the new mechanism
-  perturbative at init).</li>
+  perturbative at init).</p>
+</li>
 </ul>
 <h2 id="reproduction-notes">Reproduction notes</h2>
 <ul>
 <li>RMSNorm's "no quality loss vs LayerNorm" reproduces across Llama-scale ablations.</li>
-<li>Pre-LN's "stable without warmup" reproduces; in practice most modern training <em>still</em> uses
+<li>
+<p>Pre-LN's "stable without warmup" reproduces; in practice most modern training <em>still</em> uses
   warmup for other reasons (optimizer state, MoE routing stability), so "no warmup needed" is a
-  theoretical claim more than a production one.</li>
-<li>DeepNorm's 1000-layer results reproduce but the recipe is finicky; few groups have reason to
-  go that deep, since width + MoE (2.5) is usually more compute-efficient than extreme depth.</li>
+  theoretical claim more than a production one.</p>
+</li>
+<li>
+<p>DeepNorm's 1000-layer results reproduce but the recipe is finicky; few groups have reason to
+  go that deep, since width + MoE (2.5) is usually more compute-efficient than extreme depth.</p>
+</li>
 </ul>
 <h2 id="figures">Figures</h2>
 <ul>
@@ -322,6 +243,9 @@ training signal + pre-LN-like stability.</p>
 <ul>
 <li>Where the norm lives in the block: <a href="../../01-foundations/02-transformer-anatomy/README.html">Transformer anatomy (1.0)</a>.</li>
 <li>The other "swap-in" default component: <a href="../04-activation-functions/README.html">SwiGLU activations (2.2)</a>.</li>
-</ul>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

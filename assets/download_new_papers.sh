@@ -13,7 +13,12 @@ PAPERS=(
   "2505.09388  03-lab-architectures/04-qwen             yang2025-qwen3-technical-report.pdf"
   "2508.06471  03-lab-architectures/06-glm              glm-4.5-team2025-glm-4.5-agentic-reasoning-and-coding-foundation-models.pdf"
   "2602.15763  03-lab-architectures/06-glm              glm-5-team2026-glm-5-from-vibe-coding-to-agentic-engineering.pdf"
+  "2609.19969  03-lab-architectures/02-deepseek          deepseek-ai2026-deepseek-v4.1-flash-pushing-the-limits-of-kv-cache-compression.pdf"
+  "2607.24653  03-lab-architectures/07-moonshot          kimi-team2026-kimi-k3-open-frontier-intelligence.pdf"
 )
+# NOTE: MiniMax-M4 (2026) is a technical-report PDF with no arXiv ID. Mirror
+# assets/papers/minimax2026-minimax-m4-scaling-intelligence-under-compute-constraints.pdf
+# into 03-lab-architectures/05-minimax/papers/ manually; Qwen4-35B-A3B has no paper (model card only).
 ok=0; fail=0
 for entry in "${PAPERS[@]}"; do
   read -r id subdir fname <<< "$entry"

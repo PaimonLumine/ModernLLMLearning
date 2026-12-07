@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>MFlashKV — 创新详解 | 现代大模型学习</title>
+<meta name="description" content="把完整 KV 历史放在 SSD，并用索引前瞻预取被选中的块。">
+<meta property="og:title" content="MFlashKV">
+<meta property="og:description" content="把完整 KV 历史放在 SSD，并用索引前瞻预取被选中的块。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/doc.css?v=20261210">
+<link rel="stylesheet" href="../assets/innovation.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+</head>
+<body data-page="innovation" data-root="../" data-lang-switch="mflashkv.html">
+<a class="skip-link" href="#article">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.zh.html" aria-label="现代大模型学习 home">
+    <span class="brand-mark">M</span>
+    <span>现代大模型学习<small>研究地图 · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.zh.html">Atlas</a>
+    <a href="../innovations/index.zh.html" class="active">创新详解</a>
+    <a href="../00-roadmap/roadmap.zh.html">路线图</a>
+    <a href="../assets/interactive-graph.html">图谱</a>
+    <a href="../assets/glossary.zh.html">术语表</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="搜索">
+      <span aria-hidden="true">⌕</span><span>搜索</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">EN</button>
+  </div>
+</header>
+<main class="ix-shell">
+  <nav class="ix-crumbs" aria-label="Breadcrumb">
+    <a href="../index.zh.html">Atlas</a><span class="sep">/</span>
+    <a href="index.zh.html">创新详解</a><span class="sep">/</span>
+    <span class="cur">MFlashKV</span>
+  </nav>
+
+  <header class="ix-hero">
+    <div class="ix-kicker">
+      <span class="labpill"><i style="background:#fbbf24"></i>MiniMax</span>
+      <span>·</span><span>2026</span>
+      <span>·</span><span>组件</span>
+    </div>
+    <h1>MFlashKV</h1>
+    <p class="ix-lede">把完整 KV 历史放在 SSD，并用索引前瞻预取被选中的块。</p>
+    <div class="ix-meta">
+      <span class="tag lab">服务</span>
+      <span class="badge source-technical-report-pdf">技术报告</span>
+      <span class="tag">MiniMax-M4</span>
+    </div>
+    <div class="ix-actions">
+      <a class="btn btn-primary" href="../03-lab-architectures/05-minimax/README.zh.html">在模块中阅读 →</a>
+      <a class="btn" href="../assets/interactive-graph.html?node=minimax-m4">在图谱中打开</a>
+      <a class="btn btn-ghost" href="index.zh.html">全部创新</a>
+    </div>
+  </header>
+
+  <div class="ix-layout">
+    <article class="doc ix-article" id="article">
+      <h2 id="why">为何重要</h2>
+      <p>把 HBM 容量变成调度问题，而非硬限制。</p>
+
+      <h2 id="how">工作原理</h2>
+      <ol class="ix-steps"><li><p>完整 KV 历史放在本地/远程 SSD；HBM 保留压缩索引、固定 sink/局部块与历史 KV 缓存。</p></li><li><p>MSA2 前瞻在目标层之前规划读取；规划器去重、解析命中并预留 HBM 槽位。</p></li><li><p>GPU 驱动异步 I/O 用提交+完成内核，让 SSD 读取与计算重叠。</p></li></ol>
+      <h2 id="context">背景</h2><p>GPU 驱动异步 I/O 让 SSD 读取与计算重叠；16-token 块对齐 4 KiB SSD 页。</p>
+
+      <h2 id="tradeoffs">权衡与未决问题</h2><ul class="ix-tradeoffs"><li>只有前瞻有足够工作可重叠时 SSD 延迟才被隐藏；迟到的读取只能等待。</li><li>设计依赖 4 KiB 页对齐与快速本地/远程 SSD 路径。</li></ul>
+
+      <h2 id="evidence">证据与来源</h2>
+      <div class="ix-evidence">
+        <p><span class="badge source-technical-report-pdf">技术报告</span> &nbsp; 模块的论文列表包含 arXiv ID 与本地 PDF；上方来源标识记录本页的依据类型。</p>
+        <p><a href="../03-lab-architectures/05-minimax/README.zh.html">在模块中阅读 →</a> &nbsp;·&nbsp; <a href="../assets/interactive-graph.html?node=minimax-m4">在图谱中打开</a></p>
+      </div>
+      <p class="ix-note">由课程的创新数据生成。英文为权威版本，中文为翻译。</p>
+    </article>
+
+    <aside class="ix-rail">
+      <div class="ix-panel">
+        <h3>速览</h3>
+        <dl>
+          <dt>实验室</dt><dd>MiniMax</dd>
+          <dt>模型</dt><dd>MiniMax-M4</dd>
+          <dt>年份</dt><dd>2026</dd>
+          <dt>类型</dt><dd>组件</dd>
+          <dt>类别</dt><dd>服务</dd>
+          <dt>来源</dt><dd>技术报告</dd>
+        </dl>
+      </div>
+      <div class="ix-panel">
+        <h3>相关概念</h3>
+        <div class="ix-related"><a href="minimax-m4.zh.html">MiniMax-M4 / MSA2</a><a href="msa2.zh.html">MSA2</a></div>
+      </div>
+      <div class="ix-panel">
+        <h3>继续</h3>
+        <div class="pager"><a href="msa2.zh.html"><span>上一项创新</span>MSA2</a><a href="attn-res.zh.html"><span>下一项创新</span>Attention Residuals</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

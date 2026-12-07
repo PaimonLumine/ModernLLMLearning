@@ -1,10 +1,12 @@
-# DeepSeek — V2（MLA）、V3（MoE+MTP）、R1（推理 RL）、V3.2（DSA）、V4（CSA/HCA）
+# DeepSeek — V2（MLA）、V3（MoE+MTP）、R1（推理 RL）、V3.2（DSA）、V4（CSA/HCA）、V4.1-Flash（CED/CSA2）
 
 > **模块 3.1 ⭐** · 贡献了 2024–2026 年被复制最多的架构思想的实验室。
 > **多头潜在注意力（MLA）**（V2）是自 GQA 以来最大的注意力重设计；**无辅助损失的 MoE + MTP** 组合（V3）是现代 MoE 方案；**R1** 表明纯 RL（GRPO，无 SFT CoT）可以教会推理；
 > **V3.2** 引入 **DeepSeek Sparse Attention（DSA）**；**V4** 引入混合的
 > **CSA + HCA** 注意力，加上 **Manifold-Constrained Hyper-Connections（mHC）** 以及 **Muon**
-> 优化器，在 V3.2 的 KV 缓存的 10% 开销下实现 1M-token 上下文。
+> 优化器，在 V3.2 的 KV 缓存的 10% 开销下实现 1M-token 上下文；**V4.1-Flash** 以
+> **因果编码器–解码器（CED）**、**CSA2 跨层复用**、**FP4 KV 缓存**与 **SWA Bounded Replay**
+> 进一步推进 KV 缓存压缩——全局 KV 缓存仅 890 字节/token。
 
 **论文（本地存放于 `./papers/`）：**
 - DeepSeek-AI — *DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model*（《DeepSeek-V2：一个强大、经济且高效的混合专家语言模型》），2024。ArXiv [2405.04434](https://arxiv.org/abs/2405.04434)
@@ -15,6 +17,10 @@
   ArXiv [2512.02556](https://arxiv.org/abs/2512.02556)
 - DeepSeek-AI — *DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence*（《DeepSeek-V4：迈向高效的百万 token 上下文智能》），
   2026。ArXiv [2606.19348](https://arxiv.org/abs/2606.19348)
+- DeepSeek-AI — *DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression*（《DeepSeek-V4.1-Flash：推进 KV 缓存压缩的极限》），2026。
+  ArXiv [2609.19969](https://arxiv.org/abs/2609.19969)
+  本地：[`papers/deepseek-ai2026-deepseek-v4.1-flash-pushing-the-limits-of-kv-cache-compression.pdf`](./papers/deepseek-ai2026-deepseek-v4.1-flash-pushing-the-limits-of-kv-cache-compression.pdf)
+  *（经 arXiv API 验证：2026 年 9 月 17 日提交）*
 - Z. Z. Ren et al. — *DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition*（《DeepSeek-Prover-V2：通过面向子目标分解的强化学习推进形式化数学推理》），2025。ArXiv
   [2504.21801](https://arxiv.org/abs/2504.21801)
 
@@ -24,7 +30,7 @@
 
 ---
 
-## TL;DR —— 三篇论文，三个四处传播的思想
+## TL;DR —— DeepSeek 主线，以及四处传播的思想
 
 | 论文 | 核心思想 | 为何重要 |
 |---|---|---|
@@ -33,8 +39,9 @@
 | **R1**（2025 年 1 月） | **GRPO** RL，*无*任何 SFT-on-human-CoT → 涌现式推理；再蒸馏到小稠密模型 | 证明推理可由纯 RL 激发，而非模仿；重置了该领域对推理的方法 |
 | **V3.2**（2025 年 12 月） | **DeepSeek Sparse Attention（DSA）** + 扩展的 RL 框架 + 大规模智能体任务合成 | 自 MLA 以来 DeepSeek 首次注意力重设计；RL 扩展到与 GPT-5 可比的推理（V3.2-Speciale = IMO/IOI 金牌） |
 | **V4**（2026 年 6 月） | **混合 CSA + HCA 注意力** + **Manifold-Constrained Hyper-Connections（mHC）** + **Muon 优化器**；1M 上下文为 V3.2 KV 缓存的 10% | 两个 MoE（V4-Pro 1.6T/49B，V4-Flash 284B/13B）；32T+ token；常规 1M-token 服务。*服务层：DSpark spec-decode drafter（→ 5.4）* |
+| **V4.1-Flash**（2026 年 9 月） | **CED**（编码器负责预填充，解码器复用其 KV）+ **CSA2 跨层 KV/索引复用** + **FP4 KV 缓存** + **SWA Bounded Replay** | 552B 主干 + 196B Engram；预填充 8B 激活 / 解码 16B 激活；全局 KV 890 B/token（约为 V4-Flash 的 1/4），持久 KV 为 1/8；45T 多模态 token |
 
-先读 V2（MLA），然后是 V3（在 V2 的架构之上 + 增加 MoE + MTP），接着是 R1（关于*训练*而非架构，在模块 4.4 中更深入讲解），然后是 V3.2（2025 年 12 月的注意力 + RL 规模更新），最后是 V4（2026 年 6 月的效率 + 1M 上下文更新）。
+先读 V2（MLA），然后是 V3（在 V2 的架构之上 + 增加 MoE + MTP），接着是 R1（关于*训练*而非架构，在模块 4.4 中更深入讲解），然后是 V3.2（2025 年 12 月的注意力 + RL 规模更新），接着是 V4（2026 年 6 月的效率 + 1M 上下文更新），最后是 V4.1-Flash（2026 年 9 月的 KV 缓存压缩跟进）。
 
 ---
 
@@ -238,6 +245,149 @@ V4 是 DeepSeek 注意力效率路线（MLA → DSA → CSA/HCA）的集大成�
 > **服务交叉引用。** V4 服务系统搭载了 **DSpark**——DeepSeek 的生产级推测解码草稿器（Cheng 等人，2026）——它取代了 MTP-1 服务基线，并在真实流量下将每用户生成加速 60–85%（V4-Flash）/ 57–78%（V4-Pro）。DSpark 是一项*服务系统*贡献（一个草稿器），而非 V4 基座架构的改动；`DeepSeek-V4-Flash-DSpark` / `DeepSeek-V4-Pro-DSpark` 检查点是*与* V4 基座模型协同部署的 DSpark 草稿器。其在[模块 5.4（推测解码）](../../05-inference-and-serving/04-speculative-decoding/)中讲解。
 
 ---
+
+---
+
+## DeepSeek-V4.1-Flash —— CED、CSA2、FP4 KV、SWA Bounded Replay
+
+> **来源。** [2609.19969](https://arxiv.org/abs/2609.19969) 的摘要与 PDF，撰写前已全文阅读
+>（经 arXiv API 验证：2026 年 9 月 17 日提交）。这是 *V4-Flash 的后续跟进*，而非新的旗舰代际；
+> 其贡献几乎完全集中在 **KV 缓存与预填充经济学**。
+
+### 取得了什么（据摘要）
+
+- 一个**多模态 MoE**，具有 **552B 主干参数**与 **196B Engram 参数**，支持最长 **一百万 token** 的上下文。
+- **因果编码器–解码器（CED）** 在**解码时每 token 激活 16B 参数，而预填充时仅激活 8B**——输入密集的 agentic 工作负载走更便宜的路径。
+- **CSA2 跨层 KV 复用 + FP4 KV 缓存**把**全局 KV 缓存**（始终位于 HBM）降到 **890 字节/token**，约为 **DeepSeek-V4-Flash 的 1/4**。
+- **SWA Bounded Replay** 把**持久 KV 缓存**（始终位于 SSD 或 host 内存）降到约为 **V4-Flash 的 1/8**。
+- 在 **45T 多模态 token** 上预训练，随后做全面后训练；检查点发布于
+  `huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash`。
+- 摘要声称，尽管缓存更小，模型"比基线（V4-Flash）取得了显著更好的性能"。结论补充说，尽管参数规模远小于 GLM-5.3 与 Kimi-K3，它在若干任务上与之相当甚至更优——这是**实验室自述**的对比。
+
+### CED —— 预填充只计算一半层
+
+主干为 **40 层：20 层因果编码器 + 20 层解码器**。所有 FFN 层使用标准 DeepSeekMoE。编码器前两层使用滑动窗口注意力（SWA），其余使用 CSA2。
+
+对于**全局注意力**，解码器（`l > L/2`）*不*从自身隐藏状态导出 KV，而是用逐层权重从编码器最终隐藏状态 `H_{L/2}` 直接投影出 KV 条目 `C_l` 与压缩权重 `Z_l`：
+
+```
+C_l = H_{L/2} W_KV_l,      Z_l = H_{L/2} W_Z_l,      l > L/2
+```
+
+因此**预填充只运行前 20 层**；上层全局 KV 以很低成本从编码器输出获得。这是 YOCO 思路（Sun 等，2024）的扩展，加入了逐层投影。
+
+**SWA 是例外：** 局部 key/value 仍来自每层自己的隐藏状态 `H_l`，以保留局部 KV 生成的计算深度。这需要一个 SWA replay 步骤，但论文把它限定住：**Decoder SWA Bounded Replay** 只用最后 `n_win` 个 prompt token 做 SWA 计算，依据是此前工作发现 SWA 的有效感受野远小于 `n_win × L/2`。
+
+当 `N ≫ n_win` 时，预填充复杂度从 `O(NL)` 变为：
+
+```
+O(NL/2 + n_win × L/2) ≈ O(NL/2)
+```
+
+即**预填充计算几乎减半**。这正是 8B 与 16B 激活性不对称的来源：预填充只触及编码器那一半，解码触及完整模型。
+
+### CSA2 —— 同时沿三个维度压缩
+
+论文把 KV 成本拆成三个*相乘*的维度：
+
+1. **条目大小** —— GQA（更少 KV 头）与 MLA（跨头共享一个小潜在向量）。
+2. **序列** —— 每 `m` 个 token 压缩成一个条目（V4 的 CSA/HCA）。
+3. **层** —— 复用其他层的缓存和/或选择，而非保留自己的一份。
+
+此前工作覆盖了一到两个维度；CSA2 的主张是它**同时利用三个维度**：
+
+- 它**跨层共享主 KV 与索引器 K**，并允许层**复用 Top-K 索引**——缓存共享与索引复用*解耦*。
+- 它简化了压缩器：去掉 CSA 的重叠源条目与绝对位置嵌入；**索引器 K 从主 KV 条目投影**，而非从隐藏状态走单独的压缩路径。
+- 它把未压缩情形保留为特例（`m=1`）。
+
+每个 CSA2 层被静态指定为**三种模式**之一：
+
+| 模式 | 主 KV / 索引器 K | 索引器 | Top-K 索引 |
+|---|---|---|---|
+| **Full** | 本层计算 | 运行 | 新算 |
+| **Reindex** | 复用最近一个 Full 层 | 在复用的 key 上运行 | 新算 |
+| **Reuse** | 复用 | **不运行** | 复用最近 Full/Reindex 层的结果 |
+
+三种模式仍都计算**自己的 query 与 SWA KV**。共享主 KV + 索引器 K 降低存储；Reindex 保留选择跨层变化的能力；Reuse 则完全省去该层的索引器计算。与 CED 结合时，解码器的 Full 模式层从 `H_{L/2}` 计算全局 KV；Reindex/Reuse 不变。
+
+### 分层稀疏索引器 —— 让深层索引器成本恒定
+
+跨层复用减少了索引器评估的*次数*，但剩下的每个索引器仍要对完整因果可见上下文打分。**分层稀疏索引器（Hierarchical Sparse Indexer）**（仅解码器）利用一个事实：更浅的索引器已经携带了有用信息：
+
+- 解码器第一个 **Full** 模式层选出自己的 **Top-512** 索引，并用被选中的块构建一个**共享候选池**。
+- 后续 **Reindex** 层从这个池中选 **Top-512**，而非从完整上下文选。
+
+在候选池大小固定时，深层索引器的每查询成本从**随上下文长度线性**变为**常数**。论文指出该机制是**训练感知的，并在后训练阶段引入**。
+
+### FP4 主 KV 缓存
+
+主 KV 缓存被压缩到 **FP4**，叠加在 CSA2 的层/序列压缩之上。与 890 字节/token 一起，这使全局缓存在长 agent 会话中能放进 HBM。（论文并未把 FP4 描述为独立的质量无损技巧；它是架构–精度–部署联合优化的一部分。）
+
+### SWA Bounded Replay —— 不再持久化 SWA KV
+
+V4 把全局 KV 与 SWA KV 都放在持久缓存中，SWA KV 占了近一半容量。V4.1 论文认为这是错配：全局 KV 有长尾复用，而 SWA KV 只在狭窄的分钟级窗口内被复用，会话结束或下一轮开始后即失效。V4 的 "Zero SWA Caching" 避免了存储，但精确恢复需要完整的 `L × n_win` 前向，生产成本过高。
+
+V4.1 的重设计：
+
+1. **SWA KV 移出持久缓存**，存入由每台机器 **10% host DRAM** 构成的**分布式 DRAM 池**。其短 TTL 让过期条目可立即回收给新会话。**全局 KV 仍留在持久缓存**，保证至少 **72 小时**生命周期。
+2. 未命中由 **SWA Bounded Replay** 处理：只 replay 最近 `n_win` 个 token，并把 SWA 截断到该 replay 段，接受**近似**状态。位置 `i` 的查询在 replay 起点 `s` 下关注 `[max(s, i−W+1), i]` 范围内的 SWA key。
+
+两种变体：
+
+- **Encoder SWA Bounded Replay** 让前缀缓存只依赖全局 KV，从而允许 SWA KV 离开持久缓存。缺失的 SWA KV 由最后 `n_win` 个 token 重新生成，同时复用已缓存的全局 KV。
+- **Decoder SWA Bounded Replay** 把解码器前向限制在 `n_win` 个 token，使总预填充几乎减半。它把最后 `n_win` 个 prompt token 在相同 SWA 截断下过一遍解码器，结果只用于解码，不用于前缀缓存。
+
+论文指出两种重建状态与完整前向**在数学上并不相同**，但其实验中对回答质量的影响可忽略；它还在**后训练中模拟同样的 replay**，做训练感知适配。
+
+### V4.1 的其他改动（据论文）
+
+- **Single-Pass mHC** —— 修改残差流混合，使内核能更高效地融合。
+- **Engram** —— "稀疏访问的条件记忆"，有 **196B 参数**；在 552B 主干之外提供一条查找式记忆轴。
+- **DSpark** —— 在主干预训练*之后*单独训练的推测解码草稿器；V4.1 在主干预训练中去掉 MTP 模块，服务时使用 DSpark。
+- **按模态的 MoE 均衡** —— 文本与图像 token 各自维护一套专家级修正偏置，避免一个模态的路由偏好掩盖另一个的均衡。
+- **DeepSeek-ViT** —— 用 2D-RoPE 替代绝对位置嵌入，线性 patch embedding（兼容 Muon），RMSNorm + SwiGLU，并用 **3×3 pixel-unshuffle** 把视觉 token 削减 **9×**（支持约 1344×1344）。
+- **EPD 分离** —— 编码、预填充、解码独立扩展并重叠执行。
+
+### 架构对比（V4-Flash → V4.1-Flash）
+
+| 方面 | **V4-Flash（2026 年 6 月）** | **V4.1-Flash（2026 年 9 月）** |
+|---|---|---|
+| 主干 | 284B 总量 / 13B 激活 | **552B 主干 + 196B Engram** |
+| 激活参数 | ~13B | **预填充 8B / 解码 16B** |
+| 上下文 | 1M | 1M |
+| 全局 KV | 基线 | **890 B/token（约 1/4）** |
+| 持久 KV | 基线 | **约 1/8** |
+| 预填充结构 | 全深度前向 | **CED：40 层中只跑 20 层** |
+| KV 压缩 | CSA/HCA | **CSA2：跨层 KV + 索引复用，三种模式** |
+| KV 精度 | — | **FP4 主 KV** |
+| SWA 持久化 | SWA KV 在持久缓存 | **SWA KV 在 host DRAM；bounded replay** |
+| 索引器 | CSA 索引器 | **分层稀疏索引器（候选池）** |
+| 服务 | DSpark 草稿器 | **单独训练的 DSpark + EPD 分离** |
+
+### 在课程中的位置
+
+V4.1-Flash 是 KV 压缩**层维度**最清晰的表述：
+
+```
+MLA (V2)          → 条目大小轴（低秩潜在向量）
+DSA (V3.2)        → 序列/稀疏轴（计算）
+CSA + HCA (V4)    → 序列压缩 + 稀疏
+CSA2 (V4.1)       → + 层维度复用 + FP4 + 分层索引
+```
+
+它与本仓库另外两个 2026 设计趋同：
+
+- **MiniMax-M4（3.5）** —— 同样把 KV 当作内存层次问题（MFlashKV SSD 卸载、4 KiB 页对齐块、索引器前瞻），但保留稀疏注意力主分支，而非因果编码器–解码器。
+- **Qwen4（3.3）** —— 同样把廉价注意力与稀疏注意力结合以支持 1M 原生上下文，但使用 Gated DeltaNet + Qwen Sparse Attention，而非 CSA2。
+
+共同的 2026 教训：**预填充成本、KV 容量与 KV 带宽是三个独立瓶颈**，最强的设计分别攻击它们（CED 管预填充，CSA2/FP4 管容量，bounded replay 管持久化，DSpark/EPD 管服务）。
+
+### 复现 / 验证说明
+
+- 摘要声明为**开放权重**（`huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash`）。
+- 所有效率数字（890 B/token、1/4、1/8）均为**实验室自述**。它们是架构核算声明，并非在第三方工作负载上独立测量。
+- 论文明确指出了鲁棒性边界：**CSA2 的选择误差**与 **SWA Bounded Replay 的近似状态重建**"在未测试的边界情形下仍可能导致能力退化"。论文称内部评测未发现系统性退化，但没有有限测试集能覆盖所有极端输入。
+- 论文也承认基准饱和，以及在最难推理/边缘情形上与前沿专有模型仍有差距。
 
 ## DeepSeek-Prover-V2 —— 用于形式化定理证明的 RL（侧栏）
 

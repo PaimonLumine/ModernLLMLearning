@@ -1,186 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>Moonshot / Kimi — K1.5, K2, Kimi Linear, K2.5, K3, K3.1 Pro</title>
+<meta name="description" content="Module 3.7 · Moonshot AI&#x27;s Kimi family. Claims are sourced to paper abstracts/PDFs (read in full before writing), with model-card claims marked separately. The Kimi lineage is n…">
+<meta property="og:title" content="Moonshot / Kimi — K1.5, K2, Kimi Linear, K2.5, K3, K3.1 Pro">
+<meta property="og:description" content="Module 3.7 · Moonshot AI&#x27;s Kimi family. Claims are sourced to paper abstracts/PDFs (read in full before writing), with model-card claims marked separately. The Kimi lineage is n…">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.html">07-moonshot</a><span class="sep">/</span><span class="cur">README.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.zh.html" data-module="03-lab-architectures/07-moonshot">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.html">Atlas</a>
+    <a href="../../innovations/index.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 rendered from 03-lab-architectures/07-moonshot/README.md</span>
-
-<h1 id="moonshot-kimi-k15-k2-kimi-linear-k25">Moonshot / Kimi — K1.5, K2, Kimi Linear, K2.5</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.html">07-moonshot</a><span class="sep">/</span><span class="cur">README.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 rendered from 03-lab-architectures/07-moonshot/README.md</span></div>
+    
+    <article class="doc" id="article"><h1 id="moonshot-kimi-k15-k2-kimi-linear-k25-k3-k31-pro">Moonshot / Kimi — K1.5, K2, Kimi Linear, K2.5, K3, K3.1 Pro</h1>
 <blockquote>
-<p><strong>Module 3.7</strong> · Moonshot AI's Kimi family. Added to the curriculum in response to the
-request to cover this lab. <strong>Every claim below is sourced to the paper abstracts (read in
-full before writing); citations are inline.</strong> The Kimi lineage is notable for three distinct
-contributions: (1) <strong>RL scaling for reasoning</strong> (K1.5, concurrent with DeepSeek-R1), (2) the
-<strong>MuonClip optimizer with QK-clip</strong> for stable large-MoE training (K2), and (3) <strong>Kimi Delta
-Attention (KDA)</strong>, a new linear-attention module that the paper reports <em>outperforms full
-attention</em> under fair comparison (Kimi Linear).</p>
+<p><strong>Module 3.7</strong> · Moonshot AI's Kimi family. <strong>Claims are sourced to paper abstracts/PDFs
+(read in full before writing), with model-card claims marked separately.</strong> The Kimi lineage is
+notable for: (1) <strong>RL scaling for reasoning</strong> (K1.5, concurrent with DeepSeek-R1), (2) the
+<strong>MuonClip optimizer with QK-clip</strong> for stable large-MoE training (K2), (3) <strong>Kimi Delta
+Attention (KDA)</strong>, a linear-attention module the paper reports <em>outperforms full attention</em>
+under fair comparison (Kimi Linear), and (4) <strong>Kimi K3</strong> — a 2.8T/104B MoE that combines KDA,
+<strong>Attention Residuals (AttnRes)</strong>, and <strong>Stable LatentMoE</strong> for ~2.5× scaling efficiency over
+K2, with <strong>K3.1 Pro</strong> replacing K3's periodic Gated MLA layers with <strong>Gated DSA</strong> for cheaper
+long-context attention.</p>
 </blockquote>
-<p><strong>Papers (local in <code>./papers/</code>):</strong>
-- Kimi Team — <em>Kimi k1.5: Scaling Reinforcement Learning with LLMs</em>, 2025. ArXiv
-  <a href="https://arxiv.org/abs/2501.12599">2501.12599</a>
-- Kimi Team — <em>Kimi K2: Open Agentic Intelligence</em>, 2025. ArXiv
-  <a href="https://arxiv.org/abs/2507.20534">2507.20534</a>
-- Kimi Team — <em>Kimi Linear: An Expressive, Efficient Attention Architecture</em>, 2025. ArXiv
-  <a href="https://arxiv.org/abs/2510.26692">2510.26692</a>
-- Kimi Team — <em>Kimi K2.5: Visual Agentic Intelligence</em>, 2026. ArXiv
+<p><strong>Papers (local in <code>./papers/</code>):</strong></p>
+<ul>
+<li>
+<p>Kimi Team — <em>Kimi k1.5: Scaling Reinforcement Learning with LLMs</em>, 2025. ArXiv
+  <a href="https://arxiv.org/abs/2501.12599">2501.12599</a></p>
+</li>
+<li>
+<p>Kimi Team — <em>Kimi K2: Open Agentic Intelligence</em>, 2025. ArXiv
+  <a href="https://arxiv.org/abs/2507.20534">2507.20534</a></p>
+</li>
+<li>
+<p>Kimi Team — <em>Kimi Linear: An Expressive, Efficient Attention Architecture</em>, 2025. ArXiv
+  <a href="https://arxiv.org/abs/2510.26692">2510.26692</a></p>
+</li>
+<li>
+<p>Kimi Team — <em>Kimi K2.5: Visual Agentic Intelligence</em>, 2026. ArXiv
   <a href="https://arxiv.org/abs/2602.02276">2602.02276</a></p>
+</li>
+<li>
+<p>Kimi Team — <em>Kimi K3: Open Frontier Intelligence</em>, 2026. ArXiv
+  <a href="https://arxiv.org/abs/2607.24653">2607.24653</a>
+  Local: <a href="./papers/kimi-team2026-kimi-k3-open-frontier-intelligence.pdf"><code>papers/kimi-team2026-kimi-k3-open-frontier-intelligence.pdf</code></a>
+  <em>(verified via arXiv API; v2 submitted 27 Jul 2026)</em></p>
+</li>
+<li>
+<p>Moonshot AI — <em>Kimi K3.1 Pro</em> model card, 2026.
+  <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">huggingface.co/moonshotai/Kimi-K3.1-Pro</a>
+  <em>(No K3.1 Pro paper is linked from the card; the card/tech blog is the primary source, so
+  K3.1 Pro-specific claims are </em><em>lab-reported, not paper-verified</em><em>.)</em></p>
+</li>
+</ul>
 <blockquote>
-<p><strong>Sourcing note.</strong> The explanations below are derived from the verbatim abstracts of these four
-papers (fetched from the arXiv API). Where the abstract is silent on a detail, this module says
-so explicitly rather than inferring. For full architectural detail (layer counts, exact
-hyperparameters), consult the downloaded PDFs.</p>
+<p><strong>Sourcing note.</strong> Sections through K2.5 are derived from the verbatim abstracts. <strong>Kimi K3</strong> is
+grounded in its abstract and full PDF (read in full). <strong>Kimi K3.1 Pro</strong> is grounded only in its
+model card, and its benchmark numbers are transcribed from that card's tables with attribution.
+Where a source is silent on a detail, this module says so rather than inferring.</p>
 </blockquote>
 <hr />
 <h2 id="tldr-from-the-abstracts">TL;DR (from the abstracts)</h2>
@@ -208,6 +129,14 @@ hyperparameters), consult the downloaded PDFs.</p>
 <td><strong>K2.5</strong> (Feb 2026)</td>
 <td>A multimodal agentic model emphasizing <strong>joint text-vision optimization</strong> (joint pretraining, "zero-vision SFT", joint text-vision RL). Introduces <strong>Agent Swarm</strong>, a self-directed parallel agent orchestration framework; reports up to 4.5× latency reduction over single-agent baselines.</td>
 </tr>
+<tr>
+<td><strong>K3</strong> (Jul 2026)</td>
+<td>A <strong>2.8T-total / 104B-active</strong> native-vision MoE with 1M context. Built on <strong>KDA + Attention Residuals</strong>, plus <strong>Stable LatentMoE</strong> (16 of 896 routed experts active) and <strong>SiTU-GLU</strong>; reports <strong>~2.5× scaling efficiency over K2</strong>. Post-training uses RL across general/agentic/coding domains and multiple reasoning-effort levels. Benchmark claim: frontier-level, trailing only Claude Fable 5 and GPT-5.6 Sol in its suite.</td>
+</tr>
+<tr>
+<td><strong>K3.1 Pro</strong> (late 2026)</td>
+<td>Post-trained from K3 with <strong>large-scale joint RL across hundreds of domains</strong>; same 2.8T/104B, 1M context. Architectural delta: <strong>replaces K3's 24 full-attention Gated MLA layers with 24 Gated DSA layers</strong> for cheaper long-context modeling; 69 KDA + 24 Gated DSA. <em>(Model-card sourced.)</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="the-kimi-lineage-evolution-path">The Kimi lineage / evolution path</h2>
@@ -217,12 +146,18 @@ hyperparameters), consult the downloaded PDFs.</p>
    │      │
    │      └── K2.5 (Feb 2026) ── joint text-vision, Agent Swarm orchestration
    │
-   └── Kimi Linear (Oct 2025) ── KDA linear attention + MLA hybrid (efficiency track)
+   ├── Kimi Linear (Oct 2025) ── KDA linear attention + MLA hybrid (efficiency track)
+   │      │
+   │      └── K3 (Jul 2026) ── 2.8T/104B, KDA + AttnRes + Stable LatentMoE, 1M ctx
+   │             │
+   │             └── K3.1 Pro (late 2026) ── Gated DSA replaces Gated MLA; joint RL over hundreds of domains
 </code></pre></div>
 
-<p>Two tracks diverge from the K1.5 reasoning foundation: a <strong>scale/agentic track</strong> (K2 → K2.5) and
-an <strong>efficiency/attention track</strong> (Kimi Linear). The attention track is the architecturally
-distinctive one and connects directly to the hybrid-attention theme of modules 2.6, 3.4, 3.5.</p>
+<p>Three tracks now: the <strong>scale/agentic track</strong> (K2 → K2.5), the <strong>efficiency/attention track</strong>
+(Kimi Linear), and their <strong>convergence in K3/K3.1 Pro</strong> — KDA from the efficiency track, MLA
+(from DeepSeek) replaced by sparse DSA in K3.1, and the scale/agentic data + RL stack from K2/K2.5.
+This is the clearest example in the curriculum of a lab's separate research lines being merged
+into one flagship.</p>
 <hr />
 <h2 id="kimi-k15-rl-scaling-for-reasoning">Kimi K1.5 — RL scaling for reasoning</h2>
 <blockquote>
@@ -230,30 +165,40 @@ distinctive one and connects directly to the hybrid-attention theme of modules 2
 </blockquote>
 <h3 id="what-it-accomplished-per-the-abstract">What it accomplished (per the abstract)</h3>
 <ul>
-<li>A multimodal LLM trained with RL, achieving "state-of-the-art reasoning performance across
+<li>
+<p>A multimodal LLM trained with RL, achieving "state-of-the-art reasoning performance across
   multiple benchmarks and modalities," reported as <strong>77.5 on AIME, 96.2 on MATH 500, 94th
-  percentile on Codeforces, 74.9 on MathVista</strong> — stated to match OpenAI's o1.</li>
-<li>The paper frames its contribution as evidence that "scaling reinforcement learning unlocks a
+  percentile on Codeforces, 74.9 on MathVista</strong> — stated to match OpenAI's o1.</p>
+</li>
+<li>
+<p>The paper frames its contribution as evidence that "scaling reinforcement learning unlocks a
   new axis for the continued improvement of artificial intelligence," because RL lets LLMs "scale
   their training data by learning to explore with rewards" (where pretraining is limited by
-  available text data).</li>
-<li><strong>long2short methods</strong>: "use long-CoT techniques to improve short-CoT models," reported to
+  available text data).</p>
+</li>
+<li>
+<p><strong>long2short methods</strong>: "use long-CoT techniques to improve short-CoT models," reported to
   yield SOTA short-CoT results (60.8 AIME, 94.6 MATH500, 47.3 LiveCodeBench), "outperforming
-  existing short-CoT models such as GPT-4o and Claude Sonnet 3.5 by a large margin (up to +550%)."</li>
+  existing short-CoT models such as GPT-4o and Claude Sonnet 3.5 by a large margin (up to +550%)."</p>
+</li>
 </ul>
 <h3 id="how-it-works-per-the-abstract">How it works (per the abstract)</h3>
 <p>The abstract is explicit about what K1.5 does <em>not</em> use and what it does:</p>
 <ul>
 <li><strong>Key ingredients stated</strong>: "long context scaling and improved policy optimization methods."</li>
-<li><strong>Explicitly not used</strong>: "more complex techniques such as Monte Carlo tree search, value
+<li>
+<p><strong>Explicitly not used</strong>: "more complex techniques such as Monte Carlo tree search, value
   functions, and process reward models." This is the same minimalist-RL philosophy as
   DeepSeek-R1's GRPO (4.4 / 3.1) — avoid the heavy machinery of earlier reasoning-RL work
   (AlphaCode-style MCTS, process reward models). The paper calls this "a simplistic, effective
-  RL framework."</li>
-<li><strong>long2short</strong>: the abstract describes using long-CoT techniques to improve short-CoT models —
+  RL framework."</p>
+</li>
+<li>
+<p><strong>long2short</strong>: the abstract describes using long-CoT techniques to improve short-CoT models —
   i.e., distilling the capability of a long-reasoning model back into a faster short-reasoning
   one. (The abstract does not give the exact mechanism; this is the one place where the
-  high-level description is all the abstract provides.)</li>
+  high-level description is all the abstract provides.)</p>
+</li>
 </ul>
 <h3 id="where-it-sits-in-the-curriculum">Where it sits in the curriculum</h3>
 <p>K1.5 is <strong>concurrent with DeepSeek-R1</strong> (both Jan 2025) and makes the same conceptual point:
@@ -268,20 +213,29 @@ and <a href="../02-deepseek/README.html">DeepSeek-R1 (3.1)</a> for the parallel 
 </blockquote>
 <h3 id="what-it-accomplished-per-the-abstract_1">What it accomplished (per the abstract)</h3>
 <ul>
-<li>A <strong>Mixture-of-Experts LLM with 32 billion activated parameters and 1 trillion total
-  parameters</strong> — i.e. ~3% active, an aggressively sparse MoE.</li>
-<li>Pretrained on <strong>15.5 trillion tokens "with zero loss spike"</strong> — the abstract emphasizes
-  training stability as a headline result.</li>
-<li>"State-of-the-art performance among open-source non-thinking models, with strengths in agentic
+<li>
+<p>A <strong>Mixture-of-Experts LLM with 32 billion activated parameters and 1 trillion total
+  parameters</strong> — i.e. ~3% active, an aggressively sparse MoE.</p>
+</li>
+<li>
+<p>Pretrained on <strong>15.5 trillion tokens "with zero loss spike"</strong> — the abstract emphasizes
+  training stability as a headline result.</p>
+</li>
+<li>
+<p>"State-of-the-art performance among open-source non-thinking models, with strengths in agentic
   capabilities." Reported numbers: 66.1 Tau2-Bench, 76.5 ACEBench (En), 65.8 SWE-Bench Verified,
   47.3 SWE-Bench Multilingual, 53.7 LiveCodeBench v6, 49.5 AIME 2025, 75.1 GPQA-Diamond, 27.1
-  OJBench — "all without extended thinking."</li>
-<li>Checkpoints (base + post-trained) released.</li>
+  OJBench — "all without extended thinking."</p>
+</li>
+<li>
+<p>Checkpoints (base + post-trained) released.</p>
+</li>
 </ul>
 <h3 id="how-it-works-per-the-abstract_1">How it works (per the abstract)</h3>
 <p>Two named technical contributions:</p>
 <ol>
-<li><strong>MuonClip optimizer</strong>. The abstract states K2 "propose[s] the MuonClip optimizer, which
+<li>
+<p><strong>MuonClip optimizer</strong>. The abstract states K2 "propose[s] the MuonClip optimizer, which
    improves upon Muon with a novel QK-clip technique to address training instability while
    enjoying the advanced token efficiency of Muon." So: MuonClip = Muon (a recent optimizer
    gaining traction for LLM training) <strong>+ a "QK-clip" technique</strong> that targets training
@@ -289,12 +243,15 @@ and <a href="../02-deepseek/README.html">DeepSeek-R1 (3.1)</a> for the parallel 
    (query/key) path of attention to prevent the attention logits from diverging — a known
    failure mode in large-model training (attention entropy collapse / explosion). The abstract
    credits this combination for the "zero loss spike" result at 15.5T tokens. <em>(The abstract
-   does not give the exact clipping rule; consult the PDF for the precise mechanism.)</em></li>
-<li><strong>Post-training pipeline</strong>: "a multi-stage post-training process, highlighted by a large-scale
+   does not give the exact clipping rule; consult the PDF for the precise mechanism.)</em></p>
+</li>
+<li>
+<p><strong>Post-training pipeline</strong>: "a multi-stage post-training process, highlighted by a large-scale
    agentic data synthesis pipeline and a joint reinforcement learning (RL) stage, where the model
    improves its capabilities through interactions with real and synthetic environments." So K2's
    post-training is agentic-data-synthesis + joint RL — distinct from pure preference-based
-   alignment (DPO/RLHF, 4.3) and oriented toward tool-use / agent capability.</li>
+   alignment (DPO/RLHF, 4.3) and oriented toward tool-use / agent capability.</p>
+</li>
 </ol>
 <h3 id="architecture-diff-vs-the-consensus-stack">Architecture diff (vs. the consensus stack)</h3>
 <table>
@@ -350,16 +307,24 @@ architecturally most distinctive Kimi paper.</strong></p>
 </blockquote>
 <h3 id="what-it-accomplished-per-the-abstract_2">What it accomplished (per the abstract)</h3>
 <ul>
-<li>A "hybrid linear attention architecture that, for the first time, outperforms full attention
+<li>
+<p>A "hybrid linear attention architecture that, for the first time, outperforms full attention
   under fair comparisons across various scenarios — including short-context, long-context, and
   reinforcement learning (RL) scaling regimes." The "for the first time" / "under fair
   comparisons" framing is the paper's headline claim: prior linear-attention work (2.6, 3.5)
-  traded quality for efficiency; KDA claims to <em>not</em>.</li>
-<li>Concrete efficiency wins stated: "reducing KV cache usage by up to 75% and achieving up to 6
-  times decoding throughput for a 1M context," vs. full MLA.</li>
-<li>Model size: "3B activated parameters and 48B total parameters," using "a layerwise hybrid of
-  KDA and Multi-Head Latent Attention (MLA)."</li>
-<li>Open-sourced: KDA kernel, vLLM implementation, pretrained + instruction-tuned checkpoints.</li>
+  traded quality for efficiency; KDA claims to <em>not</em>.</p>
+</li>
+<li>
+<p>Concrete efficiency wins stated: "reducing KV cache usage by up to 75% and achieving up to 6
+  times decoding throughput for a 1M context," vs. full MLA.</p>
+</li>
+<li>
+<p>Model size: "3B activated parameters and 48B total parameters," using "a layerwise hybrid of
+  KDA and Multi-Head Latent Attention (MLA)."</p>
+</li>
+<li>
+<p>Open-sourced: KDA kernel, vLLM implementation, pretrained + instruction-tuned checkpoints.</p>
+</li>
 </ul>
 <h3 id="how-it-works-per-the-abstract_2">How it works (per the abstract)</h3>
 <p>The core module is <strong>Kimi Delta Attention (KDA)</strong>, described as:</p>
@@ -436,22 +401,32 @@ fixed-state recurrence, 2.6) in one model.</p>
 </blockquote>
 <h3 id="what-it-accomplished-per-the-abstract_3">What it accomplished (per the abstract)</h3>
 <ul>
-<li>An "open-source multimodal agentic model" with "state-of-the-art results across various
-  domains including coding, vision, reasoning, and agentic tasks."</li>
-<li><strong>Agent Swarm</strong>: "a self-directed parallel agent orchestration framework that dynamically
+<li>
+<p>An "open-source multimodal agentic model" with "state-of-the-art results across various
+  domains including coding, vision, reasoning, and agentic tasks."</p>
+</li>
+<li>
+<p><strong>Agent Swarm</strong>: "a self-directed parallel agent orchestration framework that dynamically
   decomposes complex tasks into heterogeneous sub-problems and executes them concurrently."
-  Reports "up to 4.5× latency reduction over single-agent baselines."</li>
-<li>Post-trained checkpoint released.</li>
+  Reports "up to 4.5× latency reduction over single-agent baselines."</p>
+</li>
+<li>
+<p>Post-trained checkpoint released.</p>
+</li>
 </ul>
 <h3 id="how-it-works-per-the-abstract_3">How it works (per the abstract)</h3>
 <p>The emphasis is <strong>joint text-vision optimization</strong> so "two modalities enhance each other,"
 comprising three named techniques:</p>
 <ol>
 <li><strong>joint text-vision pre-training</strong>,</li>
-<li><strong>zero-vision SFT</strong> (the abstract does not define this term; likely an SFT stage that
+<li>
+<p><strong>zero-vision SFT</strong> (the abstract does not define this term; likely an SFT stage that
    initializes vision capability without prior vision supervision — but this is inference; the
-   abstract only names it),</li>
-<li><strong>joint text-vision reinforcement learning</strong>.</li>
+   abstract only names it),</p>
+</li>
+<li>
+<p><strong>joint text-vision reinforcement learning</strong>.</p>
+</li>
 </ol>
 <p>This is the <strong>native-multimodal-from-scratch</strong> philosophy (cf. Gemini, 3.2) extended to RL: not
 bolting a vision encoder onto a text LLM, but training text and vision jointly through
@@ -463,37 +438,396 @@ systems property, not just a weights property.</p>
 themes. Architecturally it's an evolution of K2; the distinctive contributions are the
 joint-modal training and the Agent Swarm orchestration.</p>
 <hr />
+<hr />
+<h2 id="kimi-k3-28t-moe-kda-attention-residuals-stable-latentmoe">Kimi K3 — 2.8T MoE, KDA + Attention Residuals + Stable LatentMoE</h2>
+<blockquote>
+<p><strong>Source.</strong> Abstract and full PDF of <a href="https://arxiv.org/abs/2607.24653">2607.24653</a>, read in
+full (arXiv API verified; v2, 27 Jul 2026). Benchmark numbers below are <strong>lab-reported</strong>.</p>
+</blockquote>
+<h3 id="what-it-accomplished-per-the-abstract_4">What it accomplished (per the abstract)</h3>
+<ul>
+<li>
+<p>A <strong>2.8T-parameter MoE with 104B activated parameters</strong>, native vision, and a <strong>1M-token
+  context window</strong>.</p>
+</li>
+<li>
+<p>Built on <strong>Kimi Delta Attention (KDA)</strong> and <strong>Attention Residuals (AttnRes)</strong>, "which improve
+  information flow across sequence length and model depth."</p>
+</li>
+<li>
+<p><strong>Stable LatentMoE</strong> "effectively activates 16 of 896 routed experts per token."</p>
+</li>
+<li>
+<p>Together with refined data/training recipes, these yield <strong>~2.5× overall scaling efficiency
+  over Kimi K2</strong>.</p>
+</li>
+<li>
+<p>Post-training is "reinforcement learning across general, agentic, and coding domains and
+  multiple reasoning-effort levels," enabling compositional generalization and long-horizon
+  execution.</p>
+</li>
+<li>
+<p>At 2.8T, the report highlights infrastructure: algorithm–system co-design for KDA, balanced
+  expert-parallel training with memory management, <strong>million-token agentic RL with persistent
+  rollout and sandbox states</strong>, and deployment innovations.</p>
+</li>
+<li>
+<p>Evaluation claim: frontier-level across coding, agentic, knowledge, reasoning, and vision;
+  overall it still trails <strong>Claude Fable 5</strong> and <strong>GPT-5.6 Sol</strong>, but consistently beats the other
+  open and proprietary models in the report's suite. Weights are released.</p>
+</li>
+</ul>
+<h3 id="architecture-per-the-pdf">Architecture (per the PDF)</h3>
+<p>The backbone is <strong>93 layers (1 dense)</strong> with hidden size <strong>7,168</strong>, <strong>96 attention heads</strong>, vocab
+<strong>160K</strong>, and <strong>1M training context</strong>. The block pattern is:</p>
+<div class="codehilite"><pre><span></span><code>3 × (KDA → Stable LatentMoE) → 1 × (Gated MLA → Stable LatentMoE)
+</code></pre></div>
+
+<p>repeated through the backbone, with one extra Gated MLA layer at the end so the final layer is
+always global attention. That gives <strong>69 KDA + 24 Gated MLA layers</strong>.</p>
+<p>Four components carry the architectural argument:</p>
+<ol>
+<li>
+<p><strong>KDA (sequence axis).</strong> KDA extends the delta-rule recurrence with a <strong>channel-wise forget
+   gate</strong>. K3 changes the decay parameterization from Kimi Linear's unbounded negative-Softplus
+   to a <strong>lower-bounded scaled sigmoid</strong>,
+   <code>g_t = g_min · Sigmoid(e^A z_t)</code> with <code>g_min = -5</code>, so every retention factor is <code>&gt; e^-5</code> and
+   the cumulative 16-token decay stays within BF16 range. The practical payoff: both diagonal and
+   off-diagonal tiles can use dense Tensor Core matmuls, eliminating the position-pair diagonal
+   path. K3 also uses a <strong>full-rank, input-dependent output gate</strong> and <code>ShortConv + Swish +
+   L2Norm</code> projections.</p>
+</li>
+<li>
+<p><strong>Gated MLA (global axis).</strong> The periodic global-attention layers keep DeepSeek's MLA
+   low-rank KV cache, but K3 applies <strong>NoPE</strong> to all MLA layers — no explicit positional encoding,
+   because the intervening KDA layers provide position-sensitive mixing. This avoids retuning a
+   RoPE base / YaRN when extending context. MLA also gets a full-rank channel-wise output gate,
+   and attention output is kept in <strong>FP32 during training</strong> to avoid biased rounding.</p>
+</li>
+<li>
+<p><strong>Attention Residuals (depth axis).</strong> Instead of a single residual stream, each layer uses a
+   learned <strong>pseudo-query</strong> to attention-weight the outputs of the embedding and preceding layers.
+   The full form is <code>O(L²d)</code>; K3 uses <strong>Block AttnRes</strong> (8 blocks × 12 layers, 9 blocks counting
+   the embedding), reducing memory/communication from <code>O(Ld)</code> to <code>O(Nd)</code> while retaining most of
+   the benefit.</p>
+</li>
+<li>
+<p><strong>Stable LatentMoE (width axis).</strong> Routed experts operate in a <strong>3,584-dimensional latent
+   space</strong> (half the model width), while <strong>2 shared experts</strong> keep full width. Three changes make
+   16-of-896 routing stable: <strong>RMSNorm before the up-projection</strong>, <strong>SiTU-GLU</strong> (a bounded
+   <code>β·tanh(x/β)</code> soft-cap on both GLU branches; <code>β1=4</code> gate, <code>β2=25</code> up), and <strong>Quantile
+   Balancing</strong> — set each expert's routing bias from the <code>1−k/n</code> quantile of its score margins,
+   estimated from a histogram so it can be computed with one all-reduce over the global batch.</p>
+</li>
+</ol>
+<p>Two further details matter:</p>
+<ul>
+<li>
+<p><strong>Per-Head Muon.</strong> K3 keeps Muon but orthogonalizes each attention head's Q/K/V momentum block
+  separately, equalizing update scale across heads and slightly reducing optimizer overhead.</p>
+</li>
+<li>
+<p><strong>MoonViT-V2.</strong> A <strong>27-layer, ~0.4B</strong> vision transformer trained <strong>from scratch with
+  next-token prediction</strong>, not initialized from SigLIP. The report says the from-scratch encoder
+  has lower, less spiky gradient norms and matches the SigLIP-initialized baseline on vision
+  evaluations. Images and videos share parameters; a <strong>2×2 pixel shuffle</strong> cuts visual tokens 4×,
+  supporting up to 3584×3584 inputs inside the 1M context.</p>
+</li>
+</ul>
+<h3 id="pre-training-and-post-training">Pre-training and post-training</h3>
+<ul>
+<li>
+<p><strong>Data:</strong> four text domains (web, code, math, knowledge) plus a large vision corpus including
+  captions, interleaved documents, OCR, video, and programmatic visual data (SVG, 3D, webpages,
+  games, CAD). Knowledge/math corpora are rephrased with fidelity verification.</p>
+</li>
+<li>
+<p><strong>Context curriculum:</strong> <strong>8K → 64K</strong> during pre-training, then <strong>256K → 1M</strong> during a cooldown
+  phase, concentrating expensive long-sequence compute in a small fraction of the budget.</p>
+</li>
+<li>
+<p><strong>Scaling law:</strong> K3 re-tunes batch size, learning rate, tokens-per-parameter, and model shape;
+  the fitted curves show <strong>~2.5× scaling efficiency over K2</strong>. The report also finds <strong>cosine
+  decay beats WSD</strong> when each schedule gets its own hyperparameter search.</p>
+</li>
+<li>
+<p><strong>Post-training:</strong> SFT cold start → RL across <strong>3 domains × 3 reasoning-effort levels
+  {low, high, max} = 9 experts</strong> → <strong>MOPD</strong> consolidates them into one model. Key mechanisms:
+  partial rollouts with a completion fraction <code>λ</code> and resumable sandboxes; per-problem token
+  budgets (<code>τ·b0(x)</code>) for effort control; an <strong>Agentic Generative Reward Model</strong> with rubric
+  scoring; and EAGLE-3-style speculative decoding fine-tuned from the pretrained MTP layer.</p>
+</li>
+<li>
+<p><strong>Deployment-aware QAT:</strong> MoE expert weights in <strong>MXFP4</strong>, activations in <strong>MXFP8</strong>, with all
+  non-expert components in higher precision; QAT runs through both SFT and RL so rollout and
+  training share the same quantization scheme.</p>
+</li>
+</ul>
+<h3 id="where-k3-sits-in-the-curriculum">Where K3 sits in the curriculum</h3>
+<p>K3 is the <strong>convergence point of Moonshot's separate research lines</strong>:</p>
+<div class="codehilite"><pre><span></span><code>Kimi Linear&#39;s KDA (linear attention)
+        +
+DeepSeek&#39;s MLA (adopted in K2/K2.5)
+        +
+K2/K2.5&#39;s agentic data + RL stack
+        ↓
+K3: KDA + AttnRes + Stable LatentMoE at 2.8T
+</code></pre></div>
+
+<p>It is also the largest open model in this curriculum to combine <strong>linear attention for the bulk
+of layers with periodic global attention</strong> — the same "mostly cheap + periodic exact" template as
+MiniMax-01/M4, Nemotron-H, Qwen4, and Kimi Linear itself. K3's distinctive additions are
+<strong>AttnRes</strong> (depth-axis attention) and <strong>Stable LatentMoE</strong> (width-axis sparsity with quantile
+balancing).</p>
+<hr />
+<h2 id="kimi-k31-pro-gated-dsa-joint-rl-over-hundreds-of-domains">Kimi K3.1 Pro — Gated DSA + joint RL over hundreds of domains</h2>
+<blockquote>
+<p><strong>Source.</strong> <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi K3.1 Pro model card</a>, read
+in full. <strong>No K3.1 Pro paper is linked</strong>; all K3.1-specific claims are <strong>lab-reported, not
+paper-verified</strong>. Benchmark numbers below are transcribed from the card's tables at
+<code>reasoning_effort="max"</code>.</p>
+</blockquote>
+<h3 id="what-it-is-per-the-model-card">What it is (per the model card)</h3>
+<ul>
+<li>
+<p>An <strong>open-weight, natively multimodal agentic model</strong>, "our most capable 3T-class model to
+  date."</p>
+</li>
+<li>
+<p><strong>Post-trained from Kimi K3</strong> with <strong>large-scale joint reinforcement learning across hundreds
+  of downstream domains</strong>; first model in the K3.1 series.</p>
+</li>
+<li>
+<p>Same <strong>2.8T total / 104B active</strong> MoE, <strong>93 layers (1 dense)</strong>, <strong>1,048,576-token context</strong>.</p>
+</li>
+<li>Claims "substantial improvements in coding, 3D creation, financial research, factual accuracy,
+  and other agentic capabilities."</li>
+</ul>
+<h3 id="the-architectural-delta-vs-k3">The architectural delta vs K3</h3>
+<p>The card's footnote is the key change:</p>
+<blockquote>
+<p>"Compared with Kimi K3, we replace the full-attention <strong>Gated MLA</strong> layers with <strong>Gated
+DeepSeek Sparse Attention (Gated DSA)</strong> layers for more efficient long-context modeling."</p>
+</blockquote>
+<p>So K3.1 Pro keeps K3's KDA stack but swaps the <strong>24 global-attention layers</strong> from dense Gated MLA
+to <strong>sparse Gated DSA</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th><strong>Kimi K3</strong></th>
+<th><strong>Kimi K3.1 Pro</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total / active</td>
+<td>2.8T / 104B</td>
+<td><strong>2.8T / 104B</strong></td>
+</tr>
+<tr>
+<td>Layers</td>
+<td>93 (1 dense)</td>
+<td><strong>93 (1 dense)</strong></td>
+</tr>
+<tr>
+<td>Attention composition</td>
+<td><strong>69 KDA + 24 Gated MLA</strong></td>
+<td><strong>69 KDA + 24 Gated DSA</strong></td>
+</tr>
+<tr>
+<td>Global attention</td>
+<td>dense MLA, NoPE, full-rank gate</td>
+<td><strong>Gated DSA</strong> (sparse selection)</td>
+</tr>
+<tr>
+<td>DSA indexer</td>
+<td>—</td>
+<td><strong>32 heads, head dim 128, Top-K 2048</strong></td>
+</tr>
+<tr>
+<td>MoE</td>
+<td>Stable LatentMoE, 896 experts, 16 active + 2 shared</td>
+<td>same (latent 3584, expert 3072)</td>
+</tr>
+<tr>
+<td>Activation</td>
+<td>SiTU-GLU</td>
+<td><strong>SiTU-GLU</strong></td>
+</tr>
+<tr>
+<td>Vision</td>
+<td>MoonViT-V2</td>
+<td><strong>MoonViT-V2 (401M)</strong></td>
+</tr>
+<tr>
+<td>Quantization</td>
+<td>MXFP4 weights / MXFP8 activations QAT</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>1M</td>
+<td><strong>1M</strong></td>
+</tr>
+<tr>
+<td>Reasoning control</td>
+<td>low / high / max</td>
+<td><strong>low / high / max (default max)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>This is a direct <strong>cross-lab adoption</strong>: Moonshot replaces its own dense global-attention layers
+with DeepSeek's sparse attention (DSA), the same design GLM-5 adopted from DeepSeek-V3.2. The
+2026 pattern is now explicit — <strong>sparse global attention is becoming the default periodic layer</strong>
+in hybrid stacks.</p>
+<h3 id="selected-benchmark-results-per-the-model-card-max-effort">Selected benchmark results (per the model card, max effort)</h3>
+<p>The card reports K3.1 Pro against Claude Fable 5.1, GPT-6 Astra, Claude Opus 5.5,
+DeepSeek-V4.1-Flash-1017, and GLM-5.3. Selected rows:</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th style="text-align: right;">K3.1 Pro</th>
+<th style="text-align: right;">Best comparison shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal-Bench 4.0</td>
+<td style="text-align: right;"><strong>65.7</strong></td>
+<td style="text-align: right;">Opus 5.5 66.4; Fable 5.1 57.9; GPT-6 Astra 58.2</td>
+</tr>
+<tr>
+<td>SWE Marathon v1.1</td>
+<td style="text-align: right;"><strong>51.7</strong></td>
+<td style="text-align: right;">Opus 5.5 46.3; Fable 5.1 45.6; GPT-6 Astra 42.5</td>
+</tr>
+<tr>
+<td>DeepSWE v1.1</td>
+<td style="text-align: right;"><strong>75.5</strong></td>
+<td style="text-align: right;">DeepSeek-V4.1 77.0; Opus 5.5 74.2; GPT-6 Astra 74.1</td>
+</tr>
+<tr>
+<td>HLE-Full w/ tools</td>
+<td style="text-align: right;"><strong>70.0</strong></td>
+<td style="text-align: right;">Opus 5.5 67.7; Fable 5.1 65.6; GPT-6 Astra 57.2</td>
+</tr>
+<tr>
+<td>BrowseComp</td>
+<td style="text-align: right;"><strong>92.1</strong></td>
+<td style="text-align: right;">GPT-6 Astra 91.5; Opus 5.5 90.8</td>
+</tr>
+<tr>
+<td>BenchCAD w/o tools</td>
+<td style="text-align: right;"><strong>72.8</strong></td>
+<td style="text-align: right;">Opus 5.5 73.0; Fable 5.1 60.6</td>
+</tr>
+<tr>
+<td>MMMU-Pro w/ python</td>
+<td style="text-align: right;"><strong>90.0</strong></td>
+<td style="text-align: right;">Opus 5.5 89.8; Fable 5.1 88.4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Read these cautiously.</strong> The card's footnotes state that harnesses, sources, and judge models
+differ across rows (some scores come from official leaderboards, some from release blogs, some
+from internal evaluation on H20 rather than H100). This is a vendor comparison table, not a
+controlled third-party benchmark.</p>
+<h3 id="where-it-sits">Where it sits</h3>
+<p>K3.1 Pro is the <strong>post-training-heavy</strong> counterpart to K3's architecture-heavy release:</p>
+<ul>
+<li><strong>Architecture:</strong> K3 introduced KDA + AttnRes + Stable LatentMoE at 2.8T.</li>
+<li>
+<p><strong>K3.1 Pro:</strong> keeps that backbone, swaps Gated MLA → <strong>Gated DSA</strong>, and spends the release on
+  <strong>joint RL across hundreds of domains</strong> plus agentic/coding/3D/finance improvements.</p>
+</li>
+<li>
+<p><strong>Reasoning control:</strong> <code>low</code> / <code>high</code> / <code>max</code> (default <code>max</code>), the same effort-control pattern
+  as MiniMax-M4 (five levels), Qwen4 (four), and DeepSeek (controllable reasoning effort).</p>
+</li>
+</ul>
+<p>The K3 → K3.1 Pro pair is a clean illustration of the 2026 split between <strong>architecture scaling</strong>
+(new attention/memory mechanisms) and <strong>post-training scaling</strong> (RL over many domains and effort
+levels), with the same base weights family.</p>
 <h2 id="why-moonshot-kimi-matters-for-this-curriculum">Why Moonshot / Kimi matters for this curriculum</h2>
 <ul>
-<li><strong>K1.5</strong> is the <em>second</em> independent existence proof (with DeepSeek-R1) that minimalist RL
-  (no MCTS/value/PRM) elicits reasoning — strengthens the 4.4 thesis.</li>
-<li><strong>K2's MuonClip / QK-clip</strong> is a genuinely new <em>optimizer-level</em> contribution (most
+<li>
+<p><strong>K1.5</strong> is the <em>second</em> independent existence proof (with DeepSeek-R1) that minimalist RL
+  (no MCTS/value/PRM) elicits reasoning — strengthens the 4.4 thesis.</p>
+</li>
+<li>
+<p><strong>K2's MuonClip / QK-clip</strong> is a genuinely new <em>optimizer-level</em> contribution (most
   architectural innovation is at the layer level; this is at the training-algorithm level) and
-  directly addresses the attention-instability failure mode.</li>
-<li><strong>Kimi Linear's KDA</strong> is the strongest claim yet in the hybrid-attention line — <em>outperforms</em>
+  directly addresses the attention-instability failure mode.</p>
+</li>
+<li>
+<p><strong>Kimi Linear's KDA</strong> is the strongest claim yet in the hybrid-attention line — <em>outperforms</em>
   full attention rather than just matching it at lower cost. It also uniquely combines KDA
-  (linear) <em>with MLA</em> (DeepSeek's low-rank softmax attention), bridging the two efficiency ideas.</li>
-<li>The Kimi lineage shows the 2025 bifurcation: a <strong>scale+agentic track</strong> (K2→K2.5) and an
+  (linear) <em>with MLA</em> (DeepSeek's low-rank softmax attention), bridging the two efficiency ideas.</p>
+</li>
+<li>
+<p>The Kimi lineage shows the 2025 bifurcation: a <strong>scale+agentic track</strong> (K2→K2.5) and an
   <strong>efficiency+attention track</strong> (Kimi Linear), both descending from the K1.5 reasoning
-  foundation.</li>
+  foundation — and then <strong>converging in K3/K3.1 Pro</strong>.</p>
+</li>
+<li>
+<p><strong>K3 is the first open 2.8T-class model in this curriculum</strong>, and it introduces two
+  depth/width-axis ideas that are not just attention tweaks: <strong>Attention Residuals</strong> (attention
+  over preceding layer outputs, not a single residual stream) and <strong>Stable LatentMoE</strong> (latent
+  routed experts + SiTU-GLU + Quantile Balancing at 16-of-896 sparsity).</p>
+</li>
+<li>
+<p><strong>K3.1 Pro is a clean cross-lab adoption story</strong>: Moonshot replaces its own dense Gated MLA
+  global layers with <strong>DeepSeek's Gated DSA</strong>, the same sparse-attention direction GLM-5 took.
+  Two independent labs adopting DeepSeek sparse attention in 2026 is strong evidence it is
+  becoming the default periodic layer in hybrid stacks.</p>
+</li>
 </ul>
 <h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
 <ul>
-<li>All four papers are <strong>open-access on arXiv</strong> and three ship <strong>open weights</strong> (K2 base+post-
-  trained, Kimi Linear checkpoints, K2.5 post-trained). Capabilities are verifiable.</li>
-<li>The Kimi Linear "outperforms full attention under fair comparisons" claim is the strongest and
+<li>
+<p>All five papers are <strong>open-access on arXiv</strong> and the released models ship <strong>open weights</strong>
+  (K2 base+post-trained, Kimi Linear checkpoints, K2.5 post-trained, K3 full weights). The K3.1
+  Pro card describes an <strong>open-weight</strong> model under the <code>kimi-k3.1-pro</code> license; verify the
+  license terms before commercial use.</p>
+</li>
+<li>
+<p><strong>K3</strong> is paper-grounded: the architecture and ~2.5× scaling-efficiency claim are from the
+  technical report. The efficiency claim is a fitted scaling-law result, not an independent
+  reproduction. The benchmark comparison (trailing Fable 5 / GPT-5.6 Sol, beating the rest) is
+  lab-reported on the report's own suite.</p>
+</li>
+<li>
+<p><strong>K3.1 Pro is model-card-sourced only.</strong> Its architecture table is explicit, but its benchmark
+  table mixes official leaderboard numbers, release-blog numbers, and internal runs on different
+  hardware (the card's own footnotes say so). Treat cross-model rankings as vendor-reported, not
+  controlled.</p>
+</li>
+<li>
+<p>The Kimi Linear "outperforms full attention under fair comparisons" claim is the strongest and
   most worth scrutinizing — verify on your own workload, as "fair comparison" definitions vary.
-  The 75% KV-cache and 6× throughput claims are mechanical and more directly verifiable.</li>
-<li>K2's "zero loss spike" is a training-dynamics claim; not independently reproducible without
-  the full run, but the released base checkpoint is consistent with stable training.</li>
+  The 75% KV-cache and 6× throughput claims are mechanical and more directly verifiable.</p>
+</li>
+<li>
+<p>K2's "zero loss spike" is a training-dynamics claim; not independently reproducible without
+  the full run, but the released base checkpoint is consistent with stable training.</p>
+</li>
 </ul>
 <h2 id="related-in-this-repo">Related in this repo</h2>
 <ul>
 <li>The parallel reasoning-RL story: <a href="../02-deepseek/README.html">DeepSeek-R1 (3.1)</a>, <a href="../../04-training-and-alignment/04-reasoning/README.html">Reasoning (4.4)</a>.</li>
-<li>The hybrid-attention family KDA joins: <a href="../../02-architecture-innovations/06-alternative-architectures/README.html">Mamba (2.6)</a>,
-  <a href="../05-minimax/README.html">MiniMax-01 (3.5)</a>, <a href="../03-nvidia/README.html">Nemotron-H (3.4)</a>.</li>
-<li>MLA (which Kimi Linear hybridizes with): <a href="../02-deepseek/README.html">DeepSeek-V2 (3.1)</a>.</li>
+<li>
+<p>The hybrid-attention family KDA joins: <a href="../../02-architecture-innovations/06-alternative-architectures/README.html">Mamba (2.6)</a>,
+  <a href="../05-minimax/README.html">MiniMax-01 (3.5)</a>, <a href="../03-nvidia/README.html">Nemotron-H (3.4)</a>.</p>
+</li>
+<li>
+<p>MLA (which Kimi Linear hybridizes with): <a href="../02-deepseek/README.html">DeepSeek-V2 (3.1)</a>.</p>
+</li>
 <li>The MoE + agentic-RL post-training pattern: <a href="../02-deepseek/README.html">DeepSeek-V3.2 (3.1)</a>, <a href="../06-glm/README.html">GLM-4.5 (3.6)</a>.</li>
-</ul>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

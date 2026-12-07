@@ -1,243 +1,176 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>NVIDIA — Nemotron-4, Nemotron-H, Llama-Nemotron, NV-Embed</title>
+<meta name="description" content="Module 3.4 · NVIDIA&#x27;s distinct contribution is systems-level data curation for alignment (Nemotron-4 340B&#x27;s synthetic-data pipeline), the Mamba-Transformer hybrid done at scale…">
+<meta property="og:title" content="NVIDIA — Nemotron-4, Nemotron-H, Llama-Nemotron, NV-Embed">
+<meta property="og:description" content="Module 3.4 · NVIDIA&#x27;s distinct contribution is systems-level data curation for alignment (Nemotron-4 340B&#x27;s synthetic-data pipeline), the Mamba-Transformer hybrid done at scale…">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.html">03-nvidia</a><span class="sep">/</span><span class="cur">README.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.zh.html" data-module="03-lab-architectures/03-nvidia">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.html">Atlas</a>
+    <a href="../../innovations/index.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 rendered from 03-lab-architectures/03-nvidia/README.md</span>
-
-<h1 id="nvidia-nemotron-4-nemotron-h-llama-nemotron-nv-embed">NVIDIA — Nemotron-4, Nemotron-H, Llama-Nemotron, NV-Embed</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.html">03-nvidia</a><span class="sep">/</span><span class="cur">README.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 rendered from 03-lab-architectures/03-nvidia/README.md</span></div>
+    
+    <article class="doc" id="article"><h1 id="nvidia-nemotron-4-nemotron-h-llama-nemotron-nv-embed">NVIDIA — Nemotron-4, Nemotron-H, Llama-Nemotron, NV-Embed</h1>
 <blockquote>
 <p><strong>Module 3.4</strong> · NVIDIA's distinct contribution is <em>systems-level data curation for alignment</em>
 (Nemotron-4 340B's synthetic-data pipeline), the <strong>Mamba-Transformer hybrid</strong> done at scale
 (Nemotron-H), <strong>efficient-reasoning distillation</strong> (Llama-Nemotron), and a strong
 <strong>encoder-only embedding model</strong> (NV-Embed — the modern life of the BERT branch, 1.2).</p>
 </blockquote>
-<p><strong>Papers (local in <code>./papers/</code>):</strong>
-- NVIDIA — <em>Nemotron-4 340B Technical Report</em>, 2024. ArXiv
-  <a href="https://arxiv.org/abs/2406.11704">2406.11704</a>
-- NVIDIA — <em>Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models</em>,
-  2025. ArXiv <a href="https://arxiv.org/abs/2504.03624">2504.03624</a>
-- Bercovich et al. — <em>Llama-Nemotron: Efficient Reasoning Models</em>, 2025. ArXiv
-  <a href="https://arxiv.org/abs/2505.00949">2505.00949</a>
-- Lee, Chen, et al. — <em>NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding
+<p><strong>Papers (local in <code>./papers/</code>):</strong></p>
+<ul>
+<li>
+<p>NVIDIA — <em>Nemotron-4 340B Technical Report</em>, 2024. ArXiv
+  <a href="https://arxiv.org/abs/2406.11704">2406.11704</a></p>
+</li>
+<li>
+<p>NVIDIA — <em>Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models</em>,
+  2025. ArXiv <a href="https://arxiv.org/abs/2504.03624">2504.03624</a></p>
+</li>
+<li>
+<p>Bercovich et al. — <em>Llama-Nemotron: Efficient Reasoning Models</em>, 2025. ArXiv
+  <a href="https://arxiv.org/abs/2505.00949">2505.00949</a></p>
+</li>
+<li>
+<p>Lee, Chen, et al. — <em>NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding
   Models</em>, 2024. ArXiv <a href="https://arxiv.org/abs/2405.17428">2405.17428</a></p>
+</li>
+</ul>
 <hr />
 <h2 id="tldr">TL;DR</h2>
 <p>NVIDIA's LLM work spans four directions, each architecturally distinct:</p>
 <ol>
-<li><strong>Nemotron-4 340B</strong> — a 340B dense model whose main contribution is a <strong>synthetic-data
+<li>
+<p><strong>Nemotron-4 340B</strong> — a 340B dense model whose main contribution is a <strong>synthetic-data
    alignment pipeline</strong>: NVIDIA trained a suite of small models (Nemotron-4-340B-Instruct,
    -Reward, -Base) to <em>generate</em> the SFT/preference data used to align the flagship. This is the
-   "model alignment without humans" thesis, taken to a system.</li>
-<li><strong>Nemotron-H</strong> (2025) — the architecturally interesting one: a <strong>hybrid Mamba-Transformer</strong>
+   "model alignment without humans" thesis, taken to a system.</p>
+</li>
+<li>
+<p><strong>Nemotron-H</strong> (2025) — the architecturally interesting one: a <strong>hybrid Mamba-Transformer</strong>
    (mostly Mamba/SSM layers, with attention every 4–6 layers) plus <strong>depth-up-scaling</strong> (take a
    pretrained model, insert new layers, continue pretraining to grow depth cheaply). This is
-   NVIDIA's entry in the hybrid wave (cf. MiniMax-01 3.5, GLM-4.5 3.6).</li>
-<li><strong>Llama-Nemotron</strong> — takes Llama-3 models and <strong>distills reasoning</strong> from a teacher (R1-style)
+   NVIDIA's entry in the hybrid wave (cf. MiniMax-01 3.5, GLM-4.5 3.6).</p>
+</li>
+<li>
+<p><strong>Llama-Nemotron</strong> — takes Llama-3 models and <strong>distills reasoning</strong> from a teacher (R1-style)
    + RL, with a focus on <em>efficient</em> reasoning (the model decides per-prompt whether to emit a
-   long <code>&lt;/think&gt;</code> trace or answer directly). The architectural lever is a "reasoning mode" toggle, not a new block.</li>
-<li><strong>NV-Embed</strong> — an <strong>encoder-only</strong> model (the BERT branch, 1.2) fine-tuned with contrastive
+   long <code>&lt;/think&gt;</code> trace or answer directly). The architectural lever is a "reasoning mode" toggle, not a new block.</p>
+</li>
+<li>
+<p><strong>NV-Embed</strong> — an <strong>encoder-only</strong> model (the BERT branch, 1.2) fine-tuned with contrastive
    + instruction techniques for text embeddings/retrieval. The modern, competitive life of the
-   bidirectional-encoder shape that LLMs otherwise abandoned.</li>
+   bidirectional-encoder shape that LLMs otherwise abandoned.</p>
+</li>
 </ol>
 <h2 id="the-problem-before-what-each-accomplished">The problem before / what each accomplished</h2>
 <h3 id="nemotron-4-340b-2024">Nemotron-4 340B (2024)</h3>
 <ul>
 <li>340B dense decoder-only, trained on 8T tokens.</li>
-<li>The headline is <strong>alignment via synthetic data</strong>: NVIDIA built Nemotron-4-340B-Reward (a
+<li>
+<p>The headline is <strong>alignment via synthetic data</strong>: NVIDIA built Nemotron-4-340B-Reward (a
   reward model), -Instruct (SFT teacher), and used them (plus an older model, HelpSteer) to
   <em>generate</em> the SFT and preference data, rather than collecting human labels. The 340B-Instruct
   model is then aligned on this synthetic data. This is a systematization of RLAIF/Constitutional
-  AI (4.3) at scale.</li>
-<li>Demonstrated that a fully open (weights + the synthetic-data-generation models <em>also</em> open)
+  AI (4.3) at scale.</p>
+</li>
+<li>
+<p>Demonstrated that a fully open (weights + the synthetic-data-generation models <em>also</em> open)
   alignment pipeline can produce a competitive chat model — useful for groups without human-label
-  infrastructure.</li>
+  infrastructure.</p>
+</li>
 </ul>
 <h3 id="nemotron-h-2025-the-hybrid">Nemotron-H (2025) — the hybrid</h3>
 <ul>
-<li>A family (8B, 56B, 253B MoE) of <strong>Mamba-Transformer hybrids</strong>: ~75–85% of layers are
+<li>
+<p>A family (8B, 56B, 253B MoE) of <strong>Mamba-Transformer hybrids</strong>: ~75–85% of layers are
   Mamba-style SSM (2.6), with attention layers interleaved every 4–6 SSM layers (the ratio and
   placement are tuned). The goal is the standard hybrid pitch: SSM's <code>O(T)</code> compute and
-  <code>O(1)</code>-decode-memory for the bulk of the model, attention for exact in-context recall.</li>
-<li><strong>Depth-up-scaling (DUS)</strong>: take a pretrained smaller model (e.g. Nemotron-H-8B), insert new
+  <code>O(1)</code>-decode-memory for the bulk of the model, attention for exact in-context recall.</p>
+</li>
+<li>
+<p><strong>Depth-up-scaling (DUS)</strong>: take a pretrained smaller model (e.g. Nemotron-H-8B), insert new
   (initialized) layers between existing ones to roughly double the depth, and continue
   pretraining. This grows depth <em>cheaply</em> by reusing the pretrained weights as warm-start for
   most layers. Combined with width-growth, you get a bigger model at a fraction of from-scratch
-  cost.</li>
-<li>Reports matching dense Transformer quality at lower inference latency (the SSM layers are
-  faster than attention, especially at long context).</li>
+  cost.</p>
+</li>
+<li>
+<p>Reports matching dense Transformer quality at lower inference latency (the SSM layers are
+  faster than attention, especially at long context).</p>
+</li>
 </ul>
 <h3 id="llama-nemotron-2025">Llama-Nemotron (2025)</h3>
 <ul>
-<li>Takes Llama-3.1-8B/70B/405B as the base, applies <strong>reasoning distillation</strong> (SFT on
+<li>
+<p>Takes Llama-3.1-8B/70B/405B as the base, applies <strong>reasoning distillation</strong> (SFT on
   R1/o1-style reasoning traces) + RL, with a key twist: a <strong>dynamic reasoning toggle</strong>. The model
   is trained to operate in two modes — "reasoning" (emit a long trace) and "chat" (answer
   directly) — switchable via a system prompt. The user/model decides per-prompt whether reasoning
-  is worth the latency.</li>
-<li>Architecturally minimal (it's Llama-3); the contribution is the <em>training for efficient
-  reasoning</em> and the per-prompt mode switch.</li>
+  is worth the latency.</p>
+</li>
+<li>
+<p>Architecturally minimal (it's Llama-3); the contribution is the <em>training for efficient
+  reasoning</em> and the per-prompt mode switch.</p>
+</li>
 </ul>
 <h3 id="nv-embed-2024">NV-Embed (2024)</h3>
 <ul>
-<li>A <strong>decoder-only model repurposed as an encoder</strong> for embeddings, via: (a) removing the causal
+<li>
+<p>A <strong>decoder-only model repurposed as an encoder</strong> for embeddings, via: (a) removing the causal
   mask on the last layer (bidirectional), (b) contrastive fine-tuning on text-pair data with
   instruction prefixes, (c) latent-attention pooling (instead of mean/last-token) to aggregate
-  the sequence into a single embedding.</li>
-<li>Topped the MTEB retrieval leaderboard at release. Architecturally it's a reminder that the
+  the sequence into a single embedding.</p>
+</li>
+<li>
+<p>Topped the MTEB retrieval leaderboard at release. Architecturally it's a reminder that the
   encoder shape (1.2) is alive — and that you can <em>recover</em> bidirectionality from a decoder-only
-  checkpoint by unmasking the last layer + fine-tuning, rather than training a separate BERT.</li>
+  checkpoint by unmasking the last layer + fine-tuning, rather than training a separate BERT.</p>
+</li>
 </ul>
 <h2 id="how-the-architectural-pieces-work">How the architectural pieces work</h2>
 <h3 id="nemotron-hs-hybrid-layout">Nemotron-H's hybrid layout</h3>
@@ -265,16 +198,24 @@ scratch (you keep the pretrained features for half the layers) and more effectiv
 width-scaling for reasoning-heavy tasks (depth helps reasoning). It's adjacent to
 "depth-wise scaling" ideas and to Net2Net-style weight initialization.</p>
 <h3 id="nv-embeds-decoder-as-encoder">NV-Embed's decoder-as-encoder</h3>
-<p>The tricks that turn a decoder-only LLM into a strong embedding model:
-1. <strong>Remove the causal mask</strong> in the last <code>k</code> layers (often just the last 1) → bidirectional
-   context for the representation.
-2. <strong>Latent attention pooling</strong>: learn a small set of "query" tokens that attend over the
+<p>The tricks that turn a decoder-only LLM into a strong embedding model:</p>
+<ol>
+<li>
+<p><strong>Remove the causal mask</strong> in the last <code>k</code> layers (often just the last 1) → bidirectional
+   context for the representation.</p>
+</li>
+<li>
+<p><strong>Latent attention pooling</strong>: learn a small set of "query" tokens that attend over the
    sequence to produce the final embedding, instead of mean-pooling or taking the last token.
    This is more expressive than mean-pooling and avoids the "last token in a causal model only
-   sees left context" problem.
-3. <strong>Instruction-prefix contrastive training</strong>: train with task-specific prefixes
+   sees left context" problem.</p>
+</li>
+<li>
+<p><strong>Instruction-prefix contrastive training</strong>: train with task-specific prefixes
    ("Represent this sentence for retrieving relevant documents:") so one model serves many
    embedding tasks.</p>
+</li>
+</ol>
 <h2 id="architecture-diff">Architecture diff</h2>
 <table>
 <thead>
@@ -324,37 +265,62 @@ width-scaling for reasoning-heavy tasks (depth helps reasoning). It's adjacent t
 </table>
 <h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
 <ul>
-<li><strong>Nemotron-4's synthetic-data alignment</strong> is a proof-point that the open ecosystem can produce
+<li>
+<p><strong>Nemotron-4's synthetic-data alignment</strong> is a proof-point that the open ecosystem can produce
   frontier-aligned models <em>without</em> proprietary human-labeled preference data — a meaningful
-  democratization.</li>
-<li><strong>Nemotron-H is NVIDIA's hybrid bet</strong>, and its appearance alongside MiniMax-01 and GLM-4.5
+  democratization.</p>
+</li>
+<li>
+<p><strong>Nemotron-H is NVIDIA's hybrid bet</strong>, and its appearance alongside MiniMax-01 and GLM-4.5
   confirms the hybrid is a 2025 design trend, not a one-off. The specific SSM:attention ratio
-  and the DUS depth-growth trick are reusable.</li>
-<li><strong>NV-Embed keeps the encoder branch alive</strong> and shows you don't need a separate BERT-trained
+  and the DUS depth-growth trick are reusable.</p>
+</li>
+<li>
+<p><strong>NV-Embed keeps the encoder branch alive</strong> and shows you don't need a separate BERT-trained
   model for embeddings — a decoder LLM + last-layer unmasking + latent pooling + contrastive
-  fine-tune is the modern recipe.</li>
-<li><strong>Llama-Nemotron's efficient-reasoning toggle</strong> anticipates a 2025 theme: not every prompt
-  needs a 1000-token reasoning trace; letting the model choose is a real efficiency win.</li>
+  fine-tune is the modern recipe.</p>
+</li>
+<li>
+<p><strong>Llama-Nemotron's efficient-reasoning toggle</strong> anticipates a 2025 theme: not every prompt
+  needs a 1000-token reasoning trace; letting the model choose is a real efficiency win.</p>
+</li>
 </ul>
 <h2 id="reproduction-verification-notes">Reproduction / verification notes</h2>
 <ul>
-<li>Nemotron-4 340B, Nemotron-H (8B variants), Llama-Nemotron, and NV-Embed are <strong>open weights</strong> —
+<li>
+<p>Nemotron-4 340B, Nemotron-H (8B variants), Llama-Nemotron, and NV-Embed are <strong>open weights</strong> —
   capabilities verifiable directly. The synthetic-data <em>pipeline</em> (Nemotron-4-340B-Reward etc.)
-  is also open, which is unusual and valuable.</li>
-<li>Nemotron-H's "beats pure-Transformer at lower latency" claim is benchmark-dependent; verify on
+  is also open, which is unusual and valuable.</p>
+</li>
+<li>
+<p>Nemotron-H's "beats pure-Transformer at lower latency" claim is benchmark-dependent; verify on
   your own workload, especially for retrieval-heavy tasks where the hybrid's sparse attention can
-  hurt.</li>
-<li>DUS's effectiveness is reported but the recipe (where to insert layers, how long to continue
-  pretraining) is finicky — treat as "lab recipe" rather than settled science.</li>
+  hurt.</p>
+</li>
+<li>
+<p>DUS's effectiveness is reported but the recipe (where to insert layers, how long to continue
+  pretraining) is finicky — treat as "lab recipe" rather than settled science.</p>
+</li>
 </ul>
 <h2 id="related-in-this-repo">Related in this repo</h2>
 <ul>
-<li>The hybrid family: <a href="../../02-architecture-innovations/06-alternative-architectures/README.html">Mamba (2.6)</a>,
-  <a href="../05-minimax/README.html">MiniMax-01 (3.5)</a>, <a href="../06-glm/README.html">GLM-4.5 (3.6)</a>.</li>
-<li>The encoder branch NV-Embed extends: <a href="../../01-foundations/03-bert/README.html">BERT (1.2)</a>.</li>
-<li>The reasoning lineage Llama-Nemotron joins: <a href="../02-deepseek/README.html">DeepSeek-R1 (3.1)</a>,
-  <a href="../../04-training-and-alignment/04-reasoning/README.html">Reasoning (4.4)</a>.</li>
-<li>Synthetic-data alignment context: <a href="../../04-training-and-alignment/03-alignment/README.html">Alignment (4.3)</a>.</li>
-</ul>
+<li>
+<p>The hybrid family: <a href="../../02-architecture-innovations/06-alternative-architectures/README.html">Mamba (2.6)</a>,
+  <a href="../05-minimax/README.html">MiniMax-01 (3.5)</a>, <a href="../06-glm/README.html">GLM-4.5 (3.6)</a>.</p>
+</li>
+<li>
+<p>The encoder branch NV-Embed extends: <a href="../../01-foundations/03-bert/README.html">BERT (1.2)</a>.</p>
+</li>
+<li>
+<p>The reasoning lineage Llama-Nemotron joins: <a href="../02-deepseek/README.html">DeepSeek-R1 (3.1)</a>,
+  <a href="../../04-training-and-alignment/04-reasoning/README.html">Reasoning (4.4)</a>.</p>
+</li>
+<li>
+<p>Synthetic-data alignment context: <a href="../../04-training-and-alignment/03-alignment/README.html">Alignment (4.3)</a>.</p>
+</li>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

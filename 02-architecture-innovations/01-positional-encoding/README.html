@@ -1,218 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>Positional Encoding — RoPE and ALiBi</title>
+<meta name="description" content="Module 2.3 ⭐ · Attention is permutation-equivariant, so position must be injected somewhere. The 2017 answer (add a fixed sinusoid to the input) was replaced by two ideas that b…">
+<meta property="og:title" content="Positional Encoding — RoPE and ALiBi">
+<meta property="og:description" content="Module 2.3 ⭐ · Attention is permutation-equivariant, so position must be injected somewhere. The 2017 answer (add a fixed sinusoid to the input) was replaced by two ideas that b…">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">02-architecture-innovations</span><span class="sep">/</span><a href="README.html">01-positional-encoding</a><span class="sep">/</span><span class="cur">README.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.zh.html" data-module="02-architecture-innovations/01-positional-encoding">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.html">Atlas</a>
+    <a href="../../innovations/index.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 rendered from 02-architecture-innovations/01-positional-encoding/README.md</span>
-
-<h1 id="positional-encoding-rope-and-alibi">Positional Encoding — RoPE and ALiBi</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">02-architecture-innovations</span><span class="sep">/</span><a href="README.html">01-positional-encoding</a><span class="sep">/</span><span class="cur">README.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 rendered from 02-architecture-innovations/01-positional-encoding/README.md</span></div>
+    
+    <article class="doc" id="article"><h1 id="positional-encoding-rope-and-alibi">Positional Encoding — RoPE and ALiBi</h1>
 <blockquote>
 <p><strong>Module 2.3 ⭐</strong> · Attention is permutation-equivariant, so position must be injected
 somewhere. The 2017 answer (add a fixed sinusoid to the input) was replaced by two ideas that
 both encode <strong>relative</strong> position: <strong>RoPE</strong> (rotate Q and K) and <strong>ALiBi</strong> (bias the attention
 scores by distance). RoPE won the adoption war and is in essentially every 2022+ LLM.</p>
 </blockquote>
-<p><strong>Papers (local in <code>./papers/</code>):</strong>
-- Su, Lu, Pan, Murtadha, Wen, Liu — <em>RoFormer: Enhanced Transformer with Rotary Position
-  Embedding</em>, 2021. ArXiv <a href="https://arxiv.org/abs/2104.09864">2104.09864</a>
-- Press, Smith, Lewis — <em>Train Short, Test Long: Attention with Linear Biases Enables Input
+<p><strong>Papers (local in <code>./papers/</code>):</strong></p>
+<ul>
+<li>
+<p>Su, Lu, Pan, Murtadha, Wen, Liu — <em>RoFormer: Enhanced Transformer with Rotary Position
+  Embedding</em>, 2021. ArXiv <a href="https://arxiv.org/abs/2104.09864">2104.09864</a></p>
+</li>
+<li>
+<p>Press, Smith, Lewis — <em>Train Short, Test Long: Attention with Linear Biases Enables Input
   Length Extrapolation</em>, ICLR 2022. ArXiv <a href="https://arxiv.org/abs/2108.12409">2108.12409</a></p>
+</li>
+</ul>
 <p><img alt="diagram" src="../../assets/svg/positional-encoding.svg" /></p>
 <hr />
 <h2 id="tldr">TL;DR</h2>
 <ul>
-<li><strong>RoPE</strong> rotates the query and key vectors in each 2-D sub-plane of every attention head by an
+<li>
+<p><strong>RoPE</strong> rotates the query and key vectors in each 2-D sub-plane of every attention head by an
   angle proportional to the token's absolute position. The clever part: when you take the inner
   product <code>q̃·k̃</code>, the rotations combine into a single rotation by <strong>the difference</strong> of
   positions — so attention scores depend only on <em>relative</em> position, automatically. No extra
   parameters, decays naturally with distance, and (with the YaRN extension) extrapolates to
-  contexts far longer than training. <strong>This is the universal default.</strong></li>
-<li><strong>ALiBi</strong> skips embeddings entirely and adds a per-head, distance-proportional negative bias
+  contexts far longer than training. <strong>This is the universal default.</strong></p>
+</li>
+<li>
+<p><strong>ALiBi</strong> skips embeddings entirely and adds a per-head, distance-proportional negative bias
   directly to the attention logits: <code>softmax(QKᵀ − m·|i−j|)</code>. It extrapolates to longer contexts
   <em>even more cleanly</em> than vanilla RoPE, but lost the adoption war — RoPE + YaRN became the
-  standard long-context recipe.</li>
+  standard long-context recipe.</p>
+</li>
 </ul>
 <h2 id="the-problem-before">The problem before</h2>
 <p>The original Transformer (1.1) added a <strong>sinusoidal</strong> position vector to the input embeddings.
 This encodes <strong>absolute</strong> position. It has two weaknesses:</p>
 <ol>
-<li><strong>Weak extrapolation</strong>: a model trained on 2k tokens degrades badly at 4k — the sinusoid
-  values at unseen positions are out of distribution.</li>
-<li><strong>Position injected once, at the bottom</strong>: the PE has to survive <code>n_layers</code> of transformations
+<li>
+<p><strong>Weak extrapolation</strong>: a model trained on 2k tokens degrades badly at 4k — the sinusoid
+  values at unseen positions are out of distribution.</p>
+</li>
+<li>
+<p><strong>Position injected once, at the bottom</strong>: the PE has to survive <code>n_layers</code> of transformations
   to influence attention. By 2020 a consensus had formed that <strong>relative</strong> position (token A is 3
   tokens after token B) is what attention actually wants, and that injecting it <em>at the attention
-  layer</em> (rather than the input) is cleaner.</li>
+  layer</em> (rather than the input) is cleaner.</p>
+</li>
 </ol>
 <p>T5 (1.4) used a learned relative-position bias bucket; that worked but added parameters and a
 max-distance cutoff. RoPE and ALiBi are the two clean solutions that emerged in 2021.</p>
 <h2 id="what-it-accomplished">What it accomplished</h2>
 <h3 id="rope">RoPE</h3>
 <ul>
-<li>Encodes <strong>relative position with zero extra parameters</strong> — the rotation matrices are fixed
-  functions of position.</li>
-<li>Empirically matches or beats learned relative PE at the same quality, with simpler
-  implementation and no max-distance hyperparameter.</li>
-<li>Combined with <strong>YaRN</strong> (Peng et al. 2023) and <strong>NTK-aware</strong> scaling, became the standard way
+<li>
+<p>Encodes <strong>relative position with zero extra parameters</strong> — the rotation matrices are fixed
+  functions of position.</p>
+</li>
+<li>
+<p>Empirically matches or beats learned relative PE at the same quality, with simpler
+  implementation and no max-distance hyperparameter.</p>
+</li>
+<li>
+<p>Combined with <strong>YaRN</strong> (Peng et al. 2023) and <strong>NTK-aware</strong> scaling, became the standard way
   to extend a 4k-context model to 32k–1M tokens at inference (used by Llama, Qwen, DeepSeek,
-  GLM, …).</li>
+  GLM, …).</p>
+</li>
 </ul>
 <h3 id="alibi">ALiBi</h3>
 <ul>
-<li>Demonstrated <strong>train-short-test-long</strong>: a model trained on 1024 tokens performs <em>as well</em> on
-  2048+ tokens with no fine-tuning, because the distance bias generalizes trivially.</li>
-<li>Showed you can throw out position embeddings entirely — the bias alone suffices.</li>
+<li>
+<p>Demonstrated <strong>train-short-test-long</strong>: a model trained on 1024 tokens performs <em>as well</em> on
+  2048+ tokens with no fine-tuning, because the distance bias generalizes trivially.</p>
+</li>
+<li>
+<p>Showed you can throw out position embeddings entirely — the bias alone suffices.</p>
+</li>
 </ul>
 <h2 id="how-it-works">How it works</h2>
 <h3 id="rope-rotary-position-embedding">RoPE — rotary position embedding</h3>
@@ -240,11 +161,15 @@ decorrelates (the inner product averages over many rotation frequencies), RoPE n
 angles <code>θ_i · L_test</code> exceed anything seen in training. The fix is to <strong>rescale the frequencies</strong>
 so the angle range at <code>L_test</code> matches training:</p>
 <ul>
-<li><strong>NTK-aware</strong>: increase <code>base</code> so the low-frequency pairs (which matter most at long range)
-  rotate more slowly. Cheap, single-hyperparameter.</li>
-<li><strong>YaRN</strong> (Peng 2023): a more careful piecewise rescaling of the frequency spectrum, plus a
+<li>
+<p><strong>NTK-aware</strong>: increase <code>base</code> so the low-frequency pairs (which matter most at long range)
+  rotate more slowly. Cheap, single-hyperparameter.</p>
+</li>
+<li>
+<p><strong>YaRN</strong> (Peng 2023): a more careful piecewise rescaling of the frequency spectrum, plus a
   temperature adjustment on the attention softmax. The default recipe in Llama-3 / Qwen2.5 /
-  DeepSeek-V3 for going from 4k → 32k–128k.</li>
+  DeepSeek-V3 for going from 4k → 32k–128k.</p>
+</li>
 </ul>
 <p>This is why essentially every modern long-context LLM is "RoPE + some YaRN-like extension" rather
 than ALiBi: the extension toolkit around RoPE is more mature.</p>
@@ -315,37 +240,55 @@ extrapolation. RoPE, by contrast, has <em>rotations</em> at unseen angles, which
 <h2 id="why-rope-won-and-alibi-didnt-despite-cleaner-extrapolation">Why RoPE won (and ALiBi didn't, despite cleaner extrapolation)</h2>
 <p>This is worth being explicit about, because it's a common point of confusion:</p>
 <ol>
-<li><strong>Base quality.</strong> RoPE slightly beats ALiBi at matched training context in most ablations; the
+<li>
+<p><strong>Base quality.</strong> RoPE slightly beats ALiBi at matched training context in most ablations; the
    soft multi-scale decay is a better inductive bias than ALiBi's hard linear penalty for most
-   language tasks.</li>
-<li><strong>The extension toolkit.</strong> Once YaRN/NTK made RoPE extrapolate well enough, ALiBi's one
-   advantage (clean extrapolation) was neutralized — and RoPE's better base quality then dominated.</li>
-<li><strong>Ecosystem lock-in.</strong> Llama-2 chose RoPE; everyone fine-tuning or building on Llama inherited
+   language tasks.</p>
+</li>
+<li>
+<p><strong>The extension toolkit.</strong> Once YaRN/NTK made RoPE extrapolate well enough, ALiBi's one
+   advantage (clean extrapolation) was neutralized — and RoPE's better base quality then dominated.</p>
+</li>
+<li>
+<p><strong>Ecosystem lock-in.</strong> Llama-2 chose RoPE; everyone fine-tuning or building on Llama inherited
    it; the kernel support, the long-context tricks, and the fine-tuning corpora all accreted
-   around RoPE. By 2024 it was the path of least resistance.</li>
+   around RoPE. By 2024 it was the path of least resistance.</p>
+</li>
 </ol>
 <p>ALiBi is not <em>wrong</em> — it's a clean idea that happens to have lost. A few models still use it or
 variants (e.g. some Mamba-hybrid attention layers, some encoder models).</p>
 <h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
 <ul>
-<li><strong>RoPE is in every decoder-only LLM you use.</strong> Llama, Qwen, DeepSeek, GLM, Mistral, Gemma,
+<li>
+<p><strong>RoPE is in every decoder-only LLM you use.</strong> Llama, Qwen, DeepSeek, GLM, Mistral, Gemma,
   Phi — all RoPE. If you understand RoPE + YaRN, you understand the position handling of every
-  Phase-3 model.</li>
-<li><strong>The "relative position is what attention wants" thesis is now consensus.</strong> Both surviving
-  methods encode relative position; absolute PE is a historical artifact.</li>
-<li><strong>Long-context is a RoPE-extension story.</strong> When a model card says "1M context," the
+  Phase-3 model.</p>
+</li>
+<li>
+<p><strong>The "relative position is what attention wants" thesis is now consensus.</strong> Both surviving
+  methods encode relative position; absolute PE is a historical artifact.</p>
+</li>
+<li>
+<p><strong>Long-context is a RoPE-extension story.</strong> When a model card says "1M context," the
   mechanism is almost always "RoPE + YaRN/NTK + interpolated fine-tune." This is the lever labs
-  pull to ship long-context models without retraining from scratch.</li>
+  pull to ship long-context models without retraining from scratch.</p>
+</li>
 </ul>
 <h2 id="reproduction-notes">Reproduction notes</h2>
 <ul>
-<li>RoPE's relative-position property is a mathematical identity, not an empirical claim — it
-  reproduces by construction.</li>
-<li>The base-quality comparison vs ALiBi is empirical and somewhat task-dependent; the
-  <em>extrapolation</em> claims for both reproduce cleanly.</li>
-<li>YaRN's extension numbers reproduce in Llama-2/3 fine-tunes. Specific long-context benchmark
+<li>
+<p>RoPE's relative-position property is a mathematical identity, not an empirical claim — it
+  reproduces by construction.</p>
+</li>
+<li>
+<p>The base-quality comparison vs ALiBi is empirical and somewhat task-dependent; the
+  <em>extrapolation</em> claims for both reproduce cleanly.</p>
+</li>
+<li>
+<p>YaRN's extension numbers reproduce in Llama-2/3 fine-tunes. Specific long-context benchmark
   numbers (Needle-in-Haystack etc.) are sensitive to the fine-tune mix and should be treated as
-  "lab-reported" rather than universal.</li>
+  "lab-reported" rather than universal.</p>
+</li>
 </ul>
 <h2 id="figures">Figures</h2>
 <ul>
@@ -357,6 +300,9 @@ variants (e.g. some Mamba-hybrid attention layers, some encoder models).</p>
 <li>The attention RoPE modifies: <a href="../../01-foundations/01-attention-is-all-you-need/README.html">Attention Is All You Need (1.1)</a>.</li>
 <li>The long-context story continues in: <a href="../../03-lab-architectures/02-deepseek/README.html">DeepSeek MLA (3.1)</a>,
   <a href="../../03-lab-architectures/05-minimax/README.html">MiniMax-01 (3.5)</a>.</li>
-</ul>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>All innovations — Modern LLM Learning</title>
+<meta name="description" content="Browse every technical innovation tracked by the curriculum.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/atlas.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+<script src="../assets/atlas.js?v=20261210" defer></script>
+</head>
+<body data-page="atlas" data-root="../" data-lang-switch="index.zh.html">
+<a class="skip-link" href="#explore">Skip to innovations</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.html">Atlas</a>
+    <a href="../innovations/index.html" class="active">Innovations</a>
+    <a href="../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../assets/interactive-graph.html">Graph</a>
+    <a href="../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" style="padding-bottom:12px">
+    <p class="eyebrow">Innovations · 2026</p>
+    <h1 style="font-size:clamp(36px,5vw,58px);max-width:900px">Every idea gets a page you can actually read.</h1>
+    <p class="lede">Filter by lab, year or layer of the stack. Open any card for the problem, mechanism, trade-offs and sourcing.</p>
+  </section>
+  <section id="explore" aria-labelledby="explore-title">
+    <div class="explorer-toolbar">
+      <div class="filter-group" id="filter-labs"><span class="filter-label">Lab</span></div>
+      <div class="filter-group" id="filter-years"><span class="filter-label">Year</span></div>
+      <div class="filter-group" id="filter-types"><span class="filter-label">Type</span></div>
+      <label class="explorer-search"><span aria-hidden="true">⌕</span>
+        <input id="explorer-search" type="search" placeholder="Filter by term, model or idea…" autocomplete="off">
+      </label>
+      <span class="explorer-count" id="explorer-count"></span>
+    </div>
+    <div class="ix-grid" id="ix-grid" aria-live="polite"></div>
+  </section>
+</main>
+</body>
+</html>

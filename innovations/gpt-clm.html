@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>Decoder-only CLM — Innovation explainer | Modern LLM Learning</title>
+<meta name="description" content="Predict the next token with a causal decoder; scale it and in-context learning emerges.">
+<meta property="og:title" content="Decoder-only CLM">
+<meta property="og:description" content="Predict the next token with a causal decoder; scale it and in-context learning emerges.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/doc.css?v=20261210">
+<link rel="stylesheet" href="../assets/innovation.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+</head>
+<body data-page="innovation" data-root="../" data-lang-switch="gpt-clm.zh.html">
+<a class="skip-link" href="#article">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.html">Atlas</a>
+    <a href="../innovations/index.html" class="active">Innovations</a>
+    <a href="../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../assets/interactive-graph.html">Graph</a>
+    <a href="../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
+</header>
+<main class="ix-shell">
+  <nav class="ix-crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Atlas</a><span class="sep">/</span>
+    <a href="index.html">Innovations</a><span class="sep">/</span>
+    <span class="cur">Decoder-only CLM</span>
+  </nav>
+
+  <header class="ix-hero">
+    <div class="ix-kicker">
+      <span class="labpill"><i style="background:#5eead4"></i>openai</span>
+      <span>·</span><span>2018</span>
+      <span>·</span><span>Component</span>
+    </div>
+    <h1>Decoder-only CLM</h1>
+    <p class="ix-lede">Predict the next token with a causal decoder; scale it and in-context learning emerges.</p>
+    <div class="ix-meta">
+      <span class="tag lab">Pretraining</span>
+      <span class="badge source-arxiv-abstract">arXiv abstract</span>
+      <span class="tag">GPT</span>
+    </div>
+    <div class="ix-actions">
+      <a class="btn btn-primary" href="../01-foundations/04-gpt-family/README.html">Read in module →</a>
+      <a class="btn" href="../assets/interactive-graph.html">Open in graph</a>
+      <a class="btn btn-ghost" href="index.html">All innovations</a>
+    </div>
+  </header>
+
+  <div class="ix-layout">
+    <article class="doc ix-article" id="article">
+      <h2 id="why">Why it matters</h2>
+      <p>The objective and shape every flagship LLM now uses.</p>
+
+      <h2 id="how">How it works</h2>
+      <ol class="ix-steps"><li><p>Predict the next token with a causal decoder; the loss is next-token cross-entropy.</p></li><li><p>Scale data and parameters; in-context learning emerges without task-specific fine-tuning.</p></li></ol>
+      <h2 id="context">In context</h2><p>GPT-1/2/3 showed that next-token prediction on enough data yields a general-purpose few-shot learner.</p>
+
+      <h2 id="tradeoffs">Trade-offs and open questions</h2><ul class="ix-tradeoffs"><li>Unidirectional attention cannot revise earlier tokens.</li><li>Pretraining compute is large; inference cost scales with context.</li></ul>
+
+      <h2 id="evidence">Evidence and sourcing</h2>
+      <div class="ix-evidence">
+        <p><span class="badge source-arxiv-abstract">arXiv abstract</span> &nbsp; The module's paper list contains the arXiv ID and the local PDF; the source badge above records how this page is grounded.</p>
+        <p><a href="../01-foundations/04-gpt-family/README.html">Read in module →</a> &nbsp;·&nbsp; <a href="../assets/interactive-graph.html">Open in graph</a></p>
+      </div>
+      <p class="ix-note">Generated from the curriculum's innovation data. English is canonical; 中文为翻译。</p>
+    </article>
+
+    <aside class="ix-rail">
+      <div class="ix-panel">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Lab</dt><dd>openai</dd>
+          <dt>Model</dt><dd>GPT</dd>
+          <dt>Year</dt><dd>2018</dd>
+          <dt>Type</dt><dd>Component</dd>
+          <dt>Category</dt><dd>Pretraining</dd>
+          <dt>Source</dt><dd>arXiv abstract</dd>
+        </dl>
+      </div>
+      <div class="ix-panel">
+        <h3>Related ideas</h3>
+        <div class="ix-related"><a href="transformer.html">Transformer block</a><a href="cot.html">Chain-of-Thought</a><a href="chinchilla.html">Chinchilla scaling law</a></div>
+      </div>
+      <div class="ix-panel">
+        <h3>Continue</h3>
+        <div class="pager"><a href="bert-mlm.html"><span>Previous innovation</span>BERT / masked LM</a><a href="t5-span.html"><span>Next innovation</span>T5 / span corruption</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

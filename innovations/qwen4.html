@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>Qwen4 — Innovation explainer | Modern LLM Learning</title>
+<meta name="description" content="Hybrid Gated DeltaNet + Qwen Sparse Attention, 256-expert MoE, n-gram embedding, native 1M.">
+<meta property="og:title" content="Qwen4">
+<meta property="og:description" content="Hybrid Gated DeltaNet + Qwen Sparse Attention, 256-expert MoE, n-gram embedding, native 1M.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../assets/doc.css?v=20261210">
+<link rel="stylesheet" href="../assets/innovation.css?v=20261210">
+<script src="../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../assets/site.js?v=20261210" defer></script>
+</head>
+<body data-page="innovation" data-root="../" data-lang-switch="qwen4.zh.html">
+<a class="skip-link" href="#article">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../index.html">Atlas</a>
+    <a href="../innovations/index.html" class="active">Innovations</a>
+    <a href="../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../assets/interactive-graph.html">Graph</a>
+    <a href="../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
+</header>
+<main class="ix-shell">
+  <nav class="ix-crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Atlas</a><span class="sep">/</span>
+    <a href="index.html">Innovations</a><span class="sep">/</span>
+    <span class="cur">Qwen4</span>
+  </nav>
+
+  <header class="ix-hero">
+    <div class="ix-kicker">
+      <span class="labpill"><i style="background:#34d399"></i>Qwen</span>
+      <span>·</span><span>2026</span>
+      <span>·</span><span>Model</span>
+    </div>
+    <h1>Qwen4</h1>
+    <p class="ix-lede">Hybrid Gated DeltaNet + Qwen Sparse Attention, 256-expert MoE, n-gram embedding, native 1M.</p>
+    <div class="ix-meta">
+      <span class="tag lab">Attention</span>
+      <span class="badge source-model-card">Model card</span>
+      <span class="tag">Qwen4-35B-A3B</span>
+    </div>
+    <div class="ix-actions">
+      <a class="btn btn-primary" href="../03-lab-architectures/04-qwen/README.html">Read in module →</a>
+      <a class="btn" href="../assets/interactive-graph.html?node=qwen4">Open in graph</a>
+      <a class="btn btn-ghost" href="index.html">All innovations</a>
+    </div>
+  </header>
+
+  <div class="ix-layout">
+    <article class="doc ix-article" id="article">
+      <h2 id="why">Why it matters</h2>
+      <p>The consensus-stack lab diverges: 30 linear + 10 sparse layers at only 3B active.</p>
+
+      <h2 id="how">How it works</h2>
+      <ol class="ix-steps"><li><p>30 Gated DeltaNet layers provide linear-time, fixed-state sequence mixing.</p></li><li><p>10 Qwen Sparse Attention layers provide periodic exact attention over a 2,048-token/512-block budget.</p></li><li><p>256 experts (8 routed + 1 shared) and a 20B n-gram lookup table add capacity at a 3B active budget.</p></li></ol>
+      <h2 id="context">In context</h2><p>The LM is 35B with 3B active, plus 20B n-gram and 2B MTP parameters; the 20B lookup table adds capacity without dense FLOPs.</p>
+
+      <h2 id="tradeoffs">Trade-offs and open questions</h2><ul class="ix-tradeoffs"><li>Qwen4 is model-card sourced; the card does not define the sparse block size or the full Gated DeltaNet recurrence.</li><li>The 20B n-gram table saves dense FLOPs but adds memory capacity.</li></ul>
+
+      <h2 id="evidence">Evidence and sourcing</h2>
+      <div class="ix-evidence">
+        <p><span class="badge source-model-card">Model card</span> &nbsp; The module's paper list contains the arXiv ID and the local PDF; the source badge above records how this page is grounded.</p>
+        <p><a href="../03-lab-architectures/04-qwen/README.html">Read in module →</a> &nbsp;·&nbsp; <a href="../assets/interactive-graph.html?node=qwen4">Open in graph</a></p>
+      </div>
+      <p class="ix-note">Generated from the curriculum's innovation data. English is canonical; 中文为翻译。</p>
+    </article>
+
+    <aside class="ix-rail">
+      <div class="ix-panel">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Lab</dt><dd>Qwen</dd>
+          <dt>Model</dt><dd>Qwen4-35B-A3B</dd>
+          <dt>Year</dt><dd>2026</dd>
+          <dt>Type</dt><dd>Model</dd>
+          <dt>Category</dt><dd>Attention</dd>
+          <dt>Source</dt><dd>Model card</dd>
+        </dl>
+      </div>
+      <div class="ix-panel">
+        <h3>Related ideas</h3>
+        <div class="ix-related"><a href="gated-deltanet.html">Gated DeltaNet</a><a href="qwen-sparse.html">Qwen Sparse Attention</a><a href="ngram-embed.html">N-gram embedding</a><a href="qwen3.html">Qwen3</a></div>
+      </div>
+      <div class="ix-panel">
+        <h3>Continue</h3>
+        <div class="pager"><a href="qwen3.html"><span>Previous innovation</span>Qwen3</a><a href="nemotron4.html"><span>Next innovation</span>Nemotron-4 340B</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

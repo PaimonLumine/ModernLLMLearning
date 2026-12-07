@@ -1,6 +1,6 @@
 # 论文总索引
 
-本课程中收录的全部 40 篇论文镜像，按路线图顺序排列。每一行给出 ArXiv ID、短引用、覆盖该论文的模块，以及本地路径（相对于仓库根目录）。主副本位于 `assets/papers/`；各模块副本位于每个 `<module>/papers/` 中。
+本课程中收录的全部 43 篇论文镜像，按路线图顺序排列。每一行给出 ArXiv ID、短引用、覆盖该论文的模块，以及本地路径（相对于仓库根目录）。主副本位于 `assets/papers/`；各模块副本位于每个 `<module>/papers/` 中。
 
 ## 阶段 1 — 基础
 
@@ -44,6 +44,7 @@
 | 2501.12948 | DeepSeek-AI 2025 — DeepSeek-R1 | [3.1](../03-lab-architectures/02-deepseek/), [4.4](../04-training-and-alignment/04-reasoning/) | `03-lab-architectures/02-deepseek/papers/deepseek-ai2025-deepseek-r1-incentivizing-reasoning-capability.pdf` |
 | 2512.02556 | DeepSeek-AI 2025 — DeepSeek-V3.2 | [3.1](../03-lab-architectures/02-deepseek/) | `03-lab-architectures/02-deepseek/papers/deepseek-ai2025-deepseek-v3.2-pushing-the-frontier-of-open-llms.pdf` |
 | 2606.19348 | DeepSeek-AI 2026 — DeepSeek-V4 | [3.1](../03-lab-architectures/02-deepseek/) | `03-lab-architectures/02-deepseek/papers/deepseek-ai2026-deepseek-v4-towards-highly-efficient-million-token-context-intelligence.pdf` |
+| 2609.19969 | DeepSeek-AI 2026 — DeepSeek-V4.1-Flash | [3.1](../03-lab-architectures/02-deepseek/) | `03-lab-architectures/02-deepseek/papers/deepseek-ai2026-deepseek-v4.1-flash-pushing-the-limits-of-kv-cache-compression.pdf` |
 | 2504.21801 | Ren et al. 2025 — DeepSeek-Prover-V2 | [3.1](../03-lab-architectures/02-deepseek/) | `03-lab-architectures/02-deepseek/papers/ren2025-deepseek-prover-v2-advancing-formal-mathematical-reasoning.pdf` |
 | 2406.11704 | NVIDIA 2024 — Nemotron-4 340B | [3.4](../03-lab-architectures/03-nvidia/) | `03-lab-architectures/03-nvidia/papers/nvidia2024-nemotron-4-340b-technical-report.pdf` |
 | 2504.03624 | NVIDIA 2025 — Nemotron-H (hybrid) | [3.4](../03-lab-architectures/03-nvidia/) | `03-lab-architectures/03-nvidia/papers/nvidia2025-nemotron-h-hybrid-mamba-transformer-models.pdf` |
@@ -54,6 +55,7 @@
 | 2505.09388 | Yang et al. 2025 — Qwen3 Technical Report | [3.3](../03-lab-architectures/04-qwen/) | `03-lab-architectures/04-qwen/papers/yang2025-qwen3-technical-report.pdf` |
 | 2501.08313 | MiniMax 2025 — MiniMax-01 | [3.5](../03-lab-architectures/05-minimax/) | `03-lab-architectures/05-minimax/papers/minimax2025-minimax-01-scaling-foundation-models-with-lightning-attention.pdf` |
 | 2606.13392 | MiniMax 2026 — MiniMax Sparse Attention (M3) | [3.5](../03-lab-architectures/05-minimax/) | `03-lab-architectures/05-minimax/papers/minimax2026-minimax-sparse-attention.pdf` |
+| *（仅 PDF）* | MiniMax 2026 — MiniMax-M4: Scaling Model Intelligence Under Compute Constraints | [3.5](../03-lab-architectures/05-minimax/) | `03-lab-architectures/05-minimax/papers/minimax2026-minimax-m4-scaling-intelligence-under-compute-constraints.pdf` |
 | 2406.12793 | GLM Team 2024 — ChatGLM/GLM-4 | [3.6](../03-lab-architectures/06-glm/) | `03-lab-architectures/06-glm/papers/glm-team2024-glm-4-a-capable-multilingual-multimodal-model.pdf` |
 | 2508.06471 | GLM-4.5 Team 2025 — GLM-4.5 (ARC) | [3.6](../03-lab-architectures/06-glm/) | `03-lab-architectures/06-glm/papers/glm-4.5-team2025-glm-4.5-agentic-reasoning-and-coding-foundation-models.pdf` |
 | 2602.15763 | GLM-5 Team 2026 — GLM-5 | [3.6](../03-lab-architectures/06-glm/) | `03-lab-architectures/06-glm/papers/glm-5-team2026-glm-5-from-vibe-coding-to-agentic-engineering.pdf` |
@@ -61,6 +63,7 @@
 | 2507.20534 | Kimi Team 2025 — Kimi K2 | [3.7](../03-lab-architectures/07-moonshot/) | `03-lab-architectures/07-moonshot/papers/kimi-team2025-kimi-k2-open-agentic-intelligence.pdf` |
 | 2510.26692 | Kimi Team 2025 — Kimi Linear | [3.7](../03-lab-architectures/07-moonshot/) | `03-lab-architectures/07-moonshot/papers/kimi-team2025-kimi-linear-an-expressive-efficient-attention-architecture.pdf` |
 | 2602.02276 | Kimi Team 2026 — Kimi K2.5 | [3.7](../03-lab-architectures/07-moonshot/) | `03-lab-architectures/07-moonshot/papers/kimi-team2026-kimi-k2.5-visual-agentic-intelligence.pdf` |
+| 2607.24653 | Kimi Team 2026 — Kimi K3: Open Frontier Intelligence | [3.7](../03-lab-architectures/07-moonshot/) | `03-lab-architectures/07-moonshot/papers/kimi-team2026-kimi-k3-open-frontier-intelligence.pdf` |
 
 ## 阶段 4 — 训练与对齐
 
@@ -98,7 +101,9 @@
 
 ## 语料说明
 
-- 全部 **58 篇主论文**均已**本地下载**（用 `find . -path "*/papers/*.pdf" | wc -l` 验证——模块文件夹中应有 58 篇 + `assets/papers/` 主镜像中 58 篇）。
+- 全部 **61 篇主论文**均已**本地下载**（用 `find . -path "*/papers/*.pdf" | wc -l` 验证——模块文件夹中应有 122 篇 + `assets/papers/` 主镜像中 61 篇）。
+- **Kimi K3.1 Pro** 在本索引中**没有论文**；它依据 HuggingFace 模型卡记录，并在模块 3.7 中标记为实验室自述。**Kimi K3** 为 arXiv `2607.24653`。
+- **Qwen4-35B-A3B** 在本索引中**没有论文**；它依据 HuggingFace 模型卡记录，并在模块 3.3 中标记为实验室自述。**MiniMax-M4** 有技术报告 PDF 但没有 arXiv ID，故其索引行标记为仅 PDF；**DeepSeek-V4.1-Flash** 为 arXiv `2609.19969`。
 - ArXiv ID 在构建时经 arXiv API 验证。其中两个从常见误引值更正：Nemotron-4 340B 为 `2406.11704`（非 2410.19012），MiniMax-01 为 `2501.08313`（非 2501.08661）。
 - **GLM-4.5 有一篇 arXiv 技术报告**（[2508.06471](https://arxiv.org/abs/2508.06471)）——本索引的早期版本曾错误地称其没有论文。已更正。模块 3.6 的 GLM-4.5 章节现以该摘要为依据。
 - **GLM-5**（[2602.15763](https://arxiv.org/abs/2602.15763)）以其摘要为依据（采用 DSA、异步 RL）。**截至 2026 年 6 月，arXiv 上不存在 GLM-5.2 论文**——最新的 GLM 语言模型论文是 GLM-5。这一点在模块 3.6 中明确记录，而非臆造。

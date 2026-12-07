@@ -66,15 +66,20 @@
    - **切勿**手动添加翻译声明 —— `build_rendered.py` 会为每个渲染的中文页面注入一段。
 3. 重新运行 `python assets/build_rendered.py` —— 它会把每个 `.md` **和**每个 `.zh.md` 渲染为同级的 `.html`/`.zh.html`，并设置 `<html lang="zh-CN">`、本地化的徽章、语言切换和声明。
 
-**语言切换**（`EN | 中文`，右上角）会注入到每个渲染页面、落地页（`index.html` ↔ `index.zh.html`）和交互式图谱中。它切换当前页面的 `.html`↔`.zh.html` 后缀，并把选择持久化到 `localStorage['mllm_lang']`（在 http(s) 下有尽力而为的自动重定向；在 `file://` 下仅支持手动切换）。
+**语言切换**（`EN | 中文`，右上角）出现在每个渲染页面、Atlas（`index.html` ↔ `index.zh.html`）和图谱中。文档/Atlas 页面跳转到同语言兄弟页（`data-lang-switch`）；图谱通过 `mllm:lang` 事件原地切换。选择持久化到 `localStorage['mllm_lang']`。
 
-**手写的 HTML**（`index.html`、`assets/interactive-graph.html`）不是生成的 —— 需手动维护两种语言。交互式图谱把每个节点的中文翻译存在 `NODES_ZH` 映射中（对任何未翻译的节点回退到英文），因此新增图谱节点意味着同时添加英文 `desc`/`links` 和一个 `NODES_ZH[id]` 条目。
+**双语内容有两处：**
+- Markdown/HTML：每个 `.md` 有 `.zh.md` 兄弟文件（渲染为 `.zh.html`）；Atlas 有 `index.zh.html`。
+- 结构化数据：`assets/data/innovations.json` 中每个 `oneLine` / `why` / `detail` / `how` / `tradeoffs` 都有 `{en, zh}` 对；构建后生成 `innovations.js`，`assets/atlas.js`、`assets/graph.js` 与详解页在运行时读取当前语言。因此新增图谱节点或 Atlas 卡片意味着给数据记录同时添加英文和中文，而不是编辑单独的 `NODES_ZH` 映射。
 
 > **翻译是一道保真边界。** 一个被错误翻译的技术声称，与一个编造的声称一样违反诚信契约。如果拿不准某个术语如何翻译，保留英文。声明已明确英文是权威版本。
 
 ## 将模块渲染为 HTML
 
-本课程为每个 `.md` 文档提供渲染后的独立 HTML 页面，外加 `index.html` 落地页和 `assets/interactive-graph.html` 中的模态查看器。这些都是**生成的** —— 切勿手动编辑 `.html`；编辑 `.md` 并重新运行构建。
+本课程现在是一个现代多页站点：
+
+- **生成内容：** 每个 `.md` 对应的 `README.html` / `README.zh.html`，以及 `innovations/<id>.html` 详解页与 `assets/data/innovations.js`，由 `assets/build_rendered.py`（调用 `assets/build_innovations.py`）生成。**切勿手动编辑生成的 HTML/JS**。
+- **手写内容：** `index.html` / `index.zh.html`（Atlas）、`assets/interactive-graph.html`（星座图）、`404.html`，以及共享运行时（`assets/site.js`、`assets/doc.js`、`assets/atlas.js`、`assets/graph.js`、各 CSS 文件）与 `assets/data/innovations.json`；`innovations.js` 与 `innovations/` 页面由构建生成。
 
 ### 构建步骤
 
@@ -84,27 +89,51 @@ python assets/build_rendered.py
 ```
 
 该脚本会：
-- 将每个 `.md`（README.md、roadmap.md、glossary.md、paper_index.md、MAINTENANCE.md 等）渲染为同级的 `<name>.html`，附带类 GitHub 的 CSS、MathJax（用于 `$...$` 和 `$$...$$` 数学公式）、Pygments 语法高亮和内联 SVG 图解；
-- 将目录链接（`path/to/dir/`）重写为 `path/to/dir/README.html`，将 `.md` 链接重写为 `.html`，使模块间的导航保持在渲染查看器生态内；
-- 使 PDF 和外部链接在新标签页中打开。
+- 将每个 `.md` 渲染为同级 `<name>.html`，使用共享的 `site.css` / `doc.css` 设计系统、MathJax（`$...$` 与 `$$...$$`）、Pygments 高亮，以及规范的 `<main>`；
+- 注入顶栏（Atlas / Roadmap / Graph / Glossary、搜索、主题、语言）、运行时 TOC、阅读进度、标题永久链接、代码复制按钮与上一/下一模块分页；
+- 注入 `assets/data/innovations.js`、`assets/site.js`、`assets/doc.js`。`doc.js` 会把规范创新术语包装成 `.ix-chip`，点击后打开数据文件中的浮动卡片/可钉住边注；
+- 将目录链接（`path/to/dir/`）重写为 `path/to/dir/README.html`，将 `.md` 链接重写为 `.html`；
+- 由 `doc.js` 在正文加载后为外部/PDF 链接添加 `target="_blank"`。
 
-**依赖：** `pip install markdown pygments`（`markdown` 库；Pygments 通常已存在）。
+**依赖：** `pip install -r requirements.txt`（或 `pip install markdown pygments`）。
 
 ### 何时重新运行
 - 编辑**任一** `.md` 文件后（对应的 `.html` 会重新生成）。
 - 新增模块后（运行一次以生成新的 `README.html`）。
 - 新增模块引用的 SVG 后（`<img src>` 已经正确；仅当修改了其周围的 markdown 时才需重新渲染）。
+- 修改模块路径、标题或 front matter 后（运行时 TOC、分页与标注锚点由渲染正文推导）。
 
-### 交互式图谱 + 模态查看器
+### 创新数据层
 
-`assets/interactive-graph.html` 在**页面内模态 iframe** 中打开模块（点击节点 → "Open module (rendered)"）。该模态会加载模块的 `README.html`。如果你新增一个模块：
-1. 将其节点添加到 `NODES` 数组，并将一条边添加到 `EDGES`；
-2. 将其路径添加到 `moduleMap` 对象；
-3. 重新运行 `python assets/build_rendered.py`，使 `README.html` 存在以供 iframe 加载。
+`assets/data/innovations.json` 是 Atlas 卡片、星座图、阅读器标注与详解页的**唯一数据源**。每条记录包含：
 
-### 落地页
+```js
+{id, term, aliases, type, category, lab, model, year,
+ module, source, oneLine:{en,zh}, why:{en,zh}, detail:{en,zh}, related:[]}
+```
 
-`index.html`（仓库根目录）是面向人类的入口 —— 一个深色主题的网格，包含所有模块并链接到其渲染后的 `README.html`。它是手写的（非生成），当新增阶段或实验室时应予以更新。
+`source` 为 `arxiv-abstract`、`arxiv-pdf`、`technical-report-pdf`、`model-card` 或 `documentation`，UI 会渲染为来源标识。新增模型/论文时，同时更新记录与 `related` 边；描述必须与模块使用同一论文/PDF/模型卡作为依据。图谱数据（`graph.nodes` / `graph.edges`）使用相同 ID。
+
+### Atlas 落地页
+
+`index.html` / `index.zh.html` 是手写外壳，但卡片、时间线、实验室泳道与学习路径由 `assets/atlas.js` 在运行时从生成的 `assets/data/innovations.js` 渲染。新增实验室或模块时，更新数据文件中的 `labs` / `modules`，大部分落地页会自动更新。仅在定位变化时修改静态 hero/CTA 文案。
+
+### 星座图
+
+`assets/interactive-graph.html` 现在是由 `assets/graph.js` 与 `assets/data/innovations.json`（经生成的 `innovations.js`）驱动的 SVG 星座图。支持平移/缩放/双指、悬停高亮、详情抽屉、实验室筛选、搜索、深链接（`?node=id`）与语言切换。新增模型/想法时：
+1. 在 `assets/data/innovations.json` 中添加创新记录；
+2. 在 `graph.nodes` 中添加 `{id, x, y, type}`，在 `graph.edges` 中添加边；
+3. 保持节点 id 与创新 id 相同；
+4. 刷新图谱即可，数据文件无需重新构建。
+
+### GitHub Pages
+
+仓库已可直接部署到 GitHub Pages：
+
+- `.nojekyll` 保证文件/目录按原样提供；
+- `404.html` 是带样式的兜底页；
+- `.github/workflows/pages.yml` 会安装 `requirements.txt`、运行构建，并在推送到 `master` 时部署到 Pages。首次使用需在仓库 **Settings → Pages → Build and deployment → GitHub Actions** 中启用；
+- 所有站点路径均为相对路径，因此项目在 `/ModernLLMLearning/` 子路径与自定义域名根路径下都能工作。推送前用 `python -m http.server 8000` 本地验证。
 
 ## 模块模板（复制此结构）
 

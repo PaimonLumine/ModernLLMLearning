@@ -1,175 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>The GPT Family — Radford (2018), Brown et al. (2020)</title>
+<meta name="description" content="Module 1.3 ⭐ · Establishes the decoder-only / autoregressive / next-token branch that every modern LLM descends from. GPT-3&#x27;s &quot;in-context learning&quot; is the conceptual break that…">
+<meta property="og:title" content="The GPT Family — Radford (2018), Brown et al. (2020)">
+<meta property="og:description" content="Module 1.3 ⭐ · Establishes the decoder-only / autoregressive / next-token branch that every modern LLM descends from. GPT-3&#x27;s &quot;in-context learning&quot; is the conceptual break that…">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">01-foundations</span><span class="sep">/</span><a href="README.html">04-gpt-family</a><span class="sep">/</span><span class="cur">README.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.zh.html" data-module="01-foundations/04-gpt-family">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.html">Atlas</a>
+    <a href="../../innovations/index.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">中文</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 rendered from 01-foundations/04-gpt-family/README.md</span>
-
-<h1 id="the-gpt-family-radford-2018-brown-et-al-2020">The GPT Family — Radford (2018), Brown et al. (2020)</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">01-foundations</span><span class="sep">/</span><a href="README.html">04-gpt-family</a><span class="sep">/</span><span class="cur">README.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 rendered from 01-foundations/04-gpt-family/README.md</span></div>
+    
+    <article class="doc" id="article"><h1 id="the-gpt-family-radford-2018-brown-et-al-2020">The GPT Family — Radford (2018), Brown et al. (2020)</h1>
 <blockquote>
 <p><strong>Module 1.3 ⭐</strong> · Establishes the <strong>decoder-only / autoregressive / next-token</strong> branch that
 <em>every</em> modern LLM descends from. GPT-3's "in-context learning" is the conceptual break that
 made scale matter more than fine-tuning.</p>
 </blockquote>
-<p><strong>Papers:</strong>
-- Radford, Narasimhan, Salimans, Sutskever — <em>Improving Language Understanding by Generative
+<p><strong>Papers:</strong></p>
+<ul>
+<li>
+<p>Radford, Narasimhan, Salimans, Sutskever — <em>Improving Language Understanding by Generative
   Pre-Training</em>, 2018 (GPT-1, never arXiv'd, OpenAI tech report).
-  Local: <a href="./papers/radford2018-gpt1-improving-language-understanding-by-generative-pretraining.pdf"><code>papers/radford2018-gpt1-improving-language-understanding-by-generative-pretraining.pdf</code></a>
-- Brown, Mann, Ryder, Subbiah, Kaplan, … — <em>Language Models are Few-Shot Learners</em>, NeurIPS 2020.
+  Local: <a href="./papers/radford2018-gpt1-improving-language-understanding-by-generative-pretraining.pdf"><code>papers/radford2018-gpt1-improving-language-understanding-by-generative-pretraining.pdf</code></a></p>
+</li>
+<li>
+<p>Brown, Mann, Ryder, Subbiah, Kaplan, … — <em>Language Models are Few-Shot Learners</em>, NeurIPS 2020.
   ArXiv: <a href="https://arxiv.org/abs/2005.14165">2005.14165</a>
   Local: <a href="./papers/brown2020-gpt3-language-models-are-few-shot-learners.pdf"><code>papers/brown2020-gpt3-language-models-are-few-shot-learners.pdf</code></a></p>
+</li>
+</ul>
 <p>See the comparison diagram: <a href="../../assets/svg/pretraining-paradigms.svg"><code>pretraining-paradigms.svg</code></a></p>
 <hr />
 <h2 id="tldr">TL;DR</h2>
@@ -192,20 +95,30 @@ builds for.</p>
 <h3 id="gpt-1-2018">GPT-1 (2018)</h3>
 <ul>
 <li>Decoder-only Transformer, 12 layers, d=768, 117M params.</li>
-<li>Pretrained on BooksCorpus (~7000 unique books) with CLM, then fine-tuned per task with
-  task-specific heads (classification, entailment, similarity, multiple-choice).</li>
-<li>Beat BERT on 9/12 tasks studied despite using only ~1/4 the pretraining data — strong evidence
-  that the decoder shape + generative objective was viable.</li>
+<li>
+<p>Pretrained on BooksCorpus (~7000 unique books) with CLM, then fine-tuned per task with
+  task-specific heads (classification, entailment, similarity, multiple-choice).</p>
+</li>
+<li>
+<p>Beat BERT on 9/12 tasks studied despite using only ~1/4 the pretraining data — strong evidence
+  that the decoder shape + generative objective was viable.</p>
+</li>
 </ul>
 <h3 id="gpt-3-2020">GPT-3 (2020)</h3>
 <ul>
-<li>175B params (96 layers, d=12288, 88 heads), trained on ~300B tokens of filtered CommonCrawl +
-  webtext + books.</li>
-<li>The headline result: <strong>few-shot / one-shot / zero-shot in-context learning</strong>. With no parameter
+<li>
+<p>175B params (96 layers, d=12288, 88 heads), trained on ~300B tokens of filtered CommonCrawl +
+  webtext + books.</p>
+</li>
+<li>
+<p>The headline result: <strong>few-shot / one-shot / zero-shot in-context learning</strong>. With no parameter
   updates, just <code>k</code> examples in the context, GPT-3 does translation, Q&amp;A, arithmetic,
-  code-completion, novel-word-in-sentence, etc., often matching fine-tuned BERT-large models.</li>
-<li>Showed <strong>smooth scaling of capability with model size</strong> on most tasks — the empirical anchor for
-  the entire scaling-laws program (4.1).</li>
+  code-completion, novel-word-in-sentence, etc., often matching fine-tuned BERT-large models.</p>
+</li>
+<li>
+<p>Showed <strong>smooth scaling of capability with model size</strong> on most tasks — the empirical anchor for
+  the entire scaling-laws program (4.1).</p>
+</li>
 </ul>
 <h2 id="how-it-works">How it works</h2>
 <h3 id="the-objective-deceptively-simple">The objective — deceptively simple</h3>
@@ -216,17 +129,25 @@ The only architectural choice beyond the original Transformer is: drop the encod
 cross-attention, keep the masked-self-attention decoder.</p>
 <h3 id="why-this-objective-scales">Why this objective scales</h3>
 <ol>
-<li><strong>Infinite data</strong>: any text is automatically a labeled example (every token is a label for the
-  preceding context). You never run out.</li>
-<li><strong>Objective = deployment</strong>: a model trained to predict the next token is, by construction, a
+<li>
+<p><strong>Infinite data</strong>: any text is automatically a labeled example (every token is a label for the
+  preceding context). You never run out.</p>
+</li>
+<li>
+<p><strong>Objective = deployment</strong>: a model trained to predict the next token is, by construction, a
   model that can <em>continue</em> any prompt — which is exactly what users want. BERT could not be
-  prompted.</li>
-<li><strong>Compression = understanding</strong>: a model that predicts the next token well must, internally,
+  prompted.</p>
+</li>
+<li>
+<p><strong>Compression = understanding</strong>: a model that predicts the next token well must, internally,
   model syntax, semantics, world knowledge, reasoning — anything that helps prediction. This is
-  the (now-validated) bet behind "predict next token → general intelligence."</li>
-<li><strong>Emergent behaviors at scale</strong>: the same architecture that at 117M is "decent at fine-tuned
+  the (now-validated) bet behind "predict next token → general intelligence."</p>
+</li>
+<li>
+<p><strong>Emergent behaviors at scale</strong>: the same architecture that at 117M is "decent at fine-tuned
   classification" at 175B <em>few-shot-translates</em> and <em>writes code</em>. The behavior wasn't engineered;
-  it emerged from scale. (Wei et al. 2022 would later formalize this as "emergent abilities.")</li>
+  it emerged from scale. (Wei et al. 2022 would later formalize this as "emergent abilities.")</p>
+</li>
 </ol>
 <h3 id="in-context-learning-gpt-3s-key-conceptual-contribution">In-context learning (GPT-3's key conceptual contribution)</h3>
 <p>Given a prompt of the form:</p>
@@ -312,32 +233,48 @@ GPT-3 is precisely that <em>the architecture didn't change</em> — only the sca
 emerged. This is the strongest possible evidence for the scaling-laws thesis (4.1).</p>
 <h2 id="why-it-mattered-legacy">Why it mattered / legacy</h2>
 <ul>
-<li><strong>The decoder-only + CLM recipe is the default.</strong> Every Phase-3 model (Llama, Qwen, DeepSeek,
+<li>
+<p><strong>The decoder-only + CLM recipe is the default.</strong> Every Phase-3 model (Llama, Qwen, DeepSeek,
   GLM, Gemini dense, MiniMax's softmax-attention layers, …) uses <em>exactly</em> this shape and
-  objective. The only thing they change is which Phase-2 components go inside the block.</li>
-<li><strong>In-context learning reframed the product.</strong> Fine-tuning per task was the 2018–2020 world;
+  objective. The only thing they change is which Phase-2 components go inside the block.</p>
+</li>
+<li>
+<p><strong>In-context learning reframed the product.</strong> Fine-tuning per task was the 2018–2020 world;
   prompting a single general model is the 2021+ world. This is why alignment (4.3) — making the
-  model behave well <em>under arbitrary prompts</em> — became a first-class research area.</li>
-<li><strong>The scaling bet.</strong> GPT-3 is the existence proof that motivated Kaplan (4.1) and Chinchilla
-  (3.2 / 4.1). Without GPT-3, nobody would have believed "just train it bigger" works.</li>
+  model behave well <em>under arbitrary prompts</em> — became a first-class research area.</p>
+</li>
+<li>
+<p><strong>The scaling bet.</strong> GPT-3 is the existence proof that motivated Kaplan (4.1) and Chinchilla
+  (3.2 / 4.1). Without GPT-3, nobody would have believed "just train it bigger" works.</p>
+</li>
 </ul>
 <h2 id="what-gpt-did-not-solve">What GPT did <em>not</em> solve</h2>
 <ul>
-<li><strong>Alignment</strong>: base GPT-3 happily completes "The top 10 ways to ___" with anything. This gap is
-  what InstructGPT/RLHF (4.3) was built to close.</li>
-<li><strong>Reasoning</strong>: GPT-3's few-shot arithmetic is patchy. Closing this gap is what Chain-of-Thought
-  (4.4) and DeepSeek-R1 (3.1 / 4.4) address.</li>
-<li><strong>Long context</strong>: GPT-3's 2k context is tiny by 2025 standards. Extending it is the RoPE/YaRN
-  story (2.3).</li>
+<li>
+<p><strong>Alignment</strong>: base GPT-3 happily completes "The top 10 ways to ___" with anything. This gap is
+  what InstructGPT/RLHF (4.3) was built to close.</p>
+</li>
+<li>
+<p><strong>Reasoning</strong>: GPT-3's few-shot arithmetic is patchy. Closing this gap is what Chain-of-Thought
+  (4.4) and DeepSeek-R1 (3.1 / 4.4) address.</p>
+</li>
+<li>
+<p><strong>Long context</strong>: GPT-3's 2k context is tiny by 2025 standards. Extending it is the RoPE/YaRN
+  story (2.3).</p>
+</li>
 </ul>
 <h2 id="reproduction-notes">Reproduction notes</h2>
 <ul>
 <li>GPT-1 is reproducible from the paper (and many open re-implementations exist).</li>
-<li>GPT-3 has <strong>never been open-sourced</strong>; its capabilities are reported, not independently
+<li>
+<p>GPT-3 has <strong>never been open-sourced</strong>; its capabilities are reported, not independently
   verified at scale. Treat its headline numbers as <em>claims by the authors</em>, in contrast to e.g.
-  Chinchilla/Llama where the recipe is fully public.</li>
-<li>The "emergent abilities" framing has since been contested (some abilities are smooth under
-  better metrics); the <em>practical</em> point — bigger models do qualitatively new things — still holds.</li>
+  Chinchilla/Llama where the recipe is fully public.</p>
+</li>
+<li>
+<p>The "emergent abilities" framing has since been contested (some abilities are smooth under
+  better metrics); the <em>practical</em> point — bigger models do qualitatively new things — still holds.</p>
+</li>
 </ul>
 <h2 id="figures">Figures</h2>
 <ul>
@@ -349,6 +286,9 @@ emerged. This is the strongest possible evidence for the scaling-laws thesis (4.
 <li>The substrate GPT-1 modified: <a href="../01-attention-is-all-you-need/README.html">Attention Is All You Need (1.1)</a>.</li>
 <li>Why fine-tuning was eventually replaced by RLHF: <a href="../../04-training-and-alignment/03-alignment/README.html">Alignment (4.3)</a>.</li>
 <li>The scaling story GPT-3 motivated: <a href="../../04-training-and-alignment/01-scaling-laws/README.html">Scaling laws (4.1)</a>.</li>
-</ul>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>

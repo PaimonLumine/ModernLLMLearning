@@ -1,176 +1,88 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>README.zh</title>
-<style>
-:root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1b1b; --muted: #5c6670;
-  --border: #e6e7ea; --accent: #2563eb; --accent-soft: #eef4ff;
-  --code-bg: #f2f3f5; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #f6f8fa; --quote-border: #c9d0d8;
-  --header-bg: rgba(251,251,250,.82); --shadow: 0 1px 2px rgba(0,0,0,.05);
-  --radius: 10px;
-}
-[data-theme="dark"] {
-  --bg: #0e1116; --surface: #161b22; --text: #e6edf3; --muted: #8b949e;
-  --border: #262c36; --accent: #58a6ff; --accent-soft: #16223a;
-  --code-bg: #1c2128; --pre-bg: #0d1117; --pre-text: #e6edf3;
-  --quote-bg: #15191f; --quote-border: #30363d;
-  --header-bg: rgba(14,17,22,.82); --shadow: 0 1px 2px rgba(0,0,0,.3);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; padding: 72px 24px 96px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16.5px; line-height: 1.75; color: var(--text); background: var(--bg);
-  max-width: 820px; margin-left: auto; margin-right: auto;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--accent); text-decoration: none; transition: color .12s; }
-a:hover { text-decoration: underline; }
-h1, h2, h3, h4, h5 { line-height: 1.25; margin-top: 1.9em; margin-bottom: .6em; font-weight: 680; letter-spacing: -0.01em; scroll-margin-top: 72px; }
-h1 { font-size: 2.05em; border-bottom: 1px solid var(--border); padding-bottom: .35em; margin-top: .4em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h3 { font-size: 1.2em; }
-p, ul, ol, blockquote, table, pre { margin: 0 0 1.05em; }
-ul, ol { padding-left: 1.6em; }
-li { margin: .3em 0; }
-blockquote {
-  margin: 1.2em 0; padding: .7em 1.1em; color: var(--muted);
-  background: var(--quote-bg); border-left: 4px solid var(--quote-border); border-radius: 6px;
-}
-blockquote p { margin: .35em 0; }
-code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: .86em; background: var(--code-bg); padding: .14em .42em; border-radius: 5px;
-}
-pre {
-  background: var(--pre-bg); color: var(--pre-text); padding: 16px 18px; border-radius: var(--radius);
-  overflow-x: auto; line-height: 1.55; box-shadow: var(--shadow);
-}
-pre code { background: none; padding: 0; font-size: .85em; color: inherit; }
-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; border-radius: var(--radius); }
-th, td { border: 1px solid var(--border); padding: 8px 13px; text-align: left; vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 680; }
-tr:nth-child(2n) td { background: var(--accent-soft); }
-img, svg { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border-radius: var(--radius); }
-hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
-strong { font-weight: 680; }
-/* sticky header: breadcrumb + toggles */
-.sitebar {
-  position: sticky; top: 0; z-index: 50; height: 52px; display: flex; align-items: center;
-  gap: 14px; padding: 0 18px; margin: 0 -24px 24px;
-  background: var(--header-bg); backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.sitebar .crumbs { flex: 1; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sitebar .crumbs a { color: var(--muted); }
-.sitebar .crumbs a:hover { color: var(--accent); }
-.sitebar .crumbs .sep { margin: 0 7px; opacity: .5; }
-.sitebar .crumbs .cur { color: var(--text); font-weight: 600; }
-.sitebar .tbtn {
-  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px 12px; transition: border-color .12s, color .12s;
-}
-.sitebar .tbtn:hover { border-color: var(--accent); color: var(--accent); }
-.sitebar .tbtn.lang { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge { display:inline-block; font-size:12px; color:var(--muted); background:var(--surface);
-  border:1px solid var(--border); border-radius: 999px; padding: 2px 11px; margin-bottom: 14px; }
-
-pre code { background: none; }
-.codehilite .err { color: #f97583; }
-.codehilite .k, .codehilite .kd, .codehilite .kn { color: #ff7b72; }
-.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a5d6ff; }
-.codehilite .n, .codehilite .nx { color: #e6edf3; }
-.codehilite .c, .codehilite .cm { color: #8b949e; font-style: italic; }
-.codehilite .o { color: #ff7b72; }
-.codehilite .mi, .codehilite .mf { color: #79c0ff; }
-.codehilite .nb, .codehilite .bp { color: #d2a8ff; }
-.codehilite .nf { color: #d2a8ff; }
-.codehilite .p { color: #e6edf3; }
-</style>
+<meta name="theme-color" content="#05070d">
+<title>Qwen — Qwen, Qwen2, Qwen2.5, Qwen3, Qwen4（稠密 + MoE）</title>
+<meta name="description" content="模块 3.3 · 阿里巴巴的 Qwen 家族。Qwen3 的贡献是一个 统一的思考/非思考模式 （一个模型同时服务于聊天与推理）加上一个 思考预算机制 —— 这是对&quot;我该输出一段 长推理轨迹还是直接作答？&quot;这一问题的干净回答，Llama-Nemotron（3.4）与 GLM-4.5（3.6） 也各自处理了同一问题。 Qwen4 （2026 年 12 月…">
+<meta property="og:title" content="Qwen — Qwen, Qwen2, Qwen2.5, Qwen3, Qwen4（稠密 + MoE）">
+<meta property="og:description" content="模块 3.3 · 阿里巴巴的 Qwen 家族。Qwen3 的贡献是一个 统一的思考/非思考模式 （一个模型同时服务于聊天与推理）加上一个 思考预算机制 —— 这是对&quot;我该输出一段 长推理轨迹还是直接作答？&quot;这一问题的干净回答，Llama-Nemotron（3.4）与 GLM-4.5（3.6） 也各自处理了同一问题。 Qwen4 （2026 年 12 月…">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=20261210">
+<link rel="stylesheet" href="../../assets/doc.css?v=20261210">
 <script>
-window.MathJax = {{
-  tex: {{ inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }},
-  svg: {{ fontCache: 'global' }},
-  options: {{ skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }}
-}};
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<script src="../../assets/data/innovations.js?v=20261210" defer></script>
+<script src="../../assets/site.js?v=20261210" defer></script>
+<script src="../../assets/doc.js?v=20261210" defer></script>
 </head>
-<body>
-
-<header class="sitebar">
-  <div class="crumbs" id="crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.zh.html">04-qwen</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
-  <button class="tbtn" id="themebtn" title="Toggle theme">☾</button>
-  <button class="tbtn lang" id="langbtn">中文</button>
+<body data-page="doc" data-root="../../" data-lang-switch="README.html" data-module="03-lab-architectures/04-qwen">
+<a class="skip-link" href="#article">跳到正文</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../../index.zh.html" aria-label="Modern LLM Learning home">
+    <span class="brand-mark">M</span>
+    <span>Modern LLM Learning<small>research atlas · 2026</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="../../index.zh.html">Atlas</a>
+    <a href="../../innovations/index.zh.html">Innovations</a>
+    <a href="../../00-roadmap/roadmap.zh.html">Roadmap</a>
+    <a href="../../assets/interactive-graph.html">Graph</a>
+    <a href="../../assets/glossary.zh.html">Glossary</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="top-actions">
+    <button class="search-trigger" data-search-open type="button" aria-label="Search innovations and modules">
+      <span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">☀</button>
+    <button class="lang-btn" data-lang-toggle type="button">EN</button>
+  </div>
 </header>
-<script>
-(function(){
-  var curZh = window.location.pathname.indexOf('.zh.html') !== -1;
-  /* ---- theme: persist mllm_theme; default to prefers-color-scheme ---- */
-  var root = document.documentElement;
-  var stored = localStorage.getItem('mllm_theme');
-  var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var tb = document.getElementById('themebtn');
-  tb.textContent = dark ? '☀' : '☾';
-  tb.onclick = function(){
-    dark = !dark; root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    tb.textContent = dark ? '☀' : '☾';
-    localStorage.setItem('mllm_theme', dark ? 'dark' : 'light');
-  };
-  /* ---- lang toggle + persistence + best-effort auto-redirect ---- */
-  var lb = document.getElementById('langbtn');
-  function sibling(url){
-    if (url.indexOf('.zh.html') !== -1) return url.replace('.zh.html', '.html');
-    if (/\.html$/.test(url)) return url.replace(/\.html$/, '.zh.html');
-    return null;
-  }
-  lb.textContent = curZh ? 'EN' : '中文';
-  lb.onclick = function(e){
-    e.preventDefault();
-    var sib = sibling(window.location.href);
-    if (sib) { localStorage.setItem('mllm_lang', curZh ? 'en' : 'zh'); window.location.href = sib; }
-  };
-  if (location.protocol.indexOf('http') === 0) {
-    var pref = localStorage.getItem('mllm_lang');
-    if (pref && ((pref === 'zh' && !curZh) || (pref === 'en' && curZh))) {
-      var sib = sibling(window.location.href);
-      if (sib) fetch(sib, {method:'HEAD'}).then(function(r){ if (r.ok) window.location.replace(sib); }).catch(function(){});
-    }
-  }
-  /* PDF / external links open in a new tab */
-  document.querySelectorAll('a').forEach(function(a){
-    var h = a.getAttribute('href') || '';
-    if (h.endsWith('.pdf') || h.indexOf('http://') === 0 || h.indexOf('https://') === 0 || h.indexOf('mailto:') === 0){
-      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
-    }
-  });
-})();
-</script>
-
-<span class="badge">📄 由 03-lab-architectures/04-qwen/README.zh.md 渲染</span>
-<blockquote style="border-left:4px solid #d0a93a;background:var(--quote-bg);color:var(--muted);"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
-<h1 id="qwen-qwen-qwen2-qwen25-qwen3-moe">Qwen — Qwen, Qwen2, Qwen2.5, Qwen3（稠密 + MoE）</h1>
+<main class="doc-shell">
+  <aside class="doc-side" aria-label="On this page"><nav class="doc-toc" id="doc-toc"></nav></aside>
+  <div class="doc-main">
+    <div class="doc-crumbs"><a href="../../index.zh.html">ModernLLMLearning</a><span class="sep">/</span><span class="cur">03-lab-architectures</span><span class="sep">/</span><a href="README.zh.html">04-qwen</a><span class="sep">/</span><span class="cur">README.zh.md</span></div>
+    <div class="doc-badge-row"><span class="badge">📄 由 03-lab-architectures/04-qwen/README.zh.md 渲染</span></div>
+    <blockquote class="zh-disclaimer"><p><strong>ℹ️ 翻译说明</strong>：本页为英文原版的<strong>简体中文翻译</strong>，仅供学习参考。论文原文均为英文，<strong>英文版本为权威来源</strong>；如遇歧义以英文为准。技术术语首次出现时保留英文原文。</p></blockquote>
+    <article class="doc" id="article"><h1 id="qwen-qwen-qwen2-qwen25-qwen3-qwen4-moe">Qwen — Qwen, Qwen2, Qwen2.5, Qwen3, Qwen4（稠密 + MoE）</h1>
 <blockquote>
 <p><strong>模块 3.3</strong> · 阿里巴巴的 Qwen 家族。Qwen3 的贡献是一个<strong>统一的思考/非思考模式</strong>
 （一个模型同时服务于聊天与推理）加上一个<strong>思考预算机制</strong> —— 这是对"我该输出一段
 长推理轨迹还是直接作答？"这一问题的干净回答，Llama-Nemotron（3.4）与 GLM-4.5（3.6）
-也各自处理了同一问题。</p>
+也各自处理了同一问题。<strong>Qwen4</strong>（2026 年 12 月）终于给 Qwen 带来了真正非标准的架构：
+<strong>Gated DeltaNet（线性注意力）与 Qwen Sparse Attention 的混合</strong>、256 专家 MoE、
+<strong>n-gram embedding</strong>、原生 1M 上下文——而激活参数仍只有 3B。</p>
 </blockquote>
-<p><strong>论文（本地存放于 <code>./papers/</code>）：</strong>
-- Bai, Jin, Shi, … — <em>Qwen Technical Report</em>, 2023. ArXiv
-  <a href="https://arxiv.org/abs/2309.16609">2309.16609</a>
-- Yang, An, Pan, … — <em>Qwen2 Technical Report</em>, 2024. ArXiv
-  <a href="https://arxiv.org/abs/2407.10671">2407.10671</a>
-- Yang et al. — <em>Qwen3 Technical Report</em>, 2025. ArXiv
+<p><strong>论文（本地存放于 <code>./papers/</code>）：</strong></p>
+<ul>
+<li>
+<p>Bai, Jin, Shi, … — <em>Qwen Technical Report</em>, 2023. ArXiv
+  <a href="https://arxiv.org/abs/2309.16609">2309.16609</a></p>
+</li>
+<li>
+<p>Yang, An, Pan, … — <em>Qwen2 Technical Report</em>, 2024. ArXiv
+  <a href="https://arxiv.org/abs/2407.10671">2407.10671</a></p>
+</li>
+<li>
+<p>Yang et al. — <em>Qwen3 Technical Report</em>, 2025. ArXiv
   <a href="https://arxiv.org/abs/2505.09388">2505.09388</a></p>
+</li>
+<li>
+<p>Qwen Team — <em>Qwen4-35B-A3B</em> 模型卡，2026 年 12 月。
+  <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">huggingface.co/Qwen/Qwen4-35B-A3B</a>
+  <em>（模型卡未链接 Qwen4 技术报告；模型卡是一手来源，因此 Qwen4 的声明为</em><em>实验室自述，未经论文验证</em><em>。）</em></p>
+</li>
+</ul>
 <hr />
 <h2 id="tldr">TL;DR</h2>
 <p>Qwen 是阿里巴巴的纯解码器 LLM 家族。其架构意义<strong>不在于某个单一的新组件</strong>（它用的是现成的第二阶段技术栈）而在于证明：这套技术栈在经过精心训练的多语言 + 代码 + 数学语料上训练并做好对齐后，能在稠密（0.5B–72B）与 MoE（Qwen2.5-MoE，A14B）变体上产出前沿竞争力的开放模型，并支持长上下文（Qwen2.5 中可达 1M）。如果你想了解在没有任何实验室特定花样的情况下"现代默认配方"长什么样，Qwen 就是答案。</p>
@@ -365,26 +277,234 @@ window.MathJax = {{
 </tr>
 </tbody>
 </table>
-<h2 id="_6">为何重要 / 影响</h2>
+<hr />
+<h2 id="qwen4-n-gram-embedding-1m">Qwen4 —— 线性 + 稀疏混合注意力、n-gram embedding、原生 1M</h2>
+<blockquote>
+<p><strong>来源。</strong> <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B 模型卡</a>（创建于 2026 年
+12 月 3 日；Apache-2.0），撰写前已全文阅读。模型卡未链接 Qwen4 技术报告。按照本课程的来源
+规则，Qwen4 的声明标记为<strong>实验室自述，未经论文验证</strong>。模型卡的基准<em>图</em>未在此转录；不要把
+二手总结中的数字当作经论文验证的结果。</p>
+</blockquote>
+<h3 id="_6">它是什么</h3>
+<p>Qwen4-35B-A3B 是一个<strong>图像–文本到文本</strong>模型：带视觉编码器的因果 LM，以 post-trained 检查点
+形式发布。模型卡的参数核算为：</p>
+<ul>
+<li><strong>35B</strong> 语言模型参数，每 token <strong>激活 3B</strong>；</li>
+<li><strong>+20B</strong> n-gram embedding 参数；</li>
+<li><strong>+2B</strong> MTP 参数；</li>
+<li>safetensors 总计约 <strong>56.8B</strong> 参数（模型卡标题的 "57B" 是四舍五入后的总量）。</li>
+</ul>
+<p>头等架构变化在于：Qwen4 <strong>不再是</strong>早期 Qwen 代际所代表的"第二阶段默认技术栈"。它是一个
+<strong>线性注意力与稀疏注意力的混合</strong>，原生上下文为 1,048,576 token。</p>
+<h3 id="_7">层布局</h3>
+<p>模型卡给出 <strong>40 层</strong>、hidden dimension <strong>2,048</strong>：</p>
+<div class="codehilite"><pre><span></span><code>10 × ( 3 × (Gated DeltaNet → MoE) → 1 × (Qwen Sparse Attention → MoE) )
+</code></pre></div>
+
+<p>因此堆栈交替使用 <strong>30 个 Gated DeltaNet 层</strong>（线性注意力）与 <strong>10 个 Qwen Sparse Attention 层</strong>
+（稀疏 softmax 注意力），每个注意力层后都接一个 MoE FFN。这与 MiniMax-01、Nemotron-H、Kimi
+Linear 的"以廉价注意力为主 + 周期性精确/稀疏注意力"模板相同——但 Qwen4 的廉价层是 <strong>Gated
+DeltaNet</strong>，精确层是<strong>稀疏</strong>而非稠密 softmax。</p>
+<h3 id="gated-deltanet">Gated DeltaNet（线性层）</h3>
+<p>据模型卡：</p>
+<ul>
+<li><strong>V 使用 32 个线性注意力头</strong>，<strong>QK 使用 16 个</strong>；</li>
+<li>头维度 <strong>128</strong>。</li>
+</ul>
+<p>Gated DeltaNet 属于带门控的线性注意力 / delta-rule 家族：它维护循环状态而非增长的 KV 缓存，
+因此解码内存固定、长序列计算线性。线性注意力的课程背景见
+<a href="../../02-architecture-innovations/06-alternative-architectures/README.zh.html">2.6</a> 与
+<a href="../05-minimax/README.zh.html">3.5</a>；模型卡只给出头配置，没有给出完整递推式。</p>
+<h3 id="qwen-sparse-attention">Qwen Sparse Attention（稀疏层）</h3>
+<p>据模型卡：</p>
+<ul>
+<li><strong>16 个查询头</strong>、<strong>2 个 KV 头</strong>（GQA 式），头维度 <strong>256</strong>；</li>
+<li><strong>RoPE 维度 64</strong>；</li>
+<li><strong>索引器：</strong> MQA，<strong>4 个查询头 + 1 个共享 key 头</strong>，索引头维度 <strong>128</strong>；</li>
+<li><strong>预算：512 个块或 2,048 个 token</strong>。</li>
+</ul>
+<p>因此每个稀疏层通过轻量索引器选出一组有界 KV 块（2,048 token），再在被选 token 上做精确注意力
+——与 MiniMax 的 MSA/MSA2、DeepSeek 的 DSA/CSA 相同的"先索引、再注意力"两级模式。模型卡没有
+明确给出块大小；它同时给出块数（512）与 token 数（2,048），若两者指同一选择，则隐含 4-token
+块。<em>本模块不把该推断当作事实；模型卡未说明块大小的定义。</em></p>
+<h3 id="moe">MoE 与模块其余部分</h3>
+<ul>
+<li>
+<p><strong>256 个专家</strong>，每 token 激活 <strong>8 个路由 + 1 个共享</strong>，专家中间维 <strong>512</strong>。这是 DeepSeekMoE
+  式细粒度 + 共享专家方案（2.5），但专家数更多、激活预算极小。</p>
+</li>
+<li>
+<p><strong>门控残差（gated residual）：</strong> <strong>4 个分支</strong>，bottleneck rank <strong>256</strong>。模型卡只给出名称，
+  没有完整公式；可将其视为一种学习到的多分支残差混合。</p>
+</li>
+<li>
+<p><strong>MTP：</strong> <strong>1 层</strong>，"以多步方式训练"——与 DeepSeek-V3（3.1）相同的多 token 预测思路，可用作
+  推测解码草稿路径。</p>
+</li>
+<li>
+<p><strong>N-gram embedding：</strong> <strong>10,000,000</strong> 个 bigram/trigram，注入在<strong>第 2 层</strong>，占 <strong>20B</strong> 参数。
+  模型卡的说法是它"在不增加额外计算或加速器内存开销的情况下提升模型质量"——一种查找式参数
+  扩展，其 FLOPs 不在稠密计算路径上。模型卡未详述查找/门控机制。</p>
+</li>
+</ul>
+<h3 id="token">思考控制与 token 效率</h3>
+<p>模型卡提供 <strong><code>reasoning_effort</code></strong> 控制，共四级：</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>预期用途（据模型卡）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xhigh</code></td>
+<td>质量最重要的复杂任务</td>
+</tr>
+<tr>
+<td><code>high</code></td>
+<td>常见任务（<strong>默认</strong>）</td>
+</tr>
+<tr>
+<td><code>low</code></td>
+<td>最少思考的快速响应</td>
+</tr>
+<tr>
+<td><code>off</code></td>
+<td>完全关闭思考</td>
+</tr>
+</tbody>
+</table>
+<p><code>enable_thinking=False</code> 等价于 <code>reasoning_effort="off"</code>；<code>preserve_thinking</code> 默认开启。模型卡
+指出，模型"可能判断任务足够简单而直接作答、不进行思考，即使处于非 <code>off</code> 的努力级别"——即努力
+级别是上限，而非强制。</p>
+<p>模型卡声称的改进：</p>
+<ul>
+<li>
+<p><strong>长程 agentic 能力</strong> —— 更深入地覆盖知识工作流程，以及面向视觉/创意交付物的编码（前端、
+  3D 建模、游戏开发）。</p>
+</li>
+<li>
+<p><strong>token 效率</strong> —— 更少的交互轮次，且"所有努力级别下的思考都明显更简洁，级别之间的区分现在
+  更清晰"。</p>
+</li>
+</ul>
+<p>这些均为<strong>实验室自述</strong>；证据是模型卡中的基准图，而图是图像，不是正文中可归因的数字表。</p>
+<h3 id="qwen3-qwen4">架构对比（Qwen3 → Qwen4）</h3>
+<table>
+<thead>
+<tr>
+<th>方面</th>
+<th><strong>Qwen3（2025）</strong></th>
+<th><strong>Qwen4-35B-A3B（2026）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注意力</td>
+<td>标准 GQA 技术栈（沿用 Qwen2 先例）</td>
+<td><strong>混合：30 个 Gated DeltaNet（线性）+ 10 个 Qwen Sparse Attention</strong></td>
+</tr>
+<tr>
+<td>注意力预算</td>
+<td>稠密 softmax</td>
+<td><strong>每个稀疏层 2,048 个选中 token / 512 个块</strong></td>
+</tr>
+<tr>
+<td>MoE</td>
+<td>稠密 + MoE 变体</td>
+<td><strong>256 专家，8 路由 + 1 共享</strong>，专家维 512</td>
+</tr>
+<tr>
+<td>额外参数</td>
+<td>—</td>
+<td><strong>20B n-gram embedding + 2B MTP</strong></td>
+</tr>
+<tr>
+<td>残差</td>
+<td>标准</td>
+<td><strong>门控残差，4 分支，rank 256</strong></td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>32k 训练 / 扩展</td>
+<td><strong>原生 1,048,576</strong></td>
+</tr>
+<tr>
+<td>推理控制</td>
+<td>思考 / 非思考 + 预算</td>
+<td><strong><code>reasoning_effort</code>：xhigh / high / low / off</strong></td>
+</tr>
+<tr>
+<td>模态</td>
+<td>文本</td>
+<td><strong>图像–文本到文本（视觉编码器）</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">在课程中的位置</h3>
+<p>Qwen4 的重要性在于：<strong>曾经作为"共识技术栈参考"的实验室，如今发布了非共识架构</strong>。它加入的
+2026 趋同包括：</p>
+<ul>
+<li>
+<p><strong>面向 1M 上下文的廉价 + 稀疏混合注意力</strong> —— Qwen4（Gated DeltaNet + Qwen Sparse
+  Attention）、MiniMax-M4（MSA2）、DeepSeek-V4.1-Flash（CED + CSA2）、Kimi Linear（KDA + MLA）。</p>
+</li>
+<li>
+<p><strong>极小激活预算的细粒度 MoE</strong> —— Qwen4 在 35B LM 参数中激活 3B（另有 20B 查找表不进入稠密
+  计算）。</p>
+</li>
+<li>
+<p><strong>显式推理努力控制</strong> —— Qwen4 的 <code>xhigh/high/low/off</code> 是 Qwen3 思考预算的 2026 继任者，
+  也与 MiniMax-M4 的五级努力、DeepSeek 的可控推理努力相呼应。</p>
+</li>
+</ul>
+<p>最有意思的架构赌注是 <strong>n-gram embedding</strong>：不增加稠密 FLOPs，而是加入一张巨大的、稀疏访问的
+参数表。这与 DeepSeek-V4.1-Flash 的 <strong>Engram</strong>（"稀疏访问的条件记忆"）概念上相邻——两家实验室，
+同一个 2026 问题：<em>能否在不增加每 token 计算的情况下增加知识容量？</em></p>
+<h3 id="_9">复现 / 验证说明</h3>
+<ul>
+<li>
+<p><strong>仅有模型卡。</strong> 模型卡未链接 Qwen4 arXiv 论文；它引用了一份 Qwen3.8-Next 架构报告（2026 年
+  8 月）与 Qwen4 模型本身。以上所有架构数字均转录自模型卡。</p>
+</li>
+<li>
+<p><strong>开放权重，Apache-2.0</strong>，因此架构可直接从 config 与权重检查。<em>能力</em>声明与基准图为
+  <strong>实验室自述</strong>。</p>
+</li>
+<li>
+<p>参数核算容易被误读："35B with 3B activated" 指的是 <strong>LM</strong>，不是整个检查点。模型卡另列了
+  20B n-gram 与 2B MTP 参数，safetensors 总计约 56.8B。把 Qwen4 与其他 "35B" 模型比较时，
+  应比较 LM 规模与激活量，并注意额外的查找表。</p>
+</li>
+<li>
+<p>模型卡给出 2,048-token 稀疏预算，但没有给出块大小定义；本模块标记这一空白，而不做推断。</p>
+</li>
+</ul>
+<h2 id="_10">为何重要 / 影响</h2>
 <ul>
 <li><strong>"默认技术栈"的参考模型。</strong> Qwen 是 RMSNorm+SwiGLU+RoPE+GQA（+MoE）最干净的范例 —— 在阅读更奇特的设计（DeepSeek、MiniMax、Nemotron-H）时可作为基线。</li>
 <li><strong>多语言开放前沿。</strong> Qwen 的中文（以及广义上的非英语）能力树立了一个标杆，倒逼每个开放实验室认真对待多语言数据。</li>
 <li><strong>同一配方下的 MoE + 稠密。</strong> Qwen2.5 从同一技术栈同时提供稠密（0.5B–72B）与 MoE（232B/A22B），印证了第二阶段论点：MoE 就是"把 FFN 换成 2.5 配方"，其余一切不变。</li>
+<li><strong>参考技术栈最终也分化了。</strong> Qwen4（2026）是首个<strong>不再</strong>采用共识第二阶段技术栈的 Qwen 旗舰：线性 + 稀疏混合、256 专家，以及一张 20B n-gram 查找表。一个保守的实验室做出这种跳跃，本身就说明 2026 年的长上下文/效率压力足以克服架构惯性。</li>
 </ul>
-<h2 id="_7">复现 / 验证说明</h2>
+<h2 id="_11">复现 / 验证说明</h2>
 <ul>
 <li>Qwen-1/Qwen2/Qwen2.5 为<strong>开放权重</strong>，能力可直接验证。技术报告中的架构细节与发布配置一致。</li>
 <li>Qwen2.5 的 1M 上下文说法是<em>实验性</em>的；产线长上下文为 128k。在用自己的"大海捞针"工作负载验证之前，请把 1M 这个数字视作"实验室演示"。</li>
 </ul>
-<h2 id="_8">图表</h2>
+<h2 id="_12">图表</h2>
 <ul>
 <li>（无 Qwen 专属图示 —— 它使用来自 <a href="../../assets/svg/transformer-block-anatomy.svg">transformer-block-anatomy.svg</a> 的标准模块图，以及来自 <a href="../../assets/svg/mixture-of-experts.svg">mixture-of-experts.svg</a> 的 MoE 图。）</li>
 </ul>
-<h2 id="_9">本仓库中的相关内容</h2>
+<h2 id="_13">本仓库中的相关内容</h2>
 <ul>
 <li>Qwen 所组装的技术栈：<a href="../../02-architecture-innovations/">第二阶段</a>各模块。</li>
 <li>Qwen2.5 所用的 MoE 配方：<a href="../../02-architecture-innovations/05-mixture-of-experts/README.zh.html">MoE（2.5）</a>、<a href="../02-deepseek/README.zh.html">DeepSeek（3.1）</a>。</li>
 <li>长上下文扩展：<a href="../../02-architecture-innovations/01-positional-encoding/README.zh.html">RoPE/YaRN（2.3）</a>。</li>
-</ul>
+</ul></article>
+    <div class="doc-pager" id="doc-pager"></div>
+  </div>
+</main>
 </body>
 </html>
